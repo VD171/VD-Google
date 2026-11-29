@@ -2,6 +2,10 @@
 
 All notable changes to VD Google. Dates are ISO (YYYY-MM-DD).
 
+## [1.16.1] - 2026-11-29
+
+- Maintenance release: no functional changes.
+
 ## [1.16] - 2026-11-19
 
 - VD Google now runs on x86 and x86_64 devices (emulators, ChromeOS, Intel tablets), not only ARM: the bundled sqlite3 ships for all four architectures.

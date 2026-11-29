@@ -36,11 +36,6 @@ name: Release
 
 on:
   workflow_dispatch:
-    inputs:
-      notes:
-        description: 'Extra release notes (optional; prepended to the generated body)'
-        required: false
-        default: ''
 
 permissions:
   contents: write
@@ -152,17 +147,13 @@ jobs:
           path: dist
 
       - name: Prepare release notes and version
-        env:
-          EXTRA_NOTES: ${{ github.event.inputs.notes }}
         run: |
           ver="$(sed -n 's/^version=//p' VDGoogle/webui/module.prop)"
           [ -n "$ver" ] || { echo "::error::could not read version from VDGoogle/webui/module.prop"; exit 1; }
           VER="${ver#v}"
-          : > body.md
-          [ -n "$EXTRA_NOTES" ] && printf '%s\n\n' "$EXTRA_NOTES" >> body.md
-          awk -v h="## [$VER]" 'index($0,h)==1{f=1;next} f&&/^## \[/{exit} f{print}' CHANGELOG.md >> body.md
+          awk -v h="## [$VER]" 'index($0,h)==1{f=1;next} f&&/^## \[/{exit} f{print}' CHANGELOG.md > body.md
           if [ ! -s body.md ]; then echo "See the commit history for the changes in this version." > body.md; fi
-          printf '\n---\n\n📣 Join the channel for updates: @Priv8_VD https://t.me/Priv8_VD\n' >> body.md
+          printf '\n---\n\n📣 **Join the channel for updates:** @Priv8_VD https://t.me/Priv8_VD\n' >> body.md
           echo "VDG_VER=$ver" >> "$GITHUB_ENV"
           cat body.md
 
