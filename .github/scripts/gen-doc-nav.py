@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
 # ======================================================================
-#  VD docs  ::  canonical nav + footer generator (shared, idempotent)
+#  VD GOOGLE  ::  your Google services, read on-device
+#  RCS, Google Wallet and Play Integrity attestations: local, no internet.
 #
 #  Copyright (C) 2026  VD171
 #  SPDX-License-Identifier: AGPL-3.0-or-later
 #
-#  Free software under the GNU Affero General Public License, version 3 or later;
-#  see https://www.gnu.org/licenses/agpl-3.0.html
+#  Free software under the GNU AGPL v3 or later. NETWORK COPYLEFT: run a
+#  modified version, even as a service, and you MUST offer its source.
 #
 #  Site           : https://vd171.ru
 #  Site           : https://vd.priv8.ru
-#  Source         : https://github.com/VD171/VD-ModuleKit
+#  Source         : https://github.com/VD171/VD-Google
 #  GitHub         : @VD171 https://github.com/VD171
 #  XDA-Developers : @VD171 https://xdaforums.com/m/vd171.4699873/
+#  XDA thread     : https://xdaforums.com/t/VD-Google.4803837/
 #  Telegram       : @VD_Priv8 https://t.me/VD_Priv8
 #  Channel        : @Priv8_VD https://t.me/Priv8_VD
 #  Discord        : @VD.Priv8 https://discord.com/users/1296831918989639721
@@ -28,12 +30,18 @@ no banner. The switcher lists only the languages whose file exists (no broken
 links); a single-language doc gets no switcher. The footer link to
 CONTRIBUTING.md is a real relative path to wherever that file lives.
 
+Banner-stamping: the repo's authoritative banner is the leading HTML comment of
+README.md (filled Source/license/XDA thread/contact chain). Every tracked .md
+that lacks a leading banner gets it prepended, closing the §9/dim_E ".md carries
+the contact-chain banner" gap by tooling instead of by hand. Insert-only and
+idempotent: a file that already opens with `<!-- -->` is left untouched.
+
     python3 .github/scripts/gen-doc-nav.py [repo_root]
 
 Identical across all VD repos; per-repo differences are discovered from the
 filesystem (docs/, root governance, module/etc/RECOVERY).
 """
-import os, sys
+import os, subprocess, sys
 
 ROOT = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.getcwd()
 
@@ -92,6 +100,53 @@ def split_banner(text):
             end += 3
             return text[:end], text[end:]
     return "", text
+
+
+# ---- banner stamping (prepend the repo's canonical banner) -------------
+# Pruned by directory segment: vendored/third-party/i18n payloads and issue
+# templates never carry our contact-chain banner.
+BANNER_PRUNE_SEG = {"deps", "vendor", "third_party", ".docs", "xda", "lang",
+                    "i18n", "vdlu-i18n", "node_modules", "build", "dist",
+                    ".git", "META-INF", "ISSUE_TEMPLATE"}
+
+
+def tracked_md():
+    """Every tracked .md in the repo (the public tree, no gitignored strays)."""
+    try:
+        out = subprocess.run(["git", "-C", ROOT, "ls-files", "-z"],
+                             capture_output=True, text=True, check=True).stdout
+    except Exception:
+        return []
+    return [f for f in out.split("\0") if f.endswith(".md")]
+
+
+def repo_banner():
+    """README.md's leading <!-- --> block = the repo's authoritative banner.
+    Returns '' when there is no README or its banner is not the full chain, so a
+    repo without a canonical banner is never stamped with a wrong/empty one."""
+    readme = os.path.join(ROOT, "README.md")
+    if not os.path.isfile(readme):
+        return ""
+    banner, _ = split_banner(open(readme, encoding="utf-8").read())
+    if banner and "Priv8_VD" in banner and "SPDX-License-Identifier" in banner:
+        return banner.rstrip("\n")
+    return ""
+
+
+def stamp_banners(banner):
+    n = 0
+    for rel in tracked_md():
+        if any(s in BANNER_PRUNE_SEG for s in rel.split("/")[:-1]):
+            continue
+        path = os.path.join(ROOT, rel)
+        if not os.path.isfile(path):
+            continue
+        text = open(path, encoding="utf-8").read()
+        if split_banner(text)[0]:          # already opens with a banner: leave it
+            continue
+        open(path, "w", encoding="utf-8").write(banner + "\n\n" + text.lstrip("\n"))
+        n += 1
+    return n
 
 
 # ---- language switcher -------------------------------------------------
@@ -213,6 +268,10 @@ def set_footer(path, lang):
 
 
 def main():
+    # 1) banner first, so the switcher pass below finds it and sits after it.
+    banner = repo_banner()
+    stamped = stamp_banners(banner) if banner else 0
+    # 2) switcher + footer on the doc pages.
     nav = foot = 0
     for doc, home in sorted(discover().items()):
         avail = avail_langs(doc, home)
@@ -223,8 +282,11 @@ def main():
             else:
                 nav += clear_nav(path)
             foot += set_footer(path, lang)
-    print("gen-doc-nav: %d switcher(s), %d footer(s) updated" % (nav, foot),
-          file=sys.stderr)
+    print("gen-doc-nav: %d banner(s), %d switcher(s), %d footer(s) updated"
+          % (stamped, nav, foot), file=sys.stderr)
+    if not banner:
+        print("gen-doc-nav: WARNING no README.md contact-chain banner found; "
+              "banner stamping skipped", file=sys.stderr)
 
 
 if __name__ == "__main__":
