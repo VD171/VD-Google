@@ -11,10 +11,13 @@
  *
  *  Site           : https://vd171.ru
  *  Site           : https://vd.priv8.ru
+ *  Site           : https://vd171.github.io/VD-Modules/
  *  Source         : https://github.com/VD171/VD-Google
  *  GitHub         : @VD171 https://github.com/VD171
  *  XDA-Developers : @VD171 https://xdaforums.com/m/vd171.4699873/
+ *  XDA thread     : https://xdaforums.com/t/VD-Google.4803837/
  *  Telegram       : @VD_Priv8 https://t.me/VD_Priv8
+ *  Channel        : @Priv8_VD https://t.me/Priv8_VD
  *  Discord        : @VD.Priv8 https://discord.com/users/1296831918989639721
  *  E-mail         : vd.priv8@pm.me
  * ======================================================================
@@ -24,6 +27,7 @@
 #include <sched.h>
 #include <fcntl.h>
 #include <unistd.h>
+#include <stdlib.h>
 
 #ifndef CLONE_NEWNS
 #define CLONE_NEWNS 0x00020000
@@ -39,17 +43,18 @@ int main(void) {
     if (getuid() == 0) {
         int fd = open("/proc/1/ns/mnt", O_RDONLY | O_CLOEXEC);
         if (fd >= 0) {
-            setns(fd, CLONE_NEWNS);
+            (void) setns(fd, CLONE_NEWNS);
             close(fd);
         }
+        unsetenv("LD_PRELOAD");
+        unsetenv("LD_LIBRARY_PATH");
         char *const sh[] = {"sh", 0};
         execv("/system/bin/sh", sh);
-        execvp("sh", sh);
         _exit(127);
     }
 
     char *const su[] = {"su", "--mount-master", 0};
     execv("/system/bin/su", su);
-    execvp("su", su);
+    execv("/system/xbin/su", su);
     _exit(127);
 }

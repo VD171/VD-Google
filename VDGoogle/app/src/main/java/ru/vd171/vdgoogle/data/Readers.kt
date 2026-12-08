@@ -11,6 +11,7 @@
  *
  *  Site           : https://vd171.ru
  *  Site           : https://vd.priv8.ru
+ *  Site           : https://vd171.github.io/VD-Modules/
  *  Source         : https://github.com/VD171/VD-Google
  *  GitHub         : @VD171 https://github.com/VD171
  *  XDA-Developers : @VD171 https://xdaforums.com/m/vd171.4699873/
@@ -214,11 +215,11 @@ object WalletReader {
 
     suspend fun resetAttestation(): Boolean =
         RootRepo.exec(
-            "ctx=$(stat -c %C '$TAP' 2>/dev/null); " +
-                "am force-stop com.google.android.gms; sleep 1; " +
-                "sed -i '/name=\"last_attestation_result/d' '$TAP'; " +
-                "[ -n \"\$ctx\" ] && chcon \"\$ctx\" '$TAP'; true",
-        ) != null
+            "am force-stop com.google.android.gms; sleep 1; " +
+                "[ -f '$TAP' ] || { echo VDFAIL; exit 0; }; " +
+                "kept=\$(grep -v 'name=\"last_attestation_result' '$TAP') && " +
+                "printf '%s\\n' \"\$kept\" > '$TAP' && echo VDOK || echo VDFAIL",
+        )?.contains("VDOK") == true
 }
 
 object AttReader {

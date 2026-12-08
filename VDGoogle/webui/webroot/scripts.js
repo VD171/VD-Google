@@ -135,7 +135,7 @@
     "mkdir -p $Q\n" +
     cleanQ();
 
-  function cleanQ() { return "find $Q -name '*.db' -delete -o -name '*.db-wal' -delete 2>/dev/null\n"; }
+  function cleanQ() { return "find $Q -name '*.db' -delete -o -name '*.db-wal' -delete -o -name '*.db-shm' -delete 2>/dev/null\n"; }
   function copyDb(src, name) {
     return "cp " + src + " $Q/" + name + ".db 2>/dev/null; [ -f " + src + "-wal ] && cp " + src + "-wal $Q/" + name + ".db-wal 2>/dev/null\n";
   }
@@ -267,7 +267,7 @@
       copyDb("$MSG/databases/bugle_db", "b") +
       copyDb("$TEL", "t") +
       copyDb("$DG", "dg") +
-      "D30=$(( ($(date +%s) - 2592000) * 1000 ))\n" +
+      "D30=\"$(( $(date +%s) - 2592000 ))000\"\n" +
       line("sqlver", "sq $Q/t.db \"SELECT sqlite_version()\" 2>/dev/null") +
       line("ptotal", "sq $Q/b.db \"SELECT COUNT(*) FROM participants\" 2>/dev/null") +
       line("pavail1", "sq $Q/b.db \"SELECT SUM(is_rcs_available=1) FROM participants\" 2>/dev/null") +
@@ -791,11 +791,11 @@
     var ok = false;
     var tap = "/data/data/com.google.android.gms/shared_prefs/com.google.android.gms.tapandpay.service.TapAndPayServiceStorage.xml";
     try {
-      await ex("ctx=$(stat -c %C '" + tap + "' 2>/dev/null); " +
-        "am force-stop com.google.android.gms; sleep 1; " +
-        "sed -i '/name=\"last_attestation_result/d' '" + tap + "'; " +
-        "[ -n \"$ctx\" ] && chcon \"$ctx\" '" + tap + "'; true");
-      ok = true;
+      var out = await ex("am force-stop com.google.android.gms; sleep 1; " +
+        "[ -f '" + tap + "' ] || { echo VDFAIL; exit 0; }; " +
+        "kept=$(grep -v 'name=\"last_attestation_result' '" + tap + "') && " +
+        "printf '%s\\n' \"$kept\" > '" + tap + "' && echo VDOK || echo VDFAIL");
+      ok = (out || "").indexOf("VDOK") >= 0;
     } catch (e) {}
     await logAction("clear_wallet_last_checked", ok);
     cache.wallet = null;

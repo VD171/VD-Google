@@ -27,6 +27,12 @@
 
 All notable changes to VD Google. Dates are ISO (YYYY-MM-DD).
 
+## [1.16.2] - 2026-12-08
+
+- The diagnostics export now reports the real "fresh in the last 30 days" capability-cache count instead of always showing the total.
+- Clearing the Wallet security check now keeps the file's original owner and permissions, so it works reliably on stricter ROMs.
+- Reading your data is faster: each database is copied once per refresh instead of once per query.
+
 ## [1.16.1] - 2026-11-29
 
 - Maintenance release: no functional changes.

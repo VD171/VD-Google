@@ -36,6 +36,7 @@ STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
 cp -a module.prop customize.sh uninstall.sh update.json META-INF bin webroot .vd "$STAGE/"
 find "$STAGE" -name '.git*' -exec rm -rf {} + 2>/dev/null || true
+sed -i "s#\(id=\"ver\">\)[^<]*#\1${VERSION}#" "$STAGE/webroot/index.html"
 sh "$HERE/../../.github/scripts/gen-sha256.sh" "$STAGE" >/dev/null
 ( cd "$STAGE" && zip -r9 -X "$ZIP" . -x './.git*' >/dev/null )
 

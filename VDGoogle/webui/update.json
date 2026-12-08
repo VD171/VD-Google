@@ -1,6 +1,6 @@
 {
-  "version": "v1.16.1",
-  "versionCode": 20,
-  "zipUrl": "https://github.com/VD171/VD-Google/releases/download/v1.16.1/VDGoogle-WebUI-v1.16.1.zip",
+  "version": "v1.16.2",
+  "versionCode": 101602,
+  "zipUrl": "https://github.com/VD171/VD-Google/releases/download/v1.16.2/VDGoogle-WebUI-v1.16.2.zip",
   "changelog": "https://raw.githubusercontent.com/VD171/VD-Google/main/CHANGELOG.md"
 }

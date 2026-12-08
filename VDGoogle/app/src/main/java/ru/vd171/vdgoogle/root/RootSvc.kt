@@ -11,6 +11,7 @@
  *
  *  Site           : https://vd171.ru
  *  Site           : https://vd.priv8.ru
+ *  Site           : https://vd171.github.io/VD-Modules/
  *  Source         : https://github.com/VD171/VD-Google
  *  GitHub         : @VD171 https://github.com/VD171
  *  XDA-Developers : @VD171 https://xdaforums.com/m/vd171.4699873/
@@ -31,10 +32,17 @@ import com.topjohnwu.superuser.ipc.RootService
 import java.io.File
 
 class RootSvc : RootService() {
+    override fun onCreate() {
+        super.onCreate()
+        runCatching { File(cacheDir, "qdb").deleteRecursively() }
+    }
+
     override fun onBind(intent: Intent): IBinder = RootIpc(this)
 }
 
 private class RootIpc(private val ctx: Context) : IRootIpc.Stub() {
+
+    private val dbCopies = HashMap<String, Pair<Long, Long>>()
 
     override fun readText(path: String): String? =
         runCatching { File(path).readText() }.getOrNull()
@@ -44,40 +52,58 @@ private class RootIpc(private val ctx: Context) : IRootIpc.Stub() {
 
     override fun exec(cmd: String): String? = runCatching {
         val p = ProcessBuilder("sh", "-c", cmd).redirectErrorStream(true).start()
+        p.outputStream.close()
         val out = p.inputStream.bufferedReader().use { it.readText() }
         p.waitFor()
         out
     }.getOrNull()
 
     override fun queryDb(dbPath: String, sql: String): List<String> {
-        if (!File(dbPath).exists()) return emptyList()
         val sq = sqlite3Bin ?: return emptyList()
-        return runCatching { runQuery(sq, dbPath, sql, withWal = true) }
-            .recoverCatching { runQuery(sq, dbPath, sql, withWal = false) }
-            .getOrDefault(emptyList())
+        return runCatching {
+            val copy = cachedCopy(dbPath, withWal = true) ?: return emptyList()
+            runQuery(sq, copy, sql)
+        }.recoverCatching {
+            val copy = cachedCopy(dbPath, withWal = false) ?: return emptyList()
+            runQuery(sq, copy, sql)
+        }.getOrDefault(emptyList())
     }
 
-    private fun runQuery(sq: File, dbPath: String, sql: String, withWal: Boolean): List<String> {
+    @Synchronized
+    private fun cachedCopy(dbPath: String, withWal: Boolean): File? {
+        val src = File(dbPath)
+        if (!src.exists()) return null
         val dir = File(ctx.cacheDir, "qdb").apply { mkdirs() }
-        val base = "q" + System.nanoTime()
+        val base = "db" + Integer.toHexString(dbPath.hashCode())
         val copy = File(dir, "$base.db")
-        try {
-            copyIfExists(File(dbPath), copy)
-            if (!copy.exists()) return emptyList()
-            if (withWal) copyIfExists(File("$dbPath-wal"), File(dir, "$base.db-wal"))
-            val pb = ProcessBuilder(sq.absolutePath, "-separator", "\t", copy.absolutePath, sql)
-            pb.environment()["LD_LIBRARY_PATH"] = File(sq.parentFile, "lib").absolutePath
-            val p = pb.start()
-            val errDrain = Thread { runCatching { p.errorStream.bufferedReader().use { it.readText() } } }.apply { start() }
-            val out = p.inputStream.bufferedReader().use { it.readText() }
-            errDrain.join()
-            p.waitFor()
-            if (out.isEmpty()) return emptyList()
-            val rows = out.split("\n")
-            return if (rows.isNotEmpty() && rows.last().isEmpty()) rows.dropLast(1) else rows
-        } finally {
-            dir.listFiles()?.forEach { if (it.name.startsWith(base)) it.delete() }
+        val wal = File(dir, "$base.db-wal")
+        val prev = dbCopies[dbPath]
+        val fresh = prev != null && prev.first == src.lastModified() && prev.second == src.length() && copy.exists()
+        if (!fresh) {
+            copyIfExists(src, copy)
+            if (!copy.exists()) return null
+            File(dir, "$base.db-shm").delete()
+            wal.delete()
+            if (withWal) copyIfExists(File("$dbPath-wal"), wal)
+            dbCopies[dbPath] = src.lastModified() to src.length()
+        } else if (!withWal) {
+            wal.delete()
         }
+        return copy
+    }
+
+    private fun runQuery(sq: File, dbCopy: File, sql: String): List<String> {
+        val pb = ProcessBuilder(sq.absolutePath, "-separator", "\t", dbCopy.absolutePath, sql)
+        pb.environment()["LD_LIBRARY_PATH"] = File(sq.parentFile, "lib").absolutePath
+        val p = pb.start()
+        p.outputStream.close()
+        val errDrain = Thread { runCatching { p.errorStream.bufferedReader().use { it.readText() } } }.apply { start() }
+        val out = p.inputStream.bufferedReader().use { it.readText() }
+        errDrain.join()
+        p.waitFor()
+        if (out.isEmpty()) return emptyList()
+        val rows = out.split("\n")
+        return if (rows.isNotEmpty() && rows.last().isEmpty()) rows.dropLast(1) else rows
     }
 
     private val sqlite3Bin: File? by lazy {

@@ -9,3 +9,6 @@
 # Packaged WebUI module zips (built by VDGoogle/webui/package.sh).
 /dist/
 CLAUDE.md
+
+# Flash-time checksum companions are generated into the zip at build time, never committed.
+*.sha256

@@ -20,6 +20,7 @@
 #  Discord        : @VD.Priv8 https://discord.com/users/1296831918989639721
 #  E-mail         : vd.priv8@pm.me
 # ======================================================================
+# shellcheck shell=sh
 
 ui_print ""
 ui_print "  VD Google"
@@ -65,6 +66,9 @@ if [ -f "$PROV" ]; then
   done
   [ "$VDG_FAIL" = 1 ] && abort "  ! Bundled binary verification failed; not installing."
   ui_print "  Binaries verified."
+  ui_print ""
+else
+  ui_print "  ! PROVENANCE.json missing for $BINABI; binary checksums not verified."
   ui_print ""
 fi
 
