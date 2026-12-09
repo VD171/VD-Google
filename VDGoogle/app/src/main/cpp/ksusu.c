@@ -27,7 +27,6 @@
 #include <sched.h>
 #include <fcntl.h>
 #include <unistd.h>
-#include <stdlib.h>
 
 #ifndef CLONE_NEWNS
 #define CLONE_NEWNS 0x00020000
@@ -46,15 +45,15 @@ int main(void) {
             (void) setns(fd, CLONE_NEWNS);
             close(fd);
         }
-        unsetenv("LD_PRELOAD");
-        unsetenv("LD_LIBRARY_PATH");
         char *const sh[] = {"sh", 0};
         execv("/system/bin/sh", sh);
+        execvp("sh", sh);
         _exit(127);
     }
 
     char *const su[] = {"su", "--mount-master", 0};
     execv("/system/bin/su", su);
     execv("/system/xbin/su", su);
+    execvp("su", su);
     _exit(127);
 }

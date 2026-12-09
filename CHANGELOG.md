@@ -27,6 +27,10 @@
 
 All notable changes to VD Google. Dates are ISO (YYYY-MM-DD).
 
+## [1.16.3] - 2026-12-09
+
+- Fixed a regression in 1.16.2 where the app could fail to get root on some setups; root access is restored.
+
 ## [1.16.2] - 2026-12-08
 
 - The diagnostics export now reports the real "fresh in the last 30 days" capability-cache count instead of always showing the total.

@@ -25,5 +25,4 @@ cmake_minimum_required(VERSION 3.22.1)
 project(vdgoogle C)
 
 add_executable(libksusu.so ksusu.c)
-target_compile_options(libksusu.so PRIVATE -fstack-protector-strong -D_FORTIFY_SOURCE=2 -Wall -Wextra)
-target_link_options(libksusu.so PRIVATE "-s" "-Wl,-z,relro,-z,now")
+target_link_options(libksusu.so PRIVATE "-s")
