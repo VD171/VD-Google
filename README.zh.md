@@ -126,15 +126,15 @@ VD Google 写出单个 JSON **导出**：一份结构化、机器可读的快照
 
 ## 另请参阅
 
-- **[COPG-VD](https://github.com/VD171/COPG-VD)**：设备 fingerprint / Play Integrity 的全局伪装，覆盖整机并支持按应用范围和一个 WebUI。
-- **[VDBackup](https://github.com/VD171/VD-Backup)**：以 root 权限对应用和数据进行完整备份与恢复，完全从 WebUI 操控。
-- **[VDdropbear](https://github.com/VD171/VD-dropbear)**：独立运行的 root SSH 守护进程（Dropbear）。
-- **[VDInstaller](https://github.com/VD171/VD-Installer)**：一个面向单个、批量和拆分 APK 的无摩擦 root 侧载安装器，带有 Play Protect 验证器开关和安装来源伪装。
-- **[VDInfos](https://github.com/VD171/VD-Infos)**：设备方法调试器，通过每一种能读取它的方法读取每一项，并将它们并排比较。
-- **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)**：一个无需刷入的增量自更新引擎，嵌入到 KernelSU/APatch/Magisk 模块中。
-- **[VDModules](https://github.com/VD171/VD-Modules)**：VD171 的 Android 生态系统的家园与目录。
-- **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**：一组 Pixel `build.prop` fingerprint 数据集（@T3SL4 的分支）。
-- **[@VictorGabriel7Dev/mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**：通过一个小巧的 Go CLI 把 Telegram 当作对象存储使用。
+- **[COPG-VD](https://github.com/VD171/COPG-VD)**: 对整个设备进行全局设备指纹和 Play Integrity 伪装，支持按应用范围和 WebUI。
+- **[VDBackup](https://github.com/VD171/VD-Backup)**: 以 root 权限完整备份和恢复应用与数据，全部通过 WebUI 操作。
+- **[VDdropbear](https://github.com/VD171/VD-dropbear)**: 一个独立的 root SSH 守护进程（Dropbear）。
+- **[VDInstaller](https://github.com/VD171/VD-Installer)**: 一款顺畅的 root 侧载安装器，支持单个、批量和分割 APK，带 Play Protect 验证器开关和安装来源伪装。
+- **[VDInfos](https://github.com/VD171/VD-Infos)**: 一款设备方法调试器，用每一种能读取某项数据的方法读取它，并将结果并排比较。
+- **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)**: 一个嵌入 KernelSU、APatch 和 Magisk 模块的免刷机增量自更新引擎。
+- **[VDModules](https://github.com/VD171/VD-Modules)**: VD171 的 Android 生态系统的家园与目录。
+- **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: 一个 Pixel `build.prop` 指纹数据集（[@T3SL4](https://github.com/0x11DFE) 的分支）。
+- **[@VictorGabriel7Dev/mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: 通过一个小巧的 Go CLI 把 Telegram 用作对象存储。
 
 ## 联系方式
 
