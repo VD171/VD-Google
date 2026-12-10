@@ -52,7 +52,7 @@ Ekspor adalah satu objek JSON dengan kunci tingkat atas berikut:
 - `wallet` - atestasi pembayaran, perangkat keras NFC, status tap-to-pay, penerimaan kunci layar, dan apakah kartu pernah ditambahkan.
 - `diagnostics` - bagian pemeriksaan mandiri, dibuat untuk laporan bug.
 
-Ekspor tidak membawa **data pribadi apa pun**: tidak ada nomor telepon, tidak ada kredensial, tidak ada isi pesan, tidak ada nama kontak. Setiap nilai adalah pembacaan yang jujur - sebuah negatif yang nyata tetap negatif, cache usang diberi label sebagai tersimpan, nilai yang hilang adalah Tidak diketahui.
+Ekspor tidak membawa **data pribadi apa pun**: tidak ada nomor telepon, tidak ada kredensial, tidak ada isi pesan, tidak ada nama kontak. Setiap nilai adalah pembacaan yang jujur, sebuah negatif yang nyata tetap negatif, cache usang diberi label sebagai tersimpan, nilai yang hilang adalah Tidak diketahui.
 
 ## Hanya-baca, dengan satu tindakan tercatat
 

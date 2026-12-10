@@ -52,7 +52,7 @@ Der Export ist ein einziges JSON-Objekt mit diesen Schlüsseln auf oberster Eben
 - `wallet` - Zahlungsattestierung, NFC-Hardware, der Tap-to-Pay-Status, Akzeptanz der Bildschirmsperre und ob je eine Karte hinzugefügt wurde.
 - `diagnostics` - ein Selbsttestabschnitt, für Fehlerberichte gedacht.
 
-Der Export enthält **keine personenbezogenen Daten**: keine Telefonnummer, keine Zugangsdaten, keinen Nachrichteninhalt, keinen Kontaktnamen. Jeder Wert ist die ehrliche Messung - ein echtes Nein bleibt Nein, ein veralteter Cache wird als zwischengespeichert gekennzeichnet, ein fehlender Wert ist Unbekannt.
+Der Export enthält **keine personenbezogenen Daten**: keine Telefonnummer, keine Zugangsdaten, keinen Nachrichteninhalt, keinen Kontaktnamen. Jeder Wert ist die ehrliche Messung, ein echtes Nein bleibt Nein, ein veralteter Cache wird als zwischengespeichert gekennzeichnet, ein fehlender Wert ist Unbekannt.
 
 ## Nur lesend, mit einer protokollierten Aktion
 

@@ -52,7 +52,7 @@ De export is één JSON-object met deze sleutels op het hoogste niveau:
 - `wallet` - betalingsattestatie, NFC-hardware, de tap-to-pay-status, acceptatie van de schermvergrendeling en of er ooit een kaart is toegevoegd.
 - `diagnostics` - een zelftestsectie, gemaakt voor bugrapporten.
 
-De export bevat **geen persoonsgegevens**: geen telefoonnummer, geen inloggegevens, geen berichtinhoud, geen contactnaam. Elke waarde is de eerlijke meting - een echt nee blijft nee, een verouderde cache wordt als in cache gelabeld, een ontbrekende waarde is Onbekend.
+De export bevat **geen persoonsgegevens**: geen telefoonnummer, geen inloggegevens, geen berichtinhoud, geen contactnaam. Elke waarde is de eerlijke meting, een echt nee blijft nee, een verouderde cache wordt als in cache gelabeld, een ontbrekende waarde is Onbekend.
 
 ## Alleen-lezen, met één gelogde actie
 

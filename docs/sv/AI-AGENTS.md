@@ -52,7 +52,7 @@ Exporten är ett enda JSON-objekt med dessa nycklar på översta nivån:
 - `wallet` - betalningsattestering, NFC-hårdvara, tap-to-pay-tillståndet, godkännande av skärmlås och om ett kort någonsin har lagts till.
 - `diagnostics` - en självtestsektion, byggd för felrapporter.
 
-Exporten innehåller **inga personuppgifter**: inget telefonnummer, inga autentiseringsuppgifter, inget meddelandeinnehåll, inget kontaktnamn. Varje värde är den ärliga avläsningen - ett verkligt nej förblir nej, en inaktuell cache märks som cachad, ett saknat värde är Okänt.
+Exporten innehåller **inga personuppgifter**: inget telefonnummer, inga autentiseringsuppgifter, inget meddelandeinnehåll, inget kontaktnamn. Varje värde är den ärliga avläsningen, ett verkligt nej förblir nej, en inaktuell cache märks som cachad, ett saknat värde är Okänt.
 
 ## Skrivskyddad, med en loggad åtgärd
 

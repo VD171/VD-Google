@@ -52,7 +52,7 @@ Export je jediný objekt JSON s těmito klíči nejvyšší úrovně:
 - `wallet` - atestace plateb, hardware NFC, stav bezkontaktní platby, přijetí zámku obrazovky a zda byla někdy přidána karta.
 - `diagnostics` - sekce vlastní kontroly, určená pro hlášení chyb.
 
-Export neobsahuje **žádné osobní údaje**: žádné telefonní číslo, žádné přihlašovací údaje, žádný obsah zpráv, žádné jméno kontaktu. Každá hodnota je poctivé čtení - skutečné ne zůstává ne, zastaralá mezipaměť je označena jako z mezipaměti, chybějící hodnota je Neznámá.
+Export neobsahuje **žádné osobní údaje**: žádné telefonní číslo, žádné přihlašovací údaje, žádný obsah zpráv, žádné jméno kontaktu. Každá hodnota je poctivé čtení, skutečné ne zůstává ne, zastaralá mezipaměť je označena jako z mezipaměti, chybějící hodnota je Neznámá.
 
 ## Jen pro čtení, s jednou zaznamenanou akcí
 

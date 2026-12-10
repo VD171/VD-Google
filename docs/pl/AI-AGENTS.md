@@ -52,7 +52,7 @@ Eksport to jeden obiekt JSON z następującymi kluczami najwyższego poziomu:
 - `wallet` - atestacja płatności, sprzęt NFC, stan płatności zbliżeniowych, akceptacja blokady ekranu oraz czy kiedykolwiek dodano kartę.
 - `diagnostics` - sekcja autodiagnostyki, stworzona do zgłoszeń błędów.
 
-Eksport nie zawiera **żadnych danych osobowych**: żadnego numeru telefonu, żadnych poświadczeń, żadnej treści wiadomości, żadnej nazwy kontaktu. Każda wartość to uczciwy odczyt - prawdziwe nie pozostaje nie, nieaktualna pamięć podręczna jest oznaczana jako z pamięci podręcznej, brakująca wartość to Nieznane.
+Eksport nie zawiera **żadnych danych osobowych**: żadnego numeru telefonu, żadnych poświadczeń, żadnej treści wiadomości, żadnej nazwy kontaktu. Każda wartość to uczciwy odczyt, prawdziwe nie pozostaje nie, nieaktualna pamięć podręczna jest oznaczana jako z pamięci podręcznej, brakująca wartość to Nieznane.
 
 ## Tylko do odczytu, z jedną rejestrowaną akcją
 

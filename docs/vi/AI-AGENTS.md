@@ -52,7 +52,7 @@ Bản xuất là một đối tượng JSON duy nhất với các khóa cấp ca
 - `wallet` - chứng thực thanh toán, phần cứng NFC, trạng thái chạm để thanh toán, việc chấp nhận khóa màn hình và liệu đã từng thêm thẻ hay chưa.
 - `diagnostics` - một phần tự kiểm tra, dành cho các báo cáo lỗi.
 
-Bản xuất không chứa **dữ liệu cá nhân nào**: không số điện thoại, không thông tin đăng nhập, không nội dung tin nhắn, không tên liên hệ. Mỗi giá trị là kết quả đọc trung thực - một kết quả không thực sự vẫn là không, một bộ nhớ đệm cũ được gắn nhãn là đã lưu đệm, một giá trị thiếu là Không rõ.
+Bản xuất không chứa **dữ liệu cá nhân nào**: không số điện thoại, không thông tin đăng nhập, không nội dung tin nhắn, không tên liên hệ. Mỗi giá trị là kết quả đọc trung thực, một kết quả không thực sự vẫn là không, một bộ nhớ đệm cũ được gắn nhãn là đã lưu đệm, một giá trị thiếu là Không rõ.
 
 ## Chỉ đọc, với một hành động được ghi lại
 

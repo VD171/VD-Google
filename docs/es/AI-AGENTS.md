@@ -52,7 +52,7 @@ La exportación es un único objeto JSON con estas claves de nivel superior:
 - `wallet` - atestación de pago, hardware NFC, el estado del pago sin contacto, aceptación del bloqueo de pantalla y si alguna vez se añadió una tarjeta.
 - `diagnostics` - una sección de autocomprobación, pensada para los informes de errores.
 
-La exportación no contiene **ningún dato personal**: ni número de teléfono, ni credencial, ni contenido de mensajes, ni nombre de contacto. Cada valor es la lectura honesta - un negativo real sigue siendo negativo, una caché obsoleta se etiqueta como en caché, un valor ausente es Desconocido.
+La exportación no contiene **ningún dato personal**: ni número de teléfono, ni credencial, ni contenido de mensajes, ni nombre de contacto. Cada valor es la lectura honesta, un negativo real sigue siendo negativo, una caché obsoleta se etiqueta como en caché, un valor ausente es Desconocido.
 
 ## Solo lectura, con una acción registrada
 

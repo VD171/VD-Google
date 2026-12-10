@@ -52,7 +52,7 @@ L'export è un unico oggetto JSON con queste chiavi di primo livello:
 - `wallet` - attestazione di pagamento, hardware NFC, lo stato del pagamento contactless, accettazione del blocco schermo e se è mai stata aggiunta una carta.
 - `diagnostics` - una sezione di autodiagnosi, pensata per le segnalazioni di bug.
 
-L'export non contiene **nessun dato personale**: nessun numero di telefono, nessuna credenziale, nessun contenuto di messaggi, nessun nome di contatto. Ogni valore è la lettura onesta - un negativo reale resta negativo, una cache obsoleta è etichettata come in cache, un valore mancante è Sconosciuto.
+L'export non contiene **nessun dato personale**: nessun numero di telefono, nessuna credenziale, nessun contenuto di messaggi, nessun nome di contatto. Ogni valore è la lettura onesta, un negativo reale resta negativo, una cache obsoleta è etichettata come in cache, un valore mancante è Sconosciuto.
 
 ## Sola lettura, con un'azione registrata
 

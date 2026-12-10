@@ -52,7 +52,7 @@ Dışa aktarım, şu üst düzey anahtarlara sahip tek bir JSON nesnesidir:
 - `wallet` - ödeme beyanı, NFC donanımı, temassız ödeme durumu, ekran kilidinin kabulü ve hiç kart eklenip eklenmediği.
 - `diagnostics` - hata raporları için hazırlanmış bir öz denetim bölümü.
 
-Dışa aktarım **hiçbir kişisel veri** taşımaz: telefon numarası yok, kimlik bilgisi yok, mesaj içeriği yok, kişi adı yok. Her değer dürüst okumadır - gerçek bir hayır hayır olarak kalır, eski bir önbellek önbellekli olarak etiketlenir, eksik bir değer Bilinmiyor olur.
+Dışa aktarım **hiçbir kişisel veri** taşımaz: telefon numarası yok, kimlik bilgisi yok, mesaj içeriği yok, kişi adı yok. Her değer dürüst okumadır, gerçek bir hayır hayır olarak kalır, eski bir önbellek önbellekli olarak etiketlenir, eksik bir değer Bilinmiyor olur.
 
 ## Salt okunur, tek bir kayıtlı eylemle
 

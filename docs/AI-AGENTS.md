@@ -52,7 +52,7 @@ The export is one JSON object with these top-level keys:
 - `wallet` - payment attestation, NFC hardware, the tap-to-pay state, screen-lock acceptance and whether a card was ever added.
 - `diagnostics` - a self-check section, built for bug reports.
 
-The export carries **no personal data**: no phone number, no credential, no message content, no contact name. Every value is the honest reading - a real negative stays negative, a stale cache is labelled cached, a missing value is Unknown.
+The export carries **no personal data**: no phone number, no credential, no message content, no contact name. Every value is the honest reading, a real negative stays negative, a stale cache is labelled cached, a missing value is Unknown.
 
 ## Read-only, with one logged action
 
