@@ -128,11 +128,11 @@ VD Google एक अकेला JSON **निर्यात** लिखता 
 
 - **[COPG-VD](https://github.com/VD171/COPG-VD)**: डिवाइस fingerprint / Play Integrity का ग्लोबल स्पूफ़िंग, पूरे डिवाइस पर प्रति-ऐप स्कोप और एक WebUI के साथ।
 - **[VDBackup](https://github.com/VD171/VD-Backup)**: root के रूप में ऐप्स और डेटा का पूर्ण बैकअप और पुनर्स्थापना, पूरी तरह एक WebUI से संचालित।
-- **[VD-dropbear](https://github.com/VD171/VD-dropbear)**: root के रूप में चलने वाला एक स्वतंत्र SSH डेमन (Dropbear)।
+- **[VDdropbear](https://github.com/VD171/VD-dropbear)**: root के रूप में चलने वाला एक स्वतंत्र SSH डेमन (Dropbear)।
 - **[VDInstaller](https://github.com/VD171/VD-Installer)**: एकल, बैच और स्प्लिट APK के लिए एक घर्षण-रहित रूट साइडलोड इंस्टॉलर, जिसमें Play Protect वेरिफायर टॉगल और इंस्टॉल-सोर्स स्पूफिंग शामिल है।
 - **[VDInfos](https://github.com/VD171/VD-Infos)**: एक डिवाइस मेथड डिबगर जो हर आइटम को उन सभी मेथड से पढ़ता है जो उसे पढ़ सकती हैं और उनकी तुलना साथ-साथ करता है।
 - **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)**: KernelSU/APatch/Magisk मॉड्यूल में एम्बेडेड एक फ्लैशलेस, इंक्रीमेंटल सेल्फ-अपडेट इंजन।
-- **[VD-Modules](https://github.com/VD171/VD-Modules)**: VD171 के Android पारिस्थितिकी तंत्र का घर और कैटलॉग.
+- **[VDModules](https://github.com/VD171/VD-Modules)**: VD171 के Android पारिस्थितिकी तंत्र का घर और कैटलॉग.
 - **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: Pixel `build.prop` fingerprints का एक डेटासेट (@T3SL4 का फ़ोर्क)।
 - **[@VictorGabriel7Dev/mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: एक छोटे-से Go CLI से Telegram को ऑब्जेक्ट स्टोर के रूप में उपयोग करें।
 
