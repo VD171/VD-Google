@@ -146,6 +146,15 @@
     <string name="about_no_internet">이 앱에는 인터넷 권한이 전혀 없습니다. 여기에 보이는 어떤 것도 기기를 떠나지 않습니다.</string>
     <string name="about_project">프로젝트</string>
     <string name="about_see_also">관련 앱</string>
+    <string name="about_seealso_vdinfos_desc">각 항목을 그것을 읽을 수 있는 모든 방법으로 읽어 나란히 비교하는 기기 메서드 디버거.</string>
+    <string name="about_seealso_vdbackup_desc">WebUI에서 전부 제어하는, root 권한의 전체 앱 및 데이터 백업과 복원.</string>
+    <string name="about_seealso_copgvd_desc">앱별 범위와 WebUI를 갖춘, 기기 전체의 전역 기기 지문 및 Play Integrity 스푸핑.</string>
+    <string name="about_seealso_vddropbear_desc">독립 실행형 root SSH 데몬(Dropbear).</string>
+    <string name="about_seealso_vdinstaller_desc">Play Protect 검사기 토글과 설치 출처 스푸핑을 갖춘, 단일·일괄·분할 APK용 매끄러운 root 사이드로드 설치 프로그램.</string>
+    <string name="about_seealso_vdliveupdate_desc">KernelSU, APatch, Magisk 모듈에 내장된 플래시가 필요 없는 증분 자체 업데이트 엔진.</string>
+    <string name="about_seealso_vdmodules_desc">VD171 안드로이드 생태계의 본거지이자 카탈로그.</string>
+    <string name="about_seealso_buildprop_desc">Pixel build.prop 지문 데이터세트.</string>
+    <string name="about_seealso_mtprotostore_desc">작은 Go CLI에서 Telegram을 객체 저장소로 사용하세요.</string>
     <string name="about_developer">개발자</string>
     <string name="about_source">소스 코드</string>
     <string name="about_license">라이선스</string>

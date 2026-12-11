@@ -23,69 +23,27 @@
  * ======================================================================
  */
 :root {
-    --bg: #fbf8ff;
-    --surface-variant: #e9e8f2;
-    --card: #edecf6;
-    --on-surface: #1b1b21;
-    --on-variant: #45464f;
-    --primary: #3f5bd9;
-    --on-primary: #ffffff;
-    --primary-container: #dde1ff;
-    --on-primary-container: #00105c;
-    --secondary-container: #e4e6fb;
-    --on-secondary-container: #191c2d;
-    --outline: #c3c3cf;
-    --good: #1a7d34;
-    --bad: #bc2f27;
-    --warn: #8a6300;
-    --good-bg: rgba(26, 125, 52, 0.12);
-    --bad-bg: rgba(188, 47, 39, 0.12);
-    --warn-bg: rgba(138, 99, 0, 0.12);
-    --shadow: rgba(20, 22, 40, 0.08);
-}
-@media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-        --bg: #121318;
-        --surface-variant: #2a2b33;
-        --card: #22232b;
-        --on-surface: #e4e1e9;
-        --on-variant: #c6c5d0;
-        --primary: #b9c3ff;
-        --on-primary: #00218c;
-        --primary-container: #2641c0;
-        --on-primary-container: #dde1ff;
-        --secondary-container: #3a3d50;
-        --on-secondary-container: #dfe1f9;
-        --outline: #46464f;
-        --good: #7fd98a;
-        --bad: #ffb4ab;
-        --warn: #f4c86b;
-        --good-bg: rgba(127, 217, 138, 0.14);
-        --bad-bg: rgba(255, 180, 171, 0.14);
-        --warn-bg: rgba(244, 200, 107, 0.14);
-        --shadow: rgba(0, 0, 0, 0.32);
-    }
-}
-:root[data-theme="dark"] {
-    --bg: #121318;
-    --surface-variant: #2a2b33;
-    --card: #22232b;
-    --on-surface: #e4e1e9;
-    --on-variant: #c6c5d0;
-    --primary: #b9c3ff;
-    --on-primary: #00218c;
-    --primary-container: #2641c0;
-    --on-primary-container: #dde1ff;
-    --secondary-container: #3a3d50;
-    --on-secondary-container: #dfe1f9;
-    --outline: #46464f;
-    --good: #7fd98a;
-    --bad: #ffb4ab;
-    --warn: #f4c86b;
-    --good-bg: rgba(127, 217, 138, 0.14);
-    --bad-bg: rgba(255, 180, 171, 0.14);
-    --warn-bg: rgba(244, 200, 107, 0.14);
-    --shadow: rgba(0, 0, 0, 0.32);
+    /* The canonical theme.css (loaded before this file) owns the 3-state palette
+       tokens (--accent/--text/--surface/--line/--ok/--danger/--warn/--bg...).
+       These alias this module's Material-You token names onto those, so the
+       existing UI follows the shared theme/scale in all three states. */
+    --primary: var(--accent);
+    --on-primary: var(--accent-ink);
+    --on-surface: var(--text);
+    --on-variant: var(--muted);
+    --card: var(--surface);
+    --surface-variant: var(--surface-2);
+    --outline: var(--line);
+    --good: var(--ok);
+    --bad: var(--danger);
+    --good-bg: rgba(52, 211, 153, 0.14);
+    --bad-bg: rgba(248, 113, 113, 0.14);
+    --warn-bg: rgba(251, 191, 36, 0.14);
+    --primary-container: var(--surface-2);
+    --on-primary-container: var(--text);
+    --secondary-container: var(--surface-2);
+    --on-secondary-container: var(--text);
+    --shadow: rgba(0, 0, 0, 0.28);
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -224,6 +182,7 @@ body {
 .aboutrow.link .ic, .aboutrow.link .val { color: var(--primary); }
 .aboutrow .lbl { font-size: 13px; color: var(--on-variant); }
 .aboutrow .val { font-size: 17px; font-weight: 500; word-break: break-word; }
+.aboutrow .desc { font-size: 13px; color: var(--on-variant); margin-top: 2px; line-height: 1.4; word-break: break-word; }
 .aboutrow svg { width: 22px; height: 22px; display: block; }
 
 .tzfoot { font-size: 12px; color: var(--on-variant); margin: 20px 4px 0; }

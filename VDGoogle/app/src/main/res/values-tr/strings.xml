@@ -146,6 +146,15 @@
     <string name="about_no_internet">Bu uygulamanın hiçbir internet izni yoktur. Burada gördüğünüz hiçbir şey cihazınızdan asla çıkmaz.</string>
     <string name="about_project">Proje</string>
     <string name="about_see_also">Ayrıca bakınız</string>
+    <string name="about_seealso_vdinfos_desc">Her öğeyi onu okuyabilen her yöntemle okuyup yan yana karşılaştıran bir cihaz yöntemi hata ayıklayıcısı.</string>
+    <string name="about_seealso_vdbackup_desc">root ile tam uygulama ve veri yedekleme ve geri yükleme, tamamen bir WebUI üzerinden yönetilir.</string>
+    <string name="about_seealso_copgvd_desc">Tüm cihaz çapında, uygulama başına kapsam ve WebUI ile genel cihaz parmak izi ve Play Integrity sahteleme.</string>
+    <string name="about_seealso_vddropbear_desc">Bağımsız, root ile çalışan bir SSH arka plan hizmeti (Dropbear).</string>
+    <string name="about_seealso_vdinstaller_desc">Tekli, toplu ve bölünmüş APK\'lar için sorunsuz bir root yandan yükleme kurucusu; Play Protect doğrulayıcı anahtarı ve yükleme kaynağı sahteleme ile.</string>
+    <string name="about_seealso_vdliveupdate_desc">KernelSU, APatch ve Magisk modüllerine gömülü, flash\'sız, artımlı bir kendi kendini güncelleme motoru.</string>
+    <string name="about_seealso_vdmodules_desc">VD171\'in Android ekosisteminin evi ve kataloğu.</string>
+    <string name="about_seealso_buildprop_desc">Pixel build.prop parmak izlerinden oluşan bir veri kümesi.</string>
+    <string name="about_seealso_mtprotostore_desc">Telegram\'ı küçük bir Go CLI üzerinden nesne deposu olarak kullanın.</string>
     <string name="about_developer">Geliştirici</string>
     <string name="about_source">Kaynak kodu</string>
     <string name="about_license">Lisans</string>

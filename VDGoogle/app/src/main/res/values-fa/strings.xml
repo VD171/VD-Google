@@ -146,6 +146,15 @@
     <string name="about_no_internet">این اپ هیچ مجوز اینترنتی ندارد. هیچ‌چیزی از آنچه اینجا می‌بینید هرگز از دستگاه شما خارج نمی‌شود.</string>
     <string name="about_project">پروژه</string>
     <string name="about_see_also">همچنین ببینید</string>
+    <string name="about_seealso_vdinfos_desc">دیباگر روش‌های دستگاه که هر مورد را از طریق هر روشی که می‌تواند آن را بخواند می‌خواند و آن‌ها را کنار هم مقایسه می‌کند.</string>
+    <string name="about_seealso_vdbackup_desc">پشتیبان‌گیری و بازیابی کامل اپ و داده با root، که به‌طور کامل از یک WebUI اداره می‌شود.</string>
+    <string name="about_seealso_copgvd_desc">جعل سراسری اثرانگشت دستگاه و Play Integrity، برای کل دستگاه با دامنهٔ هر اپ و یک WebUI.</string>
+    <string name="about_seealso_vddropbear_desc">یک دیمون SSH مستقل با root (Dropbear).</string>
+    <string name="about_seealso_vdinstaller_desc">نصب‌کنندهٔ نصب جانبی روان با root برای APKهای تکی، دسته‌ای و تکه‌تکه، با کلید فعال‌سازی بررسی‌کنندهٔ Play Protect و جعل منبع نصب.</string>
+    <string name="about_seealso_vdliveupdate_desc">موتور به‌روزرسانی خودکار تدریجی و بدون فلش، تعبیه‌شده در ماژول‌های KernelSU، APatch و Magisk.</string>
+    <string name="about_seealso_vdmodules_desc">خانه و فهرست اکوسیستم اندروید VD171.</string>
+    <string name="about_seealso_buildprop_desc">مجموعه‌داده‌ای از اثرانگشت‌های build.prop دستگاه‌های Pixel.</string>
+    <string name="about_seealso_mtprotostore_desc">از Telegram به‌عنوان یک انباره اشیا از طریق یک Go CLI کوچک استفاده کنید.</string>
     <string name="about_developer">توسعه‌دهنده</string>
     <string name="about_source">کد منبع</string>
     <string name="about_license">مجوز</string>

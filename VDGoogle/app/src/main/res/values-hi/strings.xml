@@ -146,6 +146,15 @@
     <string name="about_no_internet">इस ऐप के पास इंटरनेट की कोई अनुमति नहीं है। यहाँ आप जो कुछ भी देखते हैं वह कभी आपके डिवाइस से बाहर नहीं जाता।</string>
     <string name="about_project">परियोजना</string>
     <string name="about_see_also">यह भी देखें</string>
+    <string name="about_seealso_vdinfos_desc">एक डिवाइस मेथड डिबगर जो हर आइटम को उसे पढ़ सकने वाले हर मेथड से पढ़ता है और उन्हें आमने-सामने रखकर तुलना करता है।</string>
+    <string name="about_seealso_vdbackup_desc">root के रूप में पूरा ऐप और डेटा बैकअप और रिस्टोर, पूरी तरह एक WebUI से संचालित।</string>
+    <string name="about_seealso_copgvd_desc">वैश्विक डिवाइस फ़िंगरप्रिंट और Play Integrity स्पूफिंग, प्रति-ऐप स्कोप और एक WebUI के साथ पूरे डिवाइस पर।</string>
+    <string name="about_seealso_vddropbear_desc">एक स्वतंत्र, root युक्त SSH डीमन (Dropbear)।</string>
+    <string name="about_seealso_vdinstaller_desc">सिंगल, बैच और स्प्लिट APKs के लिए एक सहज root साइडलोड इंस्टॉलर, जिसमें Play Protect वेरिफायर टॉगल और इंस्टॉल-सोर्स स्पूफिंग है।</string>
+    <string name="about_seealso_vdliveupdate_desc">KernelSU, APatch और Magisk मॉड्यूल में एम्बेडेड एक फ्लैशलेस, इंक्रीमेंटल सेल्फ-अपडेट इंजन।</string>
+    <string name="about_seealso_vdmodules_desc">VD171 के Android पारिस्थितिकी तंत्र का घर और कैटलॉग.</string>
+    <string name="about_seealso_buildprop_desc">Pixel build.prop फ़िंगरप्रिंट का एक डेटासेट।</string>
+    <string name="about_seealso_mtprotostore_desc">एक छोटे Go CLI से Telegram को ऑब्जेक्ट स्टोर के रूप में उपयोग करें।</string>
     <string name="about_developer">डेवलपर</string>
     <string name="about_source">स्रोत कोड</string>
     <string name="about_license">लाइसेंस</string>

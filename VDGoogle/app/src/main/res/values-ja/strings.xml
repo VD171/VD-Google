@@ -146,6 +146,15 @@
     <string name="about_no_internet">このアプリにはインターネット権限が一切ありません。ここで見える情報が端末の外に出ることは決してありません。</string>
     <string name="about_project">プロジェクト</string>
     <string name="about_see_also">関連アプリ</string>
+    <string name="about_seealso_vdinfos_desc">各項目を、それを読み取れるあらゆる方法で読み取り、結果を並べて比較する端末メソッドのデバッガー。</string>
+    <string name="about_seealso_vdbackup_desc">root でアプリとデータを丸ごとバックアップ・復元し、すべて WebUI から操作します。</string>
+    <string name="about_seealso_copgvd_desc">アプリごとのスコープと WebUI を備えた、端末全体のグローバルなデバイスフィンガープリントと Play Integrity の偽装。</string>
+    <string name="about_seealso_vddropbear_desc">単体で動作する root 権限の SSH デーモン (Dropbear)。</string>
+    <string name="about_seealso_vdinstaller_desc">Play Protect 検証の切り替えとインストール元の偽装を備えた、単体・一括・分割 APK 向けの摩擦のない root サイドロードインストーラー。</string>
+    <string name="about_seealso_vdliveupdate_desc">KernelSU・APatch・Magisk モジュールに組み込む、フラッシュ不要の差分自己更新エンジン。</string>
+    <string name="about_seealso_vdmodules_desc">VD171のAndroidエコシステムの拠点でありカタログ.</string>
+    <string name="about_seealso_buildprop_desc">Pixel の build.prop フィンガープリントのデータセット。</string>
+    <string name="about_seealso_mtprotostore_desc">小さな Go CLI から Telegram をオブジェクトストアとして使えます。</string>
     <string name="about_developer">開発者</string>
     <string name="about_source">ソースコード</string>
     <string name="about_license">ライセンス</string>

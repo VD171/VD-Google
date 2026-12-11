@@ -146,6 +146,15 @@
     <string name="about_no_internet">Deze app heeft helemaal geen internettoegang. Niets van wat je hier ziet verlaat ooit je toestel.</string>
     <string name="about_project">Project</string>
     <string name="about_see_also">Zie ook</string>
+    <string name="about_seealso_vdinfos_desc">Een methode-debugger voor het apparaat die elk item leest via elke methode die het kan lezen en ze naast elkaar vergelijkt.</string>
+    <string name="about_seealso_vdbackup_desc">Volledige back-up en herstel van apps en gegevens als root, volledig aangestuurd vanuit een WebUI.</string>
+    <string name="about_seealso_copgvd_desc">Globale spoofing van apparaatvingerafdruk en Play Integrity, voor het hele apparaat met bereik per app en een WebUI.</string>
+    <string name="about_seealso_vddropbear_desc">Een zelfstandige SSH-daemon met root (Dropbear).</string>
+    <string name="about_seealso_vdinstaller_desc">Een moeiteloze root-sideload-installer voor losse, batch- en split-APK\'s, met een schakelaar voor de Play Protect-verifier en spoofing van de installatiebron.</string>
+    <string name="about_seealso_vdliveupdate_desc">Een flashloze, incrementele zelfupdate-engine, ingebed in KernelSU-, APatch- en Magisk-modules.</string>
+    <string name="about_seealso_vdmodules_desc">De thuisbasis en catalogus van het Android-ecosysteem van VD171.</string>
+    <string name="about_seealso_buildprop_desc">Een dataset met Pixel-build.prop-vingerafdrukken.</string>
+    <string name="about_seealso_mtprotostore_desc">Gebruik Telegram als objectopslag vanuit een kleine Go-CLI.</string>
     <string name="about_developer">Ontwikkelaar</string>
     <string name="about_source">Broncode</string>
     <string name="about_license">Licentie</string>

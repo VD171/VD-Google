@@ -146,6 +146,15 @@
     <string name="about_no_internet">แอปนี้ไม่มีสิทธิ์เข้าถึงอินเทอร์เน็ตเลย ไม่มีสิ่งใดที่คุณเห็นที่นี่ออกไปจากอุปกรณ์ของคุณ</string>
     <string name="about_project">โปรเจกต์</string>
     <string name="about_see_also">ดูเพิ่มเติม</string>
+    <string name="about_seealso_vdinfos_desc">ดีบักเกอร์เมธอดของอุปกรณ์ที่อ่านแต่ละรายการผ่านทุกเมธอดที่อ่านมันได้ แล้วนำมาเปรียบเทียบเคียงข้างกัน</string>
+    <string name="about_seealso_vdbackup_desc">สำรองและกู้คืนแอปและข้อมูลทั้งหมดด้วย root ควบคุมทั้งหมดผ่าน WebUI</string>
+    <string name="about_seealso_copgvd_desc">ปลอมลายนิ้วมืออุปกรณ์ระดับสากลและ Play Integrity ทั้งอุปกรณ์พร้อมขอบเขตแยกตามแอปและ WebUI</string>
+    <string name="about_seealso_vddropbear_desc">เดมอน SSH แบบสแตนด์อโลนที่ทำงานด้วย root (Dropbear)</string>
+    <string name="about_seealso_vdinstaller_desc">ตัวติดตั้งแบบไซด์โหลดด้วย root ที่ราบรื่น สำหรับ APK แบบเดี่ยว แบบชุด และแบบแยก พร้อมสวิตช์ตัวตรวจสอบ Play Protect และการปลอมแหล่งที่มาของการติดตั้ง</string>
+    <string name="about_seealso_vdliveupdate_desc">เอนจินอัปเดตตัวเองแบบเพิ่มทีละส่วนโดยไม่ต้องแฟลช ฝังอยู่ในโมดูล KernelSU, APatch และ Magisk</string>
+    <string name="about_seealso_vdmodules_desc">บ้านและแคตตาล็อกของระบบนิเวศ Android ของ VD171.</string>
+    <string name="about_seealso_buildprop_desc">ชุดข้อมูลลายนิ้วมือ build.prop ของ Pixel</string>
+    <string name="about_seealso_mtprotostore_desc">ใช้ Telegram เป็นที่เก็บอ็อบเจกต์จาก Go CLI ขนาดเล็ก</string>
     <string name="about_developer">ผู้พัฒนา</string>
     <string name="about_source">ซอร์สโค้ด</string>
     <string name="about_license">สัญญาอนุญาต</string>

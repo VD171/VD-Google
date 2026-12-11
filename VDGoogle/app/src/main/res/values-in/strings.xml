@@ -146,6 +146,15 @@
     <string name="about_no_internet">Aplikasi ini sama sekali tidak memiliki izin internet. Tidak ada yang Anda lihat di sini yang pernah meninggalkan perangkat Anda.</string>
     <string name="about_project">Proyek</string>
     <string name="about_see_also">Lihat juga</string>
+    <string name="about_seealso_vdinfos_desc">Debugger metode perangkat yang membaca setiap item melalui semua metode yang bisa membacanya lalu membandingkannya secara berdampingan.</string>
+    <string name="about_seealso_vdbackup_desc">Pencadangan dan pemulihan penuh aplikasi dan data sebagai root, dikendalikan sepenuhnya dari sebuah WebUI.</string>
+    <string name="about_seealso_copgvd_desc">Pemalsuan sidik jari perangkat global dan Play Integrity, seluruh perangkat dengan cakupan per-aplikasi dan sebuah WebUI.</string>
+    <string name="about_seealso_vddropbear_desc">Sebuah daemon SSH ber-root mandiri (Dropbear).</string>
+    <string name="about_seealso_vdinstaller_desc">Penginstal sideload root yang mulus untuk APK tunggal, massal, dan terpisah, dengan sakelar verifier Play Protect dan pemalsuan sumber pemasangan.</string>
+    <string name="about_seealso_vdliveupdate_desc">Mesin pembaruan mandiri inkremental tanpa flash yang disematkan ke dalam modul KernelSU, APatch, dan Magisk.</string>
+    <string name="about_seealso_vdmodules_desc">Rumah dan katalog ekosistem Android VD171.</string>
+    <string name="about_seealso_buildprop_desc">Kumpulan data sidik jari build.prop Pixel.</string>
+    <string name="about_seealso_mtprotostore_desc">Gunakan Telegram sebagai penyimpanan objek dari sebuah Go CLI mungil.</string>
     <string name="about_developer">Pengembang</string>
     <string name="about_source">Kode sumber</string>
     <string name="about_license">Lisensi</string>

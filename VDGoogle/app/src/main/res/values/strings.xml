@@ -158,6 +158,15 @@
     <string name="about_no_internet">This app has no internet permission at all. Nothing you see here ever leaves your device.</string>
     <string name="about_project">Project</string>
     <string name="about_see_also">See also</string>
+    <string name="about_seealso_vdinfos_desc">A device method debugger that reads each item through every method that can read it and compares them side by side.</string>
+    <string name="about_seealso_vdbackup_desc">Full app and data backup and restore as root, driven entirely from a WebUI.</string>
+    <string name="about_seealso_copgvd_desc">Global device fingerprint and Play Integrity spoofing, whole-device with per-app scope and a WebUI.</string>
+    <string name="about_seealso_vddropbear_desc">A standalone rooted SSH daemon (Dropbear).</string>
+    <string name="about_seealso_vdinstaller_desc">A frictionless root sideload installer for single, batch and split APKs, with a Play Protect verifier toggle and install-source spoofing.</string>
+    <string name="about_seealso_vdliveupdate_desc">A flashless, incremental self-update engine embedded into KernelSU, APatch and Magisk modules.</string>
+    <string name="about_seealso_vdmodules_desc">The home and catalog of VD171\'s Android ecosystem.</string>
+    <string name="about_seealso_buildprop_desc">A dataset of Pixel build.prop fingerprints.</string>
+    <string name="about_seealso_mtprotostore_desc">Use Telegram as an object store from a tiny Go CLI.</string>
     <string name="about_developer">Developer</string>
     <string name="about_source">Source</string>
     <string name="about_license">License</string>

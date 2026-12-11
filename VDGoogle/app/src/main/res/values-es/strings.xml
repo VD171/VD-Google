@@ -146,6 +146,15 @@
     <string name="about_no_internet">Esta app no tiene ningún permiso de internet. Nada de lo que ves aquí sale jamás de tu dispositivo.</string>
     <string name="about_project">Proyecto</string>
     <string name="about_see_also">Ver también</string>
+    <string name="about_seealso_vdinfos_desc">Un depurador de métodos de dispositivo que lee cada elemento con todos los métodos que pueden leerlo y los compara uno al lado del otro.</string>
+    <string name="about_seealso_vdbackup_desc">Copia de seguridad y restauración completa de apps y datos con root, controlada por completo desde una WebUI.</string>
+    <string name="about_seealso_copgvd_desc">Falsificación global de la huella del dispositivo y de Play Integrity, en todo el dispositivo con alcance por app y una WebUI.</string>
+    <string name="about_seealso_vddropbear_desc">Un demonio SSH con root independiente (Dropbear).</string>
+    <string name="about_seealso_vdinstaller_desc">Un instalador de carga lateral con root sin fricciones para APKs únicos, por lotes y divididos, con un interruptor del verificador de Play Protect y falsificación del origen de instalación.</string>
+    <string name="about_seealso_vdliveupdate_desc">Un motor de autoactualización incremental y sin flasheo, integrado en los módulos de KernelSU, APatch y Magisk.</string>
+    <string name="about_seealso_vdmodules_desc">El hogar y catálogo del ecosistema Android de VD171.</string>
+    <string name="about_seealso_buildprop_desc">Un conjunto de datos de huellas build.prop de Pixel.</string>
+    <string name="about_seealso_mtprotostore_desc">Usa Telegram como almacén de objetos desde una pequeña CLI de Go.</string>
     <string name="about_developer">Desarrollador</string>
     <string name="about_source">Código fuente</string>
     <string name="about_license">Licencia</string>

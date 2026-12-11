@@ -68,7 +68,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -97,6 +99,7 @@ import ru.vd171.vdgoogle.ui.screens.AboutScreen
 import ru.vd171.vdgoogle.ui.screens.AttScreen
 import ru.vd171.vdgoogle.ui.screens.DgScreen
 import ru.vd171.vdgoogle.ui.screens.RcsScreen
+import ru.vd171.vdgoogle.util.ActionLog
 import ru.vd171.vdgoogle.ui.screens.RootDeniedScreen
 import ru.vd171.vdgoogle.ui.screens.WalletScreen
 import ru.vd171.vdgoogle.ui.theme.VDGoogleTheme
@@ -126,6 +129,7 @@ class MainActivity : ComponentActivity() {
                 val state by vm.state.collectAsStateWithLifecycle()
                 var showLang by remember { mutableStateOf(!LocalePrefs.chosen(ctx)) }
                 var pendingReport by remember { mutableStateOf("") }
+                var confirmExport by remember { mutableStateOf<(() -> Unit)?>(null) }
                 val effectiveDark = darkOverride ?: isSystemInDarkTheme()
                 val saveLauncher = rememberLauncherForActivityResult(
                     ActivityResultContracts.CreateDocument("application/json"),
@@ -153,13 +157,39 @@ class MainActivity : ComponentActivity() {
                             },
                             onReloadAtt = { vm.reloadAtt() },
                             onResetWallet = { vm.resetWalletCheck() },
-                            onExport = { Export.share(ctx, Export.buildReport(state.rcs, state.wallet, state.diag)) },
+                            onExport = {
+                                confirmExport = {
+                                    ActionLog.record(ctx, "export_json", true)
+                                    Export.share(ctx, Export.buildReport(state.rcs, state.wallet, state.diag))
+                                }
+                            },
                             onSave = {
-                                pendingReport = Export.buildReport(state.rcs, state.wallet, state.diag)
-                                runCatching { saveLauncher.launch(Fmt.exportFileName()) }
+                                confirmExport = {
+                                    ActionLog.record(ctx, "export_json", true)
+                                    pendingReport = Export.buildReport(state.rcs, state.wallet, state.diag)
+                                    runCatching { saveLauncher.launch(Fmt.exportFileName()) }
+                                }
                             },
                         )
                     }
+                }
+
+                confirmExport?.let { doExport ->
+                    AlertDialog(
+                        onDismissRequest = { confirmExport = null },
+                        title = { Text(stringResource(R.string.action_export)) },
+                        text = { Text(stringResource(R.string.export_warning)) },
+                        confirmButton = {
+                            TextButton(onClick = { confirmExport = null; doExport() }) {
+                                Text(stringResource(R.string.action_export))
+                            }
+                        },
+                        dismissButton = {
+                            TextButton(onClick = { confirmExport = null }) {
+                                Text(stringResource(R.string.wallet_reset_cancel))
+                            }
+                        },
+                    )
                 }
 
                 if (showLang) {

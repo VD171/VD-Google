@@ -146,6 +146,15 @@
     <string name="about_no_internet">Tato aplikace nemá vůbec žádné oprávnění k internetu. Nic z toho, co zde vidíte, nikdy neopustí vaše zařízení.</string>
     <string name="about_project">Projekt</string>
     <string name="about_see_also">Viz také</string>
+    <string name="about_seealso_vdinfos_desc">Ladicí nástroj metod zařízení, který čte každou položku všemi metodami, jež ji umí přečíst, a porovnává je vedle sebe.</string>
+    <string name="about_seealso_vdbackup_desc">Úplné zálohování a obnovení aplikací a dat pomocí root, ovládané výhradně z WebUI.</string>
+    <string name="about_seealso_copgvd_desc">Globální falšování otisku zařízení a Play Integrity, pro celé zařízení s rozsahem pro jednotlivé aplikace a s WebUI.</string>
+    <string name="about_seealso_vddropbear_desc">Samostatný rootovaný SSH démon (Dropbear).</string>
+    <string name="about_seealso_vdinstaller_desc">Bezproblémový rootový instalátor pro sideload jednotlivých, dávkových a rozdělených APK, s přepínačem ověřování Play Protect a falšováním zdroje instalace.</string>
+    <string name="about_seealso_vdliveupdate_desc">Přírůstkový engine pro samoaktualizaci bez flashování, vložený do modulů KernelSU, APatch a Magisk.</string>
+    <string name="about_seealso_vdmodules_desc">Domov a katalog ekosystému Androidu od VD171.</string>
+    <string name="about_seealso_buildprop_desc">Datová sada otisků build.prop z Pixelu.</string>
+    <string name="about_seealso_mtprotostore_desc">Použijte Telegram jako úložiště objektů z drobného Go CLI.</string>
     <string name="about_developer">Vývojář</string>
     <string name="about_source">Zdrojový kód</string>
     <string name="about_license">Licence</string>

@@ -25,6 +25,8 @@
 (function () {
   "use strict";
 
+  var t = I18N.t;
+
   var MOD = "/data/adb/modules/vdgoogle";
   var STATE = "/data/adb/vdgoogle";
   var APPVER = "";
@@ -437,7 +439,7 @@
     }).join("") + "</div>";
   }
 
-  function tzFoot() { return "<div class=\"tzfoot\">" + esc(t("tz_footer").split("%1$s").join(tzLabel())) + "</div>"; }
+  function tzFoot() { return "<div class=\"tzfoot\">" + esc(t("tz_footer", {tz: tzLabel()})) + "</div>"; }
 
   var revealed = false;
 
@@ -543,7 +545,7 @@
       h += "<div class=\"note\">" + esc(t("att_dg_intro")) + "</div>";
       h += "<div class=\"card\">";
       data.droidGuard.forEach(function (f) {
-        h += row(f.flow, tsSecs(f.expiry), "", t("att_dg_valid").split("%1$s").join(durationSecs(f.expiry - f.issued) || "-"));
+        h += row(f.flow, tsSecs(f.expiry), "", t("att_dg_valid", {duration: durationSecs(f.expiry - f.issued) || "-"}));
       });
       h += "</div>";
     }
@@ -568,16 +570,17 @@
     return shown.map(function (a) {
       return "<div class=\"appcard\"><div class=\"glyph\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"2\" width=\"16\" height=\"20\" rx=\"3\"></rect><path d=\"M10 18h4\"></path></svg></div>" +
         "<div style=\"flex:1 1 auto; min-width:0\"><div class=\"pkg\">" + esc(a.pkg) + "</div>" +
-        "<div class=\"meta\">" + esc(t("att_last_call").split("%1$s").join(tsMs(a.ts) || "-")) + "</div>" +
-        "<div class=\"meta\">" + esc(t("att_calls").split("%1$s").join(a.calls)) + "</div></div></div>";
+        "<div class=\"meta\">" + esc(t("att_last_call", {time: tsMs(a.ts) || "-"})) + "</div>" +
+        "<div class=\"meta\">" + esc(t("att_calls", {count: a.calls})) + "</div></div></div>";
     }).join("");
   }
 
-  function aboutRow(ic, label, value, url) {
+  function aboutRow(ic, label, value, url, desc) {
     var cls = url ? "aboutrow link" : "aboutrow";
     var inner = "<span class=\"ic\">" + ic + "</span><div style=\"flex:1 1 auto; min-width:0\">" +
       (label ? "<div class=\"lbl\">" + esc(label) + "</div>" : "") +
-      "<div class=\"val\">" + esc(value) + "</div></div>";
+      "<div class=\"val\">" + esc(value) + "</div>" +
+      (desc ? "<div class=\"desc\">" + esc(desc) + "</div>" : "") + "</div>";
     return url
       ? "<div class=\"" + cls + "\" data-open=\"" + esc(url) + "\">" + inner + "</div>"
       : "<div class=\"" + cls + "\">" + inner + "</div>";
@@ -600,13 +603,15 @@
   function renderAbout() {
     var opts = "<option value=\"\">" + esc(t("lang_system")) + "</option>";
     I18N.AVAILABLE.forEach(function (c) {
-      var sel = (I18N.current === c && localStorageLang() === c) ? " selected" : "";
-      opts += "<option value=\"" + c + "\"" + sel + ">" + esc(I18N.NAMES[c]) + "</option>";
+      var sel = (localStorageLang() === c) ? " selected" : "";
+      opts += "<option value=\"" + c + "\"" + sel + ">" + esc(Shell.langLabel(c)) + "</option>";
     });
 
     var h = "<div class=\"callout\" style=\"background:var(--secondary-container); color:var(--on-secondary-container); border-left-color:var(--primary)\"><span class=\"ic\" style=\"flex:0 0 auto\">" + IC.lock + "</span><span>" + esc(t("about_no_internet")) + "</span></div>";
 
     h += "<div class=\"seclabel\">" + esc(t("action_language")) + "</div><div class=\"card\"><div class=\"row\"><div class=\"k\"><div class=\"label\">" + esc(t("lang_title")) + "</div></div><div class=\"v\"><select id=\"langsel\" style=\"font-family:inherit; font-size:14px; background:var(--surface-variant); color:var(--on-surface); border:none; border-radius:8px; padding:6px 8px\">" + opts + "</select></div></div></div>";
+
+    h += "<div class=\"seclabel\">" + esc(t("ui_scale")) + "</div><div class=\"card\"><div class=\"row\"><div class=\"k\"><div class=\"label\">" + esc(t("ui_scale")) + "</div></div><div class=\"v\"><input type=\"range\" id=\"scalesel\" min=\"0.85\" max=\"1.2\" step=\"0.05\" value=\"" + Shell.getScale() + "\" style=\"width:150px; accent-color:var(--primary)\"></div></div></div>";
 
     h += "<div class=\"seclabel\">" + esc(t("about_project")) + "</div><div class=\"card\">";
     h += aboutRow(IC.person, t("about_developer"), "VD171", "https://github.com/VD171");
@@ -615,9 +620,15 @@
     h += "</div>";
 
     h += "<div class=\"seclabel\">" + esc(t("about_see_also")) + "</div><div class=\"card\">";
-    h += aboutRow(IC.open, "VD Infos", "github.com/VD171/VD-Infos", "https://github.com/VD171/VD-Infos");
-    h += aboutRow(IC.open, "COPG-VD", "github.com/VD171/COPG-VD", "https://github.com/VD171/COPG-VD");
-    h += aboutRow(IC.open, "VD Backup", "github.com/VD171/VD-Backup", "https://github.com/VD171/VD-Backup");
+    h += aboutRow(IC.open, null, "VDInfos", "https://github.com/VD171/VD-Infos", t("about_seealso_vdinfos_desc"));
+    h += aboutRow(IC.open, null, "VDBackup", "https://github.com/VD171/VD-Backup", t("about_seealso_vdbackup_desc"));
+    h += aboutRow(IC.open, null, "COPG-VD", "https://github.com/VD171/COPG-VD", t("about_seealso_copgvd_desc"));
+    h += aboutRow(IC.open, null, "VDdropbear", "https://github.com/VD171/VD-dropbear", t("about_seealso_vddropbear_desc"));
+    h += aboutRow(IC.open, null, "VDInstaller", "https://github.com/VD171/VD-Installer", t("about_seealso_vdinstaller_desc"));
+    h += aboutRow(IC.open, null, "VDLiveUpdate", "https://github.com/VD171/VDLiveUpdate", t("about_seealso_vdliveupdate_desc"));
+    h += aboutRow(IC.open, null, "VDModules", "https://github.com/VD171/VD-Modules", t("about_seealso_vdmodules_desc"));
+    h += aboutRow(IC.open, null, "build.prop (@VictorGabriel7Dev)", "https://github.com/VictorGabriel7Dev/build.prop", t("about_seealso_buildprop_desc"));
+    h += aboutRow(IC.open, null, "mtproto-store (@VictorGabriel7Dev)", "https://github.com/VictorGabriel7Dev/mtproto-store", t("about_seealso_mtprotostore_desc"));
     h += "</div>";
 
     h += "<div class=\"seclabel\">" + esc(t("about_contacts")) + "</div><div class=\"card\">";
@@ -809,18 +820,6 @@
     document.getElementById("theme").setAttribute("title", t("action_theme"));
   }
 
-  function setTheme(mode) {
-    try {
-      if (mode) { document.documentElement.setAttribute("data-theme", mode); localStorage.setItem("vdgoogle_theme", mode); }
-      else { document.documentElement.removeAttribute("data-theme"); localStorage.removeItem("vdgoogle_theme"); }
-    } catch (e) {}
-  }
-  function currentTheme() {
-    var m = document.documentElement.getAttribute("data-theme");
-    if (m) return m;
-    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  }
-
   document.getElementById("tabs").addEventListener("click", function (e) {
     var b = e.target.closest(".tab");
     if (b) loadTab(b.getAttribute("data-tab"), false);
@@ -855,7 +854,7 @@
   });
 
   document.getElementById("theme").addEventListener("click", function () {
-    setTheme(currentTheme() === "dark" ? "light" : "dark");
+    Shell.cycleTheme();
   });
 
   view.addEventListener("click", function (e) {
@@ -883,12 +882,15 @@
 
   view.addEventListener("change", function (e) {
     if (e.target.id === "langsel") {
-      I18N.set(e.target.value || pickAndClear()).then(function () { applyChrome(); loadTab("about", false); });
+      var v = e.target.value;
+      try { if (v) localStorage.setItem("vdgoogle_lang", v); else localStorage.removeItem("vdgoogle_lang"); } catch (ex) {}
+      I18N.set(v || browserLang()).then(function () { applyChrome(); loadTab("about", false); });
+    } else if (e.target.id === "scalesel") {
+      Shell.applyScale(e.target.value);
     }
   });
 
-  function pickAndClear() {
-    try { localStorage.removeItem("vdgoogle_lang"); } catch (e) {}
+  function browserLang() {
     var n = (navigator.language || "en").toLowerCase();
     if (I18N.AVAILABLE.indexOf(n) >= 0) return n;
     var base = n.split("-")[0];
@@ -897,8 +899,8 @@
   }
 
   (async function init() {
-    try { var th = localStorage.getItem("vdgoogle_theme"); if (th) document.documentElement.setAttribute("data-theme", th); } catch (e) {}
-    await I18N.init();
+    I18N.primeFromCache();
+    await I18N.init(localStorageLang() || undefined);
     applyChrome();
     if (hasRoot()) {
       ex("grep '^version=' " + MOD + "/module.prop 2>/dev/null | cut -d= -f2")

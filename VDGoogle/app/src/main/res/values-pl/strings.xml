@@ -146,6 +146,15 @@
     <string name="about_no_internet">Ta aplikacja nie ma żadnego uprawnienia do internetu. Nic z tego, co tu widzisz, nigdy nie opuszcza Twojego urządzenia.</string>
     <string name="about_project">Projekt</string>
     <string name="about_see_also">Zobacz także</string>
+    <string name="about_seealso_vdinfos_desc">Debuger metod urządzenia, który odczytuje każdą pozycję wszystkimi metodami zdolnymi ją odczytać i porównuje je obok siebie.</string>
+    <string name="about_seealso_vdbackup_desc">Pełna kopia zapasowa i przywracanie aplikacji oraz danych z uprawnieniami root, obsługiwane w całości z poziomu WebUI.</string>
+    <string name="about_seealso_copgvd_desc">Globalne fałszowanie odcisku urządzenia i Play Integrity, dla całego urządzenia z zakresem dla poszczególnych aplikacji i z WebUI.</string>
+    <string name="about_seealso_vddropbear_desc">Samodzielny demon SSH z uprawnieniami root (Dropbear).</string>
+    <string name="about_seealso_vdinstaller_desc">Bezproblemowy instalator sideload z uprawnieniami root dla pojedynczych, wsadowych i dzielonych APK, z przełącznikiem weryfikatora Play Protect i fałszowaniem źródła instalacji.</string>
+    <string name="about_seealso_vdliveupdate_desc">Przyrostowy silnik samoaktualizacji bez flashowania, wbudowany w moduły KernelSU, APatch i Magisk.</string>
+    <string name="about_seealso_vdmodules_desc">Dom i katalog ekosystemu Androida VD171.</string>
+    <string name="about_seealso_buildprop_desc">Zbiór danych odcisków build.prop urządzeń Pixel.</string>
+    <string name="about_seealso_mtprotostore_desc">Używaj Telegrama jako magazynu obiektów z małego Go CLI.</string>
     <string name="about_developer">Deweloper</string>
     <string name="about_source">Kod źródłowy</string>
     <string name="about_license">Licencja</string>

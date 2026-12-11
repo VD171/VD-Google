@@ -146,6 +146,15 @@
     <string name="about_no_internet">Cette application n\'a aucune autorisation d\'accès à Internet. Rien de ce que vous voyez ici ne quitte jamais votre appareil.</string>
     <string name="about_project">Projet</string>
     <string name="about_see_also">Voir aussi</string>
+    <string name="about_seealso_vdinfos_desc">Un débogueur de méthodes pour l\'appareil qui lit chaque élément via toutes les méthodes capables de le lire et les compare côte à côte.</string>
+    <string name="about_seealso_vdbackup_desc">Sauvegarde et restauration complètes des applications et des données en root, entièrement pilotées depuis une WebUI.</string>
+    <string name="about_seealso_copgvd_desc">Usurpation globale de l\'empreinte de l\'appareil et de Play Integrity, pour tout l\'appareil avec une portée par application et une WebUI.</string>
+    <string name="about_seealso_vddropbear_desc">Un démon SSH autonome en root (Dropbear).</string>
+    <string name="about_seealso_vdinstaller_desc">Un installateur root par sideload sans friction pour les APK uniques, par lots et scindés, avec un commutateur pour le vérificateur Play Protect et l\'usurpation de la source d\'installation.</string>
+    <string name="about_seealso_vdliveupdate_desc">Un moteur d\'auto-mise à jour incrémentale et sans flash, intégré aux modules KernelSU, APatch et Magisk.</string>
+    <string name="about_seealso_vdmodules_desc">Le foyer et le catalogue de l\'écosystème Android de VD171.</string>
+    <string name="about_seealso_buildprop_desc">Un jeu de données d\'empreintes build.prop de Pixel.</string>
+    <string name="about_seealso_mtprotostore_desc">Utilisez Telegram comme stockage d\'objets depuis un petit CLI Go.</string>
     <string name="about_developer">Développeur</string>
     <string name="about_source">Code source</string>
     <string name="about_license">Licence</string>

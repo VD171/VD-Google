@@ -133,9 +133,15 @@ fun AboutScreen(modifier: Modifier = Modifier) {
 
         AboutSectionLabel(stringResource(R.string.about_see_also))
         AboutCard {
-            AboutRow(Icons.AutoMirrored.Outlined.OpenInNew, "VD Infos", "github.com/VD171/VD-Infos", "https://github.com/VD171/VD-Infos")
-            AboutRow(Icons.AutoMirrored.Outlined.OpenInNew, "COPG-VD", "github.com/VD171/COPG-VD", "https://github.com/VD171/COPG-VD")
-            AboutRow(Icons.AutoMirrored.Outlined.OpenInNew, "VD Backup", "github.com/VD171/VD-Backup", "https://github.com/VD171/VD-Backup")
+            AboutRow(Icons.AutoMirrored.Outlined.OpenInNew, null, "VDInfos", "https://github.com/VD171/VD-Infos", stringResource(R.string.about_seealso_vdinfos_desc))
+            AboutRow(Icons.AutoMirrored.Outlined.OpenInNew, null, "VDBackup", "https://github.com/VD171/VD-Backup", stringResource(R.string.about_seealso_vdbackup_desc))
+            AboutRow(Icons.AutoMirrored.Outlined.OpenInNew, null, "COPG-VD", "https://github.com/VD171/COPG-VD", stringResource(R.string.about_seealso_copgvd_desc))
+            AboutRow(Icons.AutoMirrored.Outlined.OpenInNew, null, "VDdropbear", "https://github.com/VD171/VD-dropbear", stringResource(R.string.about_seealso_vddropbear_desc))
+            AboutRow(Icons.AutoMirrored.Outlined.OpenInNew, null, "VDInstaller", "https://github.com/VD171/VD-Installer", stringResource(R.string.about_seealso_vdinstaller_desc))
+            AboutRow(Icons.AutoMirrored.Outlined.OpenInNew, null, "VDLiveUpdate", "https://github.com/VD171/VDLiveUpdate", stringResource(R.string.about_seealso_vdliveupdate_desc))
+            AboutRow(Icons.AutoMirrored.Outlined.OpenInNew, null, "VDModules", "https://github.com/VD171/VD-Modules", stringResource(R.string.about_seealso_vdmodules_desc))
+            AboutRow(Icons.AutoMirrored.Outlined.OpenInNew, null, "build.prop (@VictorGabriel7Dev)", "https://github.com/VictorGabriel7Dev/build.prop", stringResource(R.string.about_seealso_buildprop_desc))
+            AboutRow(Icons.AutoMirrored.Outlined.OpenInNew, null, "mtproto-store (@VictorGabriel7Dev)", "https://github.com/VictorGabriel7Dev/mtproto-store", stringResource(R.string.about_seealso_mtprotostore_desc))
         }
 
         AboutSectionLabel(stringResource(R.string.about_contacts))
@@ -217,7 +223,7 @@ private fun AboutCard(content: @Composable ColumnScope.() -> Unit) {
 }
 
 @Composable
-private fun AboutRow(icon: ImageVector, label: String?, value: String, url: String? = null) {
+private fun AboutRow(icon: ImageVector, label: String?, value: String, url: String? = null, desc: String? = null) {
     val ctx = LocalContext.current
     Row(
         Modifier
@@ -252,6 +258,11 @@ private fun AboutRow(icon: ImageVector, label: String?, value: String, url: Stri
                 fontWeight = FontWeight.Medium,
                 color = if (url == null) MaterialTheme.colorScheme.onSurface
                 else MaterialTheme.colorScheme.primary,
+            )
+            if (desc != null) Text(
+                desc,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
     }

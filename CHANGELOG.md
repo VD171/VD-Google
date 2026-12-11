@@ -27,9 +27,14 @@
 
 All notable changes to VD Google. Dates are ISO (YYYY-MM-DD).
 
+## [1.17] - 2026-12-11
+
+- The About screen's "See also" now lists every sibling project with a short description of each, in the app and the WebUI.
+- Exporting the report now asks you to confirm first and records the action in the local on-device log, the same as the WebUI.
+
 ## [1.16.3] - 2026-12-09
 
-- Fixed a regression in 1.16.2 where the app could fail to get root on some setups; root access is restored.
+- Fixed a regression in 1.16.2 where the app could fail to get root on some setups. Root access is restored.
 
 ## [1.16.2] - 2026-12-08
 
@@ -61,7 +66,7 @@ All notable changes to VD Google. Dates are ISO (YYYY-MM-DD).
 
 ## [1.13] - 2026-11-04
 
-- RCS and Google service details now load reliably on more phones. On some devices every value could come up blank; they now read correctly.
+- RCS and Google service details now load reliably on more phones. On some devices every value could come up blank. They now read correctly.
 - You can now swipe left or right to move between tabs.
 - RCS Connection status is now correct on newer Android and Google Messages (such as Android 17), where it could wrongly read as not connected even though RCS was working.
 - The RCS "RCS-capable contacts" count now reflects your real contacts, instead of always showing 0.
@@ -72,7 +77,7 @@ All notable changes to VD Google. Dates are ISO (YYYY-MM-DD).
 ## [1.12] - 2026-11-03
 
 - On dual-SIM phones, the carrier and RCS details now follow your data SIM, instead of sometimes showing another SIM's. The app and the WebUI now always agree.
-- The WebUI module now works right after you flash it, with no reboot: VD Google mounts nothing, so it is placed live and your root manager can list it and open its WebUI at once. (The app is unaffected; it never needed a reboot.)
+- The WebUI module now works right after you flash it, with no reboot: VD Google mounts nothing, so it is placed live and your root manager can list it and open its WebUI at once. (The app is unaffected, and it never needed a reboot.)
 - Fixed the module update in your root manager failing with a "Fetch changelog failed" error: the update now carries a changelog link so the manager can show what changed.
 
 ## [1.11] - 2026-11-01

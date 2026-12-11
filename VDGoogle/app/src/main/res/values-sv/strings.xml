@@ -146,6 +146,15 @@
     <string name="about_no_internet">Den här appen har ingen internetbehörighet alls. Inget av det du ser här lämnar någonsin din enhet.</string>
     <string name="about_project">Projekt</string>
     <string name="about_see_also">Se även</string>
+    <string name="about_seealso_vdinfos_desc">En metoddebugger för enheten som läser varje post genom varje metod som kan läsa den och jämför dem sida vid sida.</string>
+    <string name="about_seealso_vdbackup_desc">Fullständig säkerhetskopiering och återställning av appar och data som root, helt styrd från ett WebUI.</string>
+    <string name="about_seealso_copgvd_desc">Global spoofing av enhetens fingeravtryck och Play Integrity, för hela enheten med omfattning per app och ett WebUI.</string>
+    <string name="about_seealso_vddropbear_desc">En fristående SSH-daemon med root (Dropbear).</string>
+    <string name="about_seealso_vdinstaller_desc">En friktionsfri root-sideload-installerare för enstaka, batch- och delade APK:er, med en växel för Play Protect-verifieraren och spoofing av installationskällan.</string>
+    <string name="about_seealso_vdliveupdate_desc">En flashlös, inkrementell självuppdateringsmotor inbäddad i KernelSU-, APatch- och Magisk-moduler.</string>
+    <string name="about_seealso_vdmodules_desc">Hemmet och katalogen för VD171:s Android-ekosystem.</string>
+    <string name="about_seealso_buildprop_desc">En datauppsättning med Pixel-build.prop-fingeravtryck.</string>
+    <string name="about_seealso_mtprotostore_desc">Använd Telegram som ett objektlager från ett litet Go-CLI.</string>
     <string name="about_developer">Utvecklare</string>
     <string name="about_source">Källkod</string>
     <string name="about_license">Licens</string>

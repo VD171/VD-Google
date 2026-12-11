@@ -146,6 +146,15 @@
     <string name="about_no_internet">Diese App hat überhaupt keine Internetberechtigung. Nichts, was du hier siehst, verlässt jemals dein Gerät.</string>
     <string name="about_project">Projekt</string>
     <string name="about_see_also">Siehe auch</string>
+    <string name="about_seealso_vdinfos_desc">Ein Geräte-Methoden-Debugger, der jedes Element über jede Methode liest, die es lesen kann, und sie nebeneinander vergleicht.</string>
+    <string name="about_seealso_vdbackup_desc">Vollständige Sicherung und Wiederherstellung von Apps und Daten als root, komplett über eine WebUI gesteuert.</string>
+    <string name="about_seealso_copgvd_desc">Globales Spoofing von Geräte-Fingerprint und Play Integrity, geräteweit mit App-spezifischem Bereich und einer WebUI.</string>
+    <string name="about_seealso_vddropbear_desc">Ein eigenständiger SSH-Daemon mit Root-Rechten (Dropbear).</string>
+    <string name="about_seealso_vdinstaller_desc">Ein reibungsloser Root-Sideload-Installer für einzelne, Batch- und Split-APKs, mit einem Schalter für den Play Protect-Prüfer und Spoofing der Installationsquelle.</string>
+    <string name="about_seealso_vdliveupdate_desc">Eine flashlose, inkrementelle Selbstaktualisierungs-Engine, eingebettet in KernelSU-, APatch- und Magisk-Module.</string>
+    <string name="about_seealso_vdmodules_desc">Die Heimat und der Katalog des Android-Ökosystems von VD171.</string>
+    <string name="about_seealso_buildprop_desc">Ein Datensatz mit Pixel-build.prop-Fingerprints.</string>
+    <string name="about_seealso_mtprotostore_desc">Telegram als Objektspeicher nutzen, über ein winziges Go-CLI.</string>
     <string name="about_developer">Entwickler</string>
     <string name="about_source">Quellcode</string>
     <string name="about_license">Lizenz</string>

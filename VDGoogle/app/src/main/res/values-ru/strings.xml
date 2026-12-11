@@ -146,6 +146,15 @@
     <string name="about_no_internet">У этого приложения вообще нет разрешения на доступ в интернет. Ничто из того, что вы здесь видите, никогда не покидает ваше устройство.</string>
     <string name="about_project">Проект</string>
     <string name="about_see_also">Смотрите также</string>
+    <string name="about_seealso_vdinfos_desc">Отладчик методов устройства, который читает каждый элемент всеми методами, способными его прочитать, и сравнивает их рядом.</string>
+    <string name="about_seealso_vdbackup_desc">Полное резервное копирование и восстановление приложений и данных с root, полностью управляемое из WebUI.</string>
+    <string name="about_seealso_copgvd_desc">Глобальная подмена отпечатка устройства и Play Integrity, для всего устройства с охватом по приложениям и с WebUI.</string>
+    <string name="about_seealso_vddropbear_desc">Автономный SSH-демон с root (Dropbear).</string>
+    <string name="about_seealso_vdinstaller_desc">Беспроблемный установщик с root для одиночных, пакетных и разделённых APK в обход магазина, с переключателем проверки Play Protect и подменой источника установки.</string>
+    <string name="about_seealso_vdliveupdate_desc">Инкрементный движок самообновления без прошивки, встроенный в модули KernelSU, APatch и Magisk.</string>
+    <string name="about_seealso_vdmodules_desc">Дом и каталог Android-экосистемы VD171.</string>
+    <string name="about_seealso_buildprop_desc">Набор данных отпечатков build.prop устройств Pixel.</string>
+    <string name="about_seealso_mtprotostore_desc">Используйте Telegram как объектное хранилище из крошечного Go CLI.</string>
     <string name="about_developer">Разработчик</string>
     <string name="about_source">Исходный код</string>
     <string name="about_license">Лицензия</string>
