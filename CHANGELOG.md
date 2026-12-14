@@ -27,7 +27,7 @@
 
 All notable changes to VD Google. Dates are ISO (YYYY-MM-DD).
 
-## [1.18] - 2026-12-13
+## [1.18.1] - 2026-12-14
 
 - The WebUI module now updates itself. A new Updates tab checks a signed feed and applies incremental, flashless updates in place, no reflash needed; each update is verified against a bundled key and a downgrade is refused.
 - With this, VD Google is no longer fully offline: the module reaches the network to fetch its own signed updates. Your readings and the exported report still never leave the device, the app still declares no permissions at all, and there is still no telemetry.
