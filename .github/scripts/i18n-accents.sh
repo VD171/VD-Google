@@ -1,7 +1,7 @@
 #!/bin/sh
 # ======================================================================
 #  VD GOOGLE  ::  your Google services, read on-device
-#  RCS, Google Wallet and Play Integrity attestations: local, no internet.
+#  RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 #
 #  Copyright (C) 2026  VD171
 #  SPDX-License-Identifier: AGPL-3.0-or-later
@@ -91,6 +91,21 @@ lang_code_of() {
 	esac
 }
 
+if [ "${1:-}" = "--self-test" ]; then
+	# A substantial pt translation that lost its diacritics (accent-stripped "clean fold") must FAIL;
+	# the same file WITH its accents must pass. Travels with the vendored copy into module CI.
+	st=$(mktemp -d); mkdir -p "$st/ok" "$st/bad"
+	i=1; { echo '{'; while [ "$i" -le 20 ]; do printf '  "k%d": "configuração não removível, você está na pré-ação número %d",\n' "$i" "$i"; i=$((i+1)); done; echo '  "z": "fim"'; echo '}'; } > "$st/ok/pt.json"
+	i=1; { echo '{'; while [ "$i" -le 20 ]; do printf '  "k%d": "configuracao nao removivel, voce esta na pre-acao numero %d",\n' "$i" "$i"; i=$((i+1)); done; echo '  "z": "fim"'; echo '}'; } > "$st/bad/pt.json"
+	"$0" "$st/ok"  >/dev/null 2>&1 && _ok=0 || _ok=$?
+	"$0" "$st/bad" >/dev/null 2>&1 && _bad=0 || _bad=$?
+	rm -rf "$st"
+	if [ "${_ok:-9}" = 0 ] && [ "${_bad:-9}" = 1 ]; then
+		echo "SELF-TEST OK: accented pt passes, accent-stripped pt FAILs"; exit 0
+	fi
+	echo "SELF-TEST FAIL: accented=$_ok (want 0), stripped=$_bad (want 1)"; exit 1
+fi
+
 [ "$#" -gt 0 ] || { echo "usage: i18n-accents.sh <dir> [<dir>...]" >&2; exit 2; }
 for d; do [ -d "$d" ] || { echo "i18n-accents: not a directory: $d" >&2; exit 2; }; done
 
@@ -116,7 +131,7 @@ while IFS= read -r f; do
 	keys=0
 	case "$f" in *.json) keys=$(( $(grep -oE '"[^"]+"[[:space:]]*:' "$f" 2>/dev/null | wc -l) )) ;; esac
 
-	# substantial? (otherwise a tiny file - can't judge, skip clean)
+	# substantial? (otherwise a tiny file, can't judge, skip clean)
 	if [ "$content" -le "$CONTENT_FLOOR" ] && [ "$keys" -le "$KEYS_FLOOR" ]; then
 		continue
 	fi
@@ -125,15 +140,15 @@ while IFS= read -r f; do
 
 	permille=$(( nonascii * 1000 / content ))
 	if [ "$nonascii" -lt "$ABS_ACCENT_FLOOR" ] || [ "$permille" -lt "$RATIO_PERMILLE" ]; then
-		printf '::error::i18n-accents: ASCII-folded translation: %s (lang=%s, non-ASCII=%s, content=%s, density=%s per-mille) - accented-Latin diacritics appear stripped\n' \
+		printf '::error::i18n-accents: ASCII-folded translation: %s (lang=%s, non-ASCII=%s, content=%s, density=%s per-mille), accented-Latin diacritics appear stripped\n' \
 			"$f" "$code" "$nonascii" "$content" "$permille" >&2
 		flagged=$((flagged + 1))
 	fi
 done < "$tmp"
 
 if [ "$flagged" -gt 0 ]; then
-	printf 'i18n-accents: FAIL - %d accented-Latin translation(s) look ASCII-folded (diacritics lost); re-sync from the un-folded source\n' "$flagged" >&2
+	printf 'i18n-accents: FAIL, %d accented-Latin translation(s) look ASCII-folded (diacritics lost); re-sync from the un-folded source\n' "$flagged" >&2
 	exit 1
 fi
-printf 'i18n-accents: OK - %d accented-Latin translation(s) checked, all retain diacritics\n' "$checked"
+printf 'i18n-accents: OK, %d accented-Latin translation(s) checked, all retain diacritics\n' "$checked"
 exit 0

@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -39,8 +39,7 @@ giờ trôi dạt thành một hướng dẫn cho người muốn giả mạo ch
 1. **Đọc sự thật.** Hiển thị những gì chính các ứng dụng của Google đã ghi lại, giải thích
    nó, và không bao giờ bịa ra một giá trị. Khi thiết bị không giữ câu trả lời, hãy nói
    Không rõ.
-2. **Không mạng.** Ứng dụng không khai báo bất kỳ quyền nào, WebUI chặn mọi nguồn gốc từ xa.
-   Không có gì được gửi đi đâu cả, bao giờ.
+2. **Không thu thập dữ liệu.** Ứng dụng không khai báo bất kỳ quyền nào, và không gì bạn đọc từng được gửi đi đâu cả. Mô-đun WebUI chỉ truy cập mạng để tải về các bản cập nhật có chữ ký của chính nó; Content-Security-Policy của nó chỉ cho phép nguồn gốc đó và chặn mọi nguồn khác.
 3. **Một hành vi, hai bộ mặt.** Ứng dụng và module WebUI được giữ hoàn toàn giống hệt nhau:
    cùng tín hiệu, cùng cách diễn đạt, cùng báo cáo xuất ra.
 4. **Trung thực hơn là tâng bốc.** Một kết quả âm thật sự được hiển thị là âm, một bộ nhớ
@@ -54,8 +53,7 @@ giờ trôi dạt thành một hướng dẫn cho người muốn giả mạo ch
   vụ đặc quyền đó.
 - **Module WebUI** là một web root HTML/JS nhỏ được trình quản lý root của bạn (KernelSU,
   APatch hoặc Magisk) phục vụ. Nó thực hiện cùng những thao tác đọc thông qua cầu nối root
-  của trình quản lý. Một Content-Security-Policy nghiêm ngặt cấm mọi nguồn gốc từ xa, nên về
-  nguyên tắc trang này không thể gọi về nhà.
+  của trình quản lý. Một Content-Security-Policy nghiêm ngặt chỉ cho phép nguồn gốc của luồng cập nhật và chặn mọi nguồn khác, nên trang này không thể gọi về nhà với dữ liệu của bạn.
 
 Cả hai đều được tạo ra từ một bộ chuỗi dùng chung duy nhất trong 21 ngôn ngữ, nên một nhãn
 không bao giờ bị dịch hai lần.
@@ -98,8 +96,7 @@ một lược đồ.
 
 ## Những gì VD Google không bao giờ làm
 
-- Nó không bao giờ khai báo quyền mạng, và WebUI không bao giờ liên lạc với một nguồn gốc từ
-  xa.
+- Ứng dụng không bao giờ khai báo quyền mạng; WebUI chỉ truy cập mạng để tải về các bản cập nhật có chữ ký của chính nó, không bao giờ để gửi dữ liệu của bạn.
 - Nó không bao giờ bịa đặt, giả mạo hay ẩn giấu một giá trị.
 - Nó không bao giờ báo cáo một phán quyết Play Integrity, vì phán quyết đó không nằm trên
   thiết bị.

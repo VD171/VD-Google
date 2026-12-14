@@ -2,7 +2,7 @@
 <!--
     ======================================================================
      VD GOOGLE  ::  your Google services, read on-device
-     RCS, Google Wallet and Play Integrity attestations: local, no internet.
+     RCS, Google Wallet and Play Integrity attestations, read on-device via root.
      Copyright (C) 2026  VD171
      SPDX-License-Identifier: AGPL-3.0-or-later
      Free software under the GNU AGPL v3 or later. NETWORK COPYLEFT: run a
@@ -129,7 +129,7 @@
     <string name="wallet_reset_msg">زمان آخرین بررسی امنیتی Google Wallet اکنون پاک شود تا در تأیید بعدی دوباره بررسی کند؟ سرویس‌های Google Play کمی بازراه‌اندازی می‌شوند.</string>
     <string name="wallet_reset_confirm">پاک کردن</string>
     <string name="wallet_reset_cancel">لغو</string>
-    <string name="wallet_reset_info">نتیجه گواهی ذخیره‌شده و مهر زمانی آن (last_attestation_result*) را از GMS tapandpay حذف می‌کند و سرویس‌های Play را دوباره راه‌اندازی می‌کند. سپس Wallet بررسی را سررسید تلقی می‌کند و در بررسی پس‌زمینه یا پرداخت بعدی دوباره گواهی می‌کند؛ تا آن زمان وضعیت نامشخص نشان داده می‌شود. به‌صورت محلی ثبت می‌شود، بدون اینترنت.</string>
+    <string name="wallet_reset_info">نتیجه گواهی ذخیره‌شده و مهر زمانی آن (last_attestation_result*) را از GMS tapandpay حذف می‌کند و سرویس‌های Play را دوباره راه‌اندازی می‌کند. سپس Wallet بررسی را سررسید تلقی می‌کند و در بررسی پس‌زمینه یا پرداخت بعدی دوباره گواهی می‌کند؛ تا آن زمان وضعیت نامشخص نشان داده می‌شود. به‌صورت محلی ثبت می‌شود.</string>
 
     <string name="att_sec_apps">اپ‌هایی که درخواست گواهی داده‌اند</string>
     <string name="att_intro">این اپ‌ها اخیراً از Google Play Integrity خواسته‌اند تا این دستگاه را تضمین کند. اپ‌های بانکی و دیگر اپ‌های حساس این‌گونه تصمیم می‌گیرند که آیا به دستگاهی که روی آن اجرا می‌شوند اعتماد کنند یا نه.</string>
@@ -143,7 +143,7 @@
     <string name="att_dg_intro">گواهی‌هایی که این دستگاه برای Play Integrity و DroidGuard در حافظهٔ موقت دارد. زمان نمایش‌داده‌شده زمان انقضای هر کدام است.</string>
     <string name="att_dg_valid">معتبر برای %1$s</string>
 
-    <string name="about_no_internet">این اپ هیچ مجوز اینترنتی ندارد. هیچ‌چیزی از آنچه اینجا می‌بینید هرگز از دستگاه شما خارج نمی‌شود.</string>
+    <string name="about_no_internet">این اپ همه‌چیز را فقط روی دستگاه می‌خواند، بدون هیچ‌گونه تله‌متری. هیچ‌چیزی از آنچه اینجا می‌بینید هرگز از دستگاه شما خارج نمی‌شود.</string>
     <string name="about_project">پروژه</string>
     <string name="about_see_also">همچنین ببینید</string>
     <string name="about_seealso_vdinfos_desc">دیباگر روش‌های دستگاه که هر مورد را از طریق هر روشی که می‌تواند آن را بخواند می‌خواند و آن‌ها را کنار هم مقایسه می‌کند.</string>

@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -34,7 +34,7 @@ La confidentialité n'est pas une fonctionnalité de VD Google: c'est toute sa r
 ## La promesse
 
 - **Aucune permission internet n'est accordée.** Le manifeste de l'application ne déclare aucune permission: ni internet, ni stockage, ni contacts, rien. Il n'y a rien à autoriser.
-- **Rien n'est stocké, envoyé ou transmis** vers un fichier ou un serveur en dehors de votre appareil.
+- **Rien de ce qu'elle lit n'est stocké, envoyé ou transmis** en dehors de votre appareil. Le module WebUI peut récupérer ses propres mises à jour signées, mais il n'envoie rien à votre sujet.
 - Chaque lecture se produit **localement, via le root**, et reste sur l'appareil.
 
 ## Pourquoi il a besoin du root plutôt que de permissions
@@ -58,7 +58,7 @@ VD Google peut effacer le résultat d'attestation mis en cache par Google Wallet
 1. vous demande d'abord de confirmer, et
 2. est écrite dans un journal JSON local sur l'appareil.
 
-Aucune action n'atteint jamais le réseau, et rien ne quitte votre téléphone.
+Aucune de ces actions n'atteint jamais le réseau, et rien de ce qu'elle fait ne quitte votre téléphone.
 
 ## Vérifiez-le vous-même
 
@@ -66,7 +66,7 @@ Vous n'avez à rien prendre pour argent comptant :
 
 - Le code source est public : <https://github.com/VD171/VD-Google>.
 - Le manifeste est dans le code source, confirmez qu'il ne déclare aucune permission.
-- La Content-Security-Policy de la WebUI est dans le code source, confirmez qu'elle bloque toute origine distante.
+- La Content-Security-Policy de la WebUI est dans le code source, confirmez qu'elle n'autorise que l'origine du flux de mise à jour et bloque toutes les autres.
 - Les binaires embarqués sont documentés avec leurs sommes de contrôle dans [Binaires embarqués](BINARIES.md).
 
 <!-- doc-footer -->

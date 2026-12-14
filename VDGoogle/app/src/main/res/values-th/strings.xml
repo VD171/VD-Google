@@ -2,7 +2,7 @@
 <!--
     ======================================================================
      VD GOOGLE  ::  your Google services, read on-device
-     RCS, Google Wallet and Play Integrity attestations: local, no internet.
+     RCS, Google Wallet and Play Integrity attestations, read on-device via root.
      Copyright (C) 2026  VD171
      SPDX-License-Identifier: AGPL-3.0-or-later
      Free software under the GNU AGPL v3 or later. NETWORK COPYLEFT: run a
@@ -129,7 +129,7 @@
     <string name="wallet_reset_msg">ล้างเวลาการตรวจสอบความปลอดภัยครั้งล่าสุดของ Google Wallet ตอนนี้ เพื่อให้ตรวจสอบใหม่ในการรับรองครั้งถัดไปไหม บริการ Google Play จะรีสตาร์ทชั่วครู่</string>
     <string name="wallet_reset_confirm">ล้าง</string>
     <string name="wallet_reset_cancel">ยกเลิก</string>
-    <string name="wallet_reset_info">ลบผลการรับรองที่บันทึกไว้และการประทับเวลา (last_attestation_result*) ออกจาก GMS tapandpay แล้วรีสตาร์ตบริการ Play จากนั้น Wallet จะถือว่าการตรวจสอบถึงกำหนดและรับรองใหม่ในการตรวจสอบเบื้องหลังหรือการชำระเงินครั้งถัดไป จนกว่าจะถึงตอนนั้นสถานะจะแสดงไม่ทราบ บันทึกในเครื่อง ไม่ใช้อินเทอร์เน็ต</string>
+    <string name="wallet_reset_info">ลบผลการรับรองที่บันทึกไว้และการประทับเวลา (last_attestation_result*) ออกจาก GMS tapandpay แล้วรีสตาร์ตบริการ Play จากนั้น Wallet จะถือว่าการตรวจสอบถึงกำหนดและรับรองใหม่ในการตรวจสอบเบื้องหลังหรือการชำระเงินครั้งถัดไป จนกว่าจะถึงตอนนั้นสถานะจะแสดงไม่ทราบ บันทึกในเครื่อง</string>
 
     <string name="att_sec_apps">แอปที่ขอการรับรอง</string>
     <string name="att_intro">แอปเหล่านี้เพิ่งขอให้ Google Play Integrity รับรองอุปกรณ์นี้ นี่คือวิธีที่แอปธนาคารและแอปที่มีความอ่อนไหวอื่น ๆ ใช้ตัดสินว่าจะเชื่อถืออุปกรณ์ที่ตนทำงานอยู่หรือไม่</string>
@@ -143,7 +143,7 @@
     <string name="att_dg_intro">การรับรองที่อุปกรณ์นี้แคชไว้สำหรับ Play Integrity และ DroidGuard เวลาที่แสดงคือเวลาที่แต่ละรายการหมดอายุ</string>
     <string name="att_dg_valid">ใช้ได้ %1$s</string>
 
-    <string name="about_no_internet">แอปนี้ไม่มีสิทธิ์เข้าถึงอินเทอร์เน็ตเลย ไม่มีสิ่งใดที่คุณเห็นที่นี่ออกไปจากอุปกรณ์ของคุณ</string>
+    <string name="about_no_internet">แอปนี้อ่านทุกอย่างบนอุปกรณ์เท่านั้น โดยไม่เก็บข้อมูลการใช้งาน ไม่มีสิ่งใดที่คุณเห็นที่นี่ออกไปจากอุปกรณ์ของคุณ</string>
     <string name="about_project">โปรเจกต์</string>
     <string name="about_see_also">ดูเพิ่มเติม</string>
     <string name="about_seealso_vdinfos_desc">ดีบักเกอร์เมธอดของอุปกรณ์ที่อ่านแต่ละรายการผ่านทุกเมธอดที่อ่านมันได้ แล้วนำมาเปรียบเทียบเคียงข้างกัน</string>

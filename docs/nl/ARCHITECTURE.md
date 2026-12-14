@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -38,8 +38,7 @@ naar een handleiding voor iemand die dezelfde waarden wil vervalsen.
 
 1. **Lees de waarheid.** Toon wat Googles eigen apps al hebben vastgelegd, leg het uit, en
    verzin nooit een waarde. Als het toestel geen antwoord heeft, zeg Unknown.
-2. **Geen netwerk.** De app declareert helemaal geen permissies, de WebUI blokkeert elke
-   externe oorsprong. Er wordt nooit iets ergens naartoe gestuurd, nooit.
+2. **Geen telemetrie.** De app declareert helemaal geen permissies, en niets van wat je leest wordt ooit ergens naartoe gestuurd. De WebUI-module benadert het netwerk alleen om zijn eigen ondertekende updates op te halen; zijn Content-Security-Policy staat alleen die oorsprong toe en blokkeert alle andere.
 3. **Eén gedrag, twee gezichten.** De app en de WebUI-module worden absoluut identiek
    gehouden: dezelfde signalen, dezelfde bewoordingen, hetzelfde geëxporteerde rapport.
 4. **Eerlijk boven vleiend.** Een echte negatief wordt als negatief getoond, een verouderde
@@ -53,8 +52,7 @@ naar een handleiding voor iemand die dezelfde waarden wil vervalsen.
   bevoorrechte service.
 - **De WebUI-module** is een kleine HTML/JS-webroot die door je root-manager (KernelSU,
   APatch of Magisk) wordt geserveerd. Ze voert dezelfde leesbewerkingen uit via de
-  root-brug van de manager. Een strikt Content-Security-Policy verbiedt elke externe
-  oorsprong, zodat de pagina zelfs in principe niet naar huis kan bellen.
+  root-brug van de manager. Een strikt Content-Security-Policy staat alleen de oorsprong van de update-feed toe en blokkeert alle andere, zodat de pagina niet met je gegevens naar huis kan bellen.
 
 Beide worden gegenereerd uit één gedeelde set strings in 21 talen, zodat een label nooit
 twee keer wordt vertaald.
@@ -97,8 +95,7 @@ is ingebed, weggevouwen. De app en de WebUI produceren hetzelfde schema.
 
 ## Wat VD Google nooit doet
 
-- Ze declareert nooit een netwerkpermissie, en de WebUI contacteert nooit een externe
-  oorsprong.
+- De app declareert nooit een netwerkpermissie; de WebUI benadert het netwerk alleen om zijn eigen ondertekende updates op te halen, nooit om je gegevens te versturen.
 - Ze verzint, spooft of verbergt nooit een waarde.
 - Ze rapporteert nooit een Play Integrity-oordeel, omdat dat oordeel niet op het toestel
   staat.

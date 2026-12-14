@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -36,8 +36,7 @@ vad appen gör och inte gör med dina data, i klara ordalag som du kan verifiera
 
 - **Ingen internetbehörighet ges.** Appens manifest deklarerar inga behörigheter alls:
   inte internet, inte lagring, inte kontakter, ingenting. Det finns inget att tillåta.
-- **Ingenting lagras, skickas eller överförs** till någon fil eller server utanför din
-  enhet.
+- **Ingenting du läser lagras, skickas eller överförs** utanför din enhet. WebUI-modulen kan hämta sina egna signerade uppdateringar, men skickar inget om dig.
 - Varje läsning sker **lokalt, via root**, och stannar på enheten.
 
 ## Varför det behöver root i stället för behörigheter
@@ -70,7 +69,7 @@ omkontroll startar på nytt. Varje åtgärd som ändrar tillstånd:
 1. ber dig bekräfta först, och
 2. skrivs till en lokal JSON-logg på enheten.
 
-Ingen åtgärd når någonsin nätverket, och ingenting lämnar din telefon.
+Ingen sådan åtgärd når någonsin nätverket, och ingenting den gör lämnar din telefon.
 
 ## Verifiera själv
 
@@ -78,8 +77,7 @@ Du behöver inte ta något av detta på tro:
 
 - Källkoden är offentlig: <https://github.com/VD171/VD-Google>.
 - Manifestet finns i källkoden, bekräfta att det inte deklarerar några behörigheter.
-- WebUI:ns Content-Security-Policy finns i källkoden, bekräfta att den blockerar varje
-  fjärrursprung.
+- WebUI:ns Content-Security-Policy finns i källkoden, bekräfta att den bara tillåter uppdateringsflödets källa och blockerar alla andra.
 - De medföljande binärerna är dokumenterade med kontrollsummor i
   [Medföljande binärer](BINARIES.md).
 

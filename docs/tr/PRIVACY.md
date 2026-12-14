@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -37,8 +37,7 @@ belirtir.
 
 - **Hiçbir internet izni verilmez.** Uygulamanın manifestosu hiçbir izin beyan etmez: ne
   internet, ne depolama, ne kişiler, hiçbir şey. İzin verilecek bir şey yoktur.
-- **Hiçbir şey saklanmaz, gönderilmez veya iletilmez**: cihazınızın dışındaki hiçbir
-  dosyaya veya sunucuya.
+- **Okuduğunuz hiçbir şey saklanmaz, gönderilmez veya iletilmez**: cihazınızın dışındaki hiçbir dosyaya veya sunucuya. WebUI modülü kendi imzalı güncellemelerini indirebilir, ama sizin hakkınızda hiçbir şey göndermez.
 - Her okuma **yerel olarak, root aracılığıyla** gerçekleşir ve cihazda kalır.
 
 ## Neden izinler yerine root'a ihtiyaç duyar
@@ -70,7 +69,7 @@ VD Google, gelecekteki bir yeniden denetimin sıfırdan başlaması için Google
 1. önce onaylamanızı ister ve
 2. cihazdaki yerel bir JSON günlüğüne yazılır.
 
-Hiçbir eylem ağa ulaşmaz ve hiçbir şey telefonunuzdan çıkmaz.
+Böyle bir eylem asla ağa ulaşmaz ve yaptığı hiçbir şey telefonunuzdan çıkmaz.
 
 ## Kendiniz doğrulayın
 
@@ -78,8 +77,7 @@ Bunların hiçbirine güvenerek kabul etmek zorunda değilsiniz:
 
 - Kaynak herkese açıktır: <https://github.com/VD171/VD-Google>.
 - Manifesto kaynaktadır, hiçbir izin beyan etmediğini doğrulayın.
-- WebUI'nin Content-Security-Policy'si kaynaktadır, her uzak kaynağı engellediğini
-  doğrulayın.
+- WebUI'nin Content-Security-Policy'si kaynaktadır, yalnızca güncelleme akışı kaynağına izin verip diğer tümünü engellediğini doğrulayın.
 - Paket içindeki ikililer, sağlama toplamlarıyla birlikte
   [Paket içindeki ikililer](BINARIES.md) belgesinde belgelenmiştir.
 

@@ -2,7 +2,7 @@
 <!--
     ======================================================================
      VD GOOGLE  ::  your Google services, read on-device
-     RCS, Google Wallet and Play Integrity attestations: local, no internet.
+     RCS, Google Wallet and Play Integrity attestations, read on-device via root.
      Copyright (C) 2026  VD171
      SPDX-License-Identifier: AGPL-3.0-or-later
      Free software under the GNU AGPL v3 or later. NETWORK COPYLEFT: run a
@@ -129,7 +129,7 @@
     <string name="wallet_reset_msg">Limpar agora o horário da última verificação de segurança do Google Wallet, pra ele reatestar na próxima checagem? Os serviços do Google Play vão reiniciar por alguns segundos.</string>
     <string name="wallet_reset_confirm">Limpar</string>
     <string name="wallet_reset_cancel">Cancelar</string>
-    <string name="wallet_reset_info">Apaga o resultado de atestação salvo e o timestamp (last_attestation_result*) do GMS tapandpay e reinicia o Play Services. Aí o Wallet trata a verificação como pendente e reataça na próxima checagem em segundo plano ou de pagamento; até lá o status mostra Desconhecido. Registrado localmente, sem internet.</string>
+    <string name="wallet_reset_info">Apaga o resultado de atestação salvo e o timestamp (last_attestation_result*) do GMS tapandpay e reinicia o Play Services. Aí o Wallet trata a verificação como pendente e reataça na próxima checagem em segundo plano ou de pagamento; até lá o status mostra Desconhecido. Registrado localmente.</string>
 
     <string name="att_sec_apps">Apps que pediram atestação</string>
     <string name="att_intro">Estes apps pediram recentemente ao Google Play Integrity que atestasse este aparelho. É assim que apps de banco e outros apps sensíveis decidem se confiam no aparelho em que estão rodando.</string>
@@ -143,7 +143,7 @@
     <string name="att_dg_intro">Atestações que este aparelho tem em cache para o Play Integrity e o DroidGuard. O horário mostrado é quando cada uma expira.</string>
     <string name="att_dg_valid">Válido por %1$s</string>
 
-    <string name="about_no_internet">Este app não tem nenhuma permissão de internet. Nada do que você vê aqui sai do seu aparelho.</string>
+    <string name="about_no_internet">Este app lê tudo só no aparelho, sem telemetria. Nada do que você vê aqui sai do seu aparelho.</string>
     <string name="about_project">Projeto</string>
     <string name="about_see_also">Veja também</string>
     <string name="about_seealso_vdinfos_desc">Um depurador de métodos do aparelho que lê cada item por todos os métodos que conseguem lê-lo e compara lado a lado.</string>

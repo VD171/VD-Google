@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -58,9 +58,9 @@ Ekspor tidak membawa **data pribadi apa pun**: tidak ada nomor telepon, tidak ad
 
 VD Google membaca. Satu-satunya pengecualian adalah tindakan sanitasi (menghapus hasil atestasi Google Wallet yang tersimpan di cache untuk memaksa pemeriksaan ulang). Setiap tindakan yang mengubah status meminta konfirmasi di perangkat dan ditulis ke log tindakan lokal dalam JSON. Agen yang mengendalikan WebUI melihat konfirmasi yang sama dan log yang sama, tidak ada jalur tersembunyi atau tak tercatat.
 
-## Tanpa kontrak jaringan
+## Berkas, bukan layanan jaringan
 
-VD Google tidak mengekspos API jaringan maupun soket: ia tidak mendeklarasikan izin apa pun. Agen mengonsumsi **berkas ekspor**, bukan memanggil layanan. Itulah jaminan privasi, yang dipertahankan bahkan untuk otomatisasi.
+VD Google tidak mengekspos API jaringan maupun soket untuk data Anda: aplikasi tidak mendeklarasikan izin apa pun, dan WebUI mengakses jaringan hanya untuk pembaruan bertanda tangannya sendiri. Agen mengonsumsi **berkas ekspor**, bukan memanggil layanan. Itulah jaminan privasi, yang dipertahankan bahkan untuk otomatisasi.
 
 <!-- doc-footer -->
 

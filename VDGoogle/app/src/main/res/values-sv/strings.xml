@@ -2,7 +2,7 @@
 <!--
     ======================================================================
      VD GOOGLE  ::  your Google services, read on-device
-     RCS, Google Wallet and Play Integrity attestations: local, no internet.
+     RCS, Google Wallet and Play Integrity attestations, read on-device via root.
      Copyright (C) 2026  VD171
      SPDX-License-Identifier: AGPL-3.0-or-later
      Free software under the GNU AGPL v3 or later. NETWORK COPYLEFT: run a
@@ -129,7 +129,7 @@
     <string name="wallet_reset_msg">Rensa tiden för Google Wallets senaste säkerhetskontroll nu, så att det kontrollerar igen vid nästa attestering? Google Play-tjänster startar om en kort stund.</string>
     <string name="wallet_reset_confirm">Rensa</string>
     <string name="wallet_reset_cancel">Avbryt</string>
-    <string name="wallet_reset_info">Tar bort det sparade attesteringsresultatet och dess tidsstämpel (last_attestation_result*) från GMS tapandpay och startar om Play-tjänsterna. Wallet behandlar då kontrollen som förfallen och attesterar om vid nästa bakgrunds- eller betalningskontroll; fram till dess visar statusen Okänt. Loggas lokalt, utan internet.</string>
+    <string name="wallet_reset_info">Tar bort det sparade attesteringsresultatet och dess tidsstämpel (last_attestation_result*) från GMS tapandpay och startar om Play-tjänsterna. Wallet behandlar då kontrollen som förfallen och attesterar om vid nästa bakgrunds- eller betalningskontroll; fram till dess visar statusen Okänt. Loggas lokalt.</string>
 
     <string name="att_sec_apps">Appar som begärde attestering</string>
     <string name="att_intro">Dessa appar bad nyligen Google Play Integrity att gå i god för den här enheten. Så avgör bankappar och andra känsliga appar om de litar på enheten de körs på.</string>
@@ -143,7 +143,7 @@
     <string name="att_dg_intro">Attesteringar som den här enheten har cachat för Play Integrity och DroidGuard. Tiden som visas är när var och en upphör att gälla.</string>
     <string name="att_dg_valid">Giltig i %1$s</string>
 
-    <string name="about_no_internet">Den här appen har ingen internetbehörighet alls. Inget av det du ser här lämnar någonsin din enhet.</string>
+    <string name="about_no_internet">Den här appen läser allt endast på enheten, utan någon telemetri. Inget av det du ser här lämnar någonsin din enhet.</string>
     <string name="about_project">Projekt</string>
     <string name="about_see_also">Se även</string>
     <string name="about_seealso_vdinfos_desc">En metoddebugger för enheten som läser varje post genom varje metod som kan läsa den och jämför dem sida vid sida.</string>

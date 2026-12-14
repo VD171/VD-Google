@@ -2,7 +2,7 @@
 <!--
     ======================================================================
      VD GOOGLE  ::  your Google services, read on-device
-     RCS, Google Wallet and Play Integrity attestations: local, no internet.
+     RCS, Google Wallet and Play Integrity attestations, read on-device via root.
      Copyright (C) 2026  VD171
      SPDX-License-Identifier: AGPL-3.0-or-later
      Free software under the GNU AGPL v3 or later. NETWORK COPYLEFT: run a
@@ -140,7 +140,7 @@
     <string name="wallet_reset_msg">Clear Google Wallet\'s last security-check time now, so it re-checks on its next attestation? Google Play services will restart briefly.</string>
     <string name="wallet_reset_confirm">Clear</string>
     <string name="wallet_reset_cancel">Cancel</string>
-    <string name="wallet_reset_info">Deletes the saved attestation result and its timestamp (last_attestation_result*) from GMS tapandpay and restarts Play services. Wallet then treats the check as due and re-attests on its next background or payment check; until then the status shows Unknown. Logged locally, no internet.</string>
+    <string name="wallet_reset_info">Deletes the saved attestation result and its timestamp (last_attestation_result*) from GMS tapandpay and restarts Play services. Wallet then treats the check as due and re-attests on its next background or payment check; until then the status shows Unknown. Logged locally.</string>
 
     <string name="att_sec_apps">Apps that requested attestation</string>
     <string name="att_search">Search apps</string>
@@ -155,7 +155,7 @@
     <string name="att_dg_intro">Attestations this device has cached for Play Integrity and DroidGuard. The time shown is when each one expires.</string>
     <string name="att_dg_valid">Valid for %1$s</string>
 
-    <string name="about_no_internet">This app has no internet permission at all. Nothing you see here ever leaves your device.</string>
+    <string name="about_no_internet">This app reads on-device only, with no telemetry. Nothing you see here ever leaves your device.</string>
     <string name="about_project">Project</string>
     <string name="about_see_also">See also</string>
     <string name="about_seealso_vdinfos_desc">A device method debugger that reads each item through every method that can read it and compares them side by side.</string>

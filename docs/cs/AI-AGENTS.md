@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -58,9 +58,9 @@ Export neobsahuje **žádné osobní údaje**: žádné telefonní číslo, žá
 
 VD Google čte. Jedinou výjimkou je sanitizační akce (vymazání výsledku atestace uloženého v mezipaměti Google Wallet, aby se vynutila nová kontrola). Každá akce měnící stav vyžaduje potvrzení v zařízení a zapisuje se do místního protokolu akcí ve formátu JSON. Agent ovládající WebUI vidí stejné potvrzení a stejný protokol, neexistuje žádná skrytá ani nezaznamenaná cesta.
 
-## Žádný síťový kontrakt
+## Soubor, nikoli síťová služba
 
-VD Google nevystavuje žádné síťové API ani socket: nedeklaruje vůbec žádná oprávnění. Agent konzumuje **soubor exportu**, nevolá žádnou službu. To je záruka soukromí, zachovaná i při automatizaci.
+VD Google nevystavuje žádné síťové API ani socket pro vaše data: aplikace nedeklaruje vůbec žádná oprávnění a WebUI přistupuje k síti jen pro vlastní podepsané aktualizace. Agent konzumuje **soubor exportu**, nevolá žádnou službu. To je záruka soukromí, zachovaná i při automatizaci.
 
 <!-- doc-footer -->
 

@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -37,8 +37,7 @@ VD Google 是如何构建的，以及为什么这样构建。本页解释设计�
 
 1. **读取真相。** 展示 Google 自家应用已经记录下来的内容，加以解释，绝不臆造任何数值。当设备中没
    有答案时，就说未知。
-2. **零网络。** 应用完全不声明任何权限；WebUI 阻止一切远程来源。任何东西都永远不会被发送到任何地
-   方。
+2. **零遥测。** 应用完全不声明任何权限，你读取的任何内容都绝不会被发送到任何地方。WebUI 模块仅为获取自己的已签名更新而访问网络；其 Content-Security-Policy 只允许该来源并阻止其他所有来源。
 3. **一种行为，两副面孔。** 应用和 WebUI 模块保持绝对一致：相同的信号、相同的措辞、相同的导出报
    告。
 4. **诚实胜过讨好。** 真正的否定结果就显示为否定；过期的缓存就标注为缓存；缺失的数值就是未知。检测
@@ -49,8 +48,7 @@ VD Google 是如何构建的，以及为什么这样构建。本页解释设计�
 - **应用** 使用 Kotlin 搭配 Jetpack Compose（Material 3）编写。它通过 libsu 的 `RootService` 获
   取 root，绝不直接调用 `su`，并在那个特权服务内部进行读取。
 - **WebUI 模块** 是一个由你的 root 管理器（KernelSU、APatch 或 Magisk）提供服务的小型 HTML/JS
-  web root。它通过管理器的 root 桥接执行相同的读取。严格的 Content-Security-Policy 禁止任何远程
-  来源，因此该页面即便在原理上也无法向外联网回传。
+  web root。它通过管理器的 root 桥接执行相同的读取。严格的 Content-Security-Policy 只允许更新源的来源并阻止其他所有来源，因此该页面无法带着你的数据向外回传。
 
 两者都由一套共享的、涵盖 21 种语言的字符串生成，因此一个标签绝不会被翻译两遍。
 
@@ -83,7 +81,7 @@ blob）。可选的诊断部分只携带架构名称、计数、大小和版本�
 
 ## VD Google 永不做的事
 
-- 它绝不声明网络权限，WebUI 也绝不联系任何远程来源。
+- 应用绝不声明网络权限；WebUI 仅为获取自己的已签名更新而访问网络，绝不发送你的数据。
 - 它绝不臆造、伪造或隐藏任何数值。
 - 它绝不报告 Play Integrity 判定，因为该判定并不在设备上。
 - 它只通过一次明确的、经确认的、本地记录在案的操作来改变状态。

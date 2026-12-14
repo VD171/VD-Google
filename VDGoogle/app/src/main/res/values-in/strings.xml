@@ -2,7 +2,7 @@
 <!--
     ======================================================================
      VD GOOGLE  ::  your Google services, read on-device
-     RCS, Google Wallet and Play Integrity attestations: local, no internet.
+     RCS, Google Wallet and Play Integrity attestations, read on-device via root.
      Copyright (C) 2026  VD171
      SPDX-License-Identifier: AGPL-3.0-or-later
      Free software under the GNU AGPL v3 or later. NETWORK COPYLEFT: run a
@@ -129,7 +129,7 @@
     <string name="wallet_reset_msg">Hapus sekarang waktu pemeriksaan keamanan terakhir Google Wallet, agar memeriksa lagi pada atestasi berikutnya? Layanan Google Play akan dimulai ulang sebentar.</string>
     <string name="wallet_reset_confirm">Hapus</string>
     <string name="wallet_reset_cancel">Batal</string>
-    <string name="wallet_reset_info">Menghapus hasil atestasi tersimpan dan stempel waktunya (last_attestation_result*) dari GMS tapandpay dan memulai ulang layanan Play. Wallet lalu menganggap pemeriksaan jatuh tempo dan mengatestasi ulang pada pemeriksaan latar belakang atau pembayaran berikutnya; hingga saat itu status menampilkan Tidak diketahui. Dicatat secara lokal, tanpa internet.</string>
+    <string name="wallet_reset_info">Menghapus hasil atestasi tersimpan dan stempel waktunya (last_attestation_result*) dari GMS tapandpay dan memulai ulang layanan Play. Wallet lalu menganggap pemeriksaan jatuh tempo dan mengatestasi ulang pada pemeriksaan latar belakang atau pembayaran berikutnya; hingga saat itu status menampilkan Tidak diketahui. Dicatat secara lokal.</string>
 
     <string name="att_sec_apps">Aplikasi yang meminta atestasi</string>
     <string name="att_intro">Aplikasi-aplikasi ini baru-baru ini meminta Google Play Integrity untuk menjamin perangkat ini. Begitulah aplikasi perbankan dan aplikasi sensitif lainnya memutuskan apakah memercayai perangkat tempat mereka berjalan.</string>
@@ -143,7 +143,7 @@
     <string name="att_dg_intro">Atestasi yang disimpan perangkat ini dalam cache untuk Play Integrity dan DroidGuard. Waktu yang ditampilkan adalah saat masing-masing kedaluwarsa.</string>
     <string name="att_dg_valid">Berlaku selama %1$s</string>
 
-    <string name="about_no_internet">Aplikasi ini sama sekali tidak memiliki izin internet. Tidak ada yang Anda lihat di sini yang pernah meninggalkan perangkat Anda.</string>
+    <string name="about_no_internet">Aplikasi ini membaca semuanya hanya di perangkat, tanpa telemetri apa pun. Tidak ada yang Anda lihat di sini yang pernah meninggalkan perangkat Anda.</string>
     <string name="about_project">Proyek</string>
     <string name="about_see_also">Lihat juga</string>
     <string name="about_seealso_vdinfos_desc">Debugger metode perangkat yang membaca setiap item melalui semua metode yang bisa membacanya lalu membandingkannya secara berdampingan.</string>

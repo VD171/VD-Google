@@ -2,7 +2,7 @@
 <!--
     ======================================================================
      VD GOOGLE  ::  your Google services, read on-device
-     RCS, Google Wallet and Play Integrity attestations: local, no internet.
+     RCS, Google Wallet and Play Integrity attestations, read on-device via root.
      Copyright (C) 2026  VD171
      SPDX-License-Identifier: AGPL-3.0-or-later
      Free software under the GNU AGPL v3 or later. NETWORK COPYLEFT: run a
@@ -129,7 +129,7 @@
     <string name="wallet_reset_msg">Google Wallet\'ın son güvenlik kontrolü zamanı şimdi silinsin mi, böylece bir sonraki doğrulamada yeniden kontrol etsin? Google Play Hizmetleri kısaca yeniden başlar.</string>
     <string name="wallet_reset_confirm">Sil</string>
     <string name="wallet_reset_cancel">İptal</string>
-    <string name="wallet_reset_info">Kaydedilen doğrulama sonucunu ve zaman damgasını (last_attestation_result*) GMS tapandpay\'den siler ve Play hizmetlerini yeniden başlatır. Wallet ardından denetimi gereken olarak değerlendirir ve sonraki arka plan veya ödeme denetiminde yeniden doğrular; o zamana kadar durum Bilinmiyor gösterir. Yerel olarak günlüğe kaydedilir, internet yok.</string>
+    <string name="wallet_reset_info">Kaydedilen doğrulama sonucunu ve zaman damgasını (last_attestation_result*) GMS tapandpay\'den siler ve Play hizmetlerini yeniden başlatır. Wallet ardından denetimi gereken olarak değerlendirir ve sonraki arka plan veya ödeme denetiminde yeniden doğrular; o zamana kadar durum Bilinmiyor gösterir. Yerel olarak günlüğe kaydedilir.</string>
 
     <string name="att_sec_apps">Tasdik isteyen uygulamalar</string>
     <string name="att_intro">Bu uygulamalar kısa süre önce Google Play Integrity\'den bu cihaza kefil olmasını istedi. Bankacılık ve diğer hassas uygulamalar, üzerinde çalıştıkları cihaza güvenip güvenmeyeceklerine böyle karar verir.</string>
@@ -143,7 +143,7 @@
     <string name="att_dg_intro">Bu cihazın Play Integrity ve DroidGuard için önbelleğe aldığı doğrulamalar. Gösterilen saat, her birinin sona erdiği zamandır.</string>
     <string name="att_dg_valid">%1$s geçerli</string>
 
-    <string name="about_no_internet">Bu uygulamanın hiçbir internet izni yoktur. Burada gördüğünüz hiçbir şey cihazınızdan asla çıkmaz.</string>
+    <string name="about_no_internet">Bu uygulama her şeyi yalnızca cihazda okur, hiçbir telemetri yoktur. Burada gördüğünüz hiçbir şey cihazınızdan asla çıkmaz.</string>
     <string name="about_project">Proje</string>
     <string name="about_see_also">Ayrıca bakınız</string>
     <string name="about_seealso_vdinfos_desc">Her öğeyi onu okuyabilen her yöntemle okuyup yan yana karşılaştıran bir cihaz yöntemi hata ayıklayıcısı.</string>

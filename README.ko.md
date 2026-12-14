@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -37,7 +37,7 @@
 </p>
 
 <p align="center">
-  <b>내 Google 서비스를 기기에서 바로 읽기. 인터넷은 절대 사용하지 않음.</b><br>
+  <b>내 Google 서비스를 기기에서 바로 읽기. 보이는 어떤 것도 기기를 떠나지 않음.</b><br>
   VD Google은 Google이 직접 휴대폰에 RCS, 월렛, Play Integrity에 대해 기록하는 내용을 보여주고, 각 항목을 설명하며, 어떤 것도 어디로도 보내지 않습니다.
 </p>
 
@@ -67,7 +67,7 @@
 
 ## 앱 또는 WebUI
 
-모든 릴리스는 두 가지 형태로 제공되며, 둘 다 인터넷 없이 기기에서 동일한 정보를 읽습니다.
+모든 릴리스는 두 가지 형태로 제공되며, 둘 다 기기에서 동일한 정보를 읽습니다.
 
 - **App**: `.apk`, 일반 Android 앱입니다.
 - **WebUI**: `.zip`, 루트 관리자(KernelSU, APatch 또는 Magisk)에 플래시하여 거기서 여는 모듈입니다.
@@ -90,9 +90,9 @@ Google Play가 이 기기를 인증된 기기로 인식하는지 여부입니다
 
 각 항목에는 실제로 무엇을 의미하는지 쉬운 말로 설명한 짧은 안내가 붙어 있습니다.
 
-## 개인정보: 인터넷 없음
+## 개인정보: 텔레메트리 없음
 
-VD Google은 **어떤 권한도 선언하지 않습니다**. 인터넷 접근 권한조차 없습니다. 이 앱이 읽는 어떤 것도 기기를 떠나지 않습니다. 매니페스트와 소스 코드에서 확인할 수 있습니다.
+VD Google 앱은 **어떤 권한도 선언하지 않습니다**. 인터넷 접근조차 없으며, 읽는 어떤 것도 기기를 떠나지 않습니다. 텔레메트리도 분석도 없습니다. 매니페스트와 소스 코드에서 확인할 수 있습니다. WebUI 모듈은 네트워크를 통해 자체 서명된 업데이트를 가져올 수 있지만, 내보내는 것은 자신의 새 버전을 요청하는 것뿐입니다.
 
 ## 요구 사항
 
@@ -106,7 +106,7 @@ VD Google은 **어떤 권한도 선언하지 않습니다**. 인터넷 접근 �
 
 ## AI 에이전트
 
-VD Google은 단일 JSON **내보내기**를 작성합니다. 이는 Google이 기기에 RCS, Wallet, Play Integrity에 대해 기록하는 내용을 구조화된 기계 판독 가능 스냅샷으로 담은 것이며, 개인 데이터는 전혀 포함하지 않습니다. 기기를 감사하는 에이전트는 여러 Google 앱과 데이터베이스를 손으로 긁어모으는 대신 그 하나의 파일을 읽습니다. 앱과 WebUI는 정확히 같은 스키마를 생성하며, 둘 다 네트워크에 접근하지 않습니다. [docs/AI-AGENTS.md](docs/AI-AGENTS.md)를 참조하세요.
+VD Google은 단일 JSON **내보내기**를 작성합니다. 이는 Google이 기기에 RCS, Wallet, Play Integrity에 대해 기록하는 내용을 구조화된 기계 판독 가능 스냅샷으로 담은 것이며, 개인 데이터는 전혀 포함하지 않습니다. 기기를 감사하는 에이전트는 여러 Google 앱과 데이터베이스를 손으로 긁어모으는 대신 그 하나의 파일을 읽습니다. 앱과 WebUI는 정확히 같은 스키마를 생성하며, 내보내기 생성은 네트워크에 접근하지 않습니다. [docs/AI-AGENTS.md](docs/AI-AGENTS.md)를 참조하세요.
 
 ## 빌드
 
@@ -117,7 +117,7 @@ VD Google은 단일 JSON **내보내기**를 작성합니다. 이는 Google이 �
 - **[Wiki](https://github.com/VD171/VD-Google/wiki/ko-Home)**: 모든 문서를 온라인에서 볼 수 있습니다.
 - **[사용자 가이드](https://github.com/VD171/VD-Google/wiki/ko-USER-GUIDE)**: 각 화면이 무엇을 읽고 각 결과가 무엇을 의미하는지.
 - **[아키텍처](https://github.com/VD171/VD-Google/wiki/ko-ARCHITECTURE)** 및 **[파일 구조](https://github.com/VD171/VD-Google/wiki/ko-FILE-STRUCTURE)**: 어떻게 작동하고 모든 것이 어디에 있는지.
-- **[프라이버시](https://github.com/VD171/VD-Google/wiki/ko-PRIVACY)**: 인터넷 권한 없음, 모든 읽기는 root를 거치며, 아무것도 기기를 떠나지 않습니다.
+- **[프라이버시](https://github.com/VD171/VD-Google/wiki/ko-PRIVACY)**: 모든 읽기는 root를 거치며, 텔레메트리 없음, 보이는 어떤 것도 기기를 떠나지 않습니다.
 - **[내장 바이너리](https://github.com/VD171/VD-Google/wiki/ko-BINARIES)**: 모든 사전 빌드된 바이너리의 출처와 SHA-256으로, 완전한 감사가 가능합니다.
 - **[기여하기](https://github.com/VD171/VD-Google/wiki/ko-CONTRIBUTING)** 및 **[보안](https://github.com/VD171/VD-Google/wiki/ko-SECURITY)**.
 - **[Changelog](CHANGELOG.md)** 및 **[행동 강령](https://github.com/VD171/VD-Google/wiki/ko-CODE_OF_CONDUCT)**.

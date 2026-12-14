@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -37,7 +37,7 @@
 </p>
 
 <p align="center">
-  <b>Your Google services, read on your device. No internet, ever.</b><br>
+  <b>Your Google services, read on your device. Nothing you see ever leaves it.</b><br>
   VD Google shows what Google itself records on your phone about RCS, Wallet and Play Integrity, and explains each item, without sending anything anywhere.
 </p>
 
@@ -67,7 +67,7 @@
 
 ## App or WebUI
 
-Every release comes two ways, and both read the same things on your device with no internet:
+Every release comes two ways, and both read the same things on your device:
 
 - **App**: the `.apk`, a normal Android app.
 - **WebUI**: the `.zip`, a module you flash in your root manager (KernelSU, APatch or Magisk) and open from there.
@@ -90,9 +90,9 @@ The apps that recently asked Google Play Integrity to vouch for your device, eac
 
 Every item carries a short, plain-language explanation of what it really means.
 
-## Privacy: no internet
+## Privacy: zero telemetry
 
-VD Google declares **no permissions at all**, not even internet access. Nothing it reads ever leaves your device. You can confirm this in the manifest and in the source.
+The VD Google app declares **no permissions at all**, not even internet access, and nothing it reads ever leaves your device: no telemetry, no analytics. You can confirm this in the manifest and in the source. The WebUI module can fetch its own signed updates over the network, the only thing it ever sends out being a request for its own new version.
 
 ## Requirements
 
@@ -106,7 +106,7 @@ All times are shown in your device's current timezone, and the timezone is alway
 
 ## AI agents
 
-VD Google writes a single JSON **export**: a structured, machine-readable snapshot of what Google records on your device about RCS, Wallet and Play Integrity, with no personal data in it. An agent auditing a device reads that one file instead of scraping several Google apps and databases by hand. The App and the WebUI produce the exact same schema, and neither ever touches the network. See [docs/AI-AGENTS.md](docs/AI-AGENTS.md).
+VD Google writes a single JSON **export**: a structured, machine-readable snapshot of what Google records on your device about RCS, Wallet and Play Integrity, with no personal data in it. An agent auditing a device reads that one file instead of scraping several Google apps and databases by hand. The App and the WebUI produce the exact same schema, and generating the export never touches the network. See [docs/AI-AGENTS.md](docs/AI-AGENTS.md).
 
 ## Build
 
@@ -117,7 +117,7 @@ Always release, never debug. The Android app builds from `VDGoogle/` with `./gra
 - **[Wiki](https://github.com/VD171/VD-Google/wiki)**: all the docs, browsable online.
 - **[User guide](https://github.com/VD171/VD-Google/wiki/USER-GUIDE)**: what each screen reads and what every result means.
 - **[Architecture](https://github.com/VD171/VD-Google/wiki/ARCHITECTURE)** and **[File structure](https://github.com/VD171/VD-Google/wiki/FILE-STRUCTURE)**: how it works and where everything lives.
-- **[Privacy](https://github.com/VD171/VD-Google/wiki/PRIVACY)**: no internet permission, every read goes through root, nothing ever leaves the device.
+- **[Privacy](https://github.com/VD171/VD-Google/wiki/PRIVACY)**: every read goes through root, no telemetry, nothing you see ever leaves the device.
 - **[Bundled binaries](https://github.com/VD171/VD-Google/wiki/BINARIES)**: provenance and SHA-256 of every prebuilt binary, for full auditing.
 - **[Contributing](https://github.com/VD171/VD-Google/wiki/CONTRIBUTING)** and **[Security](https://github.com/VD171/VD-Google/wiki/SECURITY)**.
 - **[Changelog](CHANGELOG.md)** and **[Code of Conduct](https://github.com/VD171/VD-Google/wiki/CODE_OF_CONDUCT)**.

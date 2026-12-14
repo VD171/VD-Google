@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -38,8 +38,7 @@ verifiëren.
 - **Er wordt geen internetpermissie gegeven.** Het manifest van de app declareert helemaal
   geen permissies: geen internet, geen opslag, geen contacten, niets. Er valt niets toe te
   staan.
-- **Er wordt niets opgeslagen, verzonden of overgedragen** naar enig bestand of enige server
-  buiten je toestel.
+- **Niets van wat je leest wordt opgeslagen, verzonden of overgedragen** buiten je toestel. De WebUI-module kan zijn eigen ondertekende updates ophalen, maar verstuurt niets over jou.
 - Elke aflezing gebeurt **lokaal, via root**, en blijft op het toestel.
 
 ## Waarom het root nodig heeft in plaats van permissies
@@ -71,7 +70,7 @@ toekomstige hercontrole opnieuw begint. Elke actie die de status wijzigt:
 1. vraagt je eerst om bevestiging, en
 2. wordt naar een lokaal JSON-log op het toestel geschreven.
 
-Geen enkele actie bereikt ooit het netwerk, en niets verlaat je telefoon.
+Geen van die acties bereikt ooit het netwerk, en niets van wat het doet verlaat je telefoon.
 
 ## Verifieer het zelf
 
@@ -79,8 +78,7 @@ Je hoeft niets hiervan op vertrouwen aan te nemen:
 
 - De broncode is openbaar: <https://github.com/VD171/VD-Google>.
 - Het manifest staat in de broncode, bevestig dat het geen permissies declareert.
-- Het Content-Security-Policy van de WebUI staat in de broncode, bevestig dat het elke
-  externe oorsprong blokkeert.
+- Het Content-Security-Policy van de WebUI staat in de broncode, bevestig dat het alleen de oorsprong van de update-feed toestaat en alle andere blokkeert.
 - De meegeleverde binaries zijn met checksums gedocumenteerd in
   [Meegeleverde binaries](BINARIES.md).
 

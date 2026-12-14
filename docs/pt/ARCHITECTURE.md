@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -39,8 +39,9 @@ desviem para um passo a passo útil a quem quer forjar os mesmos valores.
 1. **Ler a verdade.** Mostrar o que os próprios aplicativos do Google já registraram,
    explicá-lo e nunca inventar um valor. Quando o dispositivo não tem a resposta, dizer
    Desconhecido.
-2. **Zero rede.** O aplicativo não declara permissão alguma, a WebUI bloqueia toda origem
-   remota. Nada é enviado a lugar nenhum, jamais.
+2. **Zero telemetria.** O aplicativo não declara permissão alguma, e nada do que você lê é
+   enviado a lugar nenhum. O módulo WebUI acessa a rede apenas para buscar as próprias
+   atualizações assinadas; sua Content-Security-Policy libera só essa origem e bloqueia as outras.
 3. **Um comportamento, duas faces.** O aplicativo e o módulo WebUI são mantidos
    absolutamente idênticos: mesmos sinais, mesma redação, mesmo relatório exportado.
 4. **Honesto, não bajulador.** Um negativo real é mostrado como negativo, um cache
@@ -54,8 +55,8 @@ desviem para um passo a passo útil a quem quer forjar os mesmos valores.
   serviço privilegiado.
 - **O módulo WebUI** é uma pequena web root em HTML/JS servida pelo seu gerenciador de
   root (KernelSU, APatch ou Magisk). Ele realiza as mesmas leituras pela ponte de root do
-  gerenciador. Uma Content-Security-Policy estrita proíbe qualquer origem remota, então a
-  página não pode ligar para casa nem em princípio.
+  gerenciador. Uma Content-Security-Policy estrita libera só a origem do feed de atualização e bloqueia
+  todas as outras, então a página não pode ligar para casa com os seus dados.
 
 Ambos são gerados a partir de um único conjunto compartilhado de textos em 21 idiomas, de
 modo que um rótulo nunca é traduzido duas vezes.
@@ -100,7 +101,7 @@ mesmo esquema.
 
 ## O que o VD Google nunca faz
 
-- Ele nunca declara uma permissão de rede, e a WebUI nunca contata uma origem remota.
+- O aplicativo nunca declara uma permissão de rede; a WebUI acessa a rede apenas para buscar as próprias atualizações assinadas, nunca para enviar os seus dados.
 - Ele nunca fabrica, falsifica ou oculta um valor.
 - Ele nunca relata um veredito do Play Integrity, porque esse veredito não está no
   dispositivo.

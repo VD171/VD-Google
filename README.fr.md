@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -37,7 +37,7 @@
 </p>
 
 <p align="center">
-  <b>Vos services Google, lus sur votre appareil. Jamais d'Internet.</b><br>
+  <b>Vos services Google, lus sur votre appareil. Rien de ce que vous voyez ne le quitte jamais.</b><br>
   VD Google vous montre ce que Google lui-même enregistre sur votre téléphone à propos du RCS, de Wallet et de Play Integrity, et explique ce que signifie chaque élément, sans rien envoyer nulle part.
 </p>
 
@@ -67,7 +67,7 @@
 
 ## App ou WebUI
 
-Chaque version existe sous deux formes, et les deux lisent les mêmes informations sur votre appareil, sans Internet :
+Chaque version existe sous deux formes, et les deux lisent les mêmes informations sur votre appareil :
 
 - **App**: le `.apk`, une application Android classique.
 - **WebUI**: le `.zip`, un module que vous flashez dans votre gestionnaire root (KernelSU, APatch ou Magisk) et que vous ouvrez depuis celui-ci.
@@ -90,9 +90,9 @@ Les applications qui ont récemment demandé à Google Play Integrity de se port
 
 Chaque élément est accompagné d'une brève explication, en langage clair, de ce qu'il signifie réellement.
 
-## Confidentialité : pas d'Internet
+## Confidentialité : aucune télémétrie
 
-VD Google ne déclare **aucune autorisation**, pas même l'accès à Internet. Rien de ce qu'il lit ne quitte jamais votre appareil. Vous pouvez le vérifier dans le manifeste et dans le code source.
+L'application VD Google ne déclare **aucune autorisation**, pas même l'accès à Internet, et rien de ce qu'elle lit ne quitte jamais votre appareil : aucune télémétrie, aucune analyse. Vous pouvez le vérifier dans le manifeste et dans le code source. Le module WebUI peut récupérer ses propres mises à jour signées via le réseau ; la seule chose qu'il envoie est une demande de sa propre nouvelle version.
 
 ## Prérequis
 
@@ -106,7 +106,7 @@ Toutes les heures sont affichées dans le fuseau horaire actuel de votre apparei
 
 ## Agents d'IA
 
-VD Google écrit un unique **export** JSON : un instantané structuré et lisible par machine de ce que Google enregistre sur votre appareil au sujet du RCS, de Wallet et de Play Integrity, sans aucune donnée personnelle. Un agent qui audite un appareil lit ce seul fichier au lieu de fouiller plusieurs applis et bases de données Google à la main. L'application et la WebUI produisent exactement le même schéma, et aucune des deux ne touche au réseau. Voir [docs/AI-AGENTS.md](docs/AI-AGENTS.md).
+VD Google écrit un unique **export** JSON : un instantané structuré et lisible par machine de ce que Google enregistre sur votre appareil au sujet du RCS, de Wallet et de Play Integrity, sans aucune donnée personnelle. Un agent qui audite un appareil lit ce seul fichier au lieu de fouiller plusieurs applis et bases de données Google à la main. L'application et la WebUI produisent exactement le même schéma, et la génération de l'export ne touche jamais au réseau. Voir [docs/AI-AGENTS.md](docs/AI-AGENTS.md).
 
 ## Compilation
 
@@ -117,7 +117,7 @@ Toujours en release, jamais en debug. L'application Android se compile depuis `V
 - **[Wiki](https://github.com/VD171/VD-Google/wiki/fr-Home)**: toute la documentation, consultable en ligne.
 - **[Guide d'utilisation](https://github.com/VD171/VD-Google/wiki/fr-USER-GUIDE)**: ce que chaque écran affiche et ce que signifie chaque résultat.
 - **[Architecture](https://github.com/VD171/VD-Google/wiki/fr-ARCHITECTURE)** et **[Structure des fichiers](https://github.com/VD171/VD-Google/wiki/fr-FILE-STRUCTURE)**: comment ça fonctionne et où se trouve chaque chose.
-- **[Confidentialité](https://github.com/VD171/VD-Google/wiki/fr-PRIVACY)**: aucune autorisation d'accès à Internet, chaque lecture passe par le root, rien ne quitte jamais l'appareil.
+- **[Confidentialité](https://github.com/VD171/VD-Google/wiki/fr-PRIVACY)**: chaque lecture passe par le root, aucune télémétrie, rien de ce que vous voyez ne quitte jamais l'appareil.
 - **[Binaires inclus](https://github.com/VD171/VD-Google/wiki/fr-BINARIES)**: provenance et SHA-256 de chaque binaire précompilé, pour un audit complet.
 - **[Contribuer](https://github.com/VD171/VD-Google/wiki/fr-CONTRIBUTING)** et **[Sécurité](https://github.com/VD171/VD-Google/wiki/fr-SECURITY)**.
 - **[Changelog](CHANGELOG.md)** et **[Code de conduite](https://github.com/VD171/VD-Google/wiki/fr-CODE_OF_CONDUCT)**.

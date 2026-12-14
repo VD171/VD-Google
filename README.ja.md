@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -37,7 +37,7 @@
 </p>
 
 <p align="center">
-  <b>あなたの Google サービスを端末上で読み取る。ネット接続は一切なし。</b><br>
+  <b>あなたの Google サービスを端末上で読み取る。見えるものが端末の外に出ることはありません。</b><br>
   VD Google は、Google 自身があなたの端末に RCS、ウォレット、Play Integrity について記録している内容を表示し、各項目を説明します。どこにも何も送信しません。
 </p>
 
@@ -67,7 +67,7 @@
 
 ## アプリまたは WebUI
 
-各リリースには2つの形式があり、どちらもインターネットを使わず、端末上で同じ情報を読み取ります。
+各リリースには2つの形式があり、どちらも端末上で同じ情報を読み取ります。
 
 - **App**: `.apk`。通常の Android アプリです。
 - **WebUI**: `.zip`。root マネージャー（KernelSU、APatch、Magisk）で書き込み、そこから開くモジュールです。
@@ -90,9 +90,9 @@
 
 各項目には、それが実際に何を意味するかをわかりやすい言葉で説明した短い解説が付いています。
 
-## プライバシー: ネット接続なし
+## プライバシー: テレメトリなし
 
-VD Google は**いかなる権限も宣言しません**。インターネットアクセスさえありません。読み取った情報が端末の外に出ることは決してありません。マニフェストとソースコードで確認できます。
+VD Google アプリは**いかなる権限も宣言しません**。インターネットアクセスさえなく、読み取った情報が端末の外に出ることは決してありません。テレメトリも解析もありません。マニフェストとソースコードで確認できます。WebUI モジュールは自身の署名済みアップデートをネットワーク経由で取得できますが、送信するのは自身の新しいバージョンを求める要求だけです。
 
 ## 必要条件
 
@@ -106,7 +106,7 @@ VD Google は**いかなる権限も宣言しません**。インターネット
 
 ## AI エージェント
 
-VD Google は単一の JSON **エクスポート**を書き出します。これは、Google がデバイス上に RCS、Wallet、Play Integrity について記録している内容の、構造化された機械可読なスナップショットで、個人データは一切含みません。デバイスを監査するエージェントは、複数の Google アプリやデータベースを手作業で調べる代わりに、この 1 つのファイルを読みます。アプリと WebUI はまったく同じスキーマを生成し、どちらもネットワークに触れません。[docs/AI-AGENTS.md](docs/AI-AGENTS.md) を参照してください。
+VD Google は単一の JSON **エクスポート**を書き出します。これは、Google がデバイス上に RCS、Wallet、Play Integrity について記録している内容の、構造化された機械可読なスナップショットで、個人データは一切含みません。デバイスを監査するエージェントは、複数の Google アプリやデータベースを手作業で調べる代わりに、この 1 つのファイルを読みます。アプリと WebUI はまったく同じスキーマを生成し、エクスポートの生成はネットワークに一切触れません。[docs/AI-AGENTS.md](docs/AI-AGENTS.md) を参照してください。
 
 ## ビルド
 
@@ -117,7 +117,7 @@ VD Google は単一の JSON **エクスポート**を書き出します。これ
 - **[Wiki](https://github.com/VD171/VD-Google/wiki/ja-Home)**: すべてのドキュメントをオンラインで閲覧できます。
 - **[ユーザーガイド](https://github.com/VD171/VD-Google/wiki/ja-USER-GUIDE)**: 各画面が何を読み取り、それぞれの結果が何を意味するか。
 - **[アーキテクチャ](https://github.com/VD171/VD-Google/wiki/ja-ARCHITECTURE)** と **[ファイル構成](https://github.com/VD171/VD-Google/wiki/ja-FILE-STRUCTURE)**: どう動作し、どこに何があるか。
-- **[プライバシー](https://github.com/VD171/VD-Google/wiki/ja-PRIVACY)**: インターネット権限なし、すべての読み取りは root を介し、何も端末の外に出ません。
+- **[プライバシー](https://github.com/VD171/VD-Google/wiki/ja-PRIVACY)**: すべての読み取りは root を介し、テレメトリなし、見えるものが端末の外に出ることはありません。
 - **[同梱バイナリ](https://github.com/VD171/VD-Google/wiki/ja-BINARIES)**: すべてのビルド済みバイナリの由来と SHA-256。完全に監査できます。
 - **[貢献する](https://github.com/VD171/VD-Google/wiki/ja-CONTRIBUTING)** と **[セキュリティ](https://github.com/VD171/VD-Google/wiki/ja-SECURITY)**。
 - **[Changelog](CHANGELOG.md)** と **[行動規範](https://github.com/VD171/VD-Google/wiki/ja-CODE_OF_CONDUCT)**。

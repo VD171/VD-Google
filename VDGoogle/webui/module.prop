@@ -1,8 +1,8 @@
 id=vdgoogle
 name=VD Google
-version=v1.17
-versionCode=101700
+version=v1.18
+versionCode=101800
 author=VD171
-description=Read your RCS, Google Wallet and Play Integrity attestation state on-device, via root. No internet. Open the WebUI from your root manager.
+description=Read your RCS, Google Wallet and Play Integrity attestation state on-device, via root. Open the WebUI from your root manager.
 minMagisk=20400
 updateJson=https://raw.githubusercontent.com/VD171/VD-Google/main/VDGoogle/webui/update.json

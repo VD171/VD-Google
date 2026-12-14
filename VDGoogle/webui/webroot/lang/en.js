@@ -1,7 +1,7 @@
 /*
  * ======================================================================
  *  VD GOOGLE  ::  your Google services, read on-device
- *  RCS, Google Wallet and Play Integrity attestations: local, no internet.
+ *  RCS, Google Wallet and Play Integrity attestations, read on-device via root.
  *
  *  Copyright (C) 2026  VD171
  *  SPDX-License-Identifier: AGPL-3.0-or-later
@@ -135,6 +135,7 @@ window.__I18N_EN = {
   "root_retry": "Try again",
   "tab_about": "About",
   "tab_att": "Attestations",
+  "tab_updates": "Updates",
   "tab_droidguard": "DroidGuard",
   "tab_rcs": "RCS",
   "tab_wallet": "Wallet",

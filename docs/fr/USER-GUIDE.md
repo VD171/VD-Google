@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -29,7 +29,7 @@
 
 # Guide de l'utilisateur de VD Google
 
-Une présentation conviviale et complète de VD Google : ce qu'il affiche, ce que signifie chaque ligne, et comment lire votre appareil honnêtement. VD Google lit l'état du RCS, de Google Wallet et des attestations Play Integrity que les applications demandent, et explique chaque élément en mots simples. Il ne touche jamais à internet, et il ne modifie jamais rien à moins que vous ne le demandiez.
+Une présentation conviviale et complète de VD Google : ce qu'il affiche, ce que signifie chaque ligne, et comment lire votre appareil honnêtement. VD Google lit l'état du RCS, de Google Wallet et des attestations Play Integrity que les applications demandent, et explique chaque élément en mots simples. Il ne lit que sur votre appareil, et il ne modifie jamais rien à moins que vous ne le demandiez.
 
 ## Table des matières
 
@@ -69,7 +69,7 @@ VD Google n'usurpe, ne masque ni ne falsifie non plus quoi que ce soit. Il lit l
 
 - **Android 8.0 (API 26) ou plus récent.**
 - **Root.** Les données que lit VD Google résident dans des zones protégées d'Android, réservées au système, accessibles uniquement avec le root. Toute solution de root moderne convient : KernelSU, KernelSU Next, APatch ou Magisk.
-- **Pas d'internet.** VD Google ne déclare aucune permission, il n'y a donc rien à autoriser et rien à bloquer.
+- **Zéro télémétrie.** L'application ne déclare aucune permission ; la WebUI n'accède au réseau que pour récupérer ses propres mises à jour signées, jamais pour envoyer vos données.
 
 ## 4. Application ou WebUI
 

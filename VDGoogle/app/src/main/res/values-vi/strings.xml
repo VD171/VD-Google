@@ -2,7 +2,7 @@
 <!--
     ======================================================================
      VD GOOGLE  ::  your Google services, read on-device
-     RCS, Google Wallet and Play Integrity attestations: local, no internet.
+     RCS, Google Wallet and Play Integrity attestations, read on-device via root.
      Copyright (C) 2026  VD171
      SPDX-License-Identifier: AGPL-3.0-or-later
      Free software under the GNU AGPL v3 or later. NETWORK COPYLEFT: run a
@@ -129,7 +129,7 @@
     <string name="wallet_reset_msg">Xóa thời điểm kiểm tra bảo mật gần nhất của Google Wallet ngay bây giờ, để nó kiểm tra lại ở lần chứng thực tiếp theo? Dịch vụ Google Play sẽ khởi động lại trong giây lát.</string>
     <string name="wallet_reset_confirm">Xóa</string>
     <string name="wallet_reset_cancel">Hủy</string>
-    <string name="wallet_reset_info">Xóa kết quả chứng thực đã lưu và dấu thời gian của nó (last_attestation_result*) khỏi GMS tapandpay và khởi động lại dịch vụ Play. Wallet khi đó coi việc kiểm tra là đến hạn và chứng thực lại ở lần kiểm tra nền hoặc thanh toán tiếp theo; cho đến lúc đó trạng thái hiển thị Không rõ. Ghi nhật ký cục bộ, không có internet.</string>
+    <string name="wallet_reset_info">Xóa kết quả chứng thực đã lưu và dấu thời gian của nó (last_attestation_result*) khỏi GMS tapandpay và khởi động lại dịch vụ Play. Wallet khi đó coi việc kiểm tra là đến hạn và chứng thực lại ở lần kiểm tra nền hoặc thanh toán tiếp theo; cho đến lúc đó trạng thái hiển thị Không rõ. Ghi nhật ký cục bộ.</string>
 
     <string name="att_sec_apps">Ứng dụng đã yêu cầu chứng thực</string>
     <string name="att_intro">Những ứng dụng này gần đây đã yêu cầu Google Play Integrity bảo đảm cho thiết bị này. Đó là cách ứng dụng ngân hàng và các ứng dụng nhạy cảm khác quyết định có tin tưởng thiết bị mà chúng đang chạy hay không.</string>
@@ -143,7 +143,7 @@
     <string name="att_dg_intro">Các chứng thực mà thiết bị này đã lưu vào bộ nhớ đệm cho Play Integrity và DroidGuard. Thời gian hiển thị là khi mỗi chứng thực hết hạn.</string>
     <string name="att_dg_valid">Có hiệu lực trong %1$s</string>
 
-    <string name="about_no_internet">Ứng dụng này hoàn toàn không có quyền truy cập internet. Không điều gì bạn thấy ở đây rời khỏi thiết bị của bạn.</string>
+    <string name="about_no_internet">Ứng dụng này đọc mọi thứ chỉ trên thiết bị, không thu thập dữ liệu sử dụng. Không điều gì bạn thấy ở đây rời khỏi thiết bị của bạn.</string>
     <string name="about_project">Dự án</string>
     <string name="about_see_also">Xem thêm</string>
     <string name="about_seealso_vdinfos_desc">Trình gỡ lỗi phương thức trên thiết bị, đọc mỗi mục bằng mọi phương thức có thể đọc nó rồi so sánh cạnh nhau.</string>

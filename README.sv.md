@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -37,7 +37,7 @@
 </p>
 
 <p align="center">
-  <b>Dina Google-tjänster, lästa på din enhet. Aldrig internet.</b><br>
+  <b>Dina Google-tjänster, lästa på din enhet. Inget av det du ser lämnar den någonsin.</b><br>
   VD Google visar vad Google självt registrerar i din telefon om RCS, Wallet och Play Integrity, och förklarar vad varje post betyder, utan att skicka något någonstans.
 </p>
 
@@ -67,7 +67,7 @@
 
 ## App eller WebUI
 
-Varje version finns i två former, och båda läser samma saker på din enhet, utan internet:
+Varje version finns i två former, och båda läser samma saker på din enhet:
 
 - **App**: `.apk`-filen, en vanlig Android-app.
 - **WebUI**: `.zip`-filen, en modul som du flashar i din root-hanterare (KernelSU, APatch eller Magisk) och öppnar därifrån.
@@ -90,9 +90,9 @@ Apparna som nyligen bad Google Play Integrity att gå i god för din enhet, var 
 
 Varje post åtföljs av en kort förklaring på vanligt språk om vad den egentligen betyder.
 
-## Integritet: inget internet
+## Integritet: ingen telemetri
 
-VD Google deklarerar **inga behörigheter alls**, inte ens internetåtkomst. Inget av det den läser lämnar någonsin din enhet. Du kan kontrollera detta i manifestet och i källkoden.
+VD Google-appen deklarerar **inga behörigheter alls**, inte ens internetåtkomst, och inget av det den läser lämnar någonsin din enhet: ingen telemetri, ingen analys. Du kan kontrollera detta i manifestet och i källkoden. WebUI-modulen kan hämta sina egna signerade uppdateringar över nätverket; det enda den någonsin skickar är en begäran om sin egen nya version.
 
 ## Krav
 
@@ -106,7 +106,7 @@ Alla tider visas i enhetens aktuella tidszon, och tidszonen anges alltid.
 
 ## AI-agenter
 
-VD Google skriver en enda JSON-**export**: en strukturerad, maskinläsbar ögonblicksbild av vad Google registrerar på din enhet om RCS, Wallet och Play Integrity, utan några personuppgifter i den. En agent som granskar en enhet läser den enda filen i stället för att manuellt skrapa flera Google-appar och databaser. Appen och WebUI producerar exakt samma schema, och ingen av dem rör nätverket. Se [docs/AI-AGENTS.md](docs/AI-AGENTS.md).
+VD Google skriver en enda JSON-**export**: en strukturerad, maskinläsbar ögonblicksbild av vad Google registrerar på din enhet om RCS, Wallet och Play Integrity, utan några personuppgifter i den. En agent som granskar en enhet läser den enda filen i stället för att manuellt skrapa flera Google-appar och databaser. Appen och WebUI producerar exakt samma schema, och att skapa exporten rör aldrig nätverket. Se [docs/AI-AGENTS.md](docs/AI-AGENTS.md).
 
 ## Bygga
 
@@ -117,7 +117,7 @@ Alltid release, aldrig debug. Android-appen byggs från `VDGoogle/` med `./gradl
 - **[Wiki](https://github.com/VD171/VD-Google/wiki/sv-Home)**: all dokumentation, läsbar online.
 - **[Användarguide](https://github.com/VD171/VD-Google/wiki/sv-USER-GUIDE)**: vad varje skärm läser och vad varje resultat betyder.
 - **[Arkitektur](https://github.com/VD171/VD-Google/wiki/sv-ARCHITECTURE)** och **[Filstruktur](https://github.com/VD171/VD-Google/wiki/sv-FILE-STRUCTURE)**: hur det fungerar och var allt finns.
-- **[Integritet](https://github.com/VD171/VD-Google/wiki/sv-PRIVACY)**: inga internetbehörigheter, varje läsning går via root, inget lämnar någonsin enheten.
+- **[Integritet](https://github.com/VD171/VD-Google/wiki/sv-PRIVACY)**: varje läsning går via root, ingen telemetri, inget av det du ser lämnar någonsin enheten.
 - **[Medföljande binärer](https://github.com/VD171/VD-Google/wiki/sv-BINARIES)**: ursprung och SHA-256 för varje förbyggd binär, för fullständig granskning.
 - **[Bidra](https://github.com/VD171/VD-Google/wiki/sv-CONTRIBUTING)** och **[Säkerhet](https://github.com/VD171/VD-Google/wiki/sv-SECURITY)**.
 - **[Ändringslogg](CHANGELOG.md)** och **[Uppförandekod](https://github.com/VD171/VD-Google/wiki/sv-CODE_OF_CONDUCT)**.

@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -38,8 +38,7 @@ pro někoho, kdo chce stejné hodnoty zfalšovat.
 
 1. **Číst pravdu.** Ukázat to, co si samy aplikace Google už zaznamenaly, vysvětlit to a
    nikdy žádnou hodnotu nevymýšlet. Když zařízení odpověď nemá, řekni Neznámé.
-2. **Nulová síť.** Aplikace nedeklaruje vůbec žádná oprávnění, WebUI blokuje každý
-   vzdálený původ. Nikam se nikdy nic neodesílá.
+2. **Nulová telemetrie.** Aplikace nedeklaruje vůbec žádná oprávnění a nic z toho, co čtete, se nikdy nikam neodesílá. Modul WebUI přistupuje k síti jen pro stažení vlastních podepsaných aktualizací; jeho Content-Security-Policy povoluje jen tento původ a blokuje všechny ostatní.
 3. **Jedno chování, dvě tváře.** Aplikace a modul WebUI jsou udržovány naprosto
    identické: stejné signály, stejné znění, stejný exportovaný report.
 4. **Raději upřímné než lichotivé.** Skutečné záporné zjištění je zobrazeno jako záporné;
@@ -53,8 +52,7 @@ pro někoho, kdo chce stejné hodnoty zfalšovat.
   služby.
 - **Modul WebUI** je malý webový root v HTML/JS, obsluhovaný vaším správcem root
   (KernelSU, APatch nebo Magisk). Provádí stejná čtení přes rootovací most správce. Přísná
-  Content-Security-Policy zakazuje jakýkoli vzdálený původ, takže stránka nemůže volat
-  domů ani v principu.
+  Content-Security-Policy povoluje jen původ aktualizačního kanálu a blokuje všechny ostatní, takže stránka nemůže volat domů s vašimi daty.
 
 Obě jsou generovány z jedné sdílené sady řetězců ve 21 jazycích, takže se žádný popisek
 nikdy nepřekládá dvakrát.
@@ -95,7 +93,7 @@ sbalí pryč. Aplikace i WebUI produkují stejné schéma.
 
 ## Co VD Google nikdy nedělá
 
-- Nikdy nedeklaruje síťové oprávnění a WebUI nikdy nekontaktuje vzdálený původ.
+- Aplikace nikdy nedeklaruje síťové oprávnění; WebUI kontaktuje síť jen pro stažení vlastních podepsaných aktualizací, nikdy pro odeslání vašich dat.
 - Nikdy nevymýšlí, nefalšuje ani neskrývá žádnou hodnotu.
 - Nikdy nehlásí verdikt Play Integrity, protože ten verdikt na zařízení není.
 - Stav mění pouze výslovnou, potvrzenou a lokálně zalogovanou akcí.

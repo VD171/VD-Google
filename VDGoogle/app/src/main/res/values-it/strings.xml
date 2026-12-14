@@ -2,7 +2,7 @@
 <!--
     ======================================================================
      VD GOOGLE  ::  your Google services, read on-device
-     RCS, Google Wallet and Play Integrity attestations: local, no internet.
+     RCS, Google Wallet and Play Integrity attestations, read on-device via root.
      Copyright (C) 2026  VD171
      SPDX-License-Identifier: AGPL-3.0-or-later
      Free software under the GNU AGPL v3 or later. NETWORK COPYLEFT: run a
@@ -129,7 +129,7 @@
     <string name="wallet_reset_msg">Cancellare ora l\'ora dell\'ultima verifica di sicurezza di Google Wallet, così ricontrolla alla prossima attestazione? I servizi Google Play si riavvieranno brevemente.</string>
     <string name="wallet_reset_confirm">Cancella</string>
     <string name="wallet_reset_cancel">Annulla</string>
-    <string name="wallet_reset_info">Elimina il risultato di attestazione salvato e la sua marca temporale (last_attestation_result*) da GMS tapandpay e riavvia i servizi Play. Wallet considera quindi il controllo come dovuto e riattesta al successivo controllo in background o di pagamento; fino ad allora lo stato mostra Sconosciuto. Registrato localmente, senza internet.</string>
+    <string name="wallet_reset_info">Elimina il risultato di attestazione salvato e la sua marca temporale (last_attestation_result*) da GMS tapandpay e riavvia i servizi Play. Wallet considera quindi il controllo come dovuto e riattesta al successivo controllo in background o di pagamento; fino ad allora lo stato mostra Sconosciuto. Registrato localmente.</string>
 
     <string name="att_sec_apps">App che hanno richiesto l\'attestazione</string>
     <string name="att_intro">Queste app hanno chiesto di recente a Google Play Integrity di garantire per questo dispositivo. È così che le app bancarie e altre app sensibili decidono se fidarsi del dispositivo su cui vengono eseguite.</string>
@@ -143,7 +143,7 @@
     <string name="att_dg_intro">Attestazioni che questo dispositivo ha memorizzato nella cache per Play Integrity e DroidGuard. L\'ora mostrata è quando ciascuna scade.</string>
     <string name="att_dg_valid">Valido per %1$s</string>
 
-    <string name="about_no_internet">Questa app non ha alcun permesso di accesso a Internet. Nulla di ciò che vedi qui lascia mai il tuo dispositivo.</string>
+    <string name="about_no_internet">Questa app legge tutto solo sul dispositivo, senza alcuna telemetria. Nulla di ciò che vedi qui lascia mai il tuo dispositivo.</string>
     <string name="about_project">Progetto</string>
     <string name="about_see_also">Vedi anche</string>
     <string name="about_seealso_vdinfos_desc">Un debugger di metodi per il dispositivo che legge ogni voce tramite ogni metodo in grado di leggerla e li confronta fianco a fianco.</string>

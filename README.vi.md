@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -37,7 +37,7 @@
 </p>
 
 <p align="center">
-  <b>Dịch vụ Google của bạn, đọc trên máy. Không bao giờ dùng internet.</b><br>
+  <b>Dịch vụ Google của bạn, đọc trên máy. Không gì bạn thấy rời khỏi nó.</b><br>
   VD Google cho bạn thấy những gì chính Google ghi lại trên điện thoại của bạn về RCS, Ví và Play Integrity, và giải thích từng mục, mà không gửi bất cứ thứ gì đi đâu.
 </p>
 
@@ -67,7 +67,7 @@
 
 ## Ứng dụng hoặc WebUI
 
-Mỗi bản phát hành có hai dạng, và cả hai đều đọc cùng những thông tin trên thiết bị của bạn, không cần internet:
+Mỗi bản phát hành có hai dạng, và cả hai đều đọc cùng những thông tin trên thiết bị của bạn:
 
 - **App**: tệp `.apk`, một ứng dụng Android thông thường.
 - **WebUI**: tệp `.zip`, một mô-đun bạn cài trong trình quản lý root (KernelSU, APatch hoặc Magisk) và mở từ đó.
@@ -90,9 +90,9 @@ Các ứng dụng gần đây đã yêu cầu Google Play Integrity bảo đảm
 
 Mỗi mục đều kèm một lời giải thích ngắn gọn, bằng ngôn ngữ dễ hiểu, về ý nghĩa thực sự của nó.
 
-## Quyền riêng tư: không internet
+## Quyền riêng tư: không thu thập dữ liệu sử dụng
 
-VD Google không khai báo **bất kỳ quyền nào**, kể cả quyền truy cập internet. Không điều gì ứng dụng đọc được rời khỏi thiết bị của bạn. Bạn có thể xác nhận điều này trong manifest và trong mã nguồn.
+Ứng dụng VD Google không khai báo **bất kỳ quyền nào**, kể cả quyền truy cập internet, và không điều gì nó đọc được rời khỏi thiết bị của bạn: không thu thập dữ liệu sử dụng, không phân tích. Bạn có thể xác nhận điều này trong manifest và trong mã nguồn. Mô-đun WebUI có thể tải các bản cập nhật đã ký của chính nó qua mạng; thứ duy nhất nó gửi đi là một yêu cầu cho phiên bản mới của chính nó.
 
 ## Yêu cầu
 
@@ -106,7 +106,7 @@ Mọi thời gian được hiển thị theo múi giờ hiện tại của thi�
 
 ## Tác nhân AI
 
-VD Google ghi một **bản xuất** JSON duy nhất: một ảnh chụp có cấu trúc, máy đọc được về những gì Google ghi lại trên thiết bị của bạn về RCS, Wallet và Play Integrity, không có dữ liệu cá nhân nào trong đó. Một tác nhân kiểm tra thiết bị đọc một tệp duy nhất đó thay vì phải thu thập thủ công từ nhiều ứng dụng và cơ sở dữ liệu của Google. Ứng dụng và WebUI tạo ra cùng một lược đồ y hệt, và không cái nào chạm tới mạng. Xem [docs/AI-AGENTS.md](docs/AI-AGENTS.md).
+VD Google ghi một **bản xuất** JSON duy nhất: một ảnh chụp có cấu trúc, máy đọc được về những gì Google ghi lại trên thiết bị của bạn về RCS, Wallet và Play Integrity, không có dữ liệu cá nhân nào trong đó. Một tác nhân kiểm tra thiết bị đọc một tệp duy nhất đó thay vì phải thu thập thủ công từ nhiều ứng dụng và cơ sở dữ liệu của Google. Ứng dụng và WebUI tạo ra cùng một lược đồ y hệt, và việc tạo bản xuất không bao giờ chạm tới mạng. Xem [docs/AI-AGENTS.md](docs/AI-AGENTS.md).
 
 ## Build
 
@@ -117,7 +117,7 @@ Luôn release, không bao giờ debug. Ứng dụng Android được build từ 
 - **[Wiki](https://github.com/VD171/VD-Google/wiki/vi-Home)**: toàn bộ tài liệu, xem được trực tuyến.
 - **[Hướng dẫn sử dụng](https://github.com/VD171/VD-Google/wiki/vi-USER-GUIDE)**: mỗi màn hình đọc những gì và mỗi kết quả có ý nghĩa gì.
 - **[Kiến trúc](https://github.com/VD171/VD-Google/wiki/vi-ARCHITECTURE)** và **[Cấu trúc tệp](https://github.com/VD171/VD-Google/wiki/vi-FILE-STRUCTURE)**: cách hoạt động và mọi thứ nằm ở đâu.
-- **[Quyền riêng tư](https://github.com/VD171/VD-Google/wiki/vi-PRIVACY)**: không có quyền internet, mọi lần đọc đều qua root, không gì rời khỏi thiết bị.
+- **[Quyền riêng tư](https://github.com/VD171/VD-Google/wiki/vi-PRIVACY)**: mọi lần đọc đều qua root, không thu thập dữ liệu sử dụng, không gì bạn thấy rời khỏi thiết bị.
 - **[Các tệp nhị phân đi kèm](https://github.com/VD171/VD-Google/wiki/vi-BINARIES)**: nguồn gốc và SHA-256 của mọi tệp nhị phân dựng sẵn, để kiểm tra đầy đủ.
 - **[Đóng góp](https://github.com/VD171/VD-Google/wiki/vi-CONTRIBUTING)** và **[Bảo mật](https://github.com/VD171/VD-Google/wiki/vi-SECURITY)**.
 - **[Nhật ký thay đổi](CHANGELOG.md)** và **[Quy tắc ứng xử](https://github.com/VD171/VD-Google/wiki/vi-CODE_OF_CONDUCT)**.

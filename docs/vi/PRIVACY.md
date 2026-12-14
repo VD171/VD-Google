@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -37,8 +37,7 @@ ràng mà bạn có thể xác minh.
 
 - **Không có quyền internet nào được cấp.** Manifest của ứng dụng không khai báo quyền nào cả:
   không internet, không lưu trữ, không liên hệ, không gì cả. Chẳng có gì để cho phép.
-- **Không có gì được lưu, gửi hay truyền** đến bất kỳ tệp hay máy chủ nào ngoài thiết bị của
-  bạn.
+- **Không gì bạn đọc được lưu, gửi hay truyền** ra ngoài thiết bị của bạn. Mô-đun WebUI có thể tải về các bản cập nhật có chữ ký của chính nó, nhưng không gửi bất cứ điều gì về bạn.
 - Mọi thao tác đọc diễn ra **cục bộ, thông qua root**, và ở lại trên thiết bị.
 
 ## Vì sao nó cần root thay vì các quyền
@@ -71,7 +70,7 @@ lại trong tương lai bắt đầu lại từ đầu. Bất kỳ hành động
 1. yêu cầu bạn xác nhận trước, và
 2. được ghi vào một nhật ký JSON cục bộ trên thiết bị.
 
-Không có hành động nào từng chạm tới mạng, và không có gì rời khỏi điện thoại của bạn.
+Không có hành động nào như vậy từng chạm tới mạng, và không gì nó làm rời khỏi điện thoại của bạn.
 
 ## Tự xác minh
 
@@ -79,8 +78,7 @@ Bạn không phải tin điều nào trong số này một cách mù quáng:
 
 - Mã nguồn là công khai: <https://github.com/VD171/VD-Google>.
 - Manifest nằm trong mã nguồn, hãy xác nhận rằng nó không khai báo quyền nào.
-- Content-Security-Policy của WebUI nằm trong mã nguồn, hãy xác nhận rằng nó chặn mọi nguồn
-  gốc từ xa.
+- Content-Security-Policy của WebUI nằm trong mã nguồn, hãy xác nhận rằng nó chỉ cho phép nguồn gốc của luồng cập nhật và chặn mọi nguồn khác.
 - Các tệp nhị phân đi kèm được ghi lại cùng tổng kiểm trong [Tệp nhị phân đi
   kèm](BINARIES.md).
 

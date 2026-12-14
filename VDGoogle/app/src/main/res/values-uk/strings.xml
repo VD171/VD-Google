@@ -2,7 +2,7 @@
 <!--
     ======================================================================
      VD GOOGLE  ::  your Google services, read on-device
-     RCS, Google Wallet and Play Integrity attestations: local, no internet.
+     RCS, Google Wallet and Play Integrity attestations, read on-device via root.
      Copyright (C) 2026  VD171
      SPDX-License-Identifier: AGPL-3.0-or-later
      Free software under the GNU AGPL v3 or later. NETWORK COPYLEFT: run a
@@ -140,7 +140,7 @@
     <string name="wallet_reset_msg">Очистити часову мітку останньої перевірки безпеки Google Гаманця, щоб під час наступної атестації він перевірив пристрій повторно? Служби Google Play буде ненадовго перезапущено.</string>
     <string name="wallet_reset_confirm">Очистити</string>
     <string name="wallet_reset_cancel">Скасувати</string>
-    <string name="wallet_reset_info">Видаляє збережений результат атестації та його позначку часу (last_attestation_result*) з GMS tapandpay і перезапускає сервіси Play. Тоді Wallet вважає перевірку простроченою й повторно атестує під час наступної фонової або платіжної перевірки; до того часу стан показує Невідомо. Записується локально, без інтернету.</string>
+    <string name="wallet_reset_info">Видаляє збережений результат атестації та його позначку часу (last_attestation_result*) з GMS tapandpay і перезапускає сервіси Play. Тоді Wallet вважає перевірку простроченою й повторно атестує під час наступної фонової або платіжної перевірки; до того часу стан показує Невідомо. Записується локально.</string>
 
     <string name="att_sec_apps">Додатки, які запитували атестацію</string>
     <string name="att_search">Пошук додатків</string>
@@ -155,7 +155,7 @@
     <string name="att_dg_intro">Атестації, кешовані на цьому пристрої для Play Integrity і DroidGuard. Для кожної атестації показано час завершення строку її дії.</string>
     <string name="att_dg_valid">Діє ще %1$s</string>
 
-    <string name="about_no_internet">Цей додаток не має дозволу на доступ до інтернету. Все, що ви тут бачите, залишається на вашому пристрої і нікуди не передається.</string>
+    <string name="about_no_internet">Цей додаток читає все лише на пристрої, без жодної телеметрії. Все, що ви тут бачите, залишається на вашому пристрої і нікуди не передається.</string>
     <string name="about_project">Проєкт</string>
     <string name="about_see_also">Дивіться також</string>
     <string name="about_seealso_vdinfos_desc">Налагоджувач методів пристрою, який зчитує кожен елемент усіма методами, здатними його зчитати, і порівнює їх поряд.</string>

@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -38,8 +38,8 @@ pode verificar.
 - **Nenhuma permissão de internet é concedida.** O manifest do aplicativo não declara
   permissão alguma: nem internet, nem armazenamento, nem contatos, nada. Não há nada a
   autorizar.
-- **Nada é armazenado, enviado ou transmitido** para qualquer arquivo ou servidor fora do
-  seu dispositivo.
+- **Nada do que você lê é armazenado, enviado ou transmitido** para fora do seu dispositivo.
+  O módulo WebUI pode buscar as próprias atualizações assinadas, mas não envia nada sobre você.
 - Toda leitura acontece **localmente, por meio do root**, e permanece no dispositivo.
 
 ## Por que ele precisa de root em vez de permissões
@@ -73,7 +73,7 @@ futura reavaliação comece do zero. Qualquer ação que altera o estado:
 1. pede que você confirme primeiro, e
 2. é gravada em um log JSON local no dispositivo.
 
-Nenhuma ação jamais alcança a rede, e nada sai do seu telefone.
+Nenhuma ação dessas jamais alcança a rede, e nada do que ela faz sai do seu telefone.
 
 ## Verifique você mesmo
 
@@ -81,8 +81,8 @@ Você não precisa aceitar nada disso por confiança:
 
 - O código-fonte é público: <https://github.com/VD171/VD-Google>.
 - O manifest está no código-fonte, confirme que ele não declara permissões.
-- A Content-Security-Policy da WebUI está no código-fonte, confirme que ela bloqueia toda
-  origem remota.
+- A Content-Security-Policy da WebUI está no código-fonte, confirme que ela libera só a
+  origem do feed de atualização e bloqueia todas as outras.
 - Os binários embarcados estão documentados com somas de verificação em
   [Binários embarcados](BINARIES.md).
 

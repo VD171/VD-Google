@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -36,7 +36,7 @@
 
 - **인터넷 권한은 주어지지 않습니다.** 앱의 매니페스트는 어떤 권한도 전혀 선언하지
   않습니다. 인터넷도, 저장소도, 연락처도, 아무것도. 허용할 것이 없습니다.
-- **어떤 것도 저장, 전송 또는 송신되지 않습니다**: 기기 밖의 어떤 파일이나 서버로도.
+- 읽는 내용은 기기 밖으로 **저장, 전송 또는 송신되지 않습니다**. WebUI는 자체 서명된 업데이트를 가져올 수 있지만, 귀하에 관한 어떤 것도 보내지 않습니다.
 - 모든 읽기는 **로컬에서, root를 통해** 이루어지며 기기에 머뭅니다.
 
 ## 왜 권한 대신 root가 필요한가
@@ -67,7 +67,7 @@ VD Google는 Google Wallet의 캐시된 증명 결과를 지워 향후 재검사
 1. 먼저 확인을 요청하고,
 2. 기기의 로컬 JSON 로그에 기록됩니다.
 
-어떤 작업도 네트워크에 도달하지 않으며, 어떤 것도 귀하의 전화기를 떠나지 않습니다.
+그러한 어떤 작업도 네트워크에 도달하지 않으며, 그것이 하는 어떤 것도 귀하의 전화기를 떠나지 않습니다.
 
 ## 직접 검증하기
 
@@ -75,8 +75,7 @@ VD Google는 Google Wallet의 캐시된 증명 결과를 지워 향후 재검사
 
 - 소스는 공개되어 있습니다: <https://github.com/VD171/VD-Google>.
 - 매니페스트는 소스에 있습니다, 어떤 권한도 선언하지 않음을 확인하세요.
-- WebUI의 Content-Security-Policy는 소스에 있습니다, 모든 원격 출처를 차단함을
-  확인하세요.
+- WebUI의 Content-Security-Policy는 소스에 있습니다, 업데이트 피드 출처만 허용하고 나머지 모두를 차단함을 확인하세요.
 - 내장 바이너리는 체크섬과 함께 [내장 바이너리](BINARIES.md)에 문서화되어 있습니다.
 
 <!-- doc-footer -->

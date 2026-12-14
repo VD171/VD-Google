@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -36,7 +36,7 @@
 
 - **不授予任何网络权限。** 应用的清单（manifest）完全不声明任何权限：没有网络、没有存储、没有联系
   人，什么都没有。根本没有需要允许的东西。
-- **没有任何东西被存储、发送或传输** 到你设备之外的任何文件或服务器。
+- **你读取的任何内容都不会被存储、发送或传输**到你设备之外。WebUI 模块可以获取自己的已签名更新，但不会发送任何关于你的信息。
 - 每一次读取都**在本地、通过 root** 进行，并留在设备上。
 
 ## 它为何需要 root 而非权限
@@ -64,7 +64,7 @@ VD Google 可以清除 Google Wallet 缓存的认证结果，使未来的重新�
 1. 会先要求你确认，并且
 2. 会被写入设备上的一份本地 JSON 日志。
 
-没有任何操作会触及网络，也没有任何东西会离开你的手机。
+没有任何这样的操作会触及网络，它所做的一切也不会离开你的手机。
 
 ## 自行验证
 
@@ -72,7 +72,7 @@ VD Google 可以清除 Google Wallet 缓存的认证结果，使未来的重新�
 
 - 源代码是公开的：<https://github.com/VD171/VD-Google>。
 - 清单在源代码中；请确认它不声明任何权限。
-- WebUI 的 Content-Security-Policy 在源代码中；请确认它阻止一切远程来源。
+- WebUI 的 Content-Security-Policy 在源代码中；请确认它只允许更新源的来源并阻止其他所有来源。
 - 内置二进制文件连同校验和都记录在[内置二进制文件](BINARIES.md)中。
 
 <!-- doc-footer -->

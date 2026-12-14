@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -38,8 +38,7 @@ bruksanvisning för någon som vill förfalska samma värden.
 
 1. **Läs sanningen.** Visa det som Googles egna appar redan har registrerat, förklara det
    och hitta aldrig på ett värde. När enheten inte har något svar, säg Okänt.
-2. **Noll nätverk.** Appen deklarerar inga behörigheter alls, WebUI blockerar varje
-   fjärrursprung. Ingenting skickas någonstans, någonsin.
+2. **Noll telemetri.** Appen deklarerar inga behörigheter alls, och ingenting du läser skickas någonsin någonstans. WebUI-modulen når nätverket bara för att hämta sina egna signerade uppdateringar; dess Content-Security-Policy tillåter bara den källan och blockerar alla andra.
 3. **Ett beteende, två ansikten.** Appen och WebUI-modulen hålls absolut identiska: samma
    signaler, samma formuleringar, samma exporterade rapport.
 4. **Ärlig framför smickrande.** Ett verkligt negativt resultat visas som negativt, en
@@ -53,8 +52,7 @@ bruksanvisning för någon som vill förfalska samma värden.
   tjänsten.
 - **WebUI-modulen** är en liten HTML/JS-webbrot som serveras av din root-hanterare
   (KernelSU, APatch eller Magisk). Den utför samma läsningar via hanterarens root-brygga.
-  En strikt Content-Security-Policy förbjuder varje fjärrursprung, så sidan kan inte ringa
-  hem ens i princip.
+  En strikt Content-Security-Policy tillåter bara uppdateringsflödets källa och blockerar alla andra, så sidan kan inte ringa hem med dina data.
 
 Båda genereras från en enda delad uppsättning strängar på 21 språk, så en etikett
 översätts aldrig två gånger.
@@ -95,8 +93,7 @@ inbäddat i ett namn bort. Appen och WebUI producerar samma schema.
 
 ## Vad VD Google aldrig gör
 
-- Den deklarerar aldrig en nätverksbehörighet, och WebUI kontaktar aldrig ett
-  fjärrursprung.
+- Appen deklarerar aldrig en nätverksbehörighet; WebUI kontaktar nätverket bara för att hämta sina egna signerade uppdateringar, aldrig för att skicka dina data.
 - Den fabricerar, förfalskar eller döljer aldrig ett värde.
 - Den rapporterar aldrig ett Play Integrity-utlåtande, eftersom det utlåtandet inte finns
   på enheten.

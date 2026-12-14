@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -58,9 +58,9 @@ VD Google은 Google이 기기에 남기는 자체 기록을 **AI 에이전트가
 
 VD Google은 읽습니다. 유일한 예외는 정리 동작(재평가를 강제하기 위해 캐시된 Google Wallet 증명 결과를 지우는 것)입니다. 상태를 바꾸는 모든 동작은 기기에서 확인을 요청하고 로컬 JSON 동작 로그에 기록됩니다. WebUI를 조작하는 에이전트도 동일한 확인과 동일한 로그를 봅니다. 숨겨지거나 기록되지 않는 경로는 없습니다.
 
-## 네트워크 계약 없음
+## 파일, 네트워크 서비스가 아님
 
-VD Google은 네트워크 API도 소켓도 노출하지 않습니다. 어떤 권한도 선언하지 않습니다. 에이전트는 **내보내기 파일**을 사용하며, 서비스를 호출하지 않습니다. 이것이 자동화에서도 유지되는 개인정보 보호 보장입니다.
+VD Google은 귀하의 데이터를 위한 네트워크 API도 소켓도 노출하지 않습니다. 어떤 권한도 선언하지 않습니다. WebUI는 자체 서명된 업데이트를 위해서만 네트워크에 접근합니다. 에이전트는 **내보내기 파일**을 사용하며, 서비스를 호출하지 않습니다. 이것이 자동화에서도 유지되는 개인정보 보호 보장입니다.
 
 <!-- doc-footer -->
 

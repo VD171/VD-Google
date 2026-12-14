@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -38,8 +38,7 @@ taklit etmek isteyen biri için bir nasıl-yapılır kılavuzuna dönüşemez.
 
 1. **Gerçeği oku.** Google'ın kendi uygulamalarının zaten kaydettiğini göster, açıkla ve
    asla bir değer uydurma. Cihaz bir yanıt tutmadığında Unknown de.
-2. **Sıfır ağ.** Uygulama hiçbir izin beyan etmez, WebUI her uzak kaynağı engeller.
-   Hiçbir şey hiçbir yere, hiçbir zaman gönderilmez.
+2. **Sıfır telemetri.** Uygulama hiçbir izin beyan etmez ve okuduğunuz hiçbir şey asla hiçbir yere gönderilmez. WebUI modülü ağa yalnızca kendi imzalı güncellemelerini indirmek için erişir; Content-Security-Policy'si yalnızca o kaynağa izin verir ve diğer tümünü engeller.
 3. **Tek davranış, iki yüz.** Uygulama ve WebUI modülü kesinlikle aynı tutulur: aynı
    sinyaller, aynı ifadeler, aynı dışa aktarılan rapor.
 4. **Yaltaklanmaktansa dürüst.** Gerçek bir olumsuz, olumsuz olarak gösterilir, eski bir
@@ -53,8 +52,7 @@ taklit etmek isteyen biri için bir nasıl-yapılır kılavuzuna dönüşemez.
   içinde yapar.
 - **WebUI modülü**, root yöneticiniz (KernelSU, APatch veya Magisk) tarafından sunulan
   küçük bir HTML/JS web kökü (web root) olur. Aynı okumaları yöneticinin root köprüsü
-  üzerinden gerçekleştirir. Katı bir Content-Security-Policy her uzak kaynağı yasaklar,
-  bu yüzden sayfa ilke olarak bile eve telefon edemez.
+  üzerinden gerçekleştirir. Katı bir Content-Security-Policy yalnızca güncelleme akışı kaynağına izin verir ve diğer tümünü engeller, bu yüzden sayfa verilerinizle eve telefon edemez.
 
 Her ikisi de 21 dilde tek bir ortak dize kümesinden üretilir, böylece bir etiket asla
 iki kez çevrilmez.
@@ -97,7 +95,7 @@ parmak izi varsa çökertilerek kaldırılır. Uygulama ve WebUI aynı şemayı 
 
 ## VD Google'ın asla yapmadıkları
 
-- Asla bir ağ izni beyan etmez ve WebUI asla bir uzak kaynağa bağlanmaz.
+- Uygulama asla bir ağ izni beyan etmez; WebUI ağa yalnızca kendi imzalı güncellemelerini indirmek için bağlanır, asla verilerinizi göndermek için değil.
 - Asla bir değeri uydurmaz, taklit etmez veya gizlemez.
 - Asla bir Play Integrity kararı bildirmez, çünkü o karar cihazda değildir.
 - Durumu yalnızca açık, onaylanmış ve yerel olarak günlüğe kaydedilmiş bir eylem

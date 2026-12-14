@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -37,8 +37,7 @@ die App mit deinen Daten tut und was nicht, in klaren Worten, die du überprüfe
 - **Keine Internetberechtigung wird erteilt.** Das Manifest der App deklariert überhaupt keine
   Berechtigungen: kein Internet, keinen Speicher, keine Kontakte, nichts. Es gibt nichts zu
   erlauben.
-- **Nichts wird gespeichert, gesendet oder übertragen** an irgendeine Datei oder einen Server
-  außerhalb deines Geräts.
+- **Nichts, was du liest, wird gespeichert, gesendet oder übertragen** außerhalb deines Geräts. Das WebUI-Modul kann seine eigenen signierten Updates abrufen, sendet aber nichts über dich.
 - Jeder Lesevorgang geschieht **lokal, über Root**, und bleibt auf dem Gerät.
 
 ## Warum es Root statt Berechtigungen braucht
@@ -71,7 +70,7 @@ künftige Neuprüfung frisch beginnt. Jede Aktion, die den Zustand ändert:
 1. bittet dich zuerst um Bestätigung, und
 2. wird in ein lokales JSON-Protokoll auf dem Gerät geschrieben.
 
-Keine Aktion erreicht jemals das Netzwerk, und nichts verlässt dein Telefon.
+Keine dieser Aktionen erreicht jemals das Netzwerk, und nichts, was sie tut, verlässt dein Telefon.
 
 ## Verifiziere es selbst
 
@@ -79,8 +78,7 @@ Du musst nichts davon auf Vertrauen hinnehmen:
 
 - Der Quellcode ist öffentlich: <https://github.com/VD171/VD-Google>.
 - Das Manifest ist im Quellcode, bestätige, dass es keine Berechtigungen deklariert.
-- Die Content-Security-Policy der WebUI ist im Quellcode, bestätige, dass sie jede entfernte Herkunft
-  blockiert.
+- Die Content-Security-Policy der WebUI ist im Quellcode, bestätige, dass sie nur die Herkunft des Update-Feeds erlaubt und alle anderen blockiert.
 - Die mitgelieferten Binärdateien sind mit Prüfsummen in [Mitgelieferte Binärdateien](BINARIES.md)
   dokumentiert.
 

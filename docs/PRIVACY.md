@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -36,7 +36,7 @@ what the app does and does not do with your data, in plain terms you can verify.
 
 - **No internet permission is given.** The app's manifest declares no permissions at
   all: not internet, not storage, not contacts, nothing. There is nothing to allow.
-- **Nothing is stored, sent or transmitted** to any file or server off your device.
+- **Nothing you read is stored, sent or transmitted** to any file or server off your device. The WebUI module can fetch its own signed updates, but it sends nothing about you.
 - Every read happens **locally, through root**, and stays on the device.
 
 ## Why it needs root instead of permissions
@@ -68,7 +68,7 @@ starts fresh. Any action that changes state:
 1. asks you to confirm first, and
 2. is written to a local JSON log on the device.
 
-No action ever reaches the network, and nothing leaves your phone.
+No such action ever reaches the network, and nothing it does leaves your phone.
 
 ## Verify it yourself
 
@@ -76,8 +76,8 @@ You do not have to take any of this on trust:
 
 - The source is public: <https://github.com/VD171/VD-Google>.
 - The manifest is in the source, confirm it declares no permissions.
-- The WebUI's Content-Security-Policy is in the source, confirm it blocks every remote
-  origin.
+- The WebUI's Content-Security-Policy is in the source, confirm it allows only the
+  update feed origin and blocks all others.
 - The bundled binaries are documented with checksums in [Bundled binaries](BINARIES.md).
 
 <!-- doc-footer -->

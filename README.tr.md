@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -37,7 +37,7 @@
 </p>
 
 <p align="center">
-  <b>Google hizmetleriniz, cihazınızda okunur. Asla internet yok.</b><br>
+  <b>Google hizmetleriniz, cihazınızda okunur. Gördüğünüz hiçbir şey ondan asla çıkmaz.</b><br>
   VD Google, Google'ın RCS, Wallet ve Play Integrity hakkında telefonunuza kaydettiklerini size gösterir ve her bir öğenin ne anlama geldiğini açıklar, hiçbir yere hiçbir şey göndermeden.
 </p>
 
@@ -67,7 +67,7 @@
 
 ## Uygulama veya WebUI
 
-Her sürüm iki biçimde gelir ve ikisi de aynı bilgileri cihazınızda, internet olmadan okur:
+Her sürüm iki biçimde gelir ve ikisi de aynı bilgileri cihazınızda okur:
 
 - **App**: `.apk` dosyası, normal bir Android uygulaması.
 - **WebUI**: `.zip` dosyası, root yöneticinize (KernelSU, APatch veya Magisk) kurup oradan açtığınız bir modül.
@@ -90,9 +90,9 @@ Yakın zamanda Google Play Integrity'den cihazınıza kefil olmasını isteyen u
 
 Her öğe, gerçekte ne anlama geldiğini sade bir dille anlatan kısa bir açıklama içerir.
 
-## Gizlilik: internet yok
+## Gizlilik: telemetri yok
 
-VD Google **hiçbir izin** tanımlamaz, internet erişimi bile. Okuduğu hiçbir şey cihazınızdan asla çıkmaz. Bunu manifestte ve kaynak kodunda doğrulayabilirsiniz.
+VD Google uygulaması **hiçbir izin** tanımlamaz, internet erişimi bile; okuduğu hiçbir şey cihazınızdan asla çıkmaz: telemetri yok, analitik yok. Bunu manifestte ve kaynak kodunda doğrulayabilirsiniz. WebUI modülü kendi imzalı güncellemelerini ağ üzerinden indirebilir; gönderdiği tek şey kendi yeni sürümü için bir istektir.
 
 ## Gereksinimler
 
@@ -106,7 +106,7 @@ Tüm saatler cihazınızın geçerli saat diliminde gösterilir ve saat dilimi h
 
 ## Yapay zekâ ajanları
 
-VD Google tek bir JSON **dışa aktarım** yazar: Google'ın cihazınızda RCS, Wallet ve Play Integrity hakkında tuttuğu kayıtların, içinde hiçbir kişisel veri olmayan, yapılandırılmış ve makinece okunabilir bir anlık görüntüsü. Bir cihazı denetleyen bir ajan, birkaç Google uygulamasını ve veritabanını elle taramak yerine o tek dosyayı okur. Uygulama ve WebUI tamamen aynı şemayı üretir ve ikisi de ağa dokunmaz. Bkz. [docs/AI-AGENTS.md](docs/AI-AGENTS.md).
+VD Google tek bir JSON **dışa aktarım** yazar: Google'ın cihazınızda RCS, Wallet ve Play Integrity hakkında tuttuğu kayıtların, içinde hiçbir kişisel veri olmayan, yapılandırılmış ve makinece okunabilir bir anlık görüntüsü. Bir cihazı denetleyen bir ajan, birkaç Google uygulamasını ve veritabanını elle taramak yerine o tek dosyayı okur. Uygulama ve WebUI tamamen aynı şemayı üretir ve dışa aktarımı oluşturmak ağa asla dokunmaz. Bkz. [docs/AI-AGENTS.md](docs/AI-AGENTS.md).
 
 ## Derleme
 
@@ -117,7 +117,7 @@ Her zaman release, asla debug. Android uygulaması `VDGoogle/` dizininden `./gra
 - **[Wiki](https://github.com/VD171/VD-Google/wiki/tr-Home)**: tüm belgeler, çevrimiçi olarak göz atılabilir.
 - **[Kullanıcı kılavuzu](https://github.com/VD171/VD-Google/wiki/tr-USER-GUIDE)**: her ekranın ne okuduğu ve her sonucun ne anlama geldiği.
 - **[Mimari](https://github.com/VD171/VD-Google/wiki/tr-ARCHITECTURE)** ve **[Dosya yapısı](https://github.com/VD171/VD-Google/wiki/tr-FILE-STRUCTURE)**: nasıl çalıştığı ve her şeyin nerede olduğu.
-- **[Gizlilik](https://github.com/VD171/VD-Google/wiki/tr-PRIVACY)**: internet izni yok, her okuma root üzerinden geçer, hiçbir şey cihazdan asla çıkmaz.
+- **[Gizlilik](https://github.com/VD171/VD-Google/wiki/tr-PRIVACY)**: her okuma root üzerinden geçer, telemetri yok, gördüğünüz hiçbir şey cihazdan asla çıkmaz.
 - **[Paketlenmiş ikili dosyalar](https://github.com/VD171/VD-Google/wiki/tr-BINARIES)**: her önceden derlenmiş ikili dosyanın kaynağı ve SHA-256'sı, tam denetim için.
 - **[Katkıda bulunma](https://github.com/VD171/VD-Google/wiki/tr-CONTRIBUTING)** ve **[Güvenlik](https://github.com/VD171/VD-Google/wiki/tr-SECURITY)**.
 - **[Değişiklik günlüğü](CHANGELOG.md)** ve **[Davranış kuralları](https://github.com/VD171/VD-Google/wiki/tr-CODE_OF_CONDUCT)**.

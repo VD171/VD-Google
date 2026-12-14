@@ -2,7 +2,7 @@
 <!--
     ======================================================================
      VD GOOGLE  ::  your Google services, read on-device
-     RCS, Google Wallet and Play Integrity attestations: local, no internet.
+     RCS, Google Wallet and Play Integrity attestations, read on-device via root.
      Copyright (C) 2026  VD171
      SPDX-License-Identifier: AGPL-3.0-or-later
      Free software under the GNU AGPL v3 or later. NETWORK COPYLEFT: run a
@@ -129,7 +129,7 @@
     <string name="wallet_reset_msg">Den Zeitpunkt der letzten Sicherheitsprüfung von Google Wallet jetzt löschen, damit bei der nächsten Attestierung neu geprüft wird? Die Google-Play-Dienste starten kurz neu.</string>
     <string name="wallet_reset_confirm">Löschen</string>
     <string name="wallet_reset_cancel">Abbrechen</string>
-    <string name="wallet_reset_info">Löscht das gespeicherte Attestierungsergebnis und seinen Zeitstempel (last_attestation_result*) aus GMS tapandpay und startet die Play-Dienste neu. Wallet behandelt die Prüfung dann als fällig und attestiert bei der nächsten Hintergrund- oder Zahlungsprüfung erneut; bis dahin zeigt der Status Unbekannt. Lokal protokolliert, ohne Internet.</string>
+    <string name="wallet_reset_info">Löscht das gespeicherte Attestierungsergebnis und seinen Zeitstempel (last_attestation_result*) aus GMS tapandpay und startet die Play-Dienste neu. Wallet behandelt die Prüfung dann als fällig und attestiert bei der nächsten Hintergrund- oder Zahlungsprüfung erneut; bis dahin zeigt der Status Unbekannt. Lokal protokolliert.</string>
 
     <string name="att_sec_apps">Apps, die eine Attestierung angefordert haben</string>
     <string name="att_intro">Diese Apps haben kürzlich Google Play Integrity gebeten, für dieses Gerät zu bürgen. So entscheiden Banking- und andere sensible Apps, ob sie dem Gerät vertrauen, auf dem sie laufen.</string>
@@ -143,7 +143,7 @@
     <string name="att_dg_intro">Attestierungen, die dieses Gerät für Play Integrity und DroidGuard zwischengespeichert hat. Die angezeigte Zeit ist der jeweilige Ablaufzeitpunkt.</string>
     <string name="att_dg_valid">Gültig für %1$s</string>
 
-    <string name="about_no_internet">Diese App hat überhaupt keine Internetberechtigung. Nichts, was du hier siehst, verlässt jemals dein Gerät.</string>
+    <string name="about_no_internet">Diese App liest alles nur auf dem Gerät, ohne jegliche Telemetrie. Nichts, was du hier siehst, verlässt jemals dein Gerät.</string>
     <string name="about_project">Projekt</string>
     <string name="about_see_also">Siehe auch</string>
     <string name="about_seealso_vdinfos_desc">Ein Geräte-Methoden-Debugger, der jedes Element über jede Methode liest, die es lesen kann, und sie nebeneinander vergleicht.</string>

@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -37,7 +37,7 @@
 </p>
 
 <p align="center">
-  <b>你的 Google 服务，在本机读取。永不联网。</b><br>
+  <b>你的 Google 服务，在本机读取。你所看到的一切都绝不会离开它。</b><br>
   VD Google 向你展示 Google 自己在你手机上记录的关于 RCS、钱包和 Play Integrity 的信息，并解释每一项的含义，而不会把任何内容发送到任何地方。
 </p>
 
@@ -67,7 +67,7 @@
 
 ## 应用或 WebUI
 
-每个版本都有两种形式，两者都在你的设备上读取相同的信息，且不联网：
+每个版本都有两种形式，两者都在你的设备上读取相同的信息：
 
 - **App**: `.apk`，一个普通的 Android 应用。
 - **WebUI**: `.zip`，一个在你的 root 管理器（KernelSU、APatch 或 Magisk）中刷入并从那里打开的模块。
@@ -90,9 +90,9 @@ Google Play 是否将此设备识别为已认证。这就是 Play 商店中显�
 
 每一项都配有一段通俗易懂的简短说明，解释它究竟意味着什么。
 
-## 隐私：不联网
+## 隐私：无遥测
 
-VD Google **不声明任何权限**，连联网权限都没有。它读取的任何内容都绝不会离开你的设备。你可以在清单文件和源代码中确认这一点。
+VD Google 应用**不声明任何权限**，连联网权限都没有，它读取的任何内容都绝不会离开你的设备：没有遥测，没有分析。你可以在清单文件和源代码中确认这一点。WebUI 模块可以通过网络获取自己的已签名更新；它唯一发出的就是请求自己的新版本。
 
 ## 要求
 
@@ -106,7 +106,7 @@ VD Google **不声明任何权限**，连联网权限都没有。它读取的任
 
 ## AI 代理
 
-VD Google 写出单个 JSON **导出**：一份结构化、机器可读的快照，记录 Google 在你设备上关于 RCS、Wallet 和 Play Integrity 所保存的内容，其中不含任何个人数据。审计设备的代理读取这一个文件，而无需手动翻查多个 Google 应用和数据库。应用和 WebUI 生成完全相同的结构，二者都不接触网络。参见 [docs/AI-AGENTS.md](docs/AI-AGENTS.md)。
+VD Google 写出单个 JSON **导出**：一份结构化、机器可读的快照，记录 Google 在你设备上关于 RCS、Wallet 和 Play Integrity 所保存的内容，其中不含任何个人数据。审计设备的代理读取这一个文件，而无需手动翻查多个 Google 应用和数据库。应用和 WebUI 生成完全相同的结构，生成导出从不接触网络。参见 [docs/AI-AGENTS.md](docs/AI-AGENTS.md)。
 
 ## 构建
 
@@ -117,7 +117,7 @@ VD Google 写出单个 JSON **导出**：一份结构化、机器可读的快照
 - **[Wiki](https://github.com/VD171/VD-Google/wiki/zh-Home)**：所有文档，可在线浏览。
 - **[用户指南](https://github.com/VD171/VD-Google/wiki/zh-USER-GUIDE)**：每个界面读取什么，以及每个结果意味着什么。
 - **[架构](https://github.com/VD171/VD-Google/wiki/zh-ARCHITECTURE)** 和 **[文件结构](https://github.com/VD171/VD-Google/wiki/zh-FILE-STRUCTURE)**：它如何工作，以及一切都在哪里。
-- **[隐私](https://github.com/VD171/VD-Google/wiki/zh-PRIVACY)**：没有联网权限，每一次读取都经过 root，任何内容都绝不离开设备。
+- **[隐私](https://github.com/VD171/VD-Google/wiki/zh-PRIVACY)**：每一次读取都经过 root，无遥测，你所看到的一切都绝不离开设备。
 - **[随附二进制文件](https://github.com/VD171/VD-Google/wiki/zh-BINARIES)**：每个预构建二进制文件的来源和 SHA-256，供完整审计。
 - **[贡献](https://github.com/VD171/VD-Google/wiki/zh-CONTRIBUTING)** 和 **[安全](https://github.com/VD171/VD-Google/wiki/zh-SECURITY)**。
 - **[更新日志](CHANGELOG.md)** 和 **[行为准则](https://github.com/VD171/VD-Google/wiki/zh-CODE_OF_CONDUCT)**。

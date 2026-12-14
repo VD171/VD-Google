@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -38,8 +38,7 @@ zamieniły się w poradnik dla kogoś, kto chciałby sfałszować te same warto�
 
 1. **Czytaj prawdę.** Pokazuj to, co zapisały już własne aplikacje Google, wyjaśniaj to i
    nigdy nie wymyślaj wartości. Gdy urządzenie nie ma odpowiedzi, napisz Nieznane.
-2. **Zero sieci.** Aplikacja nie deklaruje żadnych uprawnień, WebUI blokuje każde zdalne
-   źródło. Nic nigdy nie jest nigdzie wysyłane.
+2. **Zero telemetrii.** Aplikacja nie deklaruje żadnych uprawnień, a nic z tego, co czytasz, nigdy nie jest nigdzie wysyłane. Moduł WebUI łączy się z siecią tylko po to, by pobrać własne podpisane aktualizacje; jego Content-Security-Policy zezwala tylko na to źródło i blokuje wszystkie inne.
 3. **Jedno zachowanie, dwie twarze.** Aplikacja i moduł WebUI są utrzymywane jako
    absolutnie identyczne: te same sygnały, te same sformułowania, ten sam eksportowany
    raport.
@@ -54,8 +53,7 @@ zamieniły się w poradnik dla kogoś, kto chciałby sfałszować te same warto�
   czyta wewnątrz tej uprzywilejowanej usługi.
 - **Moduł WebUI** to niewielki web root w HTML/JS udostępniany przez twojego menedżera
   roota (KernelSU, APatch lub Magisk). Wykonuje te same odczyty przez mostek roota
-  menedżera. Ścisła Content-Security-Policy zabrania jakiegokolwiek zdalnego źródła, więc
-  strona nie może zadzwonić do domu nawet w teorii.
+  menedżera. Ścisła Content-Security-Policy zezwala tylko na źródło kanału aktualizacji i blokuje wszystkie inne, więc strona nie może zadzwonić do domu z twoimi danymi.
 
 Oba są generowane z jednego wspólnego zestawu tekstów w 21 językach, więc etykieta nigdy
 nie jest tłumaczona dwa razy.
@@ -99,8 +97,7 @@ nazwie jest usuwany. Aplikacja i WebUI produkują ten sam schemat.
 
 ## Czego VD Google nigdy nie robi
 
-- Nigdy nie deklaruje uprawnienia sieciowego, a WebUI nigdy nie kontaktuje się ze zdalnym
-  źródłem.
+- Aplikacja nigdy nie deklaruje uprawnienia sieciowego; WebUI łączy się z siecią tylko po to, by pobrać własne podpisane aktualizacje, nigdy po to, by wysłać twoje dane.
 - Nigdy nie fabrykuje, nie podszywa się pod ani nie ukrywa żadnej wartości.
 - Nigdy nie raportuje werdyktu Play Integrity, ponieważ tego werdyktu nie ma na
   urządzeniu.

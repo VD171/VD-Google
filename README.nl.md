@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -37,7 +37,7 @@
 </p>
 
 <p align="center">
-  <b>Je Google-diensten, gelezen op je toestel. Nooit internet.</b><br>
+  <b>Je Google-diensten, gelezen op je toestel. Niets van wat je ziet verlaat het ooit.</b><br>
   VD Google laat je zien wat Google zelf op je telefoon vastlegt over RCS, Wallet en Play Integrity, en legt uit wat elk item betekent, zonder iets ergens naartoe te sturen.
 </p>
 
@@ -67,7 +67,7 @@
 
 ## App of WebUI
 
-Elke release komt in twee vormen, en beide lezen dezelfde dingen op je apparaat, zonder internet:
+Elke release komt in twee vormen, en beide lezen dezelfde dingen op je apparaat:
 
 - **App**: de `.apk`, een gewone Android-app.
 - **WebUI**: de `.zip`, een module die je in je root-manager (KernelSU, APatch of Magisk) flasht en daar opent.
@@ -90,9 +90,9 @@ De apps die onlangs Google Play Integrity hebben gevraagd om voor je toestel in 
 
 Elk item bevat een korte uitleg in gewone taal van wat het echt betekent.
 
-## Privacy: geen internet
+## Privacy: geen telemetrie
 
-VD Google vraagt **helemaal geen toestemmingen**, zelfs geen internettoegang. Niets van wat het leest verlaat ooit je toestel. Je kunt dit controleren in het manifest en in de broncode.
+De VD Google-app vraagt **helemaal geen toestemmingen**, zelfs geen internettoegang, en niets van wat het leest verlaat ooit je toestel: geen telemetrie, geen analyse. Je kunt dit controleren in het manifest en in de broncode. De WebUI-module kan zijn eigen ondertekende updates via het netwerk ophalen; het enige dat het ooit verstuurt is een verzoek om zijn eigen nieuwe versie.
 
 ## Vereisten
 
@@ -106,7 +106,7 @@ Alle tijden worden getoond in de huidige tijdzone van je toestel, en de tijdzone
 
 ## AI-agents
 
-VD Google schrijft één JSON-**export**: een gestructureerde, machineleesbare momentopname van wat Google op je apparaat vastlegt over RCS, Wallet en Play Integrity, zonder persoonsgegevens erin. Een agent die een apparaat controleert leest dat ene bestand in plaats van meerdere Google-apps en databases met de hand te doorzoeken. De app en de WebUI produceren exact hetzelfde schema, en geen van beide raakt het netwerk aan. Zie [docs/AI-AGENTS.md](docs/AI-AGENTS.md).
+VD Google schrijft één JSON-**export**: een gestructureerde, machineleesbare momentopname van wat Google op je apparaat vastlegt over RCS, Wallet en Play Integrity, zonder persoonsgegevens erin. Een agent die een apparaat controleert leest dat ene bestand in plaats van meerdere Google-apps en databases met de hand te doorzoeken. De app en de WebUI produceren exact hetzelfde schema, en het genereren van de export raakt nooit het netwerk aan. Zie [docs/AI-AGENTS.md](docs/AI-AGENTS.md).
 
 ## Bouwen
 
@@ -117,7 +117,7 @@ Altijd release, nooit debug. De Android-app bouwt vanuit `VDGoogle/` met `./grad
 - **[Wiki](https://github.com/VD171/VD-Google/wiki/nl-Home)**: alle documentatie, online te doorbladeren.
 - **[Gebruikershandleiding](https://github.com/VD171/VD-Google/wiki/nl-USER-GUIDE)**: wat elk scherm leest en wat elk resultaat betekent.
 - **[Architectuur](https://github.com/VD171/VD-Google/wiki/nl-ARCHITECTURE)** en **[Bestandsstructuur](https://github.com/VD171/VD-Google/wiki/nl-FILE-STRUCTURE)**: hoe het werkt en waar alles zich bevindt.
-- **[Privacy](https://github.com/VD171/VD-Google/wiki/nl-PRIVACY)**: geen internettoestemming, elke leesbewerking gaat via root, er verlaat nooit iets het apparaat.
+- **[Privacy](https://github.com/VD171/VD-Google/wiki/nl-PRIVACY)**: elke leesbewerking gaat via root, geen telemetrie, niets van wat je ziet verlaat ooit het apparaat.
 - **[Meegeleverde binaries](https://github.com/VD171/VD-Google/wiki/nl-BINARIES)**: herkomst en SHA-256 van elke vooraf gebouwde binary, voor volledige controle.
 - **[Bijdragen](https://github.com/VD171/VD-Google/wiki/nl-CONTRIBUTING)** en **[Beveiliging](https://github.com/VD171/VD-Google/wiki/nl-SECURITY)**.
 - **[Changelog](CHANGELOG.md)** en **[Gedragscode](https://github.com/VD171/VD-Google/wiki/nl-CODE_OF_CONDUCT)**.

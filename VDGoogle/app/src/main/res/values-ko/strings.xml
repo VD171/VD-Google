@@ -2,7 +2,7 @@
 <!--
     ======================================================================
      VD GOOGLE  ::  your Google services, read on-device
-     RCS, Google Wallet and Play Integrity attestations: local, no internet.
+     RCS, Google Wallet and Play Integrity attestations, read on-device via root.
      Copyright (C) 2026  VD171
      SPDX-License-Identifier: AGPL-3.0-or-later
      Free software under the GNU AGPL v3 or later. NETWORK COPYLEFT: run a
@@ -129,7 +129,7 @@
     <string name="wallet_reset_msg">Google Wallet의 마지막 보안 확인 시각을 지금 지워 다음 증명 때 다시 확인하도록 할까요? Google Play 서비스가 잠시 다시 시작됩니다.</string>
     <string name="wallet_reset_confirm">지우기</string>
     <string name="wallet_reset_cancel">취소</string>
-    <string name="wallet_reset_info">저장된 증명 결과와 타임스탬프(last_attestation_result*)를 GMS tapandpay에서 삭제하고 Play 서비스를 다시 시작합니다. 그러면 Wallet은 검사를 대기 중으로 처리하고 다음 백그라운드 또는 결제 검사에서 다시 증명합니다. 그때까지 상태는 알 수 없음으로 표시됩니다. 로컬에 기록, 인터넷 없음.</string>
+    <string name="wallet_reset_info">저장된 증명 결과와 타임스탬프(last_attestation_result*)를 GMS tapandpay에서 삭제하고 Play 서비스를 다시 시작합니다. 그러면 Wallet은 검사를 대기 중으로 처리하고 다음 백그라운드 또는 결제 검사에서 다시 증명합니다. 그때까지 상태는 알 수 없음으로 표시됩니다. 로컬에 기록.</string>
 
     <string name="att_sec_apps">증명을 요청한 앱</string>
     <string name="att_intro">이 앱들은 최근 Google Play Integrity에 이 기기를 보증해 달라고 요청했습니다. 은행 등 민감한 앱은 이렇게 실행 중인 기기를 신뢰할지 결정합니다.</string>
@@ -143,7 +143,7 @@
     <string name="att_dg_intro">이 기기가 Play Integrity 및 DroidGuard를 위해 캐시한 증명입니다. 표시된 시간은 각 증명이 만료되는 시점입니다.</string>
     <string name="att_dg_valid">%1$s 동안 유효</string>
 
-    <string name="about_no_internet">이 앱에는 인터넷 권한이 전혀 없습니다. 여기에 보이는 어떤 것도 기기를 떠나지 않습니다.</string>
+    <string name="about_no_internet">이 앱은 모든 것을 기기에서만 읽으며, 텔레메트리가 전혀 없습니다. 여기에 보이는 어떤 것도 기기를 떠나지 않습니다.</string>
     <string name="about_project">프로젝트</string>
     <string name="about_see_also">관련 앱</string>
     <string name="about_seealso_vdinfos_desc">각 항목을 그것을 읽을 수 있는 모든 방법으로 읽어 나란히 비교하는 기기 메서드 디버거.</string>

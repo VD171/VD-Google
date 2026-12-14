@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -31,8 +31,7 @@
 
 Přátelský, kompletní průvodce VD Google: co ukazuje, co znamená každý řádek a jak své
 zařízení číst upřímně. VD Google čte stav RCS, Google Wallet a atestací Play Integrity,
-které aplikace vyžadují, a každou položku vysvětluje srozumitelnými slovy. Nikdy se
-nedotkne internetu a nikdy nic nemění, pokud o to nepožádáte.
+které aplikace vyžadují, a každou položku vysvětluje srozumitelnými slovy. Čte jen ve vašem zařízení a nikdy nic nemění, pokud o to nepožádáte.
 
 ## Obsah
 
@@ -84,8 +83,7 @@ vypadá.
 - **Root.** Data, která VD Google čte, žijí v chráněných, systémových oblastech Androidu,
   dosažitelných jen rootem. Funguje jakékoli moderní rootovací řešení: KernelSU, KernelSU
   Next, APatch nebo Magisk.
-- **Žádný internet.** VD Google nedeklaruje vůbec žádná oprávnění, takže není co povolovat
-  ani co blokovat.
+- **Nulová telemetrie.** Aplikace nedeklaruje vůbec žádná oprávnění; WebUI přistupuje k síti jen pro stažení vlastních podepsaných aktualizací, nikdy pro odeslání vašich dat.
 
 ## 4. Aplikace nebo WebUI
 

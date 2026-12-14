@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -36,8 +36,7 @@ aplikace s vašimi daty dělá a co ne, srozumitelně a ověřitelně.
 
 - **Nedává se žádné oprávnění k internetu.** Manifest aplikace nedeklaruje vůbec žádná
   oprávnění: ani internet, ani úložiště, ani kontakty, nic. Není co povolovat.
-- **Nic se neukládá, neodesílá ani nepřenáší** do žádného souboru nebo serveru mimo vaše
-  zařízení.
+- **Nic z toho, co čtete, se neukládá, neodesílá ani nepřenáší** mimo vaše zařízení. Modul WebUI může stahovat vlastní podepsané aktualizace, ale neodesílá nic o vás.
 - Každé čtení probíhá **lokálně, přes root**, a zůstává na zařízení.
 
 ## Proč potřebuje root místo oprávnění
@@ -70,7 +69,7 @@ kontrola začala načisto. Jakákoli akce, která mění stav:
 1. vás nejprve požádá o potvrzení a
 2. je zapsána do lokálního logu JSON na zařízení.
 
-Žádná akce nikdy nedosáhne sítě a z vašeho telefonu nic neodchází.
+Žádná taková akce nikdy nedosáhne sítě a nic, co dělá, neopustí váš telefon.
 
 ## Ověřte si to sami
 
@@ -78,8 +77,7 @@ Nic z toho nemusíte brát jako samozřejmost:
 
 - Zdrojový kód je veřejný: <https://github.com/VD171/VD-Google>.
 - Manifest je ve zdrojovém kódu, ověřte, že nedeklaruje žádná oprávnění.
-- Content-Security-Policy WebUI je ve zdrojovém kódu, ověřte, že blokuje každý vzdálený
-  původ.
+- Content-Security-Policy WebUI je ve zdrojovém kódu, ověřte, že povoluje jen původ aktualizačního kanálu a blokuje všechny ostatní.
 - Přibalené binárky jsou zdokumentovány s kontrolními součty v
   [Přibalené binárky](BINARIES.md).
 

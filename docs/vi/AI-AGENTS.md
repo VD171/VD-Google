@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -58,9 +58,9 @@ Bản xuất không chứa **dữ liệu cá nhân nào**: không số điện t
 
 VD Google đọc. Ngoại lệ duy nhất là một hành động làm sạch (xóa kết quả chứng thực đã lưu đệm của Google Wallet để buộc đánh giá lại). Mọi hành động làm thay đổi trạng thái đều yêu cầu một xác nhận trên thiết bị và được ghi vào một nhật ký hành động cục bộ dạng JSON. Một tác nhân điều khiển WebUI thấy cùng một xác nhận và cùng một nhật ký, không có con đường ẩn hay không được ghi lại nào.
 
-## Không có hợp đồng mạng
+## Một tệp, không phải dịch vụ mạng
 
-VD Google không cung cấp API mạng nào và không có socket: nó không khai báo bất kỳ quyền nào. Một tác nhân dùng **tệp xuất**, nó không gọi một dịch vụ. Đó là sự bảo đảm về quyền riêng tư, được giữ nguyên ngay cả khi tự động hóa.
+VD Google không cung cấp API mạng nào và không có socket cho dữ liệu của bạn: ứng dụng không khai báo bất kỳ quyền nào, và WebUI chỉ truy cập mạng cho các bản cập nhật có chữ ký của chính nó. Một tác nhân dùng **tệp xuất**, nó không gọi một dịch vụ. Đó là sự bảo đảm về quyền riêng tư, được giữ nguyên ngay cả khi tự động hóa.
 
 <!-- doc-footer -->
 

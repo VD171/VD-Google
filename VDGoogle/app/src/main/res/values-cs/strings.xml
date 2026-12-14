@@ -2,7 +2,7 @@
 <!--
     ======================================================================
      VD GOOGLE  ::  your Google services, read on-device
-     RCS, Google Wallet and Play Integrity attestations: local, no internet.
+     RCS, Google Wallet and Play Integrity attestations, read on-device via root.
      Copyright (C) 2026  VD171
      SPDX-License-Identifier: AGPL-3.0-or-later
      Free software under the GNU AGPL v3 or later. NETWORK COPYLEFT: run a
@@ -129,7 +129,7 @@
     <string name="wallet_reset_msg">Vymazat nyní čas poslední bezpečnostní kontroly Google Wallet, aby při příští atestaci zkontroloval znovu? Služby Google Play se krátce restartují.</string>
     <string name="wallet_reset_confirm">Vymazat</string>
     <string name="wallet_reset_cancel">Zrušit</string>
-    <string name="wallet_reset_info">Odstraní uložený výsledek atestace a jeho časové razítko (last_attestation_result*) z GMS tapandpay a restartuje služby Play. Wallet pak považuje kontrolu za nevyřízenou a znovu atestuje při příští kontrole na pozadí nebo při platbě; do té doby stav zobrazuje Neznámé. Zaznamenáno lokálně, bez internetu.</string>
+    <string name="wallet_reset_info">Odstraní uložený výsledek atestace a jeho časové razítko (last_attestation_result*) z GMS tapandpay a restartuje služby Play. Wallet pak považuje kontrolu za nevyřízenou a znovu atestuje při příští kontrole na pozadí nebo při platbě; do té doby stav zobrazuje Neznámé. Zaznamenáno lokálně.</string>
 
     <string name="att_sec_apps">Aplikace, které požádaly o atestaci</string>
     <string name="att_intro">Tyto aplikace nedávno požádaly Google Play Integrity, aby se za toto zařízení zaručil. Takto bankovní a jiné citlivé aplikace rozhodují, zda důvěřují zařízení, na kterém běží.</string>
@@ -143,7 +143,7 @@
     <string name="att_dg_intro">Atestace, které má toto zařízení uložené v mezipaměti pro Play Integrity a DroidGuard. Zobrazený čas je okamžik vypršení platnosti každé z nich.</string>
     <string name="att_dg_valid">Platné %1$s</string>
 
-    <string name="about_no_internet">Tato aplikace nemá vůbec žádné oprávnění k internetu. Nic z toho, co zde vidíte, nikdy neopustí vaše zařízení.</string>
+    <string name="about_no_internet">Tato aplikace čte vše jen v zařízení, bez jakékoli telemetrie. Nic z toho, co zde vidíte, nikdy neopustí vaše zařízení.</string>
     <string name="about_project">Projekt</string>
     <string name="about_see_also">Viz také</string>
     <string name="about_seealso_vdinfos_desc">Ladicí nástroj metod zařízení, který čte každou položku všemi metodami, jež ji umí přečíst, a porovnává je vedle sebe.</string>

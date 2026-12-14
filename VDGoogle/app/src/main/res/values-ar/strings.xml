@@ -2,7 +2,7 @@
 <!--
     ======================================================================
      VD GOOGLE  ::  your Google services, read on-device
-     RCS, Google Wallet and Play Integrity attestations: local, no internet.
+     RCS, Google Wallet and Play Integrity attestations, read on-device via root.
      Copyright (C) 2026  VD171
      SPDX-License-Identifier: AGPL-3.0-or-later
      Free software under the GNU AGPL v3 or later. NETWORK COPYLEFT: run a
@@ -129,7 +129,7 @@
     <string name="wallet_reset_msg">مسح وقت آخر فحص أمان لـ Google Wallet الآن ليعيد الفحص في التصديق التالي؟ ستُعاد خدمات Google Play تشغيلها لفترة وجيزة.</string>
     <string name="wallet_reset_confirm">مسح</string>
     <string name="wallet_reset_cancel">إلغاء</string>
-    <string name="wallet_reset_info">يحذف نتيجة التصديق المحفوظة وطابعها الزمني (last_attestation_result*) من GMS tapandpay ويعيد تشغيل خدمات Play. عندئذ يعتبر Wallet الفحص مستحقًا ويعيد التصديق في فحصه التالي في الخلفية أو عند الدفع؛ حتى ذلك الحين تظهر الحالة غير معروف. يُسجَّل محليًا، دون إنترنت.</string>
+    <string name="wallet_reset_info">يحذف نتيجة التصديق المحفوظة وطابعها الزمني (last_attestation_result*) من GMS tapandpay ويعيد تشغيل خدمات Play. عندئذ يعتبر Wallet الفحص مستحقًا ويعيد التصديق في فحصه التالي في الخلفية أو عند الدفع؛ حتى ذلك الحين تظهر الحالة غير معروف. يُسجَّل محليًا.</string>
 
     <string name="att_sec_apps">التطبيقات التي طلبت الإثبات</string>
     <string name="att_intro">طلبت هذه التطبيقات مؤخرًا من Google Play Integrity أن يضمن هذا الجهاز. هكذا تقرر التطبيقات المصرفية وغيرها من التطبيقات الحساسة ما إذا كانت تثق بالجهاز الذي تعمل عليه.</string>
@@ -143,7 +143,7 @@
     <string name="att_dg_intro">التصديقات التي خزّنها هذا الجهاز مؤقتًا لـ Play Integrity و DroidGuard. الوقت المعروض هو موعد انتهاء صلاحية كل منها.</string>
     <string name="att_dg_valid">صالح لمدة %1$s</string>
 
-    <string name="about_no_internet">لا يملك هذا التطبيق أي إذن للإنترنت على الإطلاق. لا شيء مما تراه هنا يغادر جهازك أبدًا.</string>
+    <string name="about_no_internet">يقرأ هذا التطبيق كل شيء على الجهاز فقط، دون أي قياس عن بُعد. لا شيء مما تراه هنا يغادر جهازك أبدًا.</string>
     <string name="about_project">المشروع</string>
     <string name="about_see_also">انظر أيضًا</string>
     <string name="about_seealso_vdinfos_desc">مُنقّح لطرق الجهاز يقرأ كل عنصر من خلال كل طريقة قادرة على قراءته ويقارن بينها جنبًا إلى جنب.</string>

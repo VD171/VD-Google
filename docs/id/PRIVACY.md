@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -34,7 +34,7 @@ Privasi bukanlah sebuah fitur VD Google: itulah seluruh inti dari keberadaannya.
 ## Janji
 
 - **Tidak ada izin internet yang diberikan.** Manifes aplikasi tidak mendeklarasikan izin apa pun: tidak internet, tidak penyimpanan, tidak kontak, tidak ada apa-apa. Tidak ada yang perlu diizinkan.
-- **Tidak ada yang disimpan, dikirim, atau ditransmisikan** ke berkas atau server mana pun di luar perangkat Anda.
+- **Tidak ada yang Anda baca yang disimpan, dikirim, atau ditransmisikan** ke luar perangkat Anda. Modul WebUI bisa mengambil pembaruan bertanda tangannya sendiri, tapi tidak mengirim apa pun tentang Anda.
 - Setiap pembacaan terjadi **secara lokal, melalui root**, dan tetap berada di perangkat.
 
 ## Mengapa ia membutuhkan root alih-alih izin
@@ -58,7 +58,7 @@ VD Google dapat menghapus hasil atestasi Google Wallet yang tersimpan di cache s
 1. meminta Anda mengonfirmasi terlebih dahulu, dan
 2. ditulis ke log JSON lokal di perangkat.
 
-Tidak ada tindakan yang pernah mencapai jaringan, dan tidak ada yang meninggalkan ponsel Anda.
+Tidak ada tindakan seperti itu yang pernah mencapai jaringan, dan tidak ada yang dilakukannya meninggalkan ponsel Anda.
 
 ## Verifikasi sendiri
 
@@ -66,7 +66,7 @@ Anda tidak harus mempercayai semua ini begitu saja:
 
 - Sumbernya publik: <https://github.com/VD171/VD-Google>.
 - Manifes ada di dalam sumber, pastikan ia tidak mendeklarasikan izin apa pun.
-- Content-Security-Policy WebUI ada di dalam sumber, pastikan ia memblokir setiap origin jarak jauh.
+- Content-Security-Policy WebUI ada di dalam sumber, pastikan ia hanya mengizinkan origin umpan pembaruan dan memblokir semua yang lain.
 - Biner yang disertakan didokumentasikan dengan checksum di [Biner yang disertakan](BINARIES.md).
 
 <!-- doc-footer -->

@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -38,8 +38,7 @@ możesz zweryfikować.
 - **Nie jest przyznawane żadne uprawnienie internetowe.** Manifest aplikacji nie deklaruje
   żadnych uprawnień: ani internetu, ani pamięci, ani kontaktów, niczego. Nie ma czego
   zezwalać.
-- **Nic nie jest przechowywane, wysyłane ani przesyłane** do żadnego pliku czy serwera
-  poza twoim urządzeniem.
+- **Nic z tego, co czytasz, nie jest przechowywane, wysyłane ani przesyłane** poza twoje urządzenie. Moduł WebUI może pobierać własne podpisane aktualizacje, ale nie wysyła nic o tobie.
 - Każdy odczyt odbywa się **lokalnie, przez roota**, i pozostaje na urządzeniu.
 
 ## Dlaczego potrzebuje roota zamiast uprawnień
@@ -73,7 +72,7 @@ kontrola zaczęła od nowa. Każde działanie, które zmienia stan:
 1. prosi cię najpierw o potwierdzenie, oraz
 2. jest zapisywane w lokalnym logu JSON na urządzeniu.
 
-Żadne działanie nigdy nie dociera do sieci i nic nie opuszcza twojego telefonu.
+Żadne takie działanie nigdy nie dociera do sieci i nic, co robi, nie opuszcza twojego telefonu.
 
 ## Zweryfikuj to samodzielnie
 
@@ -81,7 +80,7 @@ Nie musisz brać niczego z tego na wiarę:
 
 - Źródło jest publiczne: <https://github.com/VD171/VD-Google>.
 - Manifest jest w źródle, potwierdź, że nie deklaruje żadnych uprawnień.
-- Content-Security-Policy WebUI jest w źródle, potwierdź, że blokuje każde zdalne źródło.
+- Content-Security-Policy WebUI jest w źródle, potwierdź, że zezwala tylko na źródło kanału aktualizacji i blokuje wszystkie inne.
 - Wbudowane pliki binarne są udokumentowane z sumami kontrolnymi w
   [Wbudowane pliki binarne](BINARIES.md).
 

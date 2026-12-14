@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -58,9 +58,9 @@ VD Google 把 Google 在设备上自己的记录，变成**AI 代理一步就能
 
 VD Google 只读取。唯一的例外是一个清理操作（清除 Google Wallet 缓存的认证结果，以强制重新评估）。每个更改状态的操作都会在设备上请求确认，并写入本地的 JSON 操作日志。驱动 WebUI 的代理会看到相同的确认和相同的日志；不存在任何隐藏的、未记录的路径。
 
-## 没有网络契约
+## 文件，而非网络服务
 
-VD Google 不暴露任何网络 API，也没有套接字：它根本不声明任何权限。代理使用的是**导出文件**，而不是调用某个服务。这就是隐私保证，即使在自动化中也得以保持。
+VD Google 不为你的数据暴露任何网络 API，也没有套接字：应用完全不声明任何权限，WebUI 仅为自己的已签名更新而访问网络。代理使用的是**导出文件**，而不是调用某个服务。这就是隐私保证，即使在自动化中也得以保持。
 
 <!-- doc-footer -->
 

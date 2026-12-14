@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -31,8 +31,7 @@
 
 VD Google에 대한 친절하고 완전한 안내: 무엇을 보여주는지, 모든 항목이 무엇을 의미하는지,
 그리고 기기를 정직하게 읽는 법. VD Google는 RCS, Google Wallet, 그리고 앱이 요청하는 Play
-Integrity 증명의 상태를 읽고, 각 항목을 쉬운 말로 설명합니다. 인터넷을 전혀 건드리지
-않으며, 귀하가 요청하지 않는 한 아무것도 변경하지 않습니다.
+Integrity 증명의 상태를 읽고, 각 항목을 쉬운 말로 설명합니다. 기기에서만 읽으며, 귀하가 요청하지 않는 한 아무것도 변경하지 않습니다.
 
 ## 목차
 
@@ -84,8 +83,7 @@ VD Google는 또한 아무것도 스푸핑하거나, 숨기거나, 위조하지 
 - **Root.** VD Google가 읽는 데이터는 root로만 접근할 수 있는, 보호된 시스템 전용 Android
   영역에 있습니다. 모든 최신 root 솔루션이 작동합니다: KernelSU, KernelSU Next, APatch
   또는 Magisk.
-- **인터넷 없음.** VD Google는 어떤 권한도 전혀 선언하지 않으므로, 허용할 것도 차단할
-  것도 없습니다.
+- **텔레메트리 없음.** VD Google는 어떤 권한도 전혀 선언하지 않습니다. WebUI는 자체 서명된 업데이트를 가져오기 위해서만 네트워크에 접근하며, 귀하의 데이터를 보내는 일은 없습니다.
 
 ## 4. 앱 또는 WebUI
 

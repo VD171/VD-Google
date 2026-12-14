@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -39,8 +39,7 @@ scivolare in un manuale per chi vuole falsificare gli stessi valori.
 1. **Leggere la verità.** Mostrare ciò che le app di Google hanno già registrato,
    spiegarlo e non inventare mai un valore. Quando il dispositivo non ha una risposta,
    dire Sconosciuto.
-2. **Zero rete.** L'app non dichiara alcun permesso, la WebUI blocca ogni origine remota.
-   Niente viene inviato da nessuna parte, mai.
+2. **Zero telemetria.** L'app non dichiara alcun permesso, e niente di ciò che legge viene mai inviato da nessuna parte. Il modulo WebUI accede alla rete solo per scaricare i propri aggiornamenti firmati; la sua Content-Security-Policy consente solo quell'origine e blocca tutte le altre.
 3. **Un comportamento, due volti.** L'app e il modulo WebUI sono mantenuti assolutamente
    identici: stessi segnali, stessa formulazione, stesso report esportato.
 4. **Onesti più che lusinghieri.** Un vero esito negativo è mostrato come negativo, una
@@ -54,8 +53,7 @@ scivolare in un manuale per chi vuole falsificare gli stessi valori.
   all'interno di quel servizio privilegiato.
 - **Il modulo WebUI** è una piccola web root in HTML/JS servita dal tuo gestore di root
   (KernelSU, APatch o Magisk). Esegue le stesse letture attraverso il ponte root del
-  gestore. Una rigida Content-Security-Policy vieta ogni origine remota, così la pagina
-  non può telefonare a casa nemmeno in linea di principio.
+  gestore. Una rigida Content-Security-Policy consente solo l'origine del feed di aggiornamento e blocca tutte le altre, così la pagina non può telefonare a casa con i tuoi dati.
 
 Entrambi sono generati da un unico insieme condiviso di stringhe in 21 lingue, così
 un'etichetta non viene mai tradotta due volte.
@@ -99,7 +97,7 @@ producono lo stesso schema.
 
 ## Cosa VD Google non fa mai
 
-- Non dichiara mai un permesso di rete, e la WebUI non contatta mai un'origine remota.
+- L'app non dichiara mai un permesso di rete; la WebUI contatta la rete solo per scaricare i propri aggiornamenti firmati, mai per inviare i tuoi dati.
 - Non fabbrica, falsifica o nasconde mai un valore.
 - Non riporta mai un verdetto Play Integrity, perché quel verdetto non è sul dispositivo.
 - Cambia lo stato solo tramite un'azione esplicita, confermata e registrata localmente.

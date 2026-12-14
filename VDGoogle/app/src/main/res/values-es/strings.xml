@@ -2,7 +2,7 @@
 <!--
     ======================================================================
      VD GOOGLE  ::  your Google services, read on-device
-     RCS, Google Wallet and Play Integrity attestations: local, no internet.
+     RCS, Google Wallet and Play Integrity attestations, read on-device via root.
      Copyright (C) 2026  VD171
      SPDX-License-Identifier: AGPL-3.0-or-later
      Free software under the GNU AGPL v3 or later. NETWORK COPYLEFT: run a
@@ -129,7 +129,7 @@
     <string name="wallet_reset_msg">¿Borrar ahora la hora de la última comprobación de seguridad de Google Wallet para que vuelva a comprobar en la próxima atestación? Los servicios de Google Play se reiniciarán unos segundos.</string>
     <string name="wallet_reset_confirm">Borrar</string>
     <string name="wallet_reset_cancel">Cancelar</string>
-    <string name="wallet_reset_info">Elimina el resultado de atestación guardado y su marca de tiempo (last_attestation_result*) de GMS tapandpay y reinicia los servicios de Play. Wallet trata entonces la comprobación como pendiente y vuelve a atestar en su próxima comprobación en segundo plano o de pago; hasta entonces el estado muestra Desconocido. Registrado localmente, sin internet.</string>
+    <string name="wallet_reset_info">Elimina el resultado de atestación guardado y su marca de tiempo (last_attestation_result*) de GMS tapandpay y reinicia los servicios de Play. Wallet trata entonces la comprobación como pendiente y vuelve a atestar en su próxima comprobación en segundo plano o de pago; hasta entonces el estado muestra Desconocido. Registrado localmente.</string>
 
     <string name="att_sec_apps">Apps que pidieron atestación</string>
     <string name="att_intro">Estas apps pidieron hace poco a Google Play Integrity que respondiera por este dispositivo. Así es como las apps bancarias y otras apps sensibles deciden si confían en el dispositivo en el que se ejecutan.</string>
@@ -143,7 +143,7 @@
     <string name="att_dg_intro">Atestaciones que este dispositivo tiene en caché para Play Integrity y DroidGuard. La hora mostrada es cuando cada una caduca.</string>
     <string name="att_dg_valid">Válido por %1$s</string>
 
-    <string name="about_no_internet">Esta app no tiene ningún permiso de internet. Nada de lo que ves aquí sale jamás de tu dispositivo.</string>
+    <string name="about_no_internet">Esta app lo lee todo solo en el dispositivo, sin telemetría. Nada de lo que ves aquí sale jamás de tu dispositivo.</string>
     <string name="about_project">Proyecto</string>
     <string name="about_see_also">Ver también</string>
     <string name="about_seealso_vdinfos_desc">Un depurador de métodos de dispositivo que lee cada elemento con todos los métodos que pueden leerlo y los compara uno al lado del otro.</string>

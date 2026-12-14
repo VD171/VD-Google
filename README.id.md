@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -37,7 +37,7 @@
 </p>
 
 <p align="center">
-  <b>Layanan Google Anda, dibaca di perangkat. Tidak pernah internet.</b><br>
+  <b>Layanan Google Anda, dibaca di perangkat. Tidak ada yang Anda lihat yang pernah meninggalkannya.</b><br>
   VD Google menunjukkan apa yang dicatat Google sendiri di ponsel Anda tentang RCS, Wallet, dan Play Integrity, dan menjelaskan arti setiap item, tanpa mengirim apa pun ke mana pun.
 </p>
 
@@ -67,7 +67,7 @@
 
 ## Aplikasi atau WebUI
 
-Setiap rilis hadir dalam dua bentuk, dan keduanya membaca hal yang sama di perangkat Anda, tanpa internet:
+Setiap rilis hadir dalam dua bentuk, dan keduanya membaca hal yang sama di perangkat Anda:
 
 - **App**: berkas `.apk`, aplikasi Android biasa.
 - **WebUI**: berkas `.zip`, modul yang Anda pasang di pengelola root (KernelSU, APatch, atau Magisk) dan buka dari sana.
@@ -90,9 +90,9 @@ Aplikasi yang baru-baru ini meminta Google Play Integrity untuk menjamin perangk
 
 Setiap item disertai penjelasan singkat dengan bahasa sederhana tentang apa artinya sebenarnya.
 
-## Privasi: tanpa internet
+## Privasi: tanpa telemetri
 
-VD Google tidak mendeklarasikan **izin apa pun**, bahkan akses internet. Tidak ada yang dibacanya yang pernah meninggalkan perangkat Anda. Anda dapat memastikannya di manifes dan di kode sumber.
+Aplikasi VD Google tidak mendeklarasikan **izin apa pun**, bahkan akses internet, dan tidak ada yang dibacanya yang pernah meninggalkan perangkat Anda: tanpa telemetri, tanpa analitik. Anda dapat memastikannya di manifes dan di kode sumber. Modul WebUI dapat mengambil pembaruan bertanda tangannya sendiri melalui jaringan; satu-satunya yang pernah dikirimnya adalah permintaan atas versi barunya sendiri.
 
 ## Persyaratan
 
@@ -106,7 +106,7 @@ Semua waktu ditampilkan dalam zona waktu perangkat Anda saat ini, dan zona waktu
 
 ## Agen AI
 
-VD Google menulis satu **ekspor** JSON: cuplikan terstruktur dan terbaca mesin tentang apa yang Google catat di perangkat Anda mengenai RCS, Wallet, dan Play Integrity, tanpa data pribadi di dalamnya. Agen yang mengaudit perangkat membaca satu berkas itu alih-alih mengorek beberapa aplikasi dan basis data Google secara manual. Aplikasi dan WebUI menghasilkan skema yang persis sama, dan keduanya tidak menyentuh jaringan. Lihat [docs/AI-AGENTS.md](docs/AI-AGENTS.md).
+VD Google menulis satu **ekspor** JSON: cuplikan terstruktur dan terbaca mesin tentang apa yang Google catat di perangkat Anda mengenai RCS, Wallet, dan Play Integrity, tanpa data pribadi di dalamnya. Agen yang mengaudit perangkat membaca satu berkas itu alih-alih mengorek beberapa aplikasi dan basis data Google secara manual. Aplikasi dan WebUI menghasilkan skema yang persis sama, dan membuat ekspor tidak pernah menyentuh jaringan. Lihat [docs/AI-AGENTS.md](docs/AI-AGENTS.md).
 
 ## Build
 
@@ -117,7 +117,7 @@ Selalu release, tidak pernah debug. Aplikasi Android dibangun dari `VDGoogle/` d
 - **[Wiki](https://github.com/VD171/VD-Google/wiki/id-Home)**: semua dokumentasi, dapat dijelajahi secara online.
 - **[Panduan pengguna](https://github.com/VD171/VD-Google/wiki/id-USER-GUIDE)**: apa yang dibaca setiap layar dan apa arti setiap hasilnya.
 - **[Arsitektur](https://github.com/VD171/VD-Google/wiki/id-ARCHITECTURE)** dan **[Struktur berkas](https://github.com/VD171/VD-Google/wiki/id-FILE-STRUCTURE)**: cara kerjanya dan di mana semuanya berada.
-- **[Privasi](https://github.com/VD171/VD-Google/wiki/id-PRIVACY)**: tanpa izin internet, setiap pembacaan melewati root, tidak ada yang pernah keluar dari perangkat.
+- **[Privasi](https://github.com/VD171/VD-Google/wiki/id-PRIVACY)**: setiap pembacaan melewati root, tanpa telemetri, tidak ada yang Anda lihat yang pernah keluar dari perangkat.
 - **[Biner yang disertakan](https://github.com/VD171/VD-Google/wiki/id-BINARIES)**: asal-usul dan SHA-256 dari setiap biner prakompilasi, untuk audit penuh.
 - **[Berkontribusi](https://github.com/VD171/VD-Google/wiki/id-CONTRIBUTING)** dan **[Keamanan](https://github.com/VD171/VD-Google/wiki/id-SECURITY)**.
 - **[Changelog](CHANGELOG.md)** dan **[Kode etik](https://github.com/VD171/VD-Google/wiki/id-CODE_OF_CONDUCT)**.

@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -58,9 +58,9 @@ La exportación no contiene **ningún dato personal**: ni número de teléfono, 
 
 VD Google lee. La única excepción es una acción de saneamiento (borrar el resultado de atestación en caché de Google Wallet para forzar una reevaluación). Toda acción que cambia el estado pide una confirmación en el dispositivo y se escribe en un registro de acciones local en JSON. Un agente que maneja la WebUI ve la misma confirmación y el mismo registro, no hay ninguna vía oculta ni sin registrar.
 
-## Sin contrato de red
+## Un archivo, no un servicio de red
 
-VD Google no expone ninguna API de red ni socket: no declara ningún permiso. Un agente consume el **archivo de exportación**, no llama a ningún servicio. Esa es la garantía de privacidad, mantenida incluso en la automatización.
+VD Google no expone ninguna API de red ni socket para tus datos: la app no declara ningún permiso, y la WebUI accede a la red solo para sus propias actualizaciones firmadas. Un agente consume el **archivo de exportación**, no llama a ningún servicio. Esa es la garantía de privacidad, mantenida incluso en la automatización.
 
 <!-- doc-footer -->
 

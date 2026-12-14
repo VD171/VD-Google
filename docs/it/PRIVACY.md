@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -37,8 +37,7 @@ esattamente cosa l'app fa e non fa con i tuoi dati, in termini chiari che puoi v
 - **Nessun permesso di internet viene concesso.** Il manifest dell'app non dichiara alcun
   permesso: né internet, né archiviazione, né contatti, niente. Non c'è nulla da
   consentire.
-- **Niente viene memorizzato, inviato o trasmesso** a qualsiasi file o server fuori dal tuo
-  dispositivo.
+- **Niente di ciò che legge viene memorizzato, inviato o trasmesso** fuori dal tuo dispositivo. Il modulo WebUI può scaricare i propri aggiornamenti firmati, ma non invia nulla su di te.
 - Ogni lettura avviene **localmente, tramite root**, e resta sul dispositivo.
 
 ## Perché ha bisogno di root invece dei permessi
@@ -71,7 +70,7 @@ affinché una futura verifica riparta da zero. Qualsiasi azione che cambia lo st
 1. ti chiede prima di confermare, e
 2. viene scritta in un log JSON locale sul dispositivo.
 
-Nessuna azione raggiunge mai la rete, e niente lascia il tuo telefono.
+Nessuna di queste azioni raggiunge mai la rete, e niente di ciò che fa lascia il tuo telefono.
 
 ## Verificalo tu stesso
 
@@ -79,8 +78,7 @@ Non devi credere a nulla di tutto questo sulla fiducia:
 
 - Il sorgente è pubblico: <https://github.com/VD171/VD-Google>.
 - Il manifest è nel sorgente, verifica che non dichiari alcun permesso.
-- La Content-Security-Policy della WebUI è nel sorgente, verifica che blocchi ogni origine
-  remota.
+- La Content-Security-Policy della WebUI è nel sorgente, verifica che consenta solo l'origine del feed di aggiornamento e blocchi tutte le altre.
 - I binari inclusi sono documentati con i checksum in [Binari inclusi](BINARIES.md).
 
 <!-- doc-footer -->

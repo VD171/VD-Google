@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -58,9 +58,9 @@ Eksport nie zawiera **żadnych danych osobowych**: żadnego numeru telefonu, ża
 
 VD Google czyta. Jedynym wyjątkiem jest akcja sanityzacji (wyczyszczenie zapisanego w pamięci podręcznej wyniku atestacji Google Wallet, aby wymusić ponowne sprawdzenie). Każda akcja zmieniająca stan prosi o potwierdzenie na urządzeniu i jest zapisywana w lokalnym dzienniku akcji w formacie JSON. Agent sterujący WebUI widzi to samo potwierdzenie i ten sam dziennik, nie ma ukrytej, nierejestrowanej ścieżki.
 
-## Brak kontraktu sieciowego
+## Plik, a nie usługa sieciowa
 
-VD Google nie udostępnia żadnego API sieciowego ani gniazda: nie deklaruje żadnych uprawnień. Agent korzysta z **pliku eksportu**, nie wywołuje usługi. To jest gwarancja prywatności, zachowana nawet przy automatyzacji.
+VD Google nie udostępnia żadnego API sieciowego ani gniazda dla twoich danych: aplikacja nie deklaruje żadnych uprawnień, a WebUI łączy się z siecią tylko po to, by pobrać własne podpisane aktualizacje. Agent korzysta z **pliku eksportu**, nie wywołuje usługi. To jest gwarancja prywatności, zachowana nawet przy automatyzacji.
 
 <!-- doc-footer -->
 

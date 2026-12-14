@@ -30,6 +30,17 @@
 #  mismatch) so a legitimate install is never blocked. Companions are produced
 #  at build by tooling/gen-sha256.sh.
 # ======================================================================
+#
+#  Vendored BYTE-IDENTICAL into each module (keeps this kit banner, VD-Kit-Source
+#  form; see tooling/vendor-parity.sh). Source it from customize.sh AFTER the payload is
+#  unpacked at $MODPATH:
+#      . "$MODPATH/.vd/sha256-gate.sh"
+#  Owner decision (19/11): ABORT the flash if any shipped file does not match
+#  its <file>.sha256 companion (a corrupted or truncated zip). If the flash
+#  environment has no `sha256sum -c`, the gate SKIPS (a missing tool is not a
+#  mismatch) so a legitimate install is never blocked. Companions are produced
+#  at build by tooling/gen-sha256.sh.
+# ======================================================================
 command -v ui_print >/dev/null 2>&1 || ui_print() { echo "$1"; }
 command -v abort    >/dev/null 2>&1 || abort()    { echo "$1" >&2; exit 1; }
 
@@ -47,9 +58,25 @@ vd_sha256_gate() {
 	find "$_d" -type f -name '*.sha256' | while IFS= read -r _s; do
 		( cd "${_s%/*}" && sha256sum -c "${_s##*/}" >/dev/null 2>&1 ) || { ui_print "  ! sha256 mismatch: ${_s#$_d/}"; : >"$_bad"; }
 	done
-	if [ -f "$_bad" ]; then rm -f "$_bad"; abort "! Integrity check failed (.sha256 mismatch). Flash aborted - re-download the zip."; fi
+	if [ -f "$_bad" ]; then rm -f "$_bad"; abort "! Integrity check failed (.sha256 mismatch). Flash aborted, re-download the zip."; fi
 	rm -f "$_bad"
 	ui_print "  - integrity verified (.sha256)"
 }
+
+# --self-test: prove the gate verifies a matching .sha256 AND aborts a mismatch. A gate that
+# cannot fail proves nothing. Runs each case in a subshell so the abort's exit stays contained.
+if [ "${1:-}" = "--self-test" ]; then
+	command -v sha256sum >/dev/null 2>&1 || { echo "SELF-TEST SKIP: sha256sum unavailable"; exit 0; }
+	_st=$(mktemp -d)
+	printf 'payload\n' > "$_st/f"; ( cd "$_st" && sha256sum f > f.sha256 )
+	( vd_sha256_gate "$_st" ) >/dev/null 2>&1; _ok=$?
+	printf 'tampered\n' > "$_st/f"   # file now mismatches its .sha256 companion
+	( vd_sha256_gate "$_st" ) >/dev/null 2>&1; _bad=$?
+	rm -rf "$_st"
+	if [ "$_ok" = 0 ] && [ "$_bad" != 0 ]; then
+		echo "SELF-TEST OK: matching .sha256 verifies (rc 0), a mismatch aborts (rc $_bad)"; exit 0
+	fi
+	echo "SELF-TEST FAIL: match rc=$_ok (want 0), mismatch rc=$_bad (want non-zero)"; exit 1
+fi
 
 vd_sha256_gate "$MODPATH"

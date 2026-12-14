@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -58,9 +58,9 @@ De export bevat **geen persoonsgegevens**: geen telefoonnummer, geen inloggegeve
 
 VD Google leest. De enige uitzondering is een opschoonactie (het in de cache opgeslagen attestatieresultaat van Google Wallet wissen om een hercontrole af te dwingen). Elke actie die de staat wijzigt vraagt om een bevestiging op het apparaat en wordt naar een lokaal JSON-actielogboek geschreven. Een agent die de WebUI aanstuurt ziet dezelfde bevestiging en hetzelfde logboek, er is geen verborgen, niet-gelogd pad.
 
-## Geen netwerkcontract
+## Een bestand, geen netwerkdienst
 
-VD Google biedt geen netwerk-API en geen socket: het declareert helemaal geen permissies. Een agent gebruikt het **exportbestand**, het roept geen service aan. Dat is de privacygarantie, ook bij automatisering behouden.
+VD Google biedt geen netwerk-API en geen socket voor je gegevens: de app declareert helemaal geen permissies, en de WebUI benadert het netwerk alleen voor zijn eigen ondertekende updates. Een agent gebruikt het **exportbestand**, het roept geen service aan. Dat is de privacygarantie, ook bij automatisering behouden.
 
 <!-- doc-footer -->
 

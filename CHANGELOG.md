@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -27,9 +27,14 @@
 
 All notable changes to VD Google. Dates are ISO (YYYY-MM-DD).
 
+## [1.18] - 2026-12-13
+
+- The WebUI module now updates itself. A new Updates tab checks a signed feed and applies incremental, flashless updates in place, no reflash needed; each update is verified against a bundled key and a downgrade is refused.
+- With this, VD Google is no longer fully offline: the module reaches the network to fetch its own signed updates. Your readings and the exported report still never leave the device, the app still declares no permissions at all, and there is still no telemetry.
+
 ## [1.17] - 2026-12-11
 
-- The About screen's "See also" now lists every sibling project with a short description of each, in the app and the WebUI.
+- The About screen's "See also" now lists all the other projects with a short description of each, in the app and the WebUI.
 - Exporting the report now asks you to confirm first and records the action in the local on-device log, the same as the WebUI.
 
 ## [1.16.3] - 2026-12-09

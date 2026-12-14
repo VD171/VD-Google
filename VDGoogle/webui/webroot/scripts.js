@@ -1,7 +1,7 @@
 /*
  * ======================================================================
  *  VD GOOGLE  ::  your Google services, read on-device
- *  RCS, Google Wallet and Play Integrity attestations: local, no internet.
+ *  RCS, Google Wallet and Play Integrity attestations, read on-device via root.
  *
  *  Copyright (C) 2026  VD171
  *  SPDX-License-Identifier: AGPL-3.0-or-later
@@ -658,6 +658,38 @@
 
   function spinner() { view.innerHTML = "<div class=\"spin\"><div></div></div>"; }
 
+  var VDLU_STATE_DIR = STATE + "/vdlu";
+  var _vdluReady = false;
+  function activeLang() { return document.documentElement.getAttribute("lang") || "en"; }
+  function loadVdluI18n(lang) {
+    return new Promise(function (resolve) {
+      if (!lang || lang === "en") return resolve(null);
+      var file = (lang === "pt") ? "pt-BR" : lang;
+      var g = "VDLU_I18N_" + file.toUpperCase().replace(/-/g, "_");
+      if (typeof window[g] !== "undefined") return resolve(window[g]);
+      var s = document.createElement("script");
+      s.src = "vdlu-i18n/" + file + ".js";
+      s.onload = function () { resolve((typeof window[g] !== "undefined") ? window[g] : null); };
+      s.onerror = function () { resolve(null); };
+      document.head.appendChild(s);
+    });
+  }
+  function initVdlu() {
+    if (_vdluReady || !window.VDLU) return;
+    _vdluReady = true;
+    loadVdluI18n(activeLang()).then(function (dict) {
+      var opts = { exec: ex, moduleDir: MOD, vdluDir: VDLU_STATE_DIR, modid: "vdgoogle", module: "VDGoogle" };
+      if (dict) opts.i18n = dict;
+      VDLU.init(opts);
+      VDLU.onWebUIOpen().catch(function () {});
+    });
+  }
+  function openUpdatesPanel() {
+    if (!window.VDLU) return;
+    initVdlu();
+    VDLU.mountUpdatesPanel("vdlu-updates");
+  }
+
   async function loadTab(tab, force) {
     curTab = tab;
     document.querySelectorAll(".tab").forEach(function (b) {
@@ -665,6 +697,7 @@
     });
     if (tab === "about") { view.innerHTML = renderAbout(); return; }
     if (!hasRoot()) { renderNoRoot(); return; }
+    if (tab === "updates") { view.innerHTML = "<div id=\"vdlu-updates\"></div>"; openUpdatesPanel(); return; }
     var cacheKey = tab === "droidguard" ? "att" : tab;
     if (!force && cache[cacheKey]) { paint(tab); return; }
     spinner();
@@ -859,7 +892,7 @@
 
   view.addEventListener("click", function (e) {
     var open = e.target.closest("[data-open]");
-    if (open) { ex("am start -a android.intent.action.VIEW -d '" + open.getAttribute("data-open").replace(/'/g, "") + "'").catch(function () {}); return; }
+    if (open) { if (!e.isTrusted) return; ex("am start -a android.intent.action.VIEW -d '" + open.getAttribute("data-open").replace(/'/g, "") + "'").catch(function () {}); return; }
     var act = e.target.closest("[data-act]");
     if (!act) return;
     var a = act.getAttribute("data-act");
@@ -908,5 +941,6 @@
         .catch(function () {});
     }
     loadTab("about", false);
+    initVdlu();
   })();
 })();

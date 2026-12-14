@@ -2,7 +2,7 @@
 <!--
     ======================================================================
      VD GOOGLE  ::  your Google services, read on-device
-     RCS, Google Wallet and Play Integrity attestations: local, no internet.
+     RCS, Google Wallet and Play Integrity attestations, read on-device via root.
      Copyright (C) 2026  VD171
      SPDX-License-Identifier: AGPL-3.0-or-later
      Free software under the GNU AGPL v3 or later. NETWORK COPYLEFT: run a
@@ -129,7 +129,7 @@
     <string name="wallet_reset_msg">Google Wallet की पिछली सुरक्षा जांच का समय अभी मिटाएं, ताकि अगली अटेस्टेशन पर वह दोबारा जांचे? Google Play services थोड़ी देर के लिए रीस्टार्ट होंगी।</string>
     <string name="wallet_reset_confirm">मिटाएं</string>
     <string name="wallet_reset_cancel">रद्द करें</string>
-    <string name="wallet_reset_info">GMS tapandpay से सहेजा गया प्रमाणन परिणाम और उसका टाइमस्टैम्प (last_attestation_result*) हटाता है और Play सेवाएँ पुनः आरंभ करता है। फिर Wallet जाँच को लंबित मानता है और अगली पृष्ठभूमि या भुगतान जाँच पर फिर से प्रमाणित करता है; तब तक स्थिति अज्ञात दिखाती है। स्थानीय रूप से लॉग किया गया, बिना इंटरनेट।</string>
+    <string name="wallet_reset_info">GMS tapandpay से सहेजा गया प्रमाणन परिणाम और उसका टाइमस्टैम्प (last_attestation_result*) हटाता है और Play सेवाएँ पुनः आरंभ करता है। फिर Wallet जाँच को लंबित मानता है और अगली पृष्ठभूमि या भुगतान जाँच पर फिर से प्रमाणित करता है; तब तक स्थिति अज्ञात दिखाती है। स्थानीय रूप से लॉग किया गया।</string>
 
     <string name="att_sec_apps">प्रमाणन का अनुरोध करने वाले ऐप</string>
     <string name="att_intro">इन ऐप्स ने हाल ही में Google Play Integrity से इस डिवाइस की पुष्टि करने को कहा। बैंकिंग और अन्य संवेदनशील ऐप इसी तरह तय करते हैं कि जिस डिवाइस पर वे चल रहे हैं उस पर भरोसा करें या नहीं।</string>
@@ -143,7 +143,7 @@
     <string name="att_dg_intro">इस डिवाइस ने Play Integrity और DroidGuard के लिए कैश की हुई प्रमाणन। दिखाया गया समय वह है जब हर एक समाप्त होती है।</string>
     <string name="att_dg_valid">%1$s के लिए मान्य</string>
 
-    <string name="about_no_internet">इस ऐप के पास इंटरनेट की कोई अनुमति नहीं है। यहाँ आप जो कुछ भी देखते हैं वह कभी आपके डिवाइस से बाहर नहीं जाता।</string>
+    <string name="about_no_internet">यह ऐप सब कुछ केवल डिवाइस पर ही पढ़ता है, बिना किसी टेलीमेट्री के। यहाँ आप जो कुछ भी देखते हैं वह कभी आपके डिवाइस से बाहर नहीं जाता।</string>
     <string name="about_project">परियोजना</string>
     <string name="about_see_also">यह भी देखें</string>
     <string name="about_seealso_vdinfos_desc">एक डिवाइस मेथड डिबगर जो हर आइटम को उसे पढ़ सकने वाले हर मेथड से पढ़ता है और उन्हें आमने-सामने रखकर तुलना करता है।</string>

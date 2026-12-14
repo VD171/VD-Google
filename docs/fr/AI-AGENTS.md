@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -58,9 +58,9 @@ L'export ne contient **aucune donnée personnelle** : pas de numéro de téléph
 
 VD Google lit. La seule exception est une action d'assainissement (effacer le résultat d'attestation mis en cache de Google Wallet pour forcer une réévaluation). Toute action qui modifie l'état demande une confirmation sur l'appareil et est écrite dans un journal d'actions local en JSON. Un agent qui pilote la WebUI voit la même confirmation et le même journal, il n'existe aucun chemin caché ou non journalisé.
 
-## Aucun contrat réseau
+## Un fichier, pas un service réseau
 
-VD Google n'expose aucune API réseau ni socket : il ne déclare aucune permission. Un agent consomme le **fichier d'export**, il n'appelle aucun service. C'est la garantie de confidentialité, maintenue même pour l'automatisation.
+VD Google n'expose aucune API réseau ni socket pour vos données : l'application ne déclare aucune permission, et la WebUI n'accède au réseau que pour ses propres mises à jour signées. Un agent consomme le **fichier d'export**, il n'appelle aucun service. C'est la garantie de confidentialité, maintenue même pour l'automatisation.
 
 <!-- doc-footer -->
 

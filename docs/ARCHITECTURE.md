@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -38,8 +38,9 @@ how-to for someone who wants to fake the same values.
 
 1. **Read the truth.** Show what Google's own apps already recorded, explain it, and
    never invent a value. When the device holds no answer, say Unknown.
-2. **Zero network.** The app declares no permissions at all, the WebUI blocks every
-   remote origin. Nothing is sent anywhere, ever.
+2. **Zero telemetry.** The app declares no permissions at all, and nothing you read is
+   ever sent anywhere. The WebUI module reaches the network only to fetch its own signed
+   updates; its Content-Security-Policy allows that one origin and blocks all others.
 3. **One behaviour, two faces.** The app and the WebUI module are kept absolutely
    identical: same signals, same wording, same exported report.
 4. **Honest over flattering.** A real negative is shown as negative, a stale cache is
@@ -53,8 +54,8 @@ how-to for someone who wants to fake the same values.
   privileged service.
 - **The WebUI module** is a small HTML/JS web root served by your root manager
   (KernelSU, APatch or Magisk). It performs the same reads through the manager's root
-  bridge. A strict Content-Security-Policy forbids any remote origin, so the page cannot
-  phone home even in principle.
+  bridge. A strict Content-Security-Policy allows only the update feed origin and blocks
+  every other, so the page cannot phone home with your data.
 
 Both are generated from one shared set of strings in 21 languages, so a label is never
 translated twice.
@@ -95,7 +96,7 @@ and the WebUI produce the same schema.
 
 ## What VD Google never does
 
-- It never declares a network permission, and the WebUI never contacts a remote origin.
+- The app never declares a network permission; the WebUI contacts the network only to fetch its own signed updates, never to send your data.
 - It never fabricates, spoofs or hides a value.
 - It never reports a Play Integrity verdict, because that verdict is not on the device.
 - It changes state only through an explicit, confirmed, locally logged action.

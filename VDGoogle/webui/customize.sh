@@ -1,6 +1,6 @@
 # ======================================================================
 #  VD GOOGLE  ::  your Google services, read on-device
-#  RCS, Google Wallet and Play Integrity attestations: local, no internet.
+#  RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 #
 #  Copyright (C) 2026  VD171
 #  SPDX-License-Identifier: AGPL-3.0-or-later
@@ -73,11 +73,18 @@ else
 fi
 
 ui_print "  Open the WebUI from your root manager (gear icon on this module)."
-ui_print "  It reads on-device only. The app has no internet access."
+ui_print "  It reads on-device only, with no telemetry."
 ui_print ""
 
 set_perm_recursive "$MODPATH/bin" 0 0 0755 0755
 set_perm_recursive "$MODPATH/webroot" 0 0 0755 0644
+
+if [ -d "$MODPATH/vdlu" ]; then
+  set_perm_recursive "$MODPATH/vdlu" 0 0 0755 0644
+  chmod 0755 "$MODPATH/vdlu/update.sh" "$MODPATH/vdlu/vdlu-verify" 2>/dev/null
+  find "$MODPATH/vdlu/verify" -name ed25519-mini -exec chmod 0755 {} + 2>/dev/null
+fi
+[ -f "$MODPATH/service.sh" ] && chmod 0755 "$MODPATH/service.sh"
 
 MID="${MODID:-$(grep_prop id "$MODPATH/module.prop")}"
 ACTIVE="/data/adb/modules/$MID"

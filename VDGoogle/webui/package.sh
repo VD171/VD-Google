@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ======================================================================
 #  VD GOOGLE  ::  your Google services, read on-device
-#  RCS, Google Wallet and Play Integrity attestations: local, no internet.
+#  RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 #
 #  Copyright (C) 2026  VD171
 #  SPDX-License-Identifier: AGPL-3.0-or-later
@@ -34,9 +34,18 @@ rm -f "$ZIP"
 cd "$HERE"
 STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
-cp -a module.prop customize.sh uninstall.sh update.json META-INF bin webroot .vd "$STAGE/"
+cp -a module.prop customize.sh service.sh uninstall.sh update.json META-INF bin webroot vdlu .vd "$STAGE/"
 find "$STAGE" -name '.git*' -exec rm -rf {} + 2>/dev/null || true
 sed -i "s#\(id=\"ver\">\)[^<]*#\1${VERSION}#" "$STAGE/webroot/index.html"
+rm -f "$STAGE/vdlu/RELEASE.md"
+BL="$(mktemp -d)"
+VCODE="$(sed -n 's/^versionCode=//p' "$HERE/module.prop" | head -1)"
+if python3 "$HERE/../../.github/scripts/vdlu-pack" "$STAGE" "$BL" vdgoogle "$VCODE" --version-name "$VERSION" --channel stable >/dev/null 2>&1 && [ -f "$BL/manifest.json" ]; then
+  cp "$BL/manifest.json" "$STAGE/vdlu/baseline.json"
+else
+  echo "::warning::vdlu baseline seed failed, shipping without baseline (engine will from:0)"
+fi
+rm -rf "$BL"
 sh "$HERE/../../.github/scripts/gen-sha256.sh" "$STAGE" >/dev/null
 ( cd "$STAGE" && zip -r9 -X "$ZIP" . -x './.git*' >/dev/null )
 

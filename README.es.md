@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -37,7 +37,7 @@
 </p>
 
 <p align="center">
-  <b>Tus servicios de Google, leídos en tu dispositivo. Sin internet, nunca.</b><br>
+  <b>Tus servicios de Google, leídos en tu dispositivo. Nada de lo que ves sale jamás de él.</b><br>
   VD Google te muestra lo que el propio Google registra en tu teléfono sobre RCS, Wallet y Play Integrity, y explica qué significa cada dato, sin enviar nada a ninguna parte.
 </p>
 
@@ -67,7 +67,7 @@
 
 ## App o WebUI
 
-Cada versión viene de dos formas, y ambas leen lo mismo en tu dispositivo, sin internet:
+Cada versión viene de dos formas, y ambas leen lo mismo en tu dispositivo:
 
 - **App**: el `.apk`, una aplicación de Android normal.
 - **WebUI**: el `.zip`, un módulo que instalas en tu gestor de root (KernelSU, APatch o Magisk) y abres desde ahí.
@@ -90,9 +90,9 @@ Las apps que pidieron hace poco a Google Play Integrity que respondiera por tu d
 
 Cada dato incluye una explicación breve, en lenguaje sencillo, de lo que realmente significa.
 
-## Privacidad: sin internet
+## Privacidad: sin telemetría
 
-VD Google no declara **ningún permiso**, ni siquiera acceso a internet. Nada de lo que lee sale jamás de tu dispositivo. Puedes comprobarlo en el manifiesto y en el código fuente.
+La app VD Google no declara **ningún permiso**, ni siquiera acceso a internet, y nada de lo que lee sale jamás de tu dispositivo: sin telemetría, sin analíticas. Puedes comprobarlo en el manifiesto y en el código fuente. El módulo WebUI puede descargar sus propias actualizaciones firmadas por la red; lo único que llega a enviar es una petición de su propia versión nueva.
 
 ## Requisitos
 
@@ -106,7 +106,7 @@ Todas las horas se muestran en la zona horaria actual de tu dispositivo, y la zo
 
 ## Agentes de IA
 
-VD Google escribe una única **exportación** JSON: una instantánea estructurada y legible por máquina de lo que Google registra en tu dispositivo sobre RCS, Wallet y Play Integrity, sin ningún dato personal. Un agente que audita un dispositivo lee ese único archivo en lugar de rastrear varias apps y bases de datos de Google a mano. La App y la WebUI producen exactamente el mismo esquema, y ninguna toca la red. Consulta [docs/AI-AGENTS.md](docs/AI-AGENTS.md).
+VD Google escribe una única **exportación** JSON: una instantánea estructurada y legible por máquina de lo que Google registra en tu dispositivo sobre RCS, Wallet y Play Integrity, sin ningún dato personal. Un agente que audita un dispositivo lee ese único archivo en lugar de rastrear varias apps y bases de datos de Google a mano. La App y la WebUI producen exactamente el mismo esquema, y generar la exportación nunca toca la red. Consulta [docs/AI-AGENTS.md](docs/AI-AGENTS.md).
 
 ## Compilación
 
@@ -117,7 +117,7 @@ Siempre release, nunca debug. La app de Android se compila desde `VDGoogle/` con
 - **[Wiki](https://github.com/VD171/VD-Google/wiki/es-Home)**: toda la documentación, consultable en línea.
 - **[Guía de usuario](https://github.com/VD171/VD-Google/wiki/es-USER-GUIDE)**: qué muestra cada pantalla y qué significa cada resultado.
 - **[Arquitectura](https://github.com/VD171/VD-Google/wiki/es-ARCHITECTURE)** y **[Estructura de archivos](https://github.com/VD171/VD-Google/wiki/es-FILE-STRUCTURE)**: cómo funciona y dónde está cada cosa.
-- **[Privacidad](https://github.com/VD171/VD-Google/wiki/es-PRIVACY)**: sin permiso de internet, cada lectura pasa por root, nada sale jamás del dispositivo.
+- **[Privacidad](https://github.com/VD171/VD-Google/wiki/es-PRIVACY)**: cada lectura pasa por root, sin telemetría, nada de lo que ves sale jamás del dispositivo.
 - **[Binarios incluidos](https://github.com/VD171/VD-Google/wiki/es-BINARIES)**: procedencia y SHA-256 de cada binario precompilado, para una auditoría completa.
 - **[Contribuir](https://github.com/VD171/VD-Google/wiki/es-CONTRIBUTING)** y **[Seguridad](https://github.com/VD171/VD-Google/wiki/es-SECURITY)**.
 - **[Changelog](CHANGELOG.md)** y **[Código de conducta](https://github.com/VD171/VD-Google/wiki/es-CODE_OF_CONDUCT)**.

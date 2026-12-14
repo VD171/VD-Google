@@ -1,7 +1,7 @@
 /*
  * ======================================================================
  *  VD GOOGLE  ::  your Google services, read on-device
- *  RCS, Google Wallet and Play Integrity attestations: local, no internet.
+ *  RCS, Google Wallet and Play Integrity attestations, read on-device via root.
  *
  *  Copyright (C) 2026  VD171
  *  SPDX-License-Identifier: AGPL-3.0-or-later
@@ -44,8 +44,8 @@ android {
         applicationId = "ru.vd171.vdgoogle"
         minSdk = 26
         targetSdk = 35
-        versionCode = 101700
-        versionName = "1.17"
+        versionCode = 101800
+        versionName = "1.18"
         vectorDrawables.useSupportLibrary = true
         ndk {
             abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86", "x86_64")

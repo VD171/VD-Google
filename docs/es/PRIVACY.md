@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -36,7 +36,7 @@ qué hace y qué no hace la app con tus datos, en términos claros que puedes ve
 
 - **No se otorga ningún permiso de internet.** El manifiesto de la app no declara ningún permiso en
   absoluto: ni internet, ni almacenamiento, ni contactos, nada. No hay nada que permitir.
-- **Nada se almacena, envía ni transmite** a ningún archivo o servidor fuera de tu dispositivo.
+- **Nada de lo que lees se almacena, envía ni transmite** fuera de tu dispositivo. El módulo WebUI puede descargar sus propias actualizaciones firmadas, pero no envía nada sobre ti.
 - Cada lectura ocurre **localmente, a través de root**, y permanece en el dispositivo.
 
 ## Por qué necesita root en lugar de permisos
@@ -68,7 +68,7 @@ reverificación empiece de cero. Cualquier acción que cambie el estado:
 1. te pide confirmación primero, y
 2. se escribe en un registro JSON local en el dispositivo.
 
-Ninguna acción llega jamás a la red, y nada sale de tu teléfono.
+Ninguna de esas acciones llega jamás a la red, y nada de lo que hace sale de tu teléfono.
 
 ## Verifícalo tú mismo
 
@@ -76,8 +76,8 @@ No tienes que aceptar nada de esto por confianza:
 
 - El código fuente es público: <https://github.com/VD171/VD-Google>.
 - El manifiesto está en el código fuente, confirma que no declara permisos.
-- La Content-Security-Policy de la WebUI está en el código fuente, confirma que bloquea todo origen
-  remoto.
+- La Content-Security-Policy de la WebUI está en el código fuente, confirma que permite
+  únicamente el origen del feed de actualización y bloquea todos los demás.
 - Los binarios incluidos están documentados con sumas de verificación en [Binarios
   incluidos](BINARIES.md).
 

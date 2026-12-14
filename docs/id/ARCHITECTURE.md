@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -34,14 +34,14 @@ Bagaimana VD Google dibangun dan mengapa. Halaman ini menjelaskan desain dan pri
 ## Tujuan desain
 
 1. **Baca kebenaran.** Tampilkan apa yang sudah direkam oleh aplikasi Google sendiri, jelaskan, dan jangan pernah mengarang suatu nilai. Ketika perangkat tidak menyimpan jawaban, katakan Unknown.
-2. **Nol jaringan.** Aplikasi tidak mendeklarasikan izin apa pun, WebUI memblokir setiap origin jarak jauh. Tidak ada yang pernah dikirim ke mana pun, selamanya.
+2. **Nol telemetri.** Aplikasi tidak mendeklarasikan izin apa pun, dan tidak ada yang Anda baca yang pernah dikirim ke mana pun. Modul WebUI mengakses jaringan hanya untuk mengambil pembaruan bertanda tangannya sendiri; Content-Security-Policy-nya hanya mengizinkan origin itu dan memblokir semua yang lain.
 3. **Satu perilaku, dua wajah.** Aplikasi dan modul WebUI dijaga benar-benar identik: sinyal yang sama, kata-kata yang sama, laporan ekspor yang sama.
 4. **Jujur di atas menyenangkan.** Nilai negatif yang nyata ditampilkan sebagai negatif, cache usang diberi label sebagai tersimpan, nilai yang hilang adalah Unknown. Deteksi tidak pernah diperhalus agar terlihat lebih baik.
 
 ## Dua wajah
 
 - **Aplikasi** ditulis dengan Kotlin dan Jetpack Compose (Material 3). Ia memperoleh root melalui libsu `RootService`, tidak pernah dengan memanggil `su` secara langsung, dan ia membaca di dalam layanan berprivilese tersebut.
-- **Modul WebUI** adalah root web HTML/JS kecil yang disajikan oleh pengelola root Anda (KernelSU, APatch, atau Magisk). Ia melakukan pembacaan yang sama melalui jembatan root pengelola. Content-Security-Policy yang ketat melarang setiap origin jarak jauh, sehingga halaman tidak bisa menghubungi luar bahkan secara prinsip.
+- **Modul WebUI** adalah root web HTML/JS kecil yang disajikan oleh pengelola root Anda (KernelSU, APatch, atau Magisk). Ia melakukan pembacaan yang sama melalui jembatan root pengelola. Content-Security-Policy yang ketat hanya mengizinkan origin umpan pembaruan dan memblokir semua yang lain, sehingga halaman tidak bisa menghubungi luar dengan data Anda.
 
 Keduanya dihasilkan dari satu set string bersama dalam 21 bahasa, sehingga sebuah label tidak pernah diterjemahkan dua kali.
 
@@ -61,7 +61,7 @@ Ekspor adalah snapshot JSON yang telah dibersihkan. Sebuah penyanitasi berjalan 
 
 ## Apa yang tidak pernah dilakukan VD Google
 
-- Ia tidak pernah mendeklarasikan izin jaringan, dan WebUI tidak pernah menghubungi origin jarak jauh.
+- Aplikasi tidak pernah mendeklarasikan izin jaringan; WebUI mengakses jaringan hanya untuk mengambil pembaruan bertanda tangannya sendiri, tidak pernah untuk mengirim data Anda.
 - Ia tidak pernah mengarang, memalsukan, atau menyembunyikan suatu nilai.
 - Ia tidak pernah melaporkan putusan Play Integrity, karena putusan itu tidak ada di perangkat.
 - Ia mengubah status hanya melalui tindakan yang eksplisit, dikonfirmasi, dan dicatat secara lokal.

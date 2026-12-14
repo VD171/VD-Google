@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -37,7 +37,7 @@
 </p>
 
 <p align="center">
-  <b>Vaše služby Google, čtené v zařízení. Nikdy internet.</b><br>
+  <b>Vaše služby Google, čtené v zařízení. Nic z toho, co vidíte, ho nikdy neopustí.</b><br>
   VD Google vám ukáže, co si sám Google ve vašem telefonu zaznamenává o třech věcech, a vysvětlí, co jednotlivé položky znamenají, aniž by cokoli kamkoli posílal.
 </p>
 
@@ -67,7 +67,7 @@
 
 ## Aplikace nebo WebUI
 
-Každé vydání je dostupné ve dvou podobách a obě čtou totéž ve vašem zařízení, bez internetu:
+Každé vydání je dostupné ve dvou podobách a obě čtou totéž ve vašem zařízení:
 
 - **App**: soubor `.apk`, běžná aplikace pro Android.
 - **WebUI**: soubor `.zip`, modul, který nainstalujete ve svém správci rootu (KernelSU, APatch nebo Magisk) a odtud jej otevřete.
@@ -90,9 +90,9 @@ Aplikace, které nedávno požádaly Google Play Integrity, aby se za vaše zař
 
 Každá položka obsahuje krátké vysvětlení srozumitelným jazykem, co skutečně znamená.
 
-## Soukromí: žádný internet
+## Soukromí: žádná telemetrie
 
-VD Google nedeklaruje **vůbec žádná oprávnění**, dokonce ani přístup k internetu. Nic z toho, co čte, nikdy neopustí vaše zařízení. Můžete si to ověřit v manifestu a ve zdrojovém kódu.
+Aplikace VD Google nedeklaruje **vůbec žádná oprávnění**, dokonce ani přístup k internetu, a nic z toho, co čte, nikdy neopustí vaše zařízení: žádná telemetrie, žádná analytika. Můžete si to ověřit v manifestu a ve zdrojovém kódu. Modul WebUI si přes síť může stáhnout vlastní podepsané aktualizace; jediné, co kdy odešle, je požadavek na vlastní novou verzi.
 
 ## Požadavky
 
@@ -106,7 +106,7 @@ Všechny časy se zobrazují v aktuálním časovém pásmu vašeho zařízení 
 
 ## AI agenti
 
-VD Google zapisuje jediný **export** JSON: strukturovaný, strojově čitelný snímek toho, co Google ve vašem zařízení zaznamenává o RCS, Wallet a Play Integrity, bez jakýchkoli osobních údajů. Agent provádějící audit zařízení přečte tento jediný soubor místo ručního procházení několika aplikací a databází Googlu. Aplikace a WebUI vytvářejí přesně stejné schéma a ani jedna se nedotýká sítě. Viz [docs/AI-AGENTS.md](docs/AI-AGENTS.md).
+VD Google zapisuje jediný **export** JSON: strukturovaný, strojově čitelný snímek toho, co Google ve vašem zařízení zaznamenává o RCS, Wallet a Play Integrity, bez jakýchkoli osobních údajů. Agent provádějící audit zařízení přečte tento jediný soubor místo ručního procházení několika aplikací a databází Googlu. Aplikace a WebUI vytvářejí přesně stejné schéma a vytvoření exportu se nikdy nedotkne sítě. Viz [docs/AI-AGENTS.md](docs/AI-AGENTS.md).
 
 ## Build
 
@@ -117,7 +117,7 @@ Vždy release, nikdy debug. Aplikace pro Android se sestavuje z `VDGoogle/` př�
 - **[Wiki](https://github.com/VD171/VD-Google/wiki/cs-Home)**: veškerá dokumentace, k procházení online.
 - **[Uživatelská příručka](https://github.com/VD171/VD-Google/wiki/cs-USER-GUIDE)**: co každá obrazovka zobrazuje a co každý výsledek znamená.
 - **[Architektura](https://github.com/VD171/VD-Google/wiki/cs-ARCHITECTURE)** a **[Struktura souborů](https://github.com/VD171/VD-Google/wiki/cs-FILE-STRUCTURE)**: jak to funguje a kde se co nachází.
-- **[Soukromí](https://github.com/VD171/VD-Google/wiki/cs-PRIVACY)**: žádné oprávnění k internetu, každé čtení probíhá přes root, nic nikdy neopustí zařízení.
+- **[Soukromí](https://github.com/VD171/VD-Google/wiki/cs-PRIVACY)**: každé čtení probíhá přes root, žádná telemetrie, nic z toho, co vidíte, nikdy neopustí zařízení.
 - **[Přibalené binární soubory](https://github.com/VD171/VD-Google/wiki/cs-BINARIES)**: původ a SHA-256 každého předkompilovaného binárního souboru, pro úplný audit.
 - **[Přispívání](https://github.com/VD171/VD-Google/wiki/cs-CONTRIBUTING)** a **[Zabezpečení](https://github.com/VD171/VD-Google/wiki/cs-SECURITY)**.
 - **[Changelog](CHANGELOG.md)** a **[Kodex chování](https://github.com/VD171/VD-Google/wiki/cs-CODE_OF_CONDUCT)**.

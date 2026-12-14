@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -58,9 +58,9 @@ Dışa aktarım **hiçbir kişisel veri** taşımaz: telefon numarası yok, kiml
 
 VD Google okur. Tek istisna bir temizleme eylemidir (yeniden denetimi zorlamak için Google Wallet'ın önbelleğe alınmış beyan sonucunu silmek). Durumu değiştiren her eylem cihazda bir onay ister ve yerel bir JSON eylem günlüğüne yazılır. WebUI'yi yöneten bir ajan aynı onayı ve aynı günlüğü görür, gizli veya kaydı tutulmayan hiçbir yol yoktur.
 
-## Ağ sözleşmesi yok
+## Dosya, ağ hizmeti değil
 
-VD Google hiçbir ağ API'si ve soket sunmaz: hiçbir izin beyan etmez. Bir ajan **dışa aktarım dosyasını** kullanır, bir hizmeti çağırmaz. Bu, otomasyonda bile korunan gizlilik güvencesidir.
+VD Google verileriniz için hiçbir ağ API'si ve soket sunmaz: uygulama hiçbir izin beyan etmez ve WebUI ağa yalnızca kendi imzalı güncellemeleri için erişir. Bir ajan **dışa aktarım dosyasını** kullanır, bir hizmeti çağırmaz. Bu, otomasyonda bile korunan gizlilik güvencesidir.
 
 <!-- doc-footer -->
 

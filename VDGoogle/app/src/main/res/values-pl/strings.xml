@@ -2,7 +2,7 @@
 <!--
     ======================================================================
      VD GOOGLE  ::  your Google services, read on-device
-     RCS, Google Wallet and Play Integrity attestations: local, no internet.
+     RCS, Google Wallet and Play Integrity attestations, read on-device via root.
      Copyright (C) 2026  VD171
      SPDX-License-Identifier: AGPL-3.0-or-later
      Free software under the GNU AGPL v3 or later. NETWORK COPYLEFT: run a
@@ -129,7 +129,7 @@
     <string name="wallet_reset_msg">Wyczyścić teraz czas ostatniej kontroli bezpieczeństwa Google Wallet, aby sprawdził ponownie przy następnej atestacji? Usługi Google Play na chwilę się zrestartują.</string>
     <string name="wallet_reset_confirm">Wyczyść</string>
     <string name="wallet_reset_cancel">Anuluj</string>
-    <string name="wallet_reset_info">Usuwa zapisany wynik atestacji i jego znacznik czasu (last_attestation_result*) z GMS tapandpay i ponownie uruchamia usługi Play. Wallet traktuje wtedy sprawdzenie jako zaległe i ponownie atestuje przy następnym sprawdzeniu w tle lub płatności; do tego czasu stan pokazuje Nieznane. Zapisywane lokalnie, bez internetu.</string>
+    <string name="wallet_reset_info">Usuwa zapisany wynik atestacji i jego znacznik czasu (last_attestation_result*) z GMS tapandpay i ponownie uruchamia usługi Play. Wallet traktuje wtedy sprawdzenie jako zaległe i ponownie atestuje przy następnym sprawdzeniu w tle lub płatności; do tego czasu stan pokazuje Nieznane. Zapisywane lokalnie.</string>
 
     <string name="att_sec_apps">Aplikacje, które zażądały atestacji</string>
     <string name="att_intro">Te aplikacje poprosiły niedawno Google Play Integrity o poręczenie za to urządzenie. W ten sposób aplikacje bankowe i inne wrażliwe aplikacje decydują, czy ufać urządzeniu, na którym działają.</string>
@@ -143,7 +143,7 @@
     <string name="att_dg_intro">Atestacje, które to urządzenie przechowuje w pamięci podręcznej dla Play Integrity i DroidGuard. Pokazany czas to moment wygaśnięcia każdej z nich.</string>
     <string name="att_dg_valid">Ważne przez %1$s</string>
 
-    <string name="about_no_internet">Ta aplikacja nie ma żadnego uprawnienia do internetu. Nic z tego, co tu widzisz, nigdy nie opuszcza Twojego urządzenia.</string>
+    <string name="about_no_internet">Ta aplikacja czyta wszystko tylko na urządzeniu, bez żadnej telemetrii. Nic z tego, co tu widzisz, nigdy nie opuszcza Twojego urządzenia.</string>
     <string name="about_project">Projekt</string>
     <string name="about_see_also">Zobacz także</string>
     <string name="about_seealso_vdinfos_desc">Debuger metod urządzenia, który odczytuje każdą pozycję wszystkimi metodami zdolnymi ją odczytać i porównuje je obok siebie.</string>

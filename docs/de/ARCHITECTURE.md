@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -38,8 +38,7 @@ abdriften, der dieselben Werte fälschen möchte.
 
 1. **Die Wahrheit lesen.** Zeigen, was Googles eigene Apps bereits aufgezeichnet haben, es erklären
    und niemals einen Wert erfinden. Wenn das Gerät keine Antwort bereithält, sage Unbekannt.
-2. **Null Netzwerk.** Die App deklariert überhaupt keine Berechtigungen, die WebUI blockiert jede
-   entfernte Herkunft. Es wird niemals irgendetwas irgendwohin gesendet.
+2. **Null Telemetrie.** Die App deklariert überhaupt keine Berechtigungen, und nichts, was du liest, wird jemals irgendwohin gesendet. Das WebUI-Modul greift nur auf das Netzwerk zu, um seine eigenen signierten Updates abzurufen; seine Content-Security-Policy erlaubt nur diese Herkunft und blockiert alle anderen.
 3. **Ein Verhalten, zwei Gesichter.** Die App und das WebUI-Modul werden absolut identisch gehalten:
    dieselben Signale, derselbe Wortlaut, derselbe exportierte Bericht.
 4. **Ehrlich statt schmeichelhaft.** Ein echtes Negativ wird als negativ gezeigt, ein veralteter
@@ -53,8 +52,7 @@ abdriften, der dieselben Werte fälschen möchte.
   privilegierten Dienstes.
 - **Das WebUI-Modul** ist ein kleiner HTML/JS-Web-Root, der von deinem Root-Manager (KernelSU,
   APatch oder Magisk) bereitgestellt wird. Es führt dieselben Lesevorgänge über die Root-Brücke des
-  Managers aus. Eine strikte Content-Security-Policy verbietet jede entfernte Herkunft, sodass die
-  Seite schon im Prinzip nicht nach Hause telefonieren kann.
+  Managers aus. Eine strikte Content-Security-Policy erlaubt nur die Herkunft des Update-Feeds und blockiert alle anderen, sodass die Seite nicht mit deinen Daten nach Hause telefonieren kann.
 
 Beide werden aus einem einzigen gemeinsamen Satz von Zeichenketten in 21 Sprachen erzeugt, sodass
 eine Beschriftung niemals zweimal übersetzt wird.
@@ -97,8 +95,7 @@ zusammengefaltet und entfernt. Die App und die WebUI erzeugen dasselbe Schema.
 
 ## Was VD Google niemals tut
 
-- Es deklariert niemals eine Netzwerkberechtigung, und die WebUI kontaktiert niemals eine entfernte
-  Herkunft.
+- Die App deklariert niemals eine Netzwerkberechtigung; die WebUI kontaktiert das Netzwerk nur, um ihre eigenen signierten Updates abzurufen, niemals um deine Daten zu senden.
 - Es fälscht, täuscht oder verbirgt niemals einen Wert.
 - Es meldet niemals ein Play-Integrity-Urteil, weil dieses Urteil nicht auf dem Gerät liegt.
 - Es ändert den Zustand nur durch eine ausdrückliche, bestätigte, lokal protokollierte Aktion.

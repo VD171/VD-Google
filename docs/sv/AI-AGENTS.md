@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    VD GOOGLE  ::  your Google services, read on-device
-   RCS, Google Wallet and Play Integrity attestations: local, no internet.
+   RCS, Google Wallet and Play Integrity attestations, read on-device via root.
 
    Copyright (C) 2026  VD171
    SPDX-License-Identifier: AGPL-3.0-or-later
@@ -58,9 +58,9 @@ Exporten innehåller **inga personuppgifter**: inget telefonnummer, inga autenti
 
 VD Google läser. Det enda undantaget är en saneringsåtgärd (att rensa Google Wallets cachade attesteringsresultat för att tvinga fram en ny kontroll). Varje åtgärd som ändrar tillstånd ber om en bekräftelse på enheten och skrivs till en lokal JSON-åtgärdslogg. En agent som styr WebUI ser samma bekräftelse och samma logg, det finns ingen dold, ologgad väg.
 
-## Inget nätverkskontrakt
+## En fil, inte en nätverkstjänst
 
-VD Google exponerar inget nätverks-API och ingen socket: den deklarerar inga behörigheter alls. En agent använder **exportfilen**, den anropar ingen tjänst. Det är integritetsgarantin, bevarad även vid automatisering.
+VD Google exponerar inget nätverks-API och ingen socket för dina data: appen deklarerar inga behörigheter alls, och WebUI når nätverket bara för sina egna signerade uppdateringar. En agent använder **exportfilen**, den anropar ingen tjänst. Det är integritetsgarantin, bevarad även vid automatisering.
 
 <!-- doc-footer -->
 
