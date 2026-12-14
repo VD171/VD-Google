@@ -689,6 +689,10 @@
     initVdlu();
     VDLU.mountUpdatesPanel("vdlu-updates");
   }
+  document.addEventListener("webui:i18n-applied", function () {
+    if (!window.VDLU || !_vdluReady) return;
+    loadVdluI18n(activeLang()).then(function (dict) { VDLU.applyI18n(dict || {}); });
+  });
 
   async function loadTab(tab, force) {
     curTab = tab;

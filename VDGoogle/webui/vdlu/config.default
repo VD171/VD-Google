@@ -1,5 +1,5 @@
 profile=hardened
-source=https://vd171.github.io/VD-Modules/VDGoogle
+source=https://vd171.github.io/VD-Modules/VD-Google
 channel=stable
 auto_on_reboot=1
 auto_on_webui_open=1
