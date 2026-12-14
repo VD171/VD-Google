@@ -163,6 +163,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          gh release delete "$VDG_VER" -y --cleanup-tag || true
           gh release create "$VDG_VER" --target "$GITHUB_SHA" --title "VD Google $VDG_VER" --notes-file body.md dist/*
 
       - name: Assert release author is github-actions[bot]
