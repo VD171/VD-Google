@@ -92,7 +92,7 @@ Każda pozycja zawiera krótkie wyjaśnienie prostym językiem, co naprawdę ozn
 
 ## Prywatność: brak telemetrii
 
-Aplikacja VD Google nie deklaruje **żadnych uprawnień**, nawet dostępu do internetu, a nic z tego, co odczytuje, nigdy nie opuszcza Twojego urządzenia: żadnej telemetrii, żadnej analityki. Możesz to sprawdzić w manifeście i w kodzie źródłowym. Moduł WebUI może pobrać przez sieć własne podpisane aktualizacje; jedyne, co kiedykolwiek wysyła, to żądanie własnej nowej wersji.
+Aplikacja VD Google nie deklaruje **żadnych uprawnień**, nawet dostępu do internetu, a nic z tego, co odczytuje, nigdy nie opuszcza Twojego urządzenia: żadnej telemetrii, żadnej analityki. Możesz to sprawdzić w manifeście i w kodzie źródłowym. Moduł WebUI może pobrać przez sieć własne podpisane aktualizacje. Jedyne, co kiedykolwiek wysyła, to żądanie własnej nowej wersji.
 
 ## Wymagania
 
@@ -111,6 +111,14 @@ VD Google zapisuje pojedynczy **eksport** JSON: ustrukturyzowaną, czytelną mas
 ## Budowanie
 
 Zawsze release, nigdy debug. Aplikacja na Androida buduje się z `VDGoogle/` poleceniem `./gradlew assembleRelease`, moduł WebUI pakuje się za pomocą `webui/package.sh`. Jedynym natywnym plikiem binarnym jest `sqlite3`, pobierany z repozytorium Termux wraz z domknięciem bibliotek i odnotowany z jego SHA-256. Zobacz [Współtworzenie](CONTRIBUTING.md), [Dołączone pliki binarne](https://github.com/VD171/VD-Google/wiki/BINARIES) oraz [wiki](https://github.com/VD171/VD-Google/wiki).
+
+## Aktualizacje przyrostowe (VDLU)
+
+VD Google zawiera silnik **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** (wbudowany w `webui/vdlu/`): moduł WebUI aktualizuje się, pobierając tylko zmienione pliki (bloby adresowane treścią oraz podpisany `manifest.json`), zamiast pobierać cały `.zip` od nowa. Profil **wzmocniony** czyni podpis ed25519 obowiązkowym i blokuje downgrade, a pełny `.zip` pozostaje ważny jako zapas. Aplikacja `.apk` nie jest tym dotknięta i zachowuje odczyty na urządzeniu bez żadnych uprawnień.
+
+- **Tylko LIVE** (bez restartu): aktualizacje stosują się przy następnym rozruchu przez `service.sh`, w tle, bez efektu, gdy żaden feed nie jest osiągalny.
+- **Stan** mieszka w `/data/adb/vdgoogle/vdlu/`, poza modułem, więc przetrwa ponowne flashowanie.
+- **WebUI**: karta **Updates** z powiadomieniem postępu i anulowaniem, automatyczna aktualizacja jest opcjonalna.
 
 ## Dokumentacja
 

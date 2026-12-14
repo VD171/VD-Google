@@ -87,7 +87,7 @@ açıklamaktır.
 - **Root.** VD Google'ın okuduğu veriler, Android'in yalnızca root ile erişilebilen,
   korumalı, yalnızca sisteme özel alanlarında yaşar. Herhangi bir modern root çözümü
   çalışır: KernelSU, KernelSU Next, APatch veya Magisk.
-- **Sıfır telemetri.** Uygulama hiçbir izin beyan etmez; WebUI ağa yalnızca kendi imzalı güncellemelerini indirmek için erişir, asla verilerinizi göndermek için değil.
+- **Sıfır telemetri.** Uygulama hiçbir izin beyan etmez. WebUI ağa yalnızca kendi imzalı güncellemelerini indirmek için erişir, asla verilerinizi göndermek için değil.
 
 ## 4. Uygulama veya WebUI
 

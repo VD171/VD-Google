@@ -92,7 +92,7 @@ Mỗi mục đều kèm một lời giải thích ngắn gọn, bằng ngôn ng�
 
 ## Quyền riêng tư: không thu thập dữ liệu sử dụng
 
-Ứng dụng VD Google không khai báo **bất kỳ quyền nào**, kể cả quyền truy cập internet, và không điều gì nó đọc được rời khỏi thiết bị của bạn: không thu thập dữ liệu sử dụng, không phân tích. Bạn có thể xác nhận điều này trong manifest và trong mã nguồn. Mô-đun WebUI có thể tải các bản cập nhật đã ký của chính nó qua mạng; thứ duy nhất nó gửi đi là một yêu cầu cho phiên bản mới của chính nó.
+Ứng dụng VD Google không khai báo **bất kỳ quyền nào**, kể cả quyền truy cập internet, và không điều gì nó đọc được rời khỏi thiết bị của bạn: không thu thập dữ liệu sử dụng, không phân tích. Bạn có thể xác nhận điều này trong manifest và trong mã nguồn. Mô-đun WebUI có thể tải các bản cập nhật đã ký của chính nó qua mạng, thứ duy nhất nó gửi đi là một yêu cầu cho phiên bản mới của chính nó.
 
 ## Yêu cầu
 
@@ -111,6 +111,14 @@ VD Google ghi một **bản xuất** JSON duy nhất: một ảnh chụp có c�
 ## Build
 
 Luôn release, không bao giờ debug. Ứng dụng Android được build từ `VDGoogle/` bằng `./gradlew assembleRelease`, mô-đun WebUI được đóng gói bằng `webui/package.sh`. Tệp nhị phân gốc duy nhất là `sqlite3`, lấy từ kho Termux cùng với bao đóng thư viện của nó và được ghi lại bằng SHA-256. Xem [Đóng góp](CONTRIBUTING.md), [Tệp nhị phân đi kèm](https://github.com/VD171/VD-Google/wiki/BINARIES) và [wiki](https://github.com/VD171/VD-Google/wiki).
+
+## Cập nhật tăng dần (VDLU)
+
+VD Google đi kèm engine **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** (nhúng trong `webui/vdlu/`): mô-đun WebUI tự cập nhật bằng cách chỉ tải các tệp đã thay đổi (blob định địa chỉ theo nội dung và một `manifest.json` đã ký), thay vì tải lại toàn bộ `.zip`. Hồ sơ **hardened** bắt buộc chữ ký ed25519 và chặn hạ cấp, còn `.zip` đầy đủ vẫn hợp lệ như phương án dự phòng. Ứng dụng `.apk` không bị ảnh hưởng và vẫn đọc trên thiết bị mà không cần bất kỳ quyền nào.
+
+- **Chỉ LIVE** (không khởi động lại): bản cập nhật áp dụng ở lần khởi động kế tiếp qua `service.sh`, chạy nền, và không làm gì khi không có feed nào truy cập được.
+- **Trạng thái** nằm ở `/data/adb/vdgoogle/vdlu/`, ngoài mô-đun, nên sống sót qua một lần nạp lại.
+- **WebUI**: một tab **Updates** với thông báo tiến trình và hủy, tự động cập nhật là tùy chọn.
 
 ## Tài liệu
 

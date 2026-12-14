@@ -38,7 +38,7 @@ pro někoho, kdo chce stejné hodnoty zfalšovat.
 
 1. **Číst pravdu.** Ukázat to, co si samy aplikace Google už zaznamenaly, vysvětlit to a
    nikdy žádnou hodnotu nevymýšlet. Když zařízení odpověď nemá, řekni Neznámé.
-2. **Nulová telemetrie.** Aplikace nedeklaruje vůbec žádná oprávnění a nic z toho, co čtete, se nikdy nikam neodesílá. Modul WebUI přistupuje k síti jen pro stažení vlastních podepsaných aktualizací; jeho Content-Security-Policy povoluje jen tento původ a blokuje všechny ostatní.
+2. **Nulová telemetrie.** Aplikace nedeklaruje vůbec žádná oprávnění a nic z toho, co čtete, se nikdy nikam neodesílá. Modul WebUI přistupuje k síti jen pro stažení vlastních podepsaných aktualizací. Jeho Content-Security-Policy povoluje jen tento původ a blokuje všechny ostatní.
 3. **Jedno chování, dvě tváře.** Aplikace a modul WebUI jsou udržovány naprosto
    identické: stejné signály, stejné znění, stejný exportovaný report.
 4. **Raději upřímné než lichotivé.** Skutečné záporné zjištění je zobrazeno jako záporné;
@@ -93,7 +93,7 @@ sbalí pryč. Aplikace i WebUI produkují stejné schéma.
 
 ## Co VD Google nikdy nedělá
 
-- Aplikace nikdy nedeklaruje síťové oprávnění; WebUI kontaktuje síť jen pro stažení vlastních podepsaných aktualizací, nikdy pro odeslání vašich dat.
+- Aplikace nikdy nedeklaruje síťové oprávnění. WebUI kontaktuje síť jen pro stažení vlastních podepsaných aktualizací, nikdy pro odeslání vašich dat.
 - Nikdy nevymýšlí, nefalšuje ani neskrývá žádnou hodnotu.
 - Nikdy nehlásí verdikt Play Integrity, protože ten verdikt na zařízení není.
 - Stav mění pouze výslovnou, potvrzenou a lokálně zalogovanou akcí.

@@ -84,7 +84,7 @@ så.
 - **Root.** Datan som VD Google läser lever i skyddade, endast system-åtkomliga områden av
   Android, nåbara endast med root. Vilken modern root-lösning som helst fungerar: KernelSU,
   KernelSU Next, APatch eller Magisk.
-- **Noll telemetri.** Appen deklarerar inga behörigheter alls; WebUI når nätverket bara för att hämta sina egna signerade uppdateringar, aldrig för att skicka dina data.
+- **Noll telemetri.** Appen deklarerar inga behörigheter alls. WebUI når nätverket bara för att hämta sina egna signerade uppdateringar, aldrig för att skicka dina data.
 
 ## 4. App eller WebUI
 

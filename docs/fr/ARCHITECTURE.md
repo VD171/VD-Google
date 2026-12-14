@@ -34,7 +34,7 @@ Comment VD Google est conçu, et pourquoi. Cette page explique la conception et 
 ## Objectifs de conception
 
 1. **Lire la vérité.** Montrer ce que les applications de Google elles-mêmes ont déjà enregistré, l'expliquer, et ne jamais inventer de valeur. Lorsque l'appareil ne détient aucune réponse, afficher Inconnu.
-2. **Zéro télémétrie.** L'application ne déclare aucune permission, et rien de ce qu'elle lit n'est jamais envoyé où que ce soit. Le module WebUI n'accède au réseau que pour récupérer ses propres mises à jour signées ; sa Content-Security-Policy n'autorise que cette origine et bloque toutes les autres.
+2. **Zéro télémétrie.** L'application ne déclare aucune permission, et rien de ce qu'elle lit n'est jamais envoyé où que ce soit. Le module WebUI n'accède au réseau que pour récupérer ses propres mises à jour signées. Sa Content-Security-Policy n'autorise que cette origine et bloque toutes les autres.
 3. **Un seul comportement, deux visages.** L'application et le module WebUI sont tenus absolument identiques: mêmes signaux, mêmes formulations, même rapport exporté.
 4. **Honnête plutôt que flatteur.** Un vrai négatif est affiché comme négatif, un cache périmé est signalé comme mis en cache, une valeur absente est Inconnu. La détection n'est jamais adoucie pour faire plus joli.
 
@@ -61,7 +61,7 @@ L'export est un instantané JSON assaini. Un assainisseur s'exécute avant toute
 
 ## Ce que VD Google ne fait jamais
 
-- L'application ne déclare jamais de permission réseau ; la WebUI ne contacte le réseau que pour récupérer ses propres mises à jour signées, jamais pour envoyer vos données.
+- L'application ne déclare jamais de permission réseau. La WebUI ne contacte le réseau que pour récupérer ses propres mises à jour signées, jamais pour envoyer vos données.
 - Il ne fabrique, n'usurpe ni ne masque jamais une valeur.
 - Il ne rapporte jamais de verdict Play Integrity, car ce verdict ne se trouve pas sur l'appareil.
 - Il ne modifie l'état qu'au travers d'une action explicite, confirmée et consignée localement.

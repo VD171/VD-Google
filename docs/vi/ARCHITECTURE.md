@@ -39,7 +39,7 @@ giờ trôi dạt thành một hướng dẫn cho người muốn giả mạo ch
 1. **Đọc sự thật.** Hiển thị những gì chính các ứng dụng của Google đã ghi lại, giải thích
    nó, và không bao giờ bịa ra một giá trị. Khi thiết bị không giữ câu trả lời, hãy nói
    Không rõ.
-2. **Không thu thập dữ liệu.** Ứng dụng không khai báo bất kỳ quyền nào, và không gì bạn đọc từng được gửi đi đâu cả. Mô-đun WebUI chỉ truy cập mạng để tải về các bản cập nhật có chữ ký của chính nó; Content-Security-Policy của nó chỉ cho phép nguồn gốc đó và chặn mọi nguồn khác.
+2. **Không thu thập dữ liệu.** Ứng dụng không khai báo bất kỳ quyền nào, và không gì bạn đọc từng được gửi đi đâu cả. Mô-đun WebUI chỉ truy cập mạng để tải về các bản cập nhật có chữ ký của chính nó. Content-Security-Policy của nó chỉ cho phép nguồn gốc đó và chặn mọi nguồn khác.
 3. **Một hành vi, hai bộ mặt.** Ứng dụng và module WebUI được giữ hoàn toàn giống hệt nhau:
    cùng tín hiệu, cùng cách diễn đạt, cùng báo cáo xuất ra.
 4. **Trung thực hơn là tâng bốc.** Một kết quả âm thật sự được hiển thị là âm, một bộ nhớ
@@ -96,7 +96,7 @@ một lược đồ.
 
 ## Những gì VD Google không bao giờ làm
 
-- Ứng dụng không bao giờ khai báo quyền mạng; WebUI chỉ truy cập mạng để tải về các bản cập nhật có chữ ký của chính nó, không bao giờ để gửi dữ liệu của bạn.
+- Ứng dụng không bao giờ khai báo quyền mạng. WebUI chỉ truy cập mạng để tải về các bản cập nhật có chữ ký của chính nó, không bao giờ để gửi dữ liệu của bạn.
 - Nó không bao giờ bịa đặt, giả mạo hay ẩn giấu một giá trị.
 - Nó không bao giờ báo cáo một phán quyết Play Integrity, vì phán quyết đó không nằm trên
   thiết bị.

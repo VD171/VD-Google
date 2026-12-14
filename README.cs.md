@@ -92,7 +92,7 @@ Každá položka obsahuje krátké vysvětlení srozumitelným jazykem, co skute
 
 ## Soukromí: žádná telemetrie
 
-Aplikace VD Google nedeklaruje **vůbec žádná oprávnění**, dokonce ani přístup k internetu, a nic z toho, co čte, nikdy neopustí vaše zařízení: žádná telemetrie, žádná analytika. Můžete si to ověřit v manifestu a ve zdrojovém kódu. Modul WebUI si přes síť může stáhnout vlastní podepsané aktualizace; jediné, co kdy odešle, je požadavek na vlastní novou verzi.
+Aplikace VD Google nedeklaruje **vůbec žádná oprávnění**, dokonce ani přístup k internetu, a nic z toho, co čte, nikdy neopustí vaše zařízení: žádná telemetrie, žádná analytika. Můžete si to ověřit v manifestu a ve zdrojovém kódu. Modul WebUI si přes síť může stáhnout vlastní podepsané aktualizace. Jediné, co kdy odešle, je požadavek na vlastní novou verzi.
 
 ## Požadavky
 
@@ -111,6 +111,14 @@ VD Google zapisuje jediný **export** JSON: strukturovaný, strojově čitelný 
 ## Build
 
 Vždy release, nikdy debug. Aplikace pro Android se sestavuje z `VDGoogle/` příkazem `./gradlew assembleRelease`, modul WebUI se balí pomocí `webui/package.sh`. Jediným nativním binárním souborem je `sqlite3`, stažený z repozitáře Termux i s uzávěrem knihoven a zaznamenaný se svým SHA-256. Viz [Přispívání](CONTRIBUTING.md), [Přibalené binární soubory](https://github.com/VD171/VD-Google/wiki/BINARIES) a [wiki](https://github.com/VD171/VD-Google/wiki).
+
+## Přírůstkové aktualizace (VDLU)
+
+VD Google obsahuje engine **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** (vendorovaný v `webui/vdlu/`): modul WebUI se aktualizuje stažením pouze změněných souborů (obsahově adresované bloby plus podepsaný `manifest.json`) místo stažení celého `.zip`. **Zpevněný** profil činí podpis ed25519 povinným a blokuje downgrady, a celý `.zip` zůstává platný jako záloha. Aplikace `.apk` tím není dotčena a zachovává čtení na zařízení bez jakéhokoli oprávnění.
+
+- **Pouze LIVE** (bez restartu): aktualizace se použijí při příštím startu přes `service.sh`, na pozadí, bez efektu, pokud není dostupný feed.
+- **Stav** žije v `/data/adb/vdgoogle/vdlu/`, mimo modul, takže přežije přeflashnutí.
+- **WebUI**: karta **Updates** s ukazatelem průběhu a zrušením, automatická aktualizace je volitelná.
 
 ## Dokumentace
 

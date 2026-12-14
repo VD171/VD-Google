@@ -69,7 +69,7 @@ VD Google n'usurpe, ne masque ni ne falsifie non plus quoi que ce soit. Il lit l
 
 - **Android 8.0 (API 26) ou plus récent.**
 - **Root.** Les données que lit VD Google résident dans des zones protégées d'Android, réservées au système, accessibles uniquement avec le root. Toute solution de root moderne convient : KernelSU, KernelSU Next, APatch ou Magisk.
-- **Zéro télémétrie.** L'application ne déclare aucune permission ; la WebUI n'accède au réseau que pour récupérer ses propres mises à jour signées, jamais pour envoyer vos données.
+- **Zéro télémétrie.** L'application ne déclare aucune permission. La WebUI n'accède au réseau que pour récupérer ses propres mises à jour signées, jamais pour envoyer vos données.
 
 ## 4. Application ou WebUI
 

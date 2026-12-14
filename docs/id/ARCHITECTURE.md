@@ -34,7 +34,7 @@ Bagaimana VD Google dibangun dan mengapa. Halaman ini menjelaskan desain dan pri
 ## Tujuan desain
 
 1. **Baca kebenaran.** Tampilkan apa yang sudah direkam oleh aplikasi Google sendiri, jelaskan, dan jangan pernah mengarang suatu nilai. Ketika perangkat tidak menyimpan jawaban, katakan Unknown.
-2. **Nol telemetri.** Aplikasi tidak mendeklarasikan izin apa pun, dan tidak ada yang Anda baca yang pernah dikirim ke mana pun. Modul WebUI mengakses jaringan hanya untuk mengambil pembaruan bertanda tangannya sendiri; Content-Security-Policy-nya hanya mengizinkan origin itu dan memblokir semua yang lain.
+2. **Nol telemetri.** Aplikasi tidak mendeklarasikan izin apa pun, dan tidak ada yang Anda baca yang pernah dikirim ke mana pun. Modul WebUI mengakses jaringan hanya untuk mengambil pembaruan bertanda tangannya sendiri. Content-Security-Policy-nya hanya mengizinkan origin itu dan memblokir semua yang lain.
 3. **Satu perilaku, dua wajah.** Aplikasi dan modul WebUI dijaga benar-benar identik: sinyal yang sama, kata-kata yang sama, laporan ekspor yang sama.
 4. **Jujur di atas menyenangkan.** Nilai negatif yang nyata ditampilkan sebagai negatif, cache usang diberi label sebagai tersimpan, nilai yang hilang adalah Unknown. Deteksi tidak pernah diperhalus agar terlihat lebih baik.
 
@@ -61,7 +61,7 @@ Ekspor adalah snapshot JSON yang telah dibersihkan. Sebuah penyanitasi berjalan 
 
 ## Apa yang tidak pernah dilakukan VD Google
 
-- Aplikasi tidak pernah mendeklarasikan izin jaringan; WebUI mengakses jaringan hanya untuk mengambil pembaruan bertanda tangannya sendiri, tidak pernah untuk mengirim data Anda.
+- Aplikasi tidak pernah mendeklarasikan izin jaringan. WebUI mengakses jaringan hanya untuk mengambil pembaruan bertanda tangannya sendiri, tidak pernah untuk mengirim data Anda.
 - Ia tidak pernah mengarang, memalsukan, atau menyembunyikan suatu nilai.
 - Ia tidak pernah melaporkan putusan Play Integrity, karena putusan itu tidak ada di perangkat.
 - Ia mengubah status hanya melalui tindakan yang eksplisit, dikonfirmasi, dan dicatat secara lokal.

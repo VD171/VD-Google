@@ -38,7 +38,7 @@ bruksanvisning för någon som vill förfalska samma värden.
 
 1. **Läs sanningen.** Visa det som Googles egna appar redan har registrerat, förklara det
    och hitta aldrig på ett värde. När enheten inte har något svar, säg Okänt.
-2. **Noll telemetri.** Appen deklarerar inga behörigheter alls, och ingenting du läser skickas någonsin någonstans. WebUI-modulen når nätverket bara för att hämta sina egna signerade uppdateringar; dess Content-Security-Policy tillåter bara den källan och blockerar alla andra.
+2. **Noll telemetri.** Appen deklarerar inga behörigheter alls, och ingenting du läser skickas någonsin någonstans. WebUI-modulen når nätverket bara för att hämta sina egna signerade uppdateringar. Dess Content-Security-Policy tillåter bara den källan och blockerar alla andra.
 3. **Ett beteende, två ansikten.** Appen och WebUI-modulen hålls absolut identiska: samma
    signaler, samma formuleringar, samma exporterade rapport.
 4. **Ärlig framför smickrande.** Ett verkligt negativt resultat visas som negativt, en
@@ -93,7 +93,7 @@ inbäddat i ett namn bort. Appen och WebUI producerar samma schema.
 
 ## Vad VD Google aldrig gör
 
-- Appen deklarerar aldrig en nätverksbehörighet; WebUI kontaktar nätverket bara för att hämta sina egna signerade uppdateringar, aldrig för att skicka dina data.
+- Appen deklarerar aldrig en nätverksbehörighet. WebUI kontaktar nätverket bara för att hämta sina egna signerade uppdateringar, aldrig för att skicka dina data.
 - Den fabricerar, förfalskar eller döljer aldrig ett värde.
 - Den rapporterar aldrig ett Play Integrity-utlåtande, eftersom det utlåtandet inte finns
   på enheten.

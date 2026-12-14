@@ -85,7 +85,7 @@ looks wrong to you, the goal of this guide is to explain why the truth looks tha
 - **Root.** The data VD Google reads lives in protected, system-only areas of Android,
   reachable only with root. Any modern root solution works: KernelSU, KernelSU Next,
   APatch or Magisk.
-- **Zero telemetry.** The app declares no permissions at all; the WebUI reaches the
+- **Zero telemetry.** The app declares no permissions at all, and the WebUI reaches the
   network only to fetch its own signed updates, never to send your data.
 
 ## 4. App or WebUI

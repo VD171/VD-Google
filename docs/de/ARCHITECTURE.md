@@ -38,7 +38,7 @@ abdriften, der dieselben Werte fälschen möchte.
 
 1. **Die Wahrheit lesen.** Zeigen, was Googles eigene Apps bereits aufgezeichnet haben, es erklären
    und niemals einen Wert erfinden. Wenn das Gerät keine Antwort bereithält, sage Unbekannt.
-2. **Null Telemetrie.** Die App deklariert überhaupt keine Berechtigungen, und nichts, was du liest, wird jemals irgendwohin gesendet. Das WebUI-Modul greift nur auf das Netzwerk zu, um seine eigenen signierten Updates abzurufen; seine Content-Security-Policy erlaubt nur diese Herkunft und blockiert alle anderen.
+2. **Null Telemetrie.** Die App deklariert überhaupt keine Berechtigungen, und nichts, was du liest, wird jemals irgendwohin gesendet. Das WebUI-Modul greift nur auf das Netzwerk zu, um seine eigenen signierten Updates abzurufen. Seine Content-Security-Policy erlaubt nur diese Herkunft und blockiert alle anderen.
 3. **Ein Verhalten, zwei Gesichter.** Die App und das WebUI-Modul werden absolut identisch gehalten:
    dieselben Signale, derselbe Wortlaut, derselbe exportierte Bericht.
 4. **Ehrlich statt schmeichelhaft.** Ein echtes Negativ wird als negativ gezeigt, ein veralteter
@@ -95,7 +95,7 @@ zusammengefaltet und entfernt. Die App und die WebUI erzeugen dasselbe Schema.
 
 ## Was VD Google niemals tut
 
-- Die App deklariert niemals eine Netzwerkberechtigung; die WebUI kontaktiert das Netzwerk nur, um ihre eigenen signierten Updates abzurufen, niemals um deine Daten zu senden.
+- Die App deklariert niemals eine Netzwerkberechtigung. Die WebUI kontaktiert das Netzwerk nur, um ihre eigenen signierten Updates abzurufen, niemals um deine Daten zu senden.
 - Es fälscht, täuscht oder verbirgt niemals einen Wert.
 - Es meldet niemals ein Play-Integrity-Urteil, weil dieses Urteil nicht auf dem Gerät liegt.
 - Es ändert den Zustand nur durch eine ausdrückliche, bestätigte, lokal protokollierte Aktion.

@@ -86,7 +86,7 @@ dlaczego prawda tak wygląda.
 - **Root.** Dane, które czyta VD Google, żyją w chronionych, wyłącznie systemowych
   obszarach Androida, osiągalnych tylko z rootem. Działa każde nowoczesne rozwiązanie
   roota: KernelSU, KernelSU Next, APatch lub Magisk.
-- **Zero telemetrii.** Aplikacja nie deklaruje żadnych uprawnień; WebUI łączy się z siecią tylko po to, by pobrać własne podpisane aktualizacje, nigdy po to, by wysłać twoje dane.
+- **Zero telemetrii.** Aplikacja nie deklaruje żadnych uprawnień. WebUI łączy się z siecią tylko po to, by pobrać własne podpisane aktualizacje, nigdy po to, by wysłać twoje dane.
 
 ## 4. Aplikacja czy WebUI
 

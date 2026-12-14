@@ -112,6 +112,14 @@ VD Google은 단일 JSON **내보내기**를 작성합니다. 이는 Google이 �
 
 항상 릴리스, 디버그는 안 됩니다. Android 앱은 `VDGoogle/`에서 `./gradlew assembleRelease`로 빌드합니다. WebUI 모듈은 `webui/package.sh`로 패키징합니다. 유일한 네이티브 바이너리는 `sqlite3`로, Termux 저장소에서 라이브러리 클로저와 함께 가져와 그 SHA-256과 함께 기록합니다. [기여하기](CONTRIBUTING.md), [동봉 바이너리](https://github.com/VD171/VD-Google/wiki/BINARIES), [위키](https://github.com/VD171/VD-Google/wiki)를 참조하세요.
 
+## 증분 업데이트 (VDLU)
+
+VD Google 에는 **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** 엔진이 포함됩니다 (`webui/vdlu/` 에 벤더링). WebUI 모듈은 전체 `.zip` 을 다시 받는 대신 변경된 파일만 가져와 스스로 업데이트합니다 (콘텐츠 주소 지정 블롭과 서명된 `manifest.json`). **hardened** 프로필은 ed25519 서명을 필수로 하고 다운그레이드를 막으며, 전체 `.zip` 은 폴백으로 유효하게 남습니다. 앱 `.apk` 는 영향을 받지 않고 권한 없이 기기에서만 읽는 동작을 유지합니다.
+
+- **LIVE 전용** (재부팅 없음): 업데이트는 다음 부팅 때 `service.sh` 를 통해 백그라운드로 적용되며, 도달 가능한 피드가 없으면 아무것도 하지 않습니다.
+- **상태**는 모듈 밖 `/data/adb/vdgoogle/vdlu/` 에 있어 리플래시에도 살아남습니다.
+- **WebUI**: 진행 토스트와 취소가 있는 **Updates** 탭, 자동 업데이트는 선택 사항입니다.
+
 ## 문서
 
 - **[Wiki](https://github.com/VD171/VD-Google/wiki/ko-Home)**: 모든 문서를 온라인에서 볼 수 있습니다.

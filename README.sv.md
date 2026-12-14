@@ -92,7 +92,7 @@ Varje post åtföljs av en kort förklaring på vanligt språk om vad den egentl
 
 ## Integritet: ingen telemetri
 
-VD Google-appen deklarerar **inga behörigheter alls**, inte ens internetåtkomst, och inget av det den läser lämnar någonsin din enhet: ingen telemetri, ingen analys. Du kan kontrollera detta i manifestet och i källkoden. WebUI-modulen kan hämta sina egna signerade uppdateringar över nätverket; det enda den någonsin skickar är en begäran om sin egen nya version.
+VD Google-appen deklarerar **inga behörigheter alls**, inte ens internetåtkomst, och inget av det den läser lämnar någonsin din enhet: ingen telemetri, ingen analys. Du kan kontrollera detta i manifestet och i källkoden. WebUI-modulen kan hämta sina egna signerade uppdateringar över nätverket, det enda den någonsin skickar är en begäran om sin egen nya version.
 
 ## Krav
 
@@ -111,6 +111,14 @@ VD Google skriver en enda JSON-**export**: en strukturerad, maskinläsbar ögonb
 ## Bygga
 
 Alltid release, aldrig debug. Android-appen byggs från `VDGoogle/` med `./gradlew assembleRelease`, WebUI-modulen paketeras med `webui/package.sh`. Den enda inbyggda binären är `sqlite3`, hämtad från Termux-förrådet med sin biblioteksstängning och registrerad med sitt SHA-256. Se [Bidra](CONTRIBUTING.md), [Medföljande binärer](https://github.com/VD171/VD-Google/wiki/BINARIES) och [wikin](https://github.com/VD171/VD-Google/wiki).
+
+## Inkrementella uppdateringar (VDLU)
+
+VD Google levererar motorn **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** (vendorerad i `webui/vdlu/`): WebUI-modulen uppdaterar sig själv genom att bara hämta de filer som ändrats (innehållsadresserade blobbar plus en signerad `manifest.json`), i stället för att ladda ner hela `.zip` igen. Den **härdade** profilen gör ed25519-signaturen obligatorisk och blockerar nedgraderingar, och den fullständiga `.zip` förblir giltig som reserv. Appen `.apk` påverkas inte och behåller sina läsningar på enheten utan någon behörighet.
+
+- **Endast LIVE** (ingen omstart): uppdateringar tillämpas vid nästa start via `service.sh`, i bakgrunden, utan effekt när inget flöde kan nås.
+- **Tillståndet** bor i `/data/adb/vdgoogle/vdlu/`, utanför modulen, så det överlever en omflashning.
+- **WebUI**: en **Updates**-flik med förloppsavisering och avbryt, automatisk uppdatering är valfri.
 
 ## Dokumentation
 

@@ -92,7 +92,7 @@ Jeder Punkt enthält eine kurze, verständliche Erklärung, was er wirklich bede
 
 ## Datenschutz: keine Telemetrie
 
-Die VD-Google-App deklariert **überhaupt keine Berechtigungen**, nicht einmal Internetzugriff, und nichts, was sie liest, verlässt jemals dein Gerät: keine Telemetrie, keine Analyse. Du kannst das im Manifest und im Quellcode überprüfen. Das WebUI-Modul kann seine eigenen signierten Updates über das Netzwerk abrufen; das Einzige, was es je sendet, ist eine Anfrage nach seiner eigenen neuen Version.
+Die VD-Google-App deklariert **überhaupt keine Berechtigungen**, nicht einmal Internetzugriff, und nichts, was sie liest, verlässt jemals dein Gerät: keine Telemetrie, keine Analyse. Du kannst das im Manifest und im Quellcode überprüfen. Das WebUI-Modul kann seine eigenen signierten Updates über das Netzwerk abrufen. Das Einzige, was es je sendet, ist eine Anfrage nach seiner eigenen neuen Version.
 
 ## Voraussetzungen
 
@@ -111,6 +111,14 @@ VD Google schreibt einen einzigen JSON-**Export**: eine strukturierte, maschinen
 ## Build
 
 Immer Release, nie Debug. Die Android-App wird aus `VDGoogle/` mit `./gradlew assembleRelease` gebaut, das WebUI-Modul wird mit `webui/package.sh` paketiert. Das einzige native Binary ist `sqlite3`, aus dem Termux-Repository samt Bibliotheks-Closure geholt und mit seinem SHA-256 festgehalten. Siehe [Mitwirken](CONTRIBUTING.md), [Mitgelieferte Binaries](https://github.com/VD171/VD-Google/wiki/BINARIES) und die [Wiki](https://github.com/VD171/VD-Google/wiki).
+
+## Inkrementelle Updates (VDLU)
+
+VD Google enthält die **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)**-Engine (eingebettet in `webui/vdlu/`): Das WebUI-Modul aktualisiert sich selbst, indem es nur die geänderten Dateien lädt (inhaltsadressierte Blobs plus eine signierte `manifest.json`), statt das ganze `.zip` erneut herunterzuladen. Das **gehärtete** Profil macht die ed25519-Signatur verpflichtend und blockiert Downgrades, und das vollständige `.zip` bleibt als Fallback gültig. Die `.apk`-App ist davon unberührt und behält ihre berechtigungsfreien Lesevorgänge auf dem Gerät.
+
+- **Nur LIVE** (ohne Neustart): Updates werden beim nächsten Start über `service.sh` angewendet, im Hintergrund, ein No-op, wenn kein Feed erreichbar ist.
+- **Zustand** liegt in `/data/adb/vdgoogle/vdlu/`, außerhalb des Moduls, und übersteht so ein erneutes Flashen.
+- **WebUI**: ein **Updates**-Tab mit Fortschritts-Toast und Abbrechen, automatische Updates sind optional.
 
 ## Dokumentation
 

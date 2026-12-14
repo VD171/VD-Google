@@ -40,7 +40,7 @@ how-to for someone who wants to fake the same values.
    never invent a value. When the device holds no answer, say Unknown.
 2. **Zero telemetry.** The app declares no permissions at all, and nothing you read is
    ever sent anywhere. The WebUI module reaches the network only to fetch its own signed
-   updates; its Content-Security-Policy allows that one origin and blocks all others.
+   updates, and its Content-Security-Policy allows that one origin and blocks all others.
 3. **One behaviour, two faces.** The app and the WebUI module are kept absolutely
    identical: same signals, same wording, same exported report.
 4. **Honest over flattering.** A real negative is shown as negative, a stale cache is
@@ -96,7 +96,7 @@ and the WebUI produce the same schema.
 
 ## What VD Google never does
 
-- The app never declares a network permission; the WebUI contacts the network only to fetch its own signed updates, never to send your data.
+- The app never declares a network permission, and the WebUI contacts the network only to fetch its own signed updates, never to send your data.
 - It never fabricates, spoofs or hides a value.
 - It never reports a Play Integrity verdict, because that verdict is not on the device.
 - It changes state only through an explicit, confirmed, locally logged action.

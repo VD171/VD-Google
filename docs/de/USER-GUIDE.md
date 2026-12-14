@@ -84,7 +84,7 @@ erscheint, ist das Ziel dieser Anleitung, zu erklären, warum die Wahrheit so au
 - **Root.** Die Daten, die VD Google liest, leben in geschützten, systemeigenen Bereichen von
   Android, die nur mit Root erreichbar sind. Jede moderne Root-Lösung funktioniert: KernelSU,
   KernelSU Next, APatch oder Magisk.
-- **Null Telemetrie.** Die App deklariert überhaupt keine Berechtigungen; die WebUI greift nur auf das Netzwerk zu, um ihre eigenen signierten Updates abzurufen, niemals um deine Daten zu senden.
+- **Null Telemetrie.** Die App deklariert überhaupt keine Berechtigungen. Die WebUI greift nur auf das Netzwerk zu, um ihre eigenen signierten Updates abzurufen, niemals um deine Daten zu senden.
 
 ## 4. App oder WebUI
 

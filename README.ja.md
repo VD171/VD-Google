@@ -112,6 +112,14 @@ VD Google は単一の JSON **エクスポート**を書き出します。これ
 
 常にリリース、デバッグは不可。Android アプリは `VDGoogle/` から `./gradlew assembleRelease` でビルドします。WebUI モジュールは `webui/package.sh` でパッケージ化します。唯一のネイティブバイナリは `sqlite3` で、Termux リポジトリからライブラリのクロージャとともに取得し、その SHA-256 とともに記録します。[コントリビュート](CONTRIBUTING.md)、[同梱バイナリ](https://github.com/VD171/VD-Google/wiki/BINARIES)、[wiki](https://github.com/VD171/VD-Google/wiki) を参照してください。
 
+## 差分アップデート (VDLU)
+
+VD Google は **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** エンジンを同梱します (`webui/vdlu/` にベンダー化)。WebUI モジュールは `.zip` 全体を再ダウンロードする代わりに、変更されたファイルだけを取得して自身を更新します (コンテンツアドレス方式のブロブと署名付き `manifest.json`)。**hardened** プロファイルでは ed25519 署名が必須でダウングレードはブロックされ、完全な `.zip` はフォールバックとして有効なままです。アプリの `.apk` は影響を受けず、権限なしで端末上での読み取りを保ちます。
+
+- **LIVE のみ** (再起動不要): アップデートは次回起動時に `service.sh` 経由でバックグラウンド適用され、到達可能なフィードがなければ何もしません。
+- **状態**はモジュールの外、`/data/adb/vdgoogle/vdlu/` に置かれるため、再フラッシュでも残ります。
+- **WebUI**: 進捗トーストとキャンセル付きの **Updates** タブ。自動更新は任意です。
+
 ## ドキュメント
 
 - **[Wiki](https://github.com/VD171/VD-Google/wiki/ja-Home)**: すべてのドキュメントをオンラインで閲覧できます。

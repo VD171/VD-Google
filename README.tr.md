@@ -92,7 +92,7 @@ Her öğe, gerçekte ne anlama geldiğini sade bir dille anlatan kısa bir açı
 
 ## Gizlilik: telemetri yok
 
-VD Google uygulaması **hiçbir izin** tanımlamaz, internet erişimi bile; okuduğu hiçbir şey cihazınızdan asla çıkmaz: telemetri yok, analitik yok. Bunu manifestte ve kaynak kodunda doğrulayabilirsiniz. WebUI modülü kendi imzalı güncellemelerini ağ üzerinden indirebilir; gönderdiği tek şey kendi yeni sürümü için bir istektir.
+VD Google uygulaması **hiçbir izin** tanımlamaz, internet erişimi bile, okuduğu hiçbir şey cihazınızdan asla çıkmaz: telemetri yok, analitik yok. Bunu manifestte ve kaynak kodunda doğrulayabilirsiniz. WebUI modülü kendi imzalı güncellemelerini ağ üzerinden indirebilir, gönderdiği tek şey kendi yeni sürümü için bir istektir.
 
 ## Gereksinimler
 
@@ -111,6 +111,14 @@ VD Google tek bir JSON **dışa aktarım** yazar: Google'ın cihazınızda RCS, 
 ## Derleme
 
 Her zaman release, asla debug. Android uygulaması `VDGoogle/` dizininden `./gradlew assembleRelease` ile derlenir, WebUI modülü `webui/package.sh` ile paketlenir. Tek yerel ikili dosya `sqlite3`'tür, Termux deposundan kitaplık kapanışıyla birlikte alınır ve SHA-256'sı ile kaydedilir. Bkz. [Katkıda bulunma](CONTRIBUTING.md), [Birlikte gelen ikili dosyalar](https://github.com/VD171/VD-Google/wiki/BINARIES) ve [wiki](https://github.com/VD171/VD-Google/wiki).
+
+## Artımlı güncellemeler (VDLU)
+
+VD Google, **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** motorunu içerir (`webui/vdlu/` içine gömülü): WebUI modülü tüm `.zip` dosyasını yeniden indirmek yerine yalnızca değişen dosyaları çekerek kendini günceller (içerik adresli bloblar ve imzalı bir `manifest.json`). **Sertleştirilmiş** profil ed25519 imzasını zorunlu kılar ve sürüm düşürmeyi engeller, tam `.zip` ise yedek olarak geçerli kalır. `.apk` uygulaması bundan etkilenmez ve cihaz üzerindeki okumalarını hiçbir izin olmadan sürdürür.
+
+- **Yalnızca LIVE** (yeniden başlatma yok): güncellemeler sonraki açılışta `service.sh` ile arka planda uygulanır, erişilebilir bir feed yoksa hiçbir şey yapmaz.
+- **Durum** modülün dışında `/data/adb/vdgoogle/vdlu/` içinde yaşar, böylece yeniden flaşlamadan sağ çıkar.
+- **WebUI**: ilerleme bildirimi ve iptali olan bir **Updates** sekmesi, otomatik güncelleme isteğe bağlıdır.
 
 ## Belgeler
 

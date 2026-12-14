@@ -83,7 +83,7 @@ vypadá.
 - **Root.** Data, která VD Google čte, žijí v chráněných, systémových oblastech Androidu,
   dosažitelných jen rootem. Funguje jakékoli moderní rootovací řešení: KernelSU, KernelSU
   Next, APatch nebo Magisk.
-- **Nulová telemetrie.** Aplikace nedeklaruje vůbec žádná oprávnění; WebUI přistupuje k síti jen pro stažení vlastních podepsaných aktualizací, nikdy pro odeslání vašich dat.
+- **Nulová telemetrie.** Aplikace nedeklaruje vůbec žádná oprávnění. WebUI přistupuje k síti jen pro stažení vlastních podepsaných aktualizací, nikdy pro odeslání vašich dat.
 
 ## 4. Aplikace nebo WebUI
 

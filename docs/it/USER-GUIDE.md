@@ -86,7 +86,7 @@ sembra sbagliato, l'obiettivo di questa guida è spiegare perché la verità app
 - **Root.** I dati che VD Google legge vivono in aree protette di Android riservate al
   sistema, raggiungibili solo con root. Qualsiasi soluzione di root moderna va bene:
   KernelSU, KernelSU Next, APatch o Magisk.
-- **Zero telemetria.** L'app non dichiara alcun permesso; la WebUI accede alla rete solo per scaricare i propri aggiornamenti firmati, mai per inviare i tuoi dati.
+- **Zero telemetria.** L'app non dichiara alcun permesso. La WebUI accede alla rete solo per scaricare i propri aggiornamenti firmati, mai per inviare i tuoi dati.
 
 ## 4. App o WebUI
 

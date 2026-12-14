@@ -69,7 +69,7 @@ VD Google juga tidak melakukan spoof, menyembunyikan, atau memalsukan apa pun. I
 
 - **Android 8.0 (API 26) atau yang lebih baru.**
 - **Root.** Data yang dibaca VD Google berada di area Android yang terlindungi dan hanya-sistem, yang hanya dapat dijangkau dengan root. Solusi root modern apa pun bisa digunakan: KernelSU, KernelSU Next, APatch, atau Magisk.
-- **Nol telemetri.** Aplikasi tidak mendeklarasikan izin apa pun; WebUI mengakses jaringan hanya untuk mengambil pembaruan bertanda tangannya sendiri, tidak pernah untuk mengirim data Anda.
+- **Nol telemetri.** Aplikasi tidak mendeklarasikan izin apa pun. WebUI mengakses jaringan hanya untuk mengambil pembaruan bertanda tangannya sendiri, tidak pernah untuk mengirim data Anda.
 
 ## 4. Aplikasi atau WebUI
 

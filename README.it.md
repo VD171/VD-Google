@@ -92,7 +92,7 @@ Ogni voce è accompagnata da una breve spiegazione, in linguaggio semplice, di c
 
 ## Privacy: niente telemetria
 
-L'app VD Google non dichiara **alcun permesso**, nemmeno l'accesso a Internet, e nulla di ciò che legge lascia mai il tuo dispositivo: niente telemetria, niente analisi. Puoi verificarlo nel manifest e nel codice sorgente. Il modulo WebUI può scaricare i propri aggiornamenti firmati dalla rete; l'unica cosa che invia è una richiesta della propria nuova versione.
+L'app VD Google non dichiara **alcun permesso**, nemmeno l'accesso a Internet, e nulla di ciò che legge lascia mai il tuo dispositivo: niente telemetria, niente analisi. Puoi verificarlo nel manifest e nel codice sorgente. Il modulo WebUI può scaricare i propri aggiornamenti firmati dalla rete, l'unica cosa che invia è una richiesta della propria nuova versione.
 
 ## Requisiti
 
@@ -111,6 +111,14 @@ VD Google scrive un unico **export** JSON: un'istantanea strutturata e leggibile
 ## Build
 
 Sempre release, mai debug. L'app Android si compila da `VDGoogle/` con `./gradlew assembleRelease`, il modulo WebUI si impacchetta con `webui/package.sh`. L'unico binario nativo è `sqlite3`, prelevato dal repository di Termux con la sua chiusura di librerie e registrato con il suo SHA-256. Vedi [Contribuire](CONTRIBUTING.md), [Binari inclusi](https://github.com/VD171/VD-Google/wiki/BINARIES) e la [wiki](https://github.com/VD171/VD-Google/wiki).
+
+## Aggiornamenti incrementali (VDLU)
+
+VD Google include il motore **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** (incorporato in `webui/vdlu/`): il modulo WebUI si aggiorna scaricando solo i file cambiati (blob indirizzati per contenuto più un `manifest.json` firmato), invece di riscaricare tutto il `.zip`. Il profilo **rafforzato** rende obbligatoria la firma ed25519 e blocca i downgrade, e il `.zip` completo resta valido come ripiego. L'app `.apk` non è toccata e mantiene le sue letture sul dispositivo, senza alcun permesso.
+
+- **Solo LIVE** (senza riavvio): gli aggiornamenti si applicano al boot successivo tramite `service.sh`, in background, senza effetto quando nessun feed è raggiungibile.
+- **Lo stato** vive in `/data/adb/vdgoogle/vdlu/`, fuori dal modulo, così sopravvive a un reflash.
+- **WebUI**: una scheda **Updates** con avviso di avanzamento e annulla, l'aggiornamento automatico è facoltativo.
 
 ## Documentazione
 

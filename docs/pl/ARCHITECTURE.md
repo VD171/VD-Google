@@ -38,7 +38,7 @@ zamieniły się w poradnik dla kogoś, kto chciałby sfałszować te same warto�
 
 1. **Czytaj prawdę.** Pokazuj to, co zapisały już własne aplikacje Google, wyjaśniaj to i
    nigdy nie wymyślaj wartości. Gdy urządzenie nie ma odpowiedzi, napisz Nieznane.
-2. **Zero telemetrii.** Aplikacja nie deklaruje żadnych uprawnień, a nic z tego, co czytasz, nigdy nie jest nigdzie wysyłane. Moduł WebUI łączy się z siecią tylko po to, by pobrać własne podpisane aktualizacje; jego Content-Security-Policy zezwala tylko na to źródło i blokuje wszystkie inne.
+2. **Zero telemetrii.** Aplikacja nie deklaruje żadnych uprawnień, a nic z tego, co czytasz, nigdy nie jest nigdzie wysyłane. Moduł WebUI łączy się z siecią tylko po to, by pobrać własne podpisane aktualizacje. Jego Content-Security-Policy zezwala tylko na to źródło i blokuje wszystkie inne.
 3. **Jedno zachowanie, dwie twarze.** Aplikacja i moduł WebUI są utrzymywane jako
    absolutnie identyczne: te same sygnały, te same sformułowania, ten sam eksportowany
    raport.
@@ -97,7 +97,7 @@ nazwie jest usuwany. Aplikacja i WebUI produkują ten sam schemat.
 
 ## Czego VD Google nigdy nie robi
 
-- Aplikacja nigdy nie deklaruje uprawnienia sieciowego; WebUI łączy się z siecią tylko po to, by pobrać własne podpisane aktualizacje, nigdy po to, by wysłać twoje dane.
+- Aplikacja nigdy nie deklaruje uprawnienia sieciowego. WebUI łączy się z siecią tylko po to, by pobrać własne podpisane aktualizacje, nigdy po to, by wysłać twoje dane.
 - Nigdy nie fabrykuje, nie podszywa się pod ani nie ukrywa żadnej wartości.
 - Nigdy nie raportuje werdyktu Play Integrity, ponieważ tego werdyktu nie ma na
   urządzeniu.

@@ -92,7 +92,7 @@ Setiap item disertai penjelasan singkat dengan bahasa sederhana tentang apa arti
 
 ## Privasi: tanpa telemetri
 
-Aplikasi VD Google tidak mendeklarasikan **izin apa pun**, bahkan akses internet, dan tidak ada yang dibacanya yang pernah meninggalkan perangkat Anda: tanpa telemetri, tanpa analitik. Anda dapat memastikannya di manifes dan di kode sumber. Modul WebUI dapat mengambil pembaruan bertanda tangannya sendiri melalui jaringan; satu-satunya yang pernah dikirimnya adalah permintaan atas versi barunya sendiri.
+Aplikasi VD Google tidak mendeklarasikan **izin apa pun**, bahkan akses internet, dan tidak ada yang dibacanya yang pernah meninggalkan perangkat Anda: tanpa telemetri, tanpa analitik. Anda dapat memastikannya di manifes dan di kode sumber. Modul WebUI dapat mengambil pembaruan bertanda tangannya sendiri melalui jaringan, satu-satunya yang pernah dikirimnya adalah permintaan atas versi barunya sendiri.
 
 ## Persyaratan
 
@@ -111,6 +111,14 @@ VD Google menulis satu **ekspor** JSON: cuplikan terstruktur dan terbaca mesin t
 ## Build
 
 Selalu release, tidak pernah debug. Aplikasi Android dibangun dari `VDGoogle/` dengan `./gradlew assembleRelease`, modul WebUI dikemas dengan `webui/package.sh`. Satu-satunya biner native adalah `sqlite3`, diambil dari repositori Termux beserta penutup pustakanya dan dicatat dengan SHA-256-nya. Lihat [Berkontribusi](CONTRIBUTING.md), [Biner bawaan](https://github.com/VD171/VD-Google/wiki/BINARIES), dan [wiki](https://github.com/VD171/VD-Google/wiki).
+
+## Pembaruan inkremental (VDLU)
+
+VD Google menyertakan mesin **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** (di-vendor di `webui/vdlu/`): modul WebUI memperbarui dirinya dengan mengambil hanya berkas yang berubah (blob beralamat-konten plus `manifest.json` bertanda tangan), alih-alih mengunduh ulang seluruh `.zip`. Profil **hardened** mewajibkan tanda tangan ed25519 dan memblokir downgrade, dan `.zip` lengkap tetap sah sebagai cadangan. Aplikasi `.apk` tidak terpengaruh dan tetap membaca di perangkat tanpa izin apa pun.
+
+- **Hanya LIVE** (tanpa reboot): pembaruan diterapkan pada boot berikutnya lewat `service.sh`, di latar, dan tanpa efek bila tidak ada feed yang terjangkau.
+- **Status** tinggal di `/data/adb/vdgoogle/vdlu/`, di luar modul, sehingga selamat dari reflash.
+- **WebUI**: tab **Updates** dengan toast progres dan batal, pembaruan otomatis bersifat opsional.
 
 ## Dokumentasi
 

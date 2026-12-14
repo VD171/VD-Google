@@ -38,7 +38,7 @@ taklit etmek isteyen biri için bir nasıl-yapılır kılavuzuna dönüşemez.
 
 1. **Gerçeği oku.** Google'ın kendi uygulamalarının zaten kaydettiğini göster, açıkla ve
    asla bir değer uydurma. Cihaz bir yanıt tutmadığında Unknown de.
-2. **Sıfır telemetri.** Uygulama hiçbir izin beyan etmez ve okuduğunuz hiçbir şey asla hiçbir yere gönderilmez. WebUI modülü ağa yalnızca kendi imzalı güncellemelerini indirmek için erişir; Content-Security-Policy'si yalnızca o kaynağa izin verir ve diğer tümünü engeller.
+2. **Sıfır telemetri.** Uygulama hiçbir izin beyan etmez ve okuduğunuz hiçbir şey asla hiçbir yere gönderilmez. WebUI modülü ağa yalnızca kendi imzalı güncellemelerini indirmek için erişir. Content-Security-Policy'si yalnızca o kaynağa izin verir ve diğer tümünü engeller.
 3. **Tek davranış, iki yüz.** Uygulama ve WebUI modülü kesinlikle aynı tutulur: aynı
    sinyaller, aynı ifadeler, aynı dışa aktarılan rapor.
 4. **Yaltaklanmaktansa dürüst.** Gerçek bir olumsuz, olumsuz olarak gösterilir, eski bir
@@ -95,7 +95,7 @@ parmak izi varsa çökertilerek kaldırılır. Uygulama ve WebUI aynı şemayı 
 
 ## VD Google'ın asla yapmadıkları
 
-- Uygulama asla bir ağ izni beyan etmez; WebUI ağa yalnızca kendi imzalı güncellemelerini indirmek için bağlanır, asla verilerinizi göndermek için değil.
+- Uygulama asla bir ağ izni beyan etmez. WebUI ağa yalnızca kendi imzalı güncellemelerini indirmek için bağlanır, asla verilerinizi göndermek için değil.
 - Asla bir değeri uydurmaz, taklit etmez veya gizlemez.
 - Asla bir Play Integrity kararı bildirmez, çünkü o karar cihazda değildir.
 - Durumu yalnızca açık, onaylanmış ve yerel olarak günlüğe kaydedilmiş bir eylem

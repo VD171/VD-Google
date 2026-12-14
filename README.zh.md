@@ -112,6 +112,14 @@ VD Google 写出单个 JSON **导出**：一份结构化、机器可读的快照
 
 始终 release，绝不 debug。Android 应用从 `VDGoogle/` 用 `./gradlew assembleRelease` 构建；WebUI 模块用 `webui/package.sh` 打包。唯一的原生二进制是 `sqlite3`，从 Termux 仓库连同其库闭包一起获取，并记录其 SHA-256。参见 [贡献](CONTRIBUTING.md)、[随附二进制](https://github.com/VD171/VD-Google/wiki/BINARIES) 和 [wiki](https://github.com/VD171/VD-Google/wiki)。
 
+## 增量更新 (VDLU)
+
+VD Google 内置 **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** 引擎（随附于 `webui/vdlu/`）：WebUI 模块只拉取发生变化的文件来自我更新（内容寻址的 blob 加上签名的 `manifest.json`），而不是重新下载整个 `.zip`。**加固**配置使 ed25519 签名成为必需并阻止降级，完整的 `.zip` 仍可作为后备。`.apk` 应用不受影响，保持在设备上零权限读取。
+
+- **仅 LIVE**（无需重启）：更新在下次启动时通过 `service.sh` 在后台应用，当没有可达的 feed 时不做任何操作。
+- **状态**位于模块之外的 `/data/adb/vdgoogle/vdlu/`，因此能在重新刷入后保留。
+- **WebUI**：带进度提示和取消的 **Updates** 标签页，自动更新为可选。
+
 ## 文档
 
 - **[Wiki](https://github.com/VD171/VD-Google/wiki/zh-Home)**：所有文档，可在线浏览。

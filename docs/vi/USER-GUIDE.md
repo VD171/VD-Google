@@ -86,7 +86,7 @@ như vậy.
 - **Root.** Dữ liệu mà VD Google đọc nằm ở những vùng được bảo vệ, chỉ-dành-cho-hệ-thống của
   Android, chỉ có thể tiếp cận bằng root. Mọi giải pháp root hiện đại đều hoạt động: KernelSU,
   KernelSU Next, APatch hoặc Magisk.
-- **Không thu thập dữ liệu.** Ứng dụng không khai báo quyền nào cả; WebUI chỉ truy cập mạng để tải về các bản cập nhật có chữ ký của chính nó, không bao giờ để gửi dữ liệu của bạn.
+- **Không thu thập dữ liệu.** Ứng dụng không khai báo quyền nào cả. WebUI chỉ truy cập mạng để tải về các bản cập nhật có chữ ký của chính nó, không bao giờ để gửi dữ liệu của bạn.
 
 ## 4. App hay WebUI
 

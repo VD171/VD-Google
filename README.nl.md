@@ -92,7 +92,7 @@ Elk item bevat een korte uitleg in gewone taal van wat het echt betekent.
 
 ## Privacy: geen telemetrie
 
-De VD Google-app vraagt **helemaal geen toestemmingen**, zelfs geen internettoegang, en niets van wat het leest verlaat ooit je toestel: geen telemetrie, geen analyse. Je kunt dit controleren in het manifest en in de broncode. De WebUI-module kan zijn eigen ondertekende updates via het netwerk ophalen; het enige dat het ooit verstuurt is een verzoek om zijn eigen nieuwe versie.
+De VD Google-app vraagt **helemaal geen toestemmingen**, zelfs geen internettoegang, en niets van wat het leest verlaat ooit je toestel: geen telemetrie, geen analyse. Je kunt dit controleren in het manifest en in de broncode. De WebUI-module kan zijn eigen ondertekende updates via het netwerk ophalen. Het enige dat het ooit verstuurt is een verzoek om zijn eigen nieuwe versie.
 
 ## Vereisten
 
@@ -111,6 +111,14 @@ VD Google schrijft één JSON-**export**: een gestructureerde, machineleesbare m
 ## Bouwen
 
 Altijd release, nooit debug. De Android-app bouwt vanuit `VDGoogle/` met `./gradlew assembleRelease`, de WebUI-module wordt verpakt met `webui/package.sh`. Het enige native binary is `sqlite3`, opgehaald uit de Termux-repository met zijn bibliotheek-closure en vastgelegd met zijn SHA-256. Zie [Bijdragen](CONTRIBUTING.md), [Meegeleverde binaries](https://github.com/VD171/VD-Google/wiki/BINARIES) en de [wiki](https://github.com/VD171/VD-Google/wiki).
+
+## Incrementele updates (VDLU)
+
+VD Google bevat de **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)**-engine (gevendord in `webui/vdlu/`): de WebUI-module werkt zichzelf bij door alleen de gewijzigde bestanden op te halen (inhoud-geadresseerde blobs plus een ondertekende `manifest.json`), in plaats van de hele `.zip` opnieuw te downloaden. Het **gehard** profiel maakt de ed25519-handtekening verplicht en blokkeert downgrades, en de volledige `.zip` blijft geldig als terugval. De `.apk`-app blijft onaangeroerd en houdt haar lezen op het toestel zonder enige toestemming.
+
+- **Alleen LIVE** (zonder herstart): updates worden bij de volgende boot toegepast via `service.sh`, op de achtergrond, zonder effect als geen feed bereikbaar is.
+- **De staat** leeft in `/data/adb/vdgoogle/vdlu/`, buiten de module, dus overleeft een reflash.
+- **WebUI**: een **Updates**-tabblad met voortgangsmelding en annuleren, automatisch bijwerken is optioneel.
 
 ## Documentatie
 

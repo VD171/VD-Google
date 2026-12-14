@@ -87,7 +87,7 @@ uitziet.
 - **Root.** De gegevens die VD Google leest, leven in beschermde, systeem-only delen van
   Android, alleen bereikbaar met root. Elke moderne root-oplossing werkt: KernelSU, KernelSU
   Next, APatch of Magisk.
-- **Geen telemetrie.** De app declareert helemaal geen permissies; de WebUI benadert het netwerk alleen om zijn eigen ondertekende updates op te halen, nooit om je gegevens te versturen.
+- **Geen telemetrie.** De app declareert helemaal geen permissies. De WebUI benadert het netwerk alleen om zijn eigen ondertekende updates op te halen, nooit om je gegevens te versturen.
 
 ## 4. App of WebUI
 

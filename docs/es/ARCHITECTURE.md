@@ -40,7 +40,7 @@ quiera falsificar los mismos valores.
    inventar un valor. Cuando el dispositivo no contiene una respuesta, decir Desconocido.
 2. **Cero telemetría.** La app no declara ningún permiso en absoluto, y nada de lo que lees se
    envía a ninguna parte. El módulo WebUI accede a la red solo para descargar sus propias
-   actualizaciones firmadas; su Content-Security-Policy permite únicamente ese origen y bloquea los demás.
+   actualizaciones firmadas. Su Content-Security-Policy permite únicamente ese origen y bloquea los demás.
 3. **Un comportamiento, dos caras.** La app y el módulo WebUI se mantienen absolutamente idénticos:
    las mismas señales, la misma redacción, el mismo informe exportado.
 4. **Honesto antes que halagador.** Un negativo real se muestra como negativo, una caché obsoleta se
@@ -97,7 +97,7 @@ colapsa y elimina. La app y la WebUI producen el mismo esquema.
 
 ## Lo que VD Google nunca hace
 
-- La app nunca declara un permiso de red; la WebUI contacta la red solo para descargar sus propias actualizaciones firmadas, nunca para enviar tus datos.
+- La app nunca declara un permiso de red. La WebUI contacta la red solo para descargar sus propias actualizaciones firmadas, nunca para enviar tus datos.
 - Nunca fabrica, falsea ni oculta un valor.
 - Nunca reporta un veredicto de Play Integrity, porque ese veredicto no está en el dispositivo.
 - Cambia el estado solo mediante una acción explícita, confirmada y registrada localmente.

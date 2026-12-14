@@ -41,7 +41,7 @@ desviem para um passo a passo útil a quem quer forjar os mesmos valores.
    Desconhecido.
 2. **Zero telemetria.** O aplicativo não declara permissão alguma, e nada do que você lê é
    enviado a lugar nenhum. O módulo WebUI acessa a rede apenas para buscar as próprias
-   atualizações assinadas; sua Content-Security-Policy libera só essa origem e bloqueia as outras.
+   atualizações assinadas. Sua Content-Security-Policy libera só essa origem e bloqueia as outras.
 3. **Um comportamento, duas faces.** O aplicativo e o módulo WebUI são mantidos
    absolutamente idênticos: mesmos sinais, mesma redação, mesmo relatório exportado.
 4. **Honesto, não bajulador.** Um negativo real é mostrado como negativo, um cache
@@ -101,7 +101,7 @@ mesmo esquema.
 
 ## O que o VD Google nunca faz
 
-- O aplicativo nunca declara uma permissão de rede; a WebUI acessa a rede apenas para buscar as próprias atualizações assinadas, nunca para enviar os seus dados.
+- O aplicativo nunca declara uma permissão de rede. A WebUI acessa a rede apenas para buscar as próprias atualizações assinadas, nunca para enviar os seus dados.
 - Ele nunca fabrica, falsifica ou oculta um valor.
 - Ele nunca relata um veredito do Play Integrity, porque esse veredito não está no
   dispositivo.

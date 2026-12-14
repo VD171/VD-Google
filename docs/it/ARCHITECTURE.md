@@ -39,7 +39,7 @@ scivolare in un manuale per chi vuole falsificare gli stessi valori.
 1. **Leggere la verità.** Mostrare ciò che le app di Google hanno già registrato,
    spiegarlo e non inventare mai un valore. Quando il dispositivo non ha una risposta,
    dire Sconosciuto.
-2. **Zero telemetria.** L'app non dichiara alcun permesso, e niente di ciò che legge viene mai inviato da nessuna parte. Il modulo WebUI accede alla rete solo per scaricare i propri aggiornamenti firmati; la sua Content-Security-Policy consente solo quell'origine e blocca tutte le altre.
+2. **Zero telemetria.** L'app non dichiara alcun permesso, e niente di ciò che legge viene mai inviato da nessuna parte. Il modulo WebUI accede alla rete solo per scaricare i propri aggiornamenti firmati. La sua Content-Security-Policy consente solo quell'origine e blocca tutte le altre.
 3. **Un comportamento, due volti.** L'app e il modulo WebUI sono mantenuti assolutamente
    identici: stessi segnali, stessa formulazione, stesso report esportato.
 4. **Onesti più che lusinghieri.** Un vero esito negativo è mostrato come negativo, una
@@ -97,7 +97,7 @@ producono lo stesso schema.
 
 ## Cosa VD Google non fa mai
 
-- L'app non dichiara mai un permesso di rete; la WebUI contatta la rete solo per scaricare i propri aggiornamenti firmati, mai per inviare i tuoi dati.
+- L'app non dichiara mai un permesso di rete. La WebUI contatta la rete solo per scaricare i propri aggiornamenti firmati, mai per inviare i tuoi dati.
 - Non fabbrica, falsifica o nasconde mai un valore.
 - Non riporta mai un verdetto Play Integrity, perché quel verdetto non è sul dispositivo.
 - Cambia lo stato solo tramite un'azione esplicita, confermata e registrata localmente.

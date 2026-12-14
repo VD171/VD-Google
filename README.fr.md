@@ -92,7 +92,7 @@ Chaque élément est accompagné d'une brève explication, en langage clair, de 
 
 ## Confidentialité : aucune télémétrie
 
-L'application VD Google ne déclare **aucune autorisation**, pas même l'accès à Internet, et rien de ce qu'elle lit ne quitte jamais votre appareil : aucune télémétrie, aucune analyse. Vous pouvez le vérifier dans le manifeste et dans le code source. Le module WebUI peut récupérer ses propres mises à jour signées via le réseau ; la seule chose qu'il envoie est une demande de sa propre nouvelle version.
+L'application VD Google ne déclare **aucune autorisation**, pas même l'accès à Internet, et rien de ce qu'elle lit ne quitte jamais votre appareil : aucune télémétrie, aucune analyse. Vous pouvez le vérifier dans le manifeste et dans le code source. Le module WebUI peut récupérer ses propres mises à jour signées via le réseau, la seule chose qu'il envoie est une demande de sa propre nouvelle version.
 
 ## Prérequis
 
@@ -111,6 +111,14 @@ VD Google écrit un unique **export** JSON : un instantané structuré et lisibl
 ## Compilation
 
 Toujours en release, jamais en debug. L'application Android se compile depuis `VDGoogle/` avec `./gradlew assembleRelease`, le module WebUI est empaqueté avec `webui/package.sh`. Le seul binaire natif est `sqlite3`, récupéré depuis le dépôt Termux avec sa fermeture de bibliothèques et enregistré avec son SHA-256. Voir [Contribuer](CONTRIBUTING.md), [Binaires inclus](https://github.com/VD171/VD-Google/wiki/BINARIES) et le [wiki](https://github.com/VD171/VD-Google/wiki).
+
+## Mises à jour incrémentielles (VDLU)
+
+VD Google embarque le moteur **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** (intégré dans `webui/vdlu/`) : le module WebUI se met à jour en ne récupérant que les fichiers modifiés (blobs adressés par contenu et un `manifest.json` signé), au lieu de retélécharger tout le `.zip`. Le profil **durci** rend la signature ed25519 obligatoire et bloque les rétrogradations, et le `.zip` complet reste valable comme repli. L'app `.apk` n'est pas touchée et conserve ses lectures sur l'appareil, sans aucune permission.
+
+- **LIVE uniquement** (sans redémarrage) : les mises à jour s'appliquent au prochain démarrage via `service.sh`, en arrière-plan, sans effet quand aucun flux n'est joignable.
+- **L'état** vit dans `/data/adb/vdgoogle/vdlu/`, hors du module, et survit donc à un reflash.
+- **WebUI** : un onglet **Updates** avec notification de progression et annulation, la mise à jour automatique est optionnelle.
 
 ## Documentation
 

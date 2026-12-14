@@ -112,6 +112,14 @@ VD Google writes a single JSON **export**: a structured, machine-readable snapsh
 
 Always release, never debug. The Android app builds from `VDGoogle/` with `./gradlew assembleRelease`, the WebUI module is packaged with `webui/package.sh`. The only native binary is `sqlite3`, fetched from the Termux repository with its library closure and recorded with its SHA-256. See [Contributing](CONTRIBUTING.md), [Bundled binaries](https://github.com/VD171/VD-Google/wiki/BINARIES) and the [wiki](https://github.com/VD171/VD-Google/wiki).
 
+## Incremental updates (VDLU)
+
+VD Google ships the **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** engine (vendored in `webui/vdlu/`): the WebUI module updates itself by fetching only the files that changed (content-addressed blobs plus a signed `manifest.json`), instead of re-downloading the whole `.zip`. The **hardened** profile makes the ed25519 signature mandatory and blocks downgrades, and the full `.zip` stays valid as a fallback. The app `.apk` is unaffected and keeps its zero-permission, on-device reads.
+
+- **LIVE-only** (no reboot): updates apply on the next boot via `service.sh`, backgrounded, a no-op when no feed is reachable.
+- **State** lives in `/data/adb/vdgoogle/vdlu/`, outside the module, so it survives a reflash.
+- **WebUI**: an **Updates** tab with a progress toast and cancel, auto-update is opt-in.
+
 ## Documentation
 
 - **[Wiki](https://github.com/VD171/VD-Google/wiki)**: all the docs, browsable online.
