@@ -115,8 +115,11 @@ object Root {
         RootRepo.exec("ls -1 $pattern 2>/dev/null")?.lineSequence()?.map { it.trim() }?.firstOrNull { it.isNotEmpty() }
 
     suspend fun present(pkg: String): Boolean {
-        val list = pkgList ?: (RootRepo.readText("/data/system/packages.list")?.lines() ?: emptyList()).also { pkgList = it }
-        return list.any { it.startsWith("$pkg ") }
+        val list = pkgList ?: RootRepo.exec("pm list packages")
+            ?.lineSequence()?.mapNotNull { it.removePrefix("package:").trim().ifEmpty { null } }?.toList()
+            ?.takeIf { it.isNotEmpty() }?.also { pkgList = it }
+            ?: return false
+        return pkg in list
     }
 
     suspend fun apkMap(): Map<String, String> {

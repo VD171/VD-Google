@@ -27,6 +27,10 @@
 
 All notable changes to VD Google. Dates are ISO (YYYY-MM-DD).
 
+## [1.19.2] - 2026-12-16
+
+- Fixed: on some root setups the app could wrongly report Google Wallet (and the Gemini-in-Messages components) as not installed, even when they were. It now detects installed apps through the package service, which is reliable across root solutions and matches the WebUI.
+
 ## [1.19.1] - 2026-12-16
 
 - The Updates check now works right after a fresh install, without needing a reboot first. The update settings are now prepared when the module installs, instead of only on the next boot.
