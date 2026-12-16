@@ -83,6 +83,11 @@ if [ -d "$MODPATH/vdlu" ]; then
   set_perm_recursive "$MODPATH/vdlu" 0 0 0755 0644
   chmod 0755 "$MODPATH/vdlu/update.sh" "$MODPATH/vdlu/vdlu-verify" 2>/dev/null
   find "$MODPATH/vdlu/verify" -name ed25519-mini -exec chmod 0755 {} + 2>/dev/null
+  if [ ! -f /data/adb/vdgoogle/vdlu/config ] && [ -f "$MODPATH/vdlu/config.default" ]; then
+    mkdir -p /data/adb/vdgoogle/vdlu
+    cp -f "$MODPATH/vdlu/config.default" /data/adb/vdgoogle/vdlu/config
+    chmod 0600 /data/adb/vdgoogle/vdlu/config
+  fi
 fi
 [ -f "$MODPATH/service.sh" ] && chmod 0755 "$MODPATH/service.sh"
 

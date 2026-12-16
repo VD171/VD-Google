@@ -27,6 +27,10 @@
 
 All notable changes to VD Google. Dates are ISO (YYYY-MM-DD).
 
+## [1.19.1] - 2026-12-16
+
+- The Updates check now works right after a fresh install, without needing a reboot first. The update settings are now prepared when the module installs, instead of only on the next boot.
+
 ## [1.19] - 2026-12-16
 
 - The attestations list in the WebUI now shows each app's real icon and name, matching the native app.
