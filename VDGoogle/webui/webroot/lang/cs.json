@@ -2,7 +2,7 @@
   "about_contacts": "Kontakty",
   "about_developer": "Vývojář",
   "about_license": "Licence",
-  "about_no_internet": "Tato aplikace nemá vůbec žádné oprávnění k internetu. Nic z toho, co zde vidíte, nikdy neopustí vaše zařízení.",
+  "about_no_internet": "Tato aplikace čte vše jen v zařízení, bez jakékoli telemetrie. Nic z toho, co zde vidíte, nikdy neopustí vaše zařízení.",
   "about_project": "Projekt",
   "about_see_also": "Viz také",
   "about_seealso_vdinfos_desc": "Ladicí nástroj metod zařízení, který čte každou položku všemi metodami, jež ji umí přečíst, a porovnává je vedle sebe.",

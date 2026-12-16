@@ -46,7 +46,8 @@ Keduanya memiliki skema yang sama, karena aplikasi dan WebUI dijaga tetap identi
 
 Ekspor adalah satu objek JSON dengan kunci tingkat atas berikut:
 
-- `app`, `version`, `exportedAt`, `timezone` - apa yang menghasilkan laporan dan kapan, dalam zona waktu berlabel perangkat.
+- `app`, `surface`, `schemaVersion`, `version`, `exportedAt`, `timezone` - apa yang menghasilkan laporan, dari antarmuka mana (aplikasi atau WebUI), versi skema, dan kapan, dalam zona waktu berlabel perangkat.
+- `rcsConnected`, `walletAttested` - putusan utama sebagai true atau false biasa, atau null ketika perangkat tidak memberikan jawaban, sehingga agen membaca jawabannya tanpa menurunkannya dari detail di bawah.
 - `device` - produsen, model, versi Android, dan level SDK.
 - `rcs` - ketersediaan, status, versi konfigurasi, kontak yang kompatibel, otorisasi operator, kehadiran (UCE), dan stempel waktu terkait.
 - `wallet` - atestasi pembayaran, perangkat keras NFC, status tap-to-pay, penerimaan kunci layar, dan apakah kartu pernah ditambahkan.

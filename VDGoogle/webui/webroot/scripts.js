@@ -133,9 +133,9 @@
     "ABI=$(getprop ro.product.cpu.abi)\n" +
     "case \"$ABI\" in arm64*) A=arm64-v8a;; x86_64) A=x86_64;; x86) A=x86;; arm*) A=armeabi-v7a;; *) A=;; esac\n" +
     "sq() { LD_LIBRARY_PATH=$MOD/bin/$A/lib $MOD/bin/$A/sqlite3 \"$@\"; }\n" +
-    "Q=" + STATE + "/scratch\n" +
+    "Q=" + STATE + "/scratch.$$\n" +
     "mkdir -p $Q\n" +
-    cleanQ();
+    "trap 'rm -rf $Q' EXIT\n";
 
   function cleanQ() { return "find $Q -name '*.db' -delete -o -name '*.db-wal' -delete -o -name '*.db-shm' -delete 2>/dev/null\n"; }
   function copyDb(src, name) {
@@ -147,7 +147,6 @@
     var cmd = PRE +
       "MSG=/data/data/com.google.android.apps.messaging\n" +
       "PREFS=$MSG/shared_prefs\n" +
-      "PV=$(ls $PREFS/provisioning_engine_state_cache_*.pref.xml 2>/dev/null | head -1)\n" +
       "BUG=$PREFS/bugle.xml\n" +
       "PH=$PREFS/PhenotypePrefs.xml\n" +
       "TEL=/data/user_de/0/com.android.providers.telephony/databases/telephony.db\n" +
@@ -156,6 +155,9 @@
       copyDb("$TEL", "t") +
       "DS=$(settings get global multi_sim_data_call 2>/dev/null)\n" +
       "case \"$DS\" in ''|*[!0-9]*) SW=\"\";; *) [ \"$(sq $Q/t.db \"SELECT COUNT(*) FROM siminfo WHERE _id=$DS\" 2>/dev/null)\" = \"1\" ] && SW=\"WHERE _id=$DS\" || SW=\"\";; esac\n" +
+      "PV=\"\"\n" +
+      "case \"$DS\" in ''|*[!0-9]*) ;; *) PV=$(ls \"$PREFS/provisioning_engine_state_cache_$DS.pref.xml\" 2>/dev/null | head -1);; esac\n" +
+      "[ -n \"$PV\" ] || PV=$(ls $PREFS/provisioning_engine_state_cache_*.pref.xml 2>/dev/null | head -1)\n" +
       line("avail", "sq $Q/b.db \"SELECT p.is_rcs_available FROM self_participants s JOIN participants p ON p._id=s.participant_id LIMIT 1\" 2>/dev/null") +
       line("selfnum", "sq $Q/b.db \"SELECT p.normalized_destination FROM self_participants s JOIN participants p ON p._id=s.participant_id LIMIT 1\" 2>/dev/null") +
       line("cap", "sq $Q/b.db \"SELECT COUNT(*) FROM rcs_remote_capabilities_cache WHERE instr(rcs_capabilities, x'33677070')>0\" 2>/dev/null") +
@@ -564,12 +566,44 @@
     return h;
   }
 
+  var appInfoCache = {};
+  var ATT_GLYPH = "<div class=\"glyph\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"2\" width=\"16\" height=\"20\" rx=\"3\"></rect><path d=\"M10 18h4\"></path></svg></div>";
+
+  async function resolveAppInfo(apps) {
+    if (!apps || !apps.length) return;
+    var pkgs = [];
+    apps.forEach(function (a) {
+      var p = String(a.pkg || "");
+      if (/^[A-Za-z0-9._]+$/.test(p) && !appInfoCache[p]) pkgs.push(p);
+    });
+    if (!pkgs.length) return;
+    var cmd = "CLASSPATH=" + MOD + "/etc/vdgoogle_helper.dex app_process /system/bin ru.vd171.vdgoogle.Helper appinfo 0";
+    pkgs.forEach(function (p) { cmd += " '" + p + "'"; });
+    try {
+      var r = JSON.parse(await ex(cmd));
+      if (r && r.ok && r.apps) {
+        r.apps.forEach(function (ai) {
+          if (ai && ai.package) appInfoCache[ai.package] = { label: ai.label || "", icon: ai.icon || "" };
+        });
+      }
+    } catch (e) {}
+  }
+
   function attList(apps) {
     var q = attQuery.trim().toLowerCase();
-    var shown = q ? apps.filter(function (a) { return a.pkg.toLowerCase().indexOf(q) >= 0; }) : apps;
+    var shown = q ? apps.filter(function (a) {
+      var info = appInfoCache[a.pkg] || {};
+      return a.pkg.toLowerCase().indexOf(q) >= 0 || (info.label || "").toLowerCase().indexOf(q) >= 0;
+    }) : apps;
     return shown.map(function (a) {
-      return "<div class=\"appcard\"><div class=\"glyph\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"2\" width=\"16\" height=\"20\" rx=\"3\"></rect><path d=\"M10 18h4\"></path></svg></div>" +
-        "<div style=\"flex:1 1 auto; min-width:0\"><div class=\"pkg\">" + esc(a.pkg) + "</div>" +
+      var info = appInfoCache[a.pkg] || {};
+      var name = info.label || a.pkg;
+      var glyph = info.icon
+        ? "<div class=\"glyph\"><img src=\"data:image/png;base64," + info.icon + "\" alt=\"\" style=\"width:100%;height:100%;display:block;border-radius:9px\"></div>"
+        : ATT_GLYPH;
+      var sub = (info.label && info.label !== a.pkg) ? "<div class=\"meta\">" + esc(a.pkg) + "</div>" : "";
+      return "<div class=\"appcard\">" + glyph +
+        "<div style=\"flex:1 1 auto; min-width:0\"><div class=\"pkg\">" + esc(name) + "</div>" + sub +
         "<div class=\"meta\">" + esc(t("att_last_call", {time: tsMs(a.ts) || "-"})) + "</div>" +
         "<div class=\"meta\">" + esc(t("att_calls", {count: a.calls})) + "</div></div></div>";
     }).join("");
@@ -609,7 +643,7 @@
 
     var h = "<div class=\"callout\" style=\"background:var(--secondary-container); color:var(--on-secondary-container); border-left-color:var(--primary)\"><span class=\"ic\" style=\"flex:0 0 auto\">" + IC.lock + "</span><span>" + esc(t("about_no_internet")) + "</span></div>";
 
-    h += "<div class=\"seclabel\">" + esc(t("action_language")) + "</div><div class=\"card\"><div class=\"row\"><div class=\"k\"><div class=\"label\">" + esc(t("lang_title")) + "</div></div><div class=\"v\"><select id=\"langsel\" style=\"font-family:inherit; font-size:14px; background:var(--surface-variant); color:var(--on-surface); border:none; border-radius:8px; padding:6px 8px\">" + opts + "</select></div></div></div>";
+    h += "<div class=\"seclabel\">" + esc(t("action_language")) + "</div><div class=\"card\"><div class=\"row\"><div class=\"k\"><div class=\"label\">" + esc(t("lang_title")) + "</div></div><div class=\"v\"><select id=\"langsel\" data-cs style=\"font-family:inherit; font-size:14px; background:var(--surface-variant); color:var(--on-surface); border:none; border-radius:8px; padding:6px 8px\">" + opts + "</select></div></div></div>";
 
     h += "<div class=\"seclabel\">" + esc(t("ui_scale")) + "</div><div class=\"card\"><div class=\"row\"><div class=\"k\"><div class=\"label\">" + esc(t("ui_scale")) + "</div></div><div class=\"v\"><input type=\"range\" id=\"scalesel\" min=\"0.85\" max=\"1.2\" step=\"0.05\" value=\"" + Shell.getScale() + "\" style=\"width:150px; accent-color:var(--primary)\"></div></div></div>";
 
@@ -696,10 +730,11 @@
 
   async function loadTab(tab, force) {
     curTab = tab;
+    revealed = false;
     document.querySelectorAll(".tab").forEach(function (b) {
       b.classList.toggle("active", b.getAttribute("data-tab") === tab);
     });
-    if (tab === "about") { view.innerHTML = renderAbout(); return; }
+    if (tab === "about") { view.innerHTML = renderAbout(); if (typeof csEnhance === "function") csEnhance(document.getElementById("langsel"), "cs-langtrig"); return; }
     if (!hasRoot()) { renderNoRoot(); return; }
     if (tab === "updates") { view.innerHTML = "<div id=\"vdlu-updates\"></div>"; openUpdatesPanel(); return; }
     var cacheKey = tab === "droidguard" ? "att" : tab;
@@ -708,11 +743,13 @@
     try {
       if (tab === "rcs") cache.rcs = await readRcs();
       else if (tab === "wallet") cache.wallet = await readWallet();
-      else if (tab === "att" || tab === "droidguard") cache.att = await readAtt();
+      else if (tab === "att" || tab === "droidguard") { cache.att = await readAtt(); await resolveAppInfo(cache.att && cache.att.apps); }
     } catch (e) {
+      if (tab !== curTab) return;
       view.innerHTML = "<div class=\"note\">" + esc(String(e)) + "</div>";
       return;
     }
+    if (tab !== curTab) return;
     paint(tab);
   }
 
@@ -779,8 +816,14 @@
         "v=$(getprop ro.build.version.sdk); echo \"sdk=$v\"\n"));
       var r = cache.rcs, w = cache.wallet;
       var carrier = carrierLabel(r.simname, r.simmcc, r.simmnc) || propCarrier(r.gsmalpha, r.gsmnum) || domainCarrier(r.mdomain);
+      var rh = rcsHealth(r);
+      var rcsConn = rh === "connected" ? true : (rh === "off" || rh === "setup") ? false : null;
       var obj = {
-        app: "VD Google (WebUI)",
+        app: "VD Google",
+        surface: "webui",
+        schemaVersion: 1,
+        rcsConnected: rcsConn,
+        walletAttested: jb(w.watt),
         version: APPVER,
         exportedAt: tsMs(Date.now()),
         timezone: tzLabel(),
@@ -841,8 +884,10 @@
     try {
       var out = await ex("am force-stop com.google.android.gms; sleep 1; " +
         "[ -f '" + tap + "' ] || { echo VDFAIL; exit 0; }; " +
-        "kept=$(grep -v 'name=\"last_attestation_result' '" + tap + "') && " +
-        "printf '%s\\n' \"$kept\" > '" + tap + "' && echo VDOK || echo VDFAIL");
+        "tmp=\"" + tap + ".vdtmp.$$\"; " +
+        "grep -v 'name=\"last_attestation_result' '" + tap + "' > \"$tmp\" 2>/dev/null; " +
+        "if [ -s \"$tmp\" ]; then cat \"$tmp\" > '" + tap + "' && echo VDOK || echo VDFAIL; " +
+        "else echo VDFAIL; fi; rm -f \"$tmp\"");
       ok = (out || "").indexOf("VDOK") >= 0;
     } catch (e) {}
     await logAction("clear_wallet_last_checked", ok);
@@ -862,7 +907,7 @@
     if (b) loadTab(b.getAttribute("data-tab"), false);
   });
 
-  var SWIPE_TABS = ["about", "droidguard", "rcs", "wallet", "att"];
+  var SWIPE_TABS = ["about", "droidguard", "rcs", "wallet", "att", "updates"];
   (function () {
     var x0 = 0, y0 = 0, t0 = 0;
     view.addEventListener("touchstart", function (e) {

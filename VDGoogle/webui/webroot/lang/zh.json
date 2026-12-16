@@ -2,7 +2,7 @@
   "about_contacts": "联系方式",
   "about_developer": "开发者",
   "about_license": "许可证",
-  "about_no_internet": "本应用完全没有任何联网权限。你在这里看到的一切都绝不会离开你的设备。",
+  "about_no_internet": "本应用只在设备上读取一切，没有任何遥测。你在这里看到的一切都绝不会离开你的设备。",
   "about_project": "项目",
   "about_see_also": "另请参阅",
   "about_seealso_vdinfos_desc": "一款设备方法调试器，用每一种能读取某项数据的方法读取它，并将结果并排比较。",

@@ -2,7 +2,7 @@
   "about_contacts": "Contactos",
   "about_developer": "Desarrollador",
   "about_license": "Licencia",
-  "about_no_internet": "Esta app no tiene ningún permiso de internet. Nada de lo que ves aquí sale jamás de tu dispositivo.",
+  "about_no_internet": "Esta app lo lee todo solo en el dispositivo, sin telemetría. Nada de lo que ves aquí sale jamás de tu dispositivo.",
   "about_project": "Proyecto",
   "about_see_also": "Ver también",
   "about_seealso_vdinfos_desc": "Un depurador de métodos de dispositivo que lee cada elemento con todos los métodos que pueden leerlo y los compara uno al lado del otro.",

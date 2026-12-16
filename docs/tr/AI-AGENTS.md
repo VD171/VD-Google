@@ -46,7 +46,8 @@ Hem uygulama hem de WebUI aynı JSON dışa aktarımını üretir:
 
 Dışa aktarım, şu üst düzey anahtarlara sahip tek bir JSON nesnesidir:
 
-- `app`, `version`, `exportedAt`, `timezone` - raporu neyin ürettiği ve ne zaman, cihazın etiketli saat diliminde.
+- `app`, `surface`, `schemaVersion`, `version`, `exportedAt`, `timezone` - raporu neyin ürettiği, hangi yüzeyden (uygulama veya WebUI), şema sürümü ve ne zaman, cihazın etiketli saat diliminde.
+- `rcsConnected`, `walletAttested` - ana kararı düz bir true veya false olarak, ya da cihaz yanıt vermediğinde null olarak verir, böylece bir ajan yanıtı aşağıdaki ayrıntılardan türetmeden okur.
 - `device` - üretici, model, Android sürümü ve SDK düzeyi.
 - `rcs` - kullanılabilirlik, durum, yapılandırma sürümü, uyumlu kişiler, operatör yetkilendirmesi, varlık (UCE) ve ilgili zaman damgaları.
 - `wallet` - ödeme beyanı, NFC donanımı, temassız ödeme durumu, ekran kilidinin kabulü ve hiç kart eklenip eklenmediği.

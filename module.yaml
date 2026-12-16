@@ -2,7 +2,7 @@
 schemaVersion: 1
 id: vdgoogle
 name: VD Google
-summary: Read your RCS, Google Wallet and Play Integrity attestation state on-device through root, with no internet access.
+summary: Read your RCS, Google Wallet and Play Integrity attestation state on-device, via root, from a WebUI.
 description: README.md
 license: AGPL-3.0-or-later
 homepage: https://github.com/VD171/VD-Google

@@ -37,10 +37,12 @@ object ActionLog {
 
     fun file(ctx: Context): File = File(ctx.filesDir, FILE)
 
+    @Synchronized
     fun record(ctx: Context, action: String, ok: Boolean) {
         runCatching {
             val f = file(ctx)
-            val arr = if (f.exists()) JSONArray(f.readText()) else JSONArray()
+            val arr = runCatching { if (f.exists()) JSONArray(f.readText()) else JSONArray() }
+                .getOrElse { JSONArray() }
             arr.put(
                 JSONObject()
                     .put("time", Fmt.tsMs(System.currentTimeMillis()))

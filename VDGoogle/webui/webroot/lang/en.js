@@ -26,7 +26,7 @@ window.__I18N_EN = {
   "about_contacts": "Contacts",
   "about_developer": "Developer",
   "about_license": "License",
-  "about_no_internet": "This app has no internet permission at all. Nothing you see here ever leaves your device.",
+  "about_no_internet": "This app reads on-device only, with no telemetry. Nothing you see here ever leaves your device.",
   "about_project": "Project",
   "about_see_also": "See also",
   "about_seealso_vdinfos_desc": "A device method debugger that reads each item through every method that can read it and compares them side by side.",

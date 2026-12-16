@@ -36,7 +36,7 @@ object Fmt {
 
     fun tsMs(ms: Long?): String? = ms?.takeIf { it > 0L }?.let { formatter().format(Date(it)) }
 
-    fun tsSecs(s: Long?): String? = tsMs(s?.let { it * 1000L })
+    fun tsSecs(s: Long?): String? = tsMs(s?.takeIf { it in 1 until Long.MAX_VALUE / 1000L }?.let { it * 1000L })
 
     fun exportFileName(): String {
         val ts = SimpleDateFormat("yyyyMMdd-HHmm", Locale.US).format(Date())

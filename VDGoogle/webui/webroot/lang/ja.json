@@ -2,7 +2,7 @@
   "about_contacts": "連絡先",
   "about_developer": "開発者",
   "about_license": "ライセンス",
-  "about_no_internet": "このアプリにはインターネット権限が一切ありません。ここで見える情報が端末の外に出ることは決してありません。",
+  "about_no_internet": "このアプリはすべてを端末上でのみ読み取り、テレメトリは一切ありません。ここで見える情報が端末の外に出ることは決してありません。",
   "about_project": "プロジェクト",
   "about_see_also": "関連アプリ",
   "about_seealso_vdinfos_desc": "各項目を、それを読み取れるあらゆる方法で読み取り、結果を並べて比較する端末メソッドのデバッガー。",

@@ -133,7 +133,7 @@ class MainActivity : ComponentActivity() {
                 val effectiveDark = darkOverride ?: isSystemInDarkTheme()
                 val saveLauncher = rememberLauncherForActivityResult(
                     ActivityResultContracts.CreateDocument("application/json"),
-                ) { uri -> if (uri != null) Export.writeTo(ctx, uri, pendingReport) }
+                ) { uri -> if (uri != null) ActionLog.record(ctx, "export_json", Export.writeTo(ctx, uri, pendingReport)) }
 
                 Box(Modifier.fillMaxSize()) {
                     when (state.gate) {
@@ -159,13 +159,12 @@ class MainActivity : ComponentActivity() {
                             onResetWallet = { vm.resetWalletCheck() },
                             onExport = {
                                 confirmExport = {
-                                    ActionLog.record(ctx, "export_json", true)
-                                    Export.share(ctx, Export.buildReport(state.rcs, state.wallet, state.diag))
+                                    val ok = Export.share(ctx, Export.buildReport(state.rcs, state.wallet, state.diag))
+                                    ActionLog.record(ctx, "export_json", ok)
                                 }
                             },
                             onSave = {
                                 confirmExport = {
-                                    ActionLog.record(ctx, "export_json", true)
                                     pendingReport = Export.buildReport(state.rcs, state.wallet, state.diag)
                                     runCatching { saveLauncher.launch(Fmt.exportFileName()) }
                                 }

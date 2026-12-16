@@ -46,7 +46,8 @@ VD Google은 Google이 기기에 남기는 자체 기록을 **AI 에이전트가
 
 내보내기는 다음 최상위 키를 가진 단일 JSON 객체입니다.
 
-- `app`, `version`, `exportedAt`, `timezone` - 무엇이 언제 보고서를 생성했는지, 기기의 레이블이 붙은 시간대로 표시됩니다.
+- `app`, `surface`, `schemaVersion`, `version`, `exportedAt`, `timezone` - 무엇이 어느 인터페이스(앱 또는 WebUI)에서 어느 스키마 버전으로 언제 보고서를 생성했는지, 기기의 레이블이 붙은 시간대로 표시됩니다.
+- `rcsConnected`, `walletAttested` - 핵심 판정을 단순한 true 또는 false로, 또는 기기가 답하지 않을 때는 null로 나타내어, 에이전트가 아래의 세부 정보에서 도출하지 않고도 답을 읽을 수 있게 합니다.
 - `device` - 제조사, 모델, Android 버전, SDK 레벨.
 - `rcs` - 가용성, 상태, 구성 버전, 지원 연락처, 통신사 사용 권한, 프레즌스(UCE), 관련 타임스탬프.
 - `wallet` - 결제 증명, NFC 하드웨어, 비접촉 결제 상태, 화면 잠금 수락 여부, 카드가 추가된 적이 있는지.

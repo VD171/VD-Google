@@ -46,7 +46,8 @@ As duas têm o mesmo esquema, porque o app e a WebUI são mantidos idênticos. N
 
 A exportação é um único objeto JSON com estas chaves de nível superior:
 
-- `app`, `version`, `exportedAt`, `timezone` - o que gerou o relatório e quando, no fuso rotulado do aparelho.
+- `app`, `surface`, `schemaVersion`, `version`, `exportedAt`, `timezone` - o que gerou o relatório, a partir de qual superfície (app ou WebUI), a versão do esquema e quando, no fuso rotulado do aparelho.
+- `rcsConnected`, `walletAttested` - o veredito principal como um simples true ou false, ou null quando o aparelho não dá resposta, para que um agente leia a resposta sem derivá-la dos detalhes abaixo.
 - `device` - fabricante, modelo, versão do Android e nível de SDK.
 - `rcs` - disponibilidade, estado, versão da configuração, contatos compatíveis, autorização da operadora, presença (UCE) e os horários relacionados.
 - `wallet` - atestação de pagamento, hardware NFC, o estado do pagamento por aproximação, aceitação do bloqueio de tela e se algum cartão já foi adicionado.

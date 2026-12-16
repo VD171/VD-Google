@@ -34,7 +34,9 @@ rm -f "$ZIP"
 cd "$HERE"
 STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
+[ -f etc/vdgoogle_helper.dex ] || bash "$HERE/../dex/build.sh" >/dev/null 2>&1 || echo "::warning::helper dex not built (WebUI app labels/icons fall back to the package id)"
 cp -a module.prop customize.sh service.sh uninstall.sh update.json META-INF bin webroot vdlu .vd "$STAGE/"
+[ -d etc ] && cp -a etc "$STAGE/" || true
 find "$STAGE" -name '.git*' -exec rm -rf {} + 2>/dev/null || true
 sed -i "s#\(id=\"ver\">\)[^<]*#\1${VERSION}#" "$STAGE/webroot/index.html"
 rm -f "$STAGE/vdlu/RELEASE.md"

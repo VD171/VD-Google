@@ -17,3 +17,7 @@ keystore.properties
 
 # Kotlin compiler daemon sessions
 .kotlin/
+
+# Built framework helper dex (source is dex/src, built by dex/build.sh in CI)
+webui/etc/vdgoogle_helper.dex
+dex/out/

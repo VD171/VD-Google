@@ -2,7 +2,7 @@
   "about_contacts": "연락처",
   "about_developer": "개발자",
   "about_license": "라이선스",
-  "about_no_internet": "이 앱에는 인터넷 권한이 전혀 없습니다. 여기에 보이는 어떤 것도 기기를 떠나지 않습니다.",
+  "about_no_internet": "이 앱은 모든 것을 기기에서만 읽으며, 텔레메트리가 전혀 없습니다. 여기에 보이는 어떤 것도 기기를 떠나지 않습니다.",
   "about_project": "프로젝트",
   "about_see_also": "관련 앱",
   "about_seealso_vdinfos_desc": "각 항목을 그것을 읽을 수 있는 모든 방법으로 읽어 나란히 비교하는 기기 메서드 디버거.",

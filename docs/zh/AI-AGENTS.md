@@ -46,7 +46,8 @@ VD Google 把 Google 在设备上自己的记录，变成**AI 代理一步就能
 
 导出是一个 JSON 对象，包含以下顶层键：
 
-- `app`、`version`、`exportedAt`、`timezone` - 由什么生成报告以及何时生成，使用设备带标注的时区。
+- `app`、`surface`、`schemaVersion`、`version`、`exportedAt`、`timezone` - 由什么生成报告、来自哪个界面（应用或 WebUI）、结构版本以及何时生成，使用设备带标注的时区。
+- `rcsConnected`、`walletAttested` - 以简单的 true 或 false 给出的总体判定，设备无法给出答案时则为 null，让代理直接读取答案，而无需从下面的细节中推导。
 - `device` - 制造商、型号、Android 版本和 SDK 级别。
 - `rcs` - 可用性、状态、配置版本、支持的联系人、运营商授权、在线状态（UCE）以及相关时间戳。
 - `wallet` - 支付认证、NFC 硬件、一触即付状态、屏幕锁是否被接受，以及是否曾添加过卡片。

@@ -27,6 +27,16 @@
 
 All notable changes to VD Google. Dates are ISO (YYYY-MM-DD).
 
+## [1.19] - 2026-12-16
+
+- The attestations list in the WebUI now shows each app's real icon and name, matching the native app.
+- The exported report now carries a one-line verdict (rcsConnected, walletAttested), a schema version, and the surface it came from (app or WebUI), so a tool reads the answer without re-deriving it.
+- More robust reads: concurrent refreshes no longer race the database copy into an empty result, large system files are no longer cut off by a transfer size limit, a stuck root call now times out instead of spinning forever, and on a dual-SIM device the RCS provisioning reads the active data SIM.
+- The Wallet attestation reset writes its result more safely (content validated, written in place, ownership and security context preserved), and the local action log now survives a corrupt entry.
+- Privacy wording reconciled with the self-update. The WebUI and the catalog summary now match the app: reads happen on-device, there is zero telemetry, your readings and the export never leave the device, and the module only fetches its own signed updates.
+- The Updates "trusted" profile is no longer a one-tap choice in the WebUI, because it disables update signature verification. It stays available only for a configuration that is already trusted.
+- Interface polish: themed dropdowns, no stale version string without root, the RCS number re-hides when you leave the tab, and the Updates tab is reachable by swipe.
+
 ## [1.18.1] - 2026-12-14
 
 - The WebUI module now updates itself. A new Updates tab checks a signed feed and applies incremental, flashless updates in place, no reflash needed. Each update is verified against a bundled key and a downgrade is refused.

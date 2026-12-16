@@ -69,6 +69,10 @@
   }
 
   function set(code) {
+    // "auto" (a common config sentinel) or any unrecognized code means DETECT, never a silent English
+    // fallback that strands the translations (a module passing init("auto") rendered English on every
+    // non-English device). A real available code - including an explicit "en" - is honored as a choice.
+    if (code !== "en" && AVAILABLE.indexOf(code) < 0) code = detect();
     if (code === "en" || AVAILABLE.indexOf(code) < 0) {
       strings = Object.assign({}, EN); setDir("en"); lsSet(NS + "_i18n_last", "en"); apply();
       return Promise.resolve();

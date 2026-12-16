@@ -60,6 +60,12 @@ jobs:
           sh .github/scripts/provenance-check.sh .
           echo "vendor-parity: enforced in the local pre-push ritual"
 
+      - name: Export schema parity (app <-> WebUI)
+        run: |
+          # The app (Export.kt) and the WebUI (doExport) must emit the same JSON export key set.
+          python3 .github/scripts/export-parity.py --self-test
+          python3 .github/scripts/export-parity.py .
+
       - name: i18n accent-fold guard (docs translations)
         run: |
           # Catch ASCII-folded accented-Latin translations (docs/, README.<code>.md, webroot/lang).

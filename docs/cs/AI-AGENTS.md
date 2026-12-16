@@ -46,7 +46,8 @@ Oba mají stejné schéma, protože aplikace a WebUI jsou udržovány identické
 
 Export je jediný objekt JSON s těmito klíči nejvyšší úrovně:
 
-- `app`, `version`, `exportedAt`, `timezone` - co report vytvořilo a kdy, v označeném časovém pásmu zařízení.
+- `app`, `surface`, `schemaVersion`, `version`, `exportedAt`, `timezone` - co report vytvořilo, z jakého rozhraní (aplikace nebo WebUI), verze schématu a kdy, v označeném časovém pásmu zařízení.
+- `rcsConnected`, `walletAttested` - hlavní verdikt jako prosté true nebo false, nebo null, když zařízení nedává odpověď, aby agent přečetl odpověď, aniž by ji odvozoval z detailů níže.
 - `device` - výrobce, model, verze Androidu a úroveň SDK.
 - `rcs` - dostupnost, stav, verze konfigurace, kompatibilní kontakty, oprávnění operátora, přítomnost (UCE) a související časové značky.
 - `wallet` - atestace plateb, hardware NFC, stav bezkontaktní platby, přijetí zámku obrazovky a zda byla někdy přidána karta.

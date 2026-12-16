@@ -31,6 +31,7 @@ import android.content.ServiceConnection
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
+import android.os.ParcelFileDescriptor
 import com.topjohnwu.superuser.Shell
 import com.topjohnwu.superuser.ipc.RootService
 import kotlinx.coroutines.CompletableDeferred
@@ -69,13 +70,22 @@ object RootRepo {
         (withTimeoutOrNull(20_000) { def.await() } ?: false).also { pending = null }
     }
 
-    suspend fun readText(path: String): String? = onIpc { it.readText(path) }
+    suspend fun readText(path: String): String? = withContext(Dispatchers.IO) {
+        val c = ipc ?: return@withContext null
+        withTimeoutOrNull(15_000) {
+            runCatching {
+                c.openRead(path)?.let { pfd ->
+                    ParcelFileDescriptor.AutoCloseInputStream(pfd).use { it.bufferedReader().readText() }
+                }
+            }.getOrNull()
+        }
+    }
     suspend fun exists(path: String): Boolean = onIpc { it.exists(path) } ?: false
     suspend fun exec(cmd: String): String? = onIpc { it.exec(cmd) }
     suspend fun queryDb(dbPath: String, sql: String): List<String> =
         onIpc { it.queryDb(dbPath, sql) } ?: emptyList()
 
     private suspend fun <T> onIpc(block: (IRootIpc) -> T): T? = withContext(Dispatchers.IO) {
-        ipc?.let { runCatching { block(it) }.getOrNull() }
+        ipc?.let { c -> withTimeoutOrNull(15_000) { runCatching { block(c) }.getOrNull() } }
     }
 }

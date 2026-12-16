@@ -46,7 +46,8 @@ Båda har samma schema, eftersom appen och WebUI hålls identiska. Inget skickas
 
 Exporten är ett enda JSON-objekt med dessa nycklar på översta nivån:
 
-- `app`, `version`, `exportedAt`, `timezone` - vad som skapade rapporten och när, i enhetens märkta tidszon.
+- `app`, `surface`, `schemaVersion`, `version`, `exportedAt`, `timezone` - vad som skapade rapporten, från vilken yta (app eller WebUI), schemaversionen och när, i enhetens märkta tidszon.
+- `rcsConnected`, `walletAttested` - det huvudsakliga utslaget som ett enkelt true eller false, eller null när enheten inte ger något svar, så att en agent läser svaret utan att härleda det från detaljerna nedan.
 - `device` - tillverkare, modell, Android-version och SDK-nivå.
 - `rcs` - tillgänglighet, tillstånd, konfigurationsversion, kompatibla kontakter, operatörsbehörighet, närvaro (UCE) och de relaterade tidsstämplarna.
 - `wallet` - betalningsattestering, NFC-hårdvara, tap-to-pay-tillståndet, godkännande av skärmlås och om ett kort någonsin har lagts till.

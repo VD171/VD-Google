@@ -2,7 +2,7 @@
   "about_contacts": "Contacts",
   "about_developer": "Développeur",
   "about_license": "Licence",
-  "about_no_internet": "Cette application n'a aucune autorisation d'accès à Internet. Rien de ce que vous voyez ici ne quitte jamais votre appareil.",
+  "about_no_internet": "Cette application lit tout uniquement sur l'appareil, sans aucune télémétrie. Rien de ce que vous voyez ici ne quitte jamais votre appareil.",
   "about_project": "Projet",
   "about_see_also": "Voir aussi",
   "about_seealso_vdinfos_desc": "Un débogueur de méthodes pour l'appareil qui lit chaque élément via toutes les méthodes capables de le lire et les compare côte à côte.",

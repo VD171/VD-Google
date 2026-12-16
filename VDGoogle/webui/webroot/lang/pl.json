@@ -2,7 +2,7 @@
   "about_contacts": "Kontakty",
   "about_developer": "Deweloper",
   "about_license": "Licencja",
-  "about_no_internet": "Ta aplikacja nie ma żadnego uprawnienia do internetu. Nic z tego, co tu widzisz, nigdy nie opuszcza Twojego urządzenia.",
+  "about_no_internet": "Ta aplikacja czyta wszystko tylko na urządzeniu, bez żadnej telemetrii. Nic z tego, co tu widzisz, nigdy nie opuszcza Twojego urządzenia.",
   "about_project": "Projekt",
   "about_see_also": "Zobacz także",
   "about_seealso_vdinfos_desc": "Debuger metod urządzenia, który odczytuje każdą pozycję wszystkimi metodami zdolnymi ją odczytać i porównuje je obok siebie.",

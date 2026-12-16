@@ -2,7 +2,7 @@
   "about_contacts": "Kontakter",
   "about_developer": "Utvecklare",
   "about_license": "Licens",
-  "about_no_internet": "Den här appen har ingen internetbehörighet alls. Inget av det du ser här lämnar någonsin din enhet.",
+  "about_no_internet": "Den här appen läser allt endast på enheten, utan någon telemetri. Inget av det du ser här lämnar någonsin din enhet.",
   "about_project": "Projekt",
   "about_see_also": "Se även",
   "about_seealso_vdinfos_desc": "En metoddebugger för enheten som läser varje post genom varje metod som kan läsa den och jämför dem sida vid sida.",

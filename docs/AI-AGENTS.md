@@ -46,7 +46,8 @@ They are the same schema, because the app and the WebUI are kept identical. Noth
 
 The export is one JSON object with these top-level keys:
 
-- `app`, `version`, `exportedAt`, `timezone` - what produced the report and when, in the device's labelled timezone.
+- `app`, `surface`, `schemaVersion`, `version`, `exportedAt`, `timezone` - what produced the report, from which surface (app or WebUI), the schema version, and when, in the device's labelled timezone.
+- `rcsConnected`, `walletAttested` - the headline verdict as a plain true or false, or null when the device gives no answer, so an agent reads the answer without deriving it from the detail below.
 - `device` - manufacturer, model, Android release and SDK level.
 - `rcs` - availability, state, configuration version, capable contacts, carrier entitlement, presence (UCE) and the related timestamps.
 - `wallet` - payment attestation, NFC hardware, the tap-to-pay state, screen-lock acceptance and whether a card was ever added.

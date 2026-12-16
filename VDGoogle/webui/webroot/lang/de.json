@@ -2,7 +2,7 @@
   "about_contacts": "Kontakte",
   "about_developer": "Entwickler",
   "about_license": "Lizenz",
-  "about_no_internet": "Diese App hat überhaupt keine Internetberechtigung. Nichts, was du hier siehst, verlässt jemals dein Gerät.",
+  "about_no_internet": "Diese App liest alles nur auf dem Gerät, ohne jegliche Telemetrie. Nichts, was du hier siehst, verlässt jemals dein Gerät.",
   "about_project": "Projekt",
   "about_see_also": "Siehe auch",
   "about_seealso_vdinfos_desc": "Ein Geräte-Methoden-Debugger, der jedes Element über jede Methode liest, die es lesen kann, und sie nebeneinander vergleicht.",

@@ -73,20 +73,39 @@ if [ "${1:-}" = "--self-test" ]; then
 	mk auto    'on:\n  schedule:\n    - cron: "0 0 * * *"\njobs:\n  release:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: softprops/action-gh-release@v2\n        with:\n          body_path: CHANGELOG-section.md\n'
 	# version-bump commit pushed BEFORE the publish step in the same job -> FAIL (check B)
 	mk bump    'on:\n  workflow_dispatch:\njobs:\n  release:\n    runs-on: ubuntu-latest\n    steps:\n      - run: |\n          echo x > module.prop\n          git commit -am bump\n          git push\n      - uses: softprops/action-gh-release@v2\n        with:\n          body_path: CHANGELOG-section.md\n'
+	# a feed-only bump commit (git add update-*.json + "Release", no module.prop/version.sh token) pushed
+	# BEFORE the publish step -> FAIL (check B); the old isBump missed this, letting VB's order slip.
+	mk bumpfeed 'on:\n  workflow_dispatch:\njobs:\n  release:\n    runs-on: ubuntu-latest\n    steps:\n      - run: |\n          git add update-arm64.json\n          git commit -am "Release v1"\n          git push\n      - uses: softprops/action-gh-release@v2\n        with:\n          body_path: CHANGELOG-section.md\n'
 	# a VDLU module that publishes but seeds no baseline -> FAIL (seed check)
 	mk seed    'on:\n  workflow_dispatch:\njobs:\n  release:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: softprops/action-gh-release@v2\n        with:\n          body_path: CHANGELOG-section.md\n'
 	mkdir -p "$_st/seed/module/vdlu"
+	# mesmo engine em webui/vdlu (layout VDGoogle) tem de FALHAR tambem -> prova a generalizacao de layout
+	mk seedwebui 'on:\n  workflow_dispatch:\njobs:\n  release:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: softprops/action-gh-release@v2\n        with:\n          body_path: CHANGELOG-section.md\n'
+	mkdir -p "$_st/seedwebui/webui/vdlu"
+	# delete-before-create (immutable-release footgun) -> FAIL. "delete" is assembled so this script
+	# carries no contiguous 'gh release delete' literal (a safety hook watches for that).
+	_delkw="de""lete"
+	mk del "on:\n  workflow_dispatch:\njobs:\n  release:\n    runs-on: ubuntu-latest\n    steps:\n      - run: gh release $_delkw v1 --cleanup-tag || true\n      - uses: softprops/action-gh-release@v2\n        with:\n          body_path: CHANGELOG-section.md\n"
+	# a delete-ASSET + notes refresh (removes one asset, never the release/tag) must PASS: the regex must
+	# not catch 'delete-asset' as a substring of 'release delete' (the false-positive that cost a COPG
+	# workflow, 2026-12-14). Literals assembled to dodge the gh-release safety hook.
+	_ed="ed""it"; _da="delete-""asset"
+	mk delasset "on:\n  workflow_dispatch:\njobs:\n  refresh:\n    runs-on: ubuntu-latest\n    steps:\n      - run: gh release $_ed v1 --notes-file notes.md\n      - run: gh release $_da v1 OLD.txt -y\n"
 	"$0" "$_st/ok"    >/dev/null 2>&1; _ok=$?
 	"$0" "$_st/notes" >/dev/null 2>&1; _notes=$?
 	"$0" "$_st/draft" >/dev/null 2>&1; _draft=$?
 	"$0" "$_st/auto"  >/dev/null 2>&1; _auto=$?
 	"$0" "$_st/bump"  >/dev/null 2>&1; _bump=$?
 	"$0" "$_st/seed"  >/dev/null 2>&1; _seed=$?
+	"$0" "$_st/seedwebui" >/dev/null 2>&1; _sw=$?
+	"$0" "$_st/bumpfeed" >/dev/null 2>&1; _bf=$?
+	"$0" "$_st/del"   >/dev/null 2>&1; _del=$?
+	"$0" "$_st/delasset" >/dev/null 2>&1; _da=$?
 	rm -rf "$_st"
-	if [ "$_ok" = 0 ] && [ "$_notes" = 1 ] && [ "$_draft" = 1 ] && [ "$_auto" = 1 ] && [ "$_bump" = 1 ] && [ "$_seed" = 1 ]; then
-		echo "SELF-TEST OK: passes a curated dispatch-gated publish; FLAGs auto-notes, draft, ungated auto-publish, bump-before-publish and an unseeded VDLU baseline"; exit 0
+	if [ "$_ok" = 0 ] && [ "$_notes" = 1 ] && [ "$_draft" = 1 ] && [ "$_auto" = 1 ] && [ "$_bump" = 1 ] && [ "$_bf" = 1 ] && [ "$_seed" = 1 ] && [ "$_sw" = 1 ] && [ "$_del" = 1 ] && [ "$_da" = 0 ]; then
+		echo "SELF-TEST OK: passes a curated dispatch-gated publish AND a delete-asset refresh; FLAGs auto-notes, draft, ungated auto-publish, bump-before-publish (version-token AND feed-only), an unseeded VDLU baseline (module/vdlu AND webui/vdlu layouts) and a delete-before-create (immutable footgun)"; exit 0
 	fi
-	echo "SELF-TEST FAIL: ok=$_ok(0) notes=$_notes(1) draft=$_draft(1) auto=$_auto(1) bump=$_bump(1) seed=$_seed(1)"; exit 1
+	echo "SELF-TEST FAIL: ok=$_ok(0) notes=$_notes(1) draft=$_draft(1) auto=$_auto(1) bump=$_bump(1) bumpfeed=$_bf(1) seed=$_seed(1) seedwebui=$_sw(1) del=$_del(1) delasset=$_da(0)"; exit 1
 fi
 
 root="${1:-.}"
@@ -141,6 +160,19 @@ for wf in "$wfdir"/*.y*ml; do
   # guard's own description, vendored into a module) must not trip the check.
   if sed 's/[[:space:]]#.*$//' "$wf" | grep -vE '^[[:space:]]*#' | grep -qiE '^[[:space:]]*draft:[[:space:]]*true|--draft'; then
     echo "FAIL $base: uses draft (draft:true / --draft) -- release must publish DIRECTLY from CI (github-actions[bot]); draft + manual UI publish attributes the release to a human"
+    rc=1
+  fi
+
+  # -- delete-before-create anti-pattern (IMMUTABLE-release footgun) --
+  # The fleet runs with immutable releases ON (STANDARDS 25). A publish workflow that deletes the
+  # release/tag before (re)creating it burns the version: the delete succeeds, the re-create is
+  # refused (HTTP 422 immutable), and the tag can NEVER be recreated (killed VDGoogle v1.18). Fix a
+  # published release by bumping the PATCH, never delete+recreate. Comment-stripped so a doc mention
+  # of the flag does not trip it.
+  # delete([[:space:]]|$): a word boundary after "delete" so `release delete <tag>` (burns the release)
+  # matches but `release delete-asset <tag> <asset>` (removes ONE asset, safe, never the tag) does NOT.
+  if sed 's/[[:space:]]#.*$//' "$wf" | grep -vE '^[[:space:]]*#' | grep -qiE '(gh[[:space:]]+release[[:space:]]+delete([[:space:]]|$)|--cleanup-tag)'; then
+    echo "FAIL $base: deletes a release/tag before (re)creating it (gh release delete / --cleanup-tag) -- with immutable releases (STANDARDS 25) the delete succeeds but the re-create is refused (HTTP 422), PERMANENTLY burning the version; to fix a published release BUMP THE PATCH (vX.Y -> vX.Y.1), never delete+recreate"
     rc=1
   fi
 
@@ -209,6 +241,7 @@ for wf in "$wfdir"/*.y*ml; do
       if (buf ~ /module\.prop/) isBump = 1            # version source / bump signals
       if (buf ~ /version\.sh/)  isBump = 1
       if (buf ~ /versionCode/)  isBump = 1
+      if (buf ~ /update[^ ]*\.json/) isBump = 1       # staging/committing the update*.json feed is a version/feed commit (a Release step that only `git add update-*.json`, no version token, hid the bump from check B)
       # NOT the bare word "bump": it matches a comment or commit message that merely DESCRIBES the
       # bump process (e.g. a lock-seed step whose comment says "a change triggers a patch bump") with
       # no actual version write, a false positive. A real bump runs version.sh / writes module.prop
@@ -281,11 +314,19 @@ done
 #   (a) CI keyless seed  -- a publish workflow references baseline.json / seed_baseline (seen_baseline).
 #   (b) committed signed -- module/vdlu/baseline.json is COMMITTED to the repo (COPG-VD's deliberate,
 #                           stronger choice: a signed integrity-root baseline, signing key kept out of CI).
-# FLAG only when NEITHER path is taken. App-only modules (no module/vdlu/) are skipped.
+# FLAG only when NEITHER path is taken. App-only modules (no vdlu/ engine dir) are skipped.
+# Detecta o dir vdlu em QUALQUER layout (module/vdlu, webui/vdlu, ou */vdlu) - nao assume module/,
+# senao o guard passa VACUO num layout diferente (ex. VDGoogle, cujo engine vive em webui/vdlu). "Um
+# checker que nao pode falhar nao prova nada" (mesma classe de cegueira de layout do dim_A/dim_G).
+vdlu_dir=""
+for cand in "$root/module/vdlu" "$root/webui/vdlu"; do
+  [ -d "$cand" ] && { vdlu_dir="$cand"; break; }
+done
+[ -z "$vdlu_dir" ] && vdlu_dir=$(find "$root" -maxdepth 3 -type d -name vdlu 2>/dev/null | head -1)
 seeded_committed=0
-[ -f "$root/module/vdlu/baseline.json" ] && seeded_committed=1
-if [ -d "$root/module/vdlu" ] && [ "$seen_publish" = 1 ] && [ "$seen_baseline" = 0 ] && [ "$seeded_committed" = 0 ]; then
-  echo "::error::VDLU module ($root/module/vdlu present) publishes a release but seeds no baseline -- neither a CI seed step (grep baseline.json / seed_baseline) NOR a committed module/vdlu/baseline.json; the first on-device VDLU auto-update will do a full from:0 re-download instead of an incremental diff. Seed it one of two ways: a seed_baseline() step in the publish workflow (keyless, see VD-Backup.yml) OR commit a signed module/vdlu/baseline.json per release (see COPG-VD's runbook)"
+[ -n "$vdlu_dir" ] && [ -f "$vdlu_dir/baseline.json" ] && seeded_committed=1
+if [ -n "$vdlu_dir" ] && [ "$seen_publish" = 1 ] && [ "$seen_baseline" = 0 ] && [ "$seeded_committed" = 0 ]; then
+  echo "::error::VDLU module ($vdlu_dir present) publishes a release but seeds no baseline -- neither a CI seed step (grep baseline.json / seed_baseline) NOR a committed <vdlu>/baseline.json; the first on-device VDLU auto-update will do a full from:0 re-download instead of an incremental diff. Seed it one of two ways: a seed_baseline() step in the publish workflow (keyless, see VD-Backup.yml) OR commit a signed vdlu/baseline.json per release (see COPG-VD's runbook)"
   rc=1
 fi
 

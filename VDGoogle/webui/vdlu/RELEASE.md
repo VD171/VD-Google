@@ -53,8 +53,8 @@ architecture: `MODULO_VDLU.md` §12/§13.
 ```sh
 VDLU=../../../VDLiveUpdate            # VD/Sources/VDLiveUpdate
 OUT=./vdlu-feed                       # manifest.json + blobs/ land here
-VER=101800                            # module.prop versionCode (monotonic; hardened blocks downgrade)
-NAME=v1.18                            # module.prop versionName
+VER=101801                            # module.prop versionCode (monotonic; hardened blocks downgrade)
+NAME=v1.18.1                          # module.prop versionName
 
 # 0. stage the SHIPPED tree (unzip the built release zip; vdlu-pack skips flash-time files).
 rm -rf _shipped && mkdir _shipped && ( cd _shipped && unzip -q ../../../dist/VDGoogle-WebUI-$NAME.zip )
@@ -74,13 +74,13 @@ re-fetch. The private key never touches CI and signs only the feed above.
 
 ## Publish (VD-Modules, off-CI)
 
-Push `manifest.json` + `blobs/` to the orphan `vdlu-feed` branch of `VD171/VD-Modules`, under `VDGoogle/`
-(the path the `source` in `config.default` serves: `https://vd171.github.io/VD-Modules/VDGoogle`). Then
+Push `manifest.json` + `blobs/` to the orphan `vdlu-feed` branch of `VD171/VD-Modules`, under `VD-Google/`
+(the path the `source` in `config.default` serves: `https://vd171.github.io/VD-Modules/VD-Google`). Then
 dispatch the VD-Modules deploy and verify the feed is live:
 
 ```sh
 gh workflow run sync_build_deploy.yml --repo VD171/VD-Modules -f run_sync=Yes   # GITHUB_AUTORIZADO=1
-# VD-Modules side verifies: verify-live-feed.sh VDGoogle 101800   (exit 0 is the proof)
+# VD-Modules side verifies: verify-live-feed.sh VD-Google 101801   (exit 0 is the proof)
 ```
 
 ## Retention (prune orphan blobs) - REQUIRED every release

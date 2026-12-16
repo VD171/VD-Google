@@ -2,7 +2,7 @@
   "about_contacts": "Kontak",
   "about_developer": "Pengembang",
   "about_license": "Lisensi",
-  "about_no_internet": "Aplikasi ini sama sekali tidak memiliki izin internet. Tidak ada yang Anda lihat di sini yang pernah meninggalkan perangkat Anda.",
+  "about_no_internet": "Aplikasi ini membaca semuanya hanya di perangkat, tanpa telemetri apa pun. Tidak ada yang Anda lihat di sini yang pernah meninggalkan perangkat Anda.",
   "about_project": "Proyek",
   "about_see_also": "Lihat juga",
   "about_seealso_vdinfos_desc": "Debugger metode perangkat yang membaca setiap item melalui semua metode yang bisa membacanya lalu membandingkannya secara berdampingan.",

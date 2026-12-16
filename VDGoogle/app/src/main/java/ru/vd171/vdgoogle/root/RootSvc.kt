@@ -28,6 +28,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.IBinder
+import android.os.ParcelFileDescriptor
 import com.topjohnwu.superuser.ipc.RootService
 import java.io.File
 
@@ -44,8 +45,8 @@ private class RootIpc(private val ctx: Context) : IRootIpc.Stub() {
 
     private val dbCopies = HashMap<String, Pair<Long, Long>>()
 
-    override fun readText(path: String): String? =
-        runCatching { File(path).readText() }.getOrNull()
+    override fun openRead(path: String): ParcelFileDescriptor? =
+        runCatching { ParcelFileDescriptor.open(File(path), ParcelFileDescriptor.MODE_READ_ONLY) }.getOrNull()
 
     override fun exists(path: String): Boolean =
         runCatching { File(path).exists() }.getOrDefault(false)
@@ -58,6 +59,7 @@ private class RootIpc(private val ctx: Context) : IRootIpc.Stub() {
         out
     }.getOrNull()
 
+    @Synchronized
     override fun queryDb(dbPath: String, sql: String): List<String> {
         val sq = sqlite3Bin ?: return emptyList()
         return runCatching {

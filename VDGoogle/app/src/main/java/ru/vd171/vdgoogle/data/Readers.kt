@@ -146,7 +146,8 @@ object RcsReader {
             carrierLabel(c.getOrNull(0), c.getOrNull(1), c.getOrNull(2))
         }
 
-        val prov = Root.glob("$PREFS/provisioning_engine_state_cache_*.pref.xml")?.let { Root.text(it) }
+        val prov = (dataSub?.let { Root.text("$PREFS/provisioning_engine_state_cache_$it.pref.xml") }
+            ?: Root.glob("$PREFS/provisioning_engine_state_cache_*.pref.xml")?.let { Root.text(it) })
         val bugleXml = Root.text("$PREFS/bugle.xml")
         val carrier = carrierSim
             ?: propCarrier(RootRepo.exec("getprop gsm.sim.operator.alpha"), RootRepo.exec("getprop gsm.sim.operator.numeric"))
@@ -217,8 +218,10 @@ object WalletReader {
         RootRepo.exec(
             "am force-stop com.google.android.gms; sleep 1; " +
                 "[ -f '$TAP' ] || { echo VDFAIL; exit 0; }; " +
-                "kept=\$(grep -v 'name=\"last_attestation_result' '$TAP') && " +
-                "printf '%s\\n' \"\$kept\" > '$TAP' && echo VDOK || echo VDFAIL",
+                "tmp=\"$TAP.vdtmp.\$\$\"; " +
+                "grep -v 'name=\"last_attestation_result' '$TAP' > \"\$tmp\" 2>/dev/null; " +
+                "if [ -s \"\$tmp\" ]; then cat \"\$tmp\" > '$TAP' && echo VDOK || echo VDFAIL; " +
+                "else echo VDFAIL; fi; rm -f \"\$tmp\"",
         )?.contains("VDOK") == true
 }
 

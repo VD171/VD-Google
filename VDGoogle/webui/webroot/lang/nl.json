@@ -2,7 +2,7 @@
   "about_contacts": "Contacten",
   "about_developer": "Ontwikkelaar",
   "about_license": "Licentie",
-  "about_no_internet": "Deze app heeft helemaal geen internettoegang. Niets van wat je hier ziet verlaat ooit je toestel.",
+  "about_no_internet": "Deze app leest alles alleen op het toestel, zonder enige telemetrie. Niets van wat je hier ziet verlaat ooit je toestel.",
   "about_project": "Project",
   "about_see_also": "Zie ook",
   "about_seealso_vdinfos_desc": "Een methode-debugger voor het apparaat die elk item leest via elke methode die het kan lezen en ze naast elkaar vergelijkt.",

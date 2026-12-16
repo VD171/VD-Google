@@ -46,7 +46,8 @@ Cả hai có cùng một lược đồ, vì ứng dụng và WebUI được gi�
 
 Bản xuất là một đối tượng JSON duy nhất với các khóa cấp cao sau:
 
-- `app`, `version`, `exportedAt`, `timezone` - thứ gì đã tạo báo cáo và khi nào, theo múi giờ được gắn nhãn của thiết bị.
+- `app`, `surface`, `schemaVersion`, `version`, `exportedAt`, `timezone` - thứ gì đã tạo báo cáo, từ bề mặt nào (ứng dụng hoặc WebUI), phiên bản lược đồ và khi nào, theo múi giờ được gắn nhãn của thiết bị.
+- `rcsConnected`, `walletAttested` - phán quyết chính dưới dạng true hoặc false đơn giản, hoặc null khi thiết bị không đưa ra câu trả lời, để một tác nhân đọc câu trả lời mà không phải suy ra từ chi tiết bên dưới.
 - `device` - nhà sản xuất, kiểu máy, phiên bản Android và cấp SDK.
 - `rcs` - tính khả dụng, trạng thái, phiên bản cấu hình, các liên hệ tương thích, quyền của nhà mạng, hiện diện (UCE) và các dấu thời gian liên quan.
 - `wallet` - chứng thực thanh toán, phần cứng NFC, trạng thái chạm để thanh toán, việc chấp nhận khóa màn hình và liệu đã từng thêm thẻ hay chưa.

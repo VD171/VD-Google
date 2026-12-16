@@ -31,6 +31,7 @@ import android.os.Build
 import org.json.JSONObject
 import ru.vd171.vdgoogle.BuildConfig
 import ru.vd171.vdgoogle.data.RcsData
+import ru.vd171.vdgoogle.data.RcsHealth
 import ru.vd171.vdgoogle.data.WalletData
 
 object Export {
@@ -63,6 +64,17 @@ object Export {
     fun buildReport(rcs: RcsData?, wallet: WalletData?, diag: Map<String, Any?>? = null): String {
         val root = JSONObject()
         root.put("app", "VD Google")
+        root.put("surface", "app")
+        root.put("schemaVersion", 1)
+        root.put(
+            "rcsConnected",
+            when (rcs?.health) {
+                RcsHealth.CONNECTED -> true
+                RcsHealth.OFF, RcsHealth.SETUP -> false
+                else -> JSONObject.NULL
+            },
+        )
+        root.put("walletAttested", jb(wallet?.attested))
         root.put("version", BuildConfig.VERSION_NAME)
         root.put("exportedAt", js(Fmt.tsMs(System.currentTimeMillis())))
         root.put(
@@ -129,16 +141,16 @@ object Export {
         return root.toString(2)
     }
 
-    fun share(ctx: Context, text: String) {
+    fun share(ctx: Context, text: String): Boolean {
         val send = Intent(Intent.ACTION_SEND).apply {
             type = "text/plain"
             putExtra(Intent.EXTRA_SUBJECT, "VD Google export")
             putExtra(Intent.EXTRA_TEXT, text)
         }
-        runCatching { ctx.startActivity(Intent.createChooser(send, null)) }
+        return runCatching { ctx.startActivity(Intent.createChooser(send, null)) }.isSuccess
     }
 
-    fun writeTo(ctx: Context, uri: Uri, text: String) {
-        runCatching { ctx.contentResolver.openOutputStream(uri)?.use { it.write(text.toByteArray()) } }
-    }
+    fun writeTo(ctx: Context, uri: Uri, text: String): Boolean =
+        runCatching { ctx.contentResolver.openOutputStream(uri)?.use { it.write(text.toByteArray()) } != null }
+            .getOrDefault(false)
 }

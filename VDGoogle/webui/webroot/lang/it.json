@@ -2,7 +2,7 @@
   "about_contacts": "Contatti",
   "about_developer": "Sviluppatore",
   "about_license": "Licenza",
-  "about_no_internet": "Questa app non ha alcun permesso di accesso a Internet. Nulla di ciò che vedi qui lascia mai il tuo dispositivo.",
+  "about_no_internet": "Questa app legge tutto solo sul dispositivo, senza alcuna telemetria. Nulla di ciò che vedi qui lascia mai il tuo dispositivo.",
   "about_project": "Progetto",
   "about_see_also": "Vedi anche",
   "about_seealso_vdinfos_desc": "Un debugger di metodi per il dispositivo che legge ogni voce tramite ogni metodo in grado di leggerla e li confronta fianco a fianco.",
