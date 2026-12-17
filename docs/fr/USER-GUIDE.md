@@ -54,7 +54,7 @@ Une présentation conviviale et complète de VD Google : ce qu'il affiche, ce qu
 VD Google est un lecteur. Il examine ce que les applications de Google elles-mêmes stockent déjà sur votre appareil à propos de trois choses, et il explique chacune d'elles pour que vous la compreniez réellement :
 
 - **RCS**: si la messagerie moderne fonctionne réellement sur votre ligne, avec qui vous pouvez discuter, et si Gemini dans Google Messages est prêt.
-- **Google Wallet**: si votre appareil est configuré et attesté pour les paiements sans contact.
+- **Google Wallet / Google Pay**: quelle application de paiement vous avez et si votre appareil est configuré, attesté et autorisé pour les paiements sans contact.
 - **Attestations Play Integrity**: quelles applications ont demandé à Android de prouver que votre appareil est authentique, et si Google le certifie actuellement.
 
 Tout est lu localement, via le root, et affiché avec une explication. Aucune valeur n'est inventée : lorsque l'appareil ne détient pas de réponse, VD Google affiche « Inconnu » plutôt que de deviner.
@@ -117,7 +117,9 @@ C'est l'onglet le plus riche. Les horodatages sont toujours affichés dans le fu
 
 - **Appareil attesté**: si Google a jugé cet appareil authentique et suffisamment sûr pour héberger des cartes de paiement. C'est le dernier résultat que Google a enregistré sur cet appareil, il peut donc être en retard sur l'application Wallet jusqu'à ce que Google revérifie. Si le résultat enregistré est absent, VD Google affiche **Inconnu** plutôt qu'un « Non » trompeur.
 - **Dernière vérification**: quand ce contrôle de sécurité s'est terminé pour la dernière fois.
-- **Matériel NFC**, **Wallet installé**, **Service Wallet**, **Paiement sans contact**, **Verrouillage d'écran accepté**, **Carte déjà ajoutée**: les éléments qui rendent le paiement sans contact possible.
+- **Google Wallet installé**, **Google Pay installé**: quelle application de paiement vous avez. Google répartit les paiements entre Google Wallet et Google Pay selon le pays, vous pouvez donc avoir l'une, l'autre, ou les deux.
+- **Autorisé pour les paiements**: si Google autorise actuellement cet appareil à ajouter ou utiliser des cartes de paiement, avec le nombre d'applications ayant demandé qui ont été autorisées. C'est dérivé des verdicts de paiement par application que Google a mis en cache sur cet appareil, c'est donc **Inconnu** jusqu'à ce qu'une application le demande.
+- **Matériel NFC**, **Service Wallet**, **Paiement sans contact**, **Verrouillage d'écran accepté**, **Carte déjà ajoutée**: les éléments qui rendent le paiement sans contact possible.
 
 ### 6.4 DroidGuard
 

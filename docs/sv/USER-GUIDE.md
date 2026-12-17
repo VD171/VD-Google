@@ -58,8 +58,8 @@ tre saker, och förklarar var och en så att du faktiskt förstår den:
 
 - **RCS**: om modern chatt verkligen fungerar på din linje, vem du kan chatta med och om
   Gemini i Google Messages är redo.
-- **Google Wallet**: om din enhet är konfigurerad och attesterad för kontaktlösa
-  betalningar.
+- **Google Wallet / Google Pay**: vilken betalapp du har och om din enhet är
+  konfigurerad, attesterad och tillåten för kontaktlösa betalningar.
 - **Play Integrity-attesteringar**: vilka appar som har bett Android att bevisa att din
   enhet är äkta, och om Google för närvarande certifierar den.
 
@@ -169,9 +169,15 @@ Anslutnings-raden är det som talar om för dig att den fungerar.
   kan släpa efter Wallet-appen tills Google kontrollerar på nytt. Om det sparade resultatet
   saknas visar VD Google **Okänt** i stället för ett vilseledande "Nej".
 - **Senast kontrollerad**: när den säkerhetskontrollen senast slutfördes.
-- **NFC-hårdvara**, **Wallet installerad**, **Wallet-tjänst**, **Tap and pay**,
-  **Skärmlås accepterat**, **Kort någonsin tillagt**: delarna som gör kontaktlös betalning
-  möjlig.
+- **Google Wallet installerad**, **Google Pay installerad**: vilken betalapp du har. Google
+  fördelar betalningar mellan Google Wallet och Google Pay beroende på land, så du kan ha
+  den ena, den andra eller båda.
+- **Tillåten för betalningar**: om Google för närvarande tillåter den här enheten att lägga
+  till eller använda betalkort, med en räkning av hur många appar som frågade som tilläts.
+  Det härleds från de per-app-betalningsutlåtanden som Google cachat på den här enheten, så
+  det är **Okänt** tills en app frågar.
+- **NFC-hårdvara**, **Wallet-tjänst**, **Tap and pay**, **Skärmlås accepterat**,
+  **Kort någonsin tillagt**: delarna som gör kontaktlös betalning möjlig.
 
 ### 6.4 DroidGuard
 

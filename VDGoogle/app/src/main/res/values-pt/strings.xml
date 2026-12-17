@@ -109,8 +109,16 @@
     <string name="wallet_sec_device">Aparelho</string>
     <string name="wallet_nfc">Hardware NFC</string>
     <string name="wallet_nfc_m">Se este aparelho tem o chip NFC necessário para pagar por aproximação.</string>
-    <string name="wallet_pkg">Carteira instalada</string>
+    <string name="wallet_pkg">Google Carteira instalada</string>
     <string name="wallet_pkg_m">Se o app Google Carteira está instalado neste aparelho.</string>
+    <string name="wallet_pay_pkg">Google Pay instalado</string>
+    <string name="wallet_pay_pkg_m">Se o app Google Pay está instalado neste aparelho. O Google divide os pagamentos entre a Google Carteira e o Google Pay conforme o país, então você pode ter um, o outro ou os dois.</string>
+    <string name="wallet_quick_pkg">Carteira de acesso rápido</string>
+    <string name="wallet_quick_pkg_m">Se este aparelho tem a Carteira de acesso rápido integrada, a carteira na tela de bloqueio e no menu de energia que faz parte da interface do sistema do Android. Ela está na maioria dos aparelhos e é separada dos apps Google Carteira e Google Pay.</string>
+    <string name="wallet_allowlist">Autorizado para pagamentos</string>
+    <string name="wallet_allowlist_m">Se o Google permite no momento que este aparelho adicione ou use cartões de pagamento. É derivado dos veredictos de pagamento por app que o Google guardou neste aparelho, então fica Desconhecido até que algum app consulte.</string>
+    <string name="wallet_allowlist_count">Apps de pagamento autorizados</string>
+    <string name="wallet_allowlist_count_m">Quantos dos apps que pediram ao Google um veredicto de pagamento neste aparelho foram autorizados, do total que pediu.</string>
 
     <string name="wallet_sec_att">Atestação</string>
     <string name="wallet_attested">Aparelho atestado</string>

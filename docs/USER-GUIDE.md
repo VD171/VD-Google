@@ -59,8 +59,8 @@ about three things, and it explains each one so you actually understand it:
 
 - **RCS**: whether modern chat is really working on your line, who you can chat with,
   and whether Gemini in Google Messages is ready.
-- **Google Wallet**: whether your device is set up and attested for contactless
-  payments.
+- **Google Wallet / Google Pay**: which payment app you have and whether your device
+  is set up, attested and allowlisted for contactless payments.
 - **Play Integrity attestations**: which apps have asked Android to prove your device
   is genuine, and whether Google currently certifies it.
 
@@ -169,9 +169,15 @@ line is what tells you it is working.
   the Wallet app until Google re-checks. If the saved result is missing, VD Google shows
   **Unknown** rather than a misleading "No".
 - **Last checked**: when that security check last completed.
-- **NFC hardware**, **Wallet installed**, **Wallet service**, **Tap and pay**,
-  **Screen lock accepted**, **Card ever added**: the pieces that make contactless
-  payment possible.
+- **Google Wallet installed**, **Google Pay installed**: which payment app you have.
+  Google splits payments between Google Wallet and Google Pay by country, so you may
+  have one, the other, or both.
+- **Allowlisted for payments**: whether Google currently allows this device to add or
+  use payment cards, with a count of how many apps that asked were allowed. It is
+  derived from the per-app payment verdicts Google cached on this device, so it is
+  **Unknown** until an app asks.
+- **NFC hardware**, **Wallet service**, **Tap and pay**, **Screen lock accepted**,
+  **Card ever added**: the pieces that make contactless payment possible.
 
 ### 6.4 DroidGuard
 

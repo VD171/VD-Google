@@ -59,8 +59,8 @@ riguardo a tre cose, e spiega ciascuna così che tu la capisca davvero:
 
 - **RCS**: se la chat moderna funziona davvero sulla tua linea, con chi puoi chattare e se
   Gemini in Google Messages è pronto.
-- **Google Wallet**: se il tuo dispositivo è configurato e attestato per i pagamenti
-  contactless.
+- **Google Wallet / Google Pay**: quale app di pagamento hai e se il tuo dispositivo è
+  configurato, attestato e incluso nell'elenco consentito per i pagamenti contactless.
 - **Attestazioni Play Integrity**: quali app hanno chiesto ad Android di dimostrare che il
   tuo dispositivo è autentico, e se Google attualmente lo certifica.
 
@@ -173,9 +173,16 @@ cache obsoleta. Il tuo RCS può aver funzionato per anni in questo modo. La riga
   Google non effettua una nuova verifica. Se il risultato salvato manca, VD Google mostra
   **Sconosciuto** anziché un fuorviante "No".
 - **Ultima verifica**: quando quel controllo di sicurezza si è completato l'ultima volta.
-- **Hardware NFC**, **Wallet installato**, **Servizio Wallet**, **Tocca e paga**, **Blocco
-  schermo accettato**, **Carta mai aggiunta**: gli elementi che rendono possibile il
-  pagamento contactless.
+- **Google Wallet installato**, **Google Pay installato**: quale app di pagamento hai. Google
+  suddivide i pagamenti tra Google Wallet e Google Pay in base al paese, quindi puoi averne
+  una, l'altra o entrambe.
+- **Autorizzato per i pagamenti**: se Google al momento consente a questo dispositivo di
+  aggiungere o usare carte di pagamento, con il conteggio di quante app che l'hanno richiesto
+  sono state autorizzate. Deriva dai verdetti di pagamento per singola app che Google ha
+  memorizzato nella cache su questo dispositivo, quindi è **Sconosciuto** finché un'app non lo
+  richiede.
+- **Hardware NFC**, **Servizio Wallet**, **Tocca e paga**, **Blocco schermo accettato**,
+  **Carta mai aggiunta**: gli elementi che rendono possibile il pagamento contactless.
 
 ### 6.4 DroidGuard
 

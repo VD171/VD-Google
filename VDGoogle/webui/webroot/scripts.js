@@ -64,6 +64,35 @@
   }
   function blank(v) { return v == null || v === "" || v === "null"; }
   function val(v) { return blank(v) ? null : String(v).trim(); }
+  function protoVarints(hex) {
+    var out = {}, b = [], i, x;
+    if (!hex) return out;
+    for (i = 0; i < hex.length; i += 2) b.push(parseInt(hex.substr(i, 2), 16));
+    i = 0;
+    while (i < b.length) {
+      var tag = 0, s = 0;
+      do { x = b[i++]; tag += (x & 0x7f) * Math.pow(2, s); s += 7; } while (x & 0x80 && i < b.length);
+      var field = Math.floor(tag / 8), wt = tag & 7, v = 0;
+      if (wt === 0) { s = 0; do { x = b[i++]; v += (x & 0x7f) * Math.pow(2, s); s += 7; } while (x & 0x80 && i < b.length); if (!(field in out)) out[field] = v; }
+      else if (wt === 2) { s = 0; do { x = b[i++]; v += (x & 0x7f) * Math.pow(2, s); s += 7; } while (x & 0x80 && i < b.length); i += v; }
+      else if (wt === 5) i += 4;
+      else if (wt === 1) i += 8;
+      else break;
+    }
+    return out;
+  }
+  function parsePayVerdicts(block) {
+    var out = [];
+    (block || "").split("\n").forEach(function (l) {
+      l = l.trim(); if (!l) return;
+      var p = l.split("|");
+      if (!p[0]) return;
+      var f = protoVarints((p[1] && p[1].length) ? p[1] : p[2]);
+      if (!(1 in f)) return;
+      out.push({ pkg: p[0], allow: f[1] === 1, time: f[3] || null });
+    });
+    return out;
+  }
 
   function truthy(v) {
     switch ((v == null ? "" : String(v)).trim().toLowerCase()) {
@@ -204,14 +233,23 @@
       "PKGS=/data/system/packages.list\n" +
       line("nfc", "pm list features 2>/dev/null | grep -c \"feature:android.hardware.nfc\\$\"") +
       line("wpkg", "grep -c \"^com.google.android.apps.walletnfcrel \" \"$PKGS\" 2>/dev/null") +
+      line("paypkg", "grep -c \"^com.google.android.apps.nbu.paisa.user \" \"$PKGS\" 2>/dev/null") +
+      line("qwpkg", "grep -c \"^com.android.systemui.plugin.globalactions.wallet \" \"$PKGS\" 2>/dev/null") +
       line("watt","grep -oE \"last_attestation_result\\\" value=\\\"(true|false)\" \"$TAP\" 2>/dev/null | sed \"s/.*\\\"//\" | head -1") +
       line("wattt", "grep -oE \"last_attestation_result_time\\\" value=\\\"-?[0-9]+\" \"$TAP\" 2>/dev/null | sed \"s/.*\\\"//\" | head -1") +
       line("wsvc", "grep -oE \"wallet_service_enabled\\\" value=\\\"(true|false)\" \"$TAP\" 2>/dev/null | sed \"s/.*\\\"//\" | head -1") +
       line("wtap", "grep -oE \"tap_and_pay_enabled\\\" value=\\\"(true|false)\" \"$TAP\" 2>/dev/null | sed \"s/.*\\\"//\" | head -1") +
       line("wpwd", "grep -oE \"was_password_sufficient\\\" value=\\\"(true|false)\" \"$TAP\" 2>/dev/null | sed \"s/.*\\\"//\" | head -1") +
       line("wtok", "grep -oE \"device_had_token\\\" value=\\\"(true|false)\" \"$TAPSET\" 2>/dev/null | sed \"s/.*\\\"//\" | head -1") +
+      "AP=$GMS/databases/android_pay\n" +
+      "cp $AP $Q/ap 2>/dev/null; [ -f $AP-wal ] && cp $AP-wal $Q/ap-wal 2>/dev/null\n" +
+      "echo '---PAYV---'\n" +
+      "sq $Q/ap \"SELECT package_name||'|'||hex(package_allowlist_verdict)||'|'||hex(response_proto) FROM WhitelistVerdicts\" 2>/dev/null\n" +
       cleanQ();
-    return kv(await ex(cmd));
+    var out = await ex(cmd);
+    var d = kv(out.split("---PAYV---")[0]);
+    d.payv = parsePayVerdicts(out.split("---PAYV---")[1] || "");
+    return d;
   }
 
   async function readAtt() {
@@ -524,6 +562,8 @@
     h += "<div class=\"seclabel\">" + esc(t("wallet_sec_device")) + "</div><div class=\"card\">";
     h += boolRow(t("wallet_nfc"), nfc ? "true" : "false", t("wallet_nfc_m"));
     h += boolRow(t("wallet_pkg"), Number(d.wpkg) > 0 ? "true" : "false", t("wallet_pkg_m"));
+    h += boolRow(t("wallet_pay_pkg"), Number(d.paypkg) > 0 ? "true" : "false", t("wallet_pay_pkg_m"));
+    h += boolRow(t("wallet_quick_pkg"), Number(d.qwpkg) > 0 ? "true" : "false", t("wallet_quick_pkg_m"));
     h += "</div>";
 
     h += "<div class=\"seclabel\">" + esc(t("wallet_sec_att")) + "</div><div class=\"card\">";
@@ -533,6 +573,10 @@
     h += boolRow(t("wallet_tapandpay"), d.wtap, t("wallet_tapandpay_m"));
     h += boolRow(t("wallet_password"), d.wpwd, t("wallet_password_m"));
     h += boolRow(t("wallet_token"), d.wtok, t("wallet_token_m"));
+    var pv = d.payv || [];
+    var pallowN = pv.filter(function (x) { return x.allow; }).length;
+    h += boolRow(t("wallet_allowlist"), pv.length === 0 ? null : (pallowN === pv.length ? "true" : "false"), t("wallet_allowlist_m"));
+    h += row(t("wallet_allowlist_count"), pv.length === 0 ? "-" : (pallowN + "/" + pv.length), "", t("wallet_allowlist_count_m"));
     h += "</div>" + tzFoot();
     return h;
   }
@@ -821,9 +865,10 @@
       var obj = {
         app: "VD Google",
         surface: "webui",
-        schemaVersion: 1,
+        schemaVersion: 2,
         rcsConnected: rcsConn,
         walletAttested: jb(w.watt),
+        paymentAllowlisted: (function () { var p = w.payv || []; return p.length === 0 ? null : p.filter(function (x) { return x.allow; }).length === p.length; })(),
         version: APPVER,
         exportedAt: tsMs(Date.now()),
         timezone: tzLabel(),
@@ -861,6 +906,10 @@
           lastChecked: js(tsMs(w.wattt)),
           nfcHardware: Number(w.nfc) > 0,
           walletInstalled: Number(w.wpkg) > 0,
+          payInstalled: Number(w.paypkg) > 0,
+          quickAccessWallet: Number(w.qwpkg) > 0,
+          paymentAppsAllowlisted: (w.payv || []).filter(function (x) { return x.allow; }).length,
+          paymentAppsChecked: (w.payv || []).length,
           walletService: jb(w.wsvc),
           tapAndPay: jb(w.wtap),
           screenLockAccepted: jb(w.wpwd),

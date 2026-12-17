@@ -109,8 +109,16 @@
     <string name="wallet_sec_device">डिवाइस</string>
     <string name="wallet_nfc">NFC हार्डवेयर</string>
     <string name="wallet_nfc_m">क्या इस डिवाइस में टैप करके भुगतान के लिए आवश्यक NFC चिप है।</string>
-    <string name="wallet_pkg">वॉलेट इंस्टॉल</string>
+    <string name="wallet_pkg">Google वॉलेट इंस्टॉल</string>
     <string name="wallet_pkg_m">क्या इस डिवाइस पर Google वॉलेट ऐप इंस्टॉल है।</string>
+    <string name="wallet_pay_pkg">Google Pay इंस्टॉल</string>
+    <string name="wallet_pay_pkg_m">क्या इस डिवाइस पर Google Pay ऐप इंस्टॉल है। Google देश के अनुसार भुगतान को Google वॉलेट और Google Pay के बीच बाँटता है, इसलिए आपके पास इनमें से एक, दूसरा, या दोनों हो सकते हैं।</string>
+    <string name="wallet_quick_pkg">क्विक एक्सेस वॉलेट</string>
+    <string name="wallet_quick_pkg_m">क्या इस डिवाइस में बिल्ट-इन क्विक एक्सेस वॉलेट है, यानी लॉक स्क्रीन और पावर मेन्यू पर दिखने वाला वॉलेट जो Android के सिस्टम UI का हिस्सा है। यह ज़्यादातर डिवाइस पर मौजूद होता है और Google वॉलेट तथा Google Pay ऐप्स से अलग है।</string>
+    <string name="wallet_allowlist">भुगतान के लिए अनुमत सूची में</string>
+    <string name="wallet_allowlist_m">क्या Google इस समय इस डिवाइस को भुगतान कार्ड जोड़ने या उपयोग करने की अनुमति देता है। यह उन प्रति-ऐप भुगतान नतीजों से लिया जाता है जिन्हें Google ने इस डिवाइस पर सहेजा है, इसलिए जब तक कोई ऐप अनुरोध नहीं करता, तब तक यह अज्ञात रहता है।</string>
+    <string name="wallet_allowlist_count">अनुमत भुगतान ऐप</string>
+    <string name="wallet_allowlist_count_m">इस डिवाइस पर Google से भुगतान का नतीजा माँगने वाले ऐप्स में से कितनों को अनुमति मिली, अनुरोध करने वाले कुल ऐप्स में से।</string>
 
     <string name="wallet_sec_att">प्रमाणन</string>
     <string name="wallet_attested">डिवाइस प्रमाणित</string>

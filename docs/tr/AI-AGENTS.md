@@ -47,10 +47,10 @@ Hem uygulama hem de WebUI aynı JSON dışa aktarımını üretir:
 Dışa aktarım, şu üst düzey anahtarlara sahip tek bir JSON nesnesidir:
 
 - `app`, `surface`, `schemaVersion`, `version`, `exportedAt`, `timezone` - raporu neyin ürettiği, hangi yüzeyden (uygulama veya WebUI), şema sürümü ve ne zaman, cihazın etiketli saat diliminde.
-- `rcsConnected`, `walletAttested` - ana kararı düz bir true veya false olarak, ya da cihaz yanıt vermediğinde null olarak verir, böylece bir ajan yanıtı aşağıdaki ayrıntılardan türetmeden okur.
+- `rcsConnected`, `walletAttested`, `paymentAllowlisted` - ana kararları düz bir true veya false olarak, ya da cihaz yanıt vermediğinde null olarak verir, böylece bir ajan yanıtı aşağıdaki ayrıntılardan türetmeden okur.
 - `device` - üretici, model, Android sürümü ve SDK düzeyi.
 - `rcs` - kullanılabilirlik, durum, yapılandırma sürümü, uyumlu kişiler, operatör yetkilendirmesi, varlık (UCE) ve ilgili zaman damgaları.
-- `wallet` - ödeme beyanı, NFC donanımı, temassız ödeme durumu, ekran kilidinin kabulü ve hiç kart eklenip eklenmediği.
+- `wallet` - hangi ödeme uygulamasının yüklü olduğu (Google Wallet ve Google Pay), ödeme beyanı, ödeme izin listesi özeti (bu cihazda Google'dan ödeme kararı isteyen uygulamalardan kaçına izin verildiği), NFC donanımı, temassız ödeme durumu, ekran kilidinin kabulü ve hiç kart eklenip eklenmediği.
 - `diagnostics` - hata raporları için hazırlanmış bir öz denetim bölümü.
 
 Dışa aktarım **hiçbir kişisel veri** taşımaz: telefon numarası yok, kimlik bilgisi yok, mesaj içeriği yok, kişi adı yok. Her değer dürüst okumadır, gerçek bir hayır hayır olarak kalır, eski bir önbellek önbellekli olarak etiketlenir, eksik bir değer Bilinmiyor olur.

@@ -54,7 +54,7 @@ Penjelasan yang ramah dan lengkap tentang VD Google: apa yang ditampilkannya, ar
 VD Google adalah sebuah pembaca. Ia melihat apa yang sudah disimpan oleh aplikasi Google sendiri di perangkat Anda tentang tiga hal, dan menjelaskan masing-masing agar Anda benar-benar memahaminya:
 
 - **RCS**: apakah obrolan modern benar-benar bekerja pada jalur Anda, dengan siapa Anda bisa mengobrol, dan apakah Gemini di Google Messages sudah siap.
-- **Google Wallet**: apakah perangkat Anda telah disiapkan dan diatestasi untuk pembayaran nirsentuh.
+- **Google Wallet / Google Pay**: aplikasi pembayaran mana yang Anda miliki dan apakah perangkat Anda telah disiapkan, diatestasi, dan masuk daftar izin untuk pembayaran nirsentuh.
 - **Atestasi Play Integrity**: aplikasi mana yang telah meminta Android untuk membuktikan bahwa perangkat Anda asli, dan apakah Google saat ini menyertifikasinya.
 
 Semuanya dibaca secara lokal, melalui root, dan ditampilkan dengan penjelasan. Tidak ada nilai yang dikarang: ketika perangkat tidak menyimpan jawaban, VD Google mengatakan "Unknown" alih-alih menebak.
@@ -117,7 +117,9 @@ Ini adalah tab yang paling kaya. Stempel waktu selalu ditampilkan dalam zona wak
 
 - **Device attested**: apakah Google menilai perangkat ini cukup asli dan aman untuk menyimpan kartu pembayaran. Ini adalah hasil terakhir yang disimpan Google di perangkat ini, sehingga bisa tertinggal dari aplikasi Wallet hingga Google memeriksa ulang. Jika hasil tersimpan tidak ada, VD Google menampilkan **Unknown** alih-alih "No" yang menyesatkan.
 - **Last checked**: kapan pemeriksaan keamanan itu terakhir selesai.
-- **NFC hardware**, **Wallet installed**, **Wallet service**, **Tap and pay**, **Screen lock accepted**, **Card ever added**: bagian-bagian yang memungkinkan pembayaran nirsentuh.
+- **Google Wallet installed**, **Google Pay installed**: aplikasi pembayaran mana yang Anda miliki. Google membagi pembayaran antara Google Wallet dan Google Pay menurut negara, jadi Anda bisa memiliki salah satu, yang lain, atau keduanya.
+- **Allowlisted for payments**: apakah Google saat ini mengizinkan perangkat ini menambahkan atau menggunakan kartu pembayaran, beserta jumlah aplikasi yang meminta dan diizinkan. Ini diturunkan dari putusan pembayaran per-aplikasi yang Google simpan dalam cache di perangkat ini, sehingga bernilai **Unknown** hingga sebuah aplikasi meminta.
+- **NFC hardware**, **Wallet service**, **Tap and pay**, **Screen lock accepted**, **Card ever added**: bagian-bagian yang memungkinkan pembayaran nirsentuh.
 
 ### 6.4 DroidGuard
 

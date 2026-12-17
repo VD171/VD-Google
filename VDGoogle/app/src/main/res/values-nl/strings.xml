@@ -109,8 +109,16 @@
     <string name="wallet_sec_device">Toestel</string>
     <string name="wallet_nfc">NFC-hardware</string>
     <string name="wallet_nfc_m">Of dit toestel de NFC-chip heeft die nodig is om te betalen door te tikken.</string>
-    <string name="wallet_pkg">Wallet geïnstalleerd</string>
+    <string name="wallet_pkg">Google Wallet geïnstalleerd</string>
     <string name="wallet_pkg_m">Of de Google Wallet-app op dit toestel is geïnstalleerd.</string>
+    <string name="wallet_pay_pkg">Google Pay geïnstalleerd</string>
+    <string name="wallet_pay_pkg_m">Of de Google Pay-app op dit toestel is geïnstalleerd. Google verdeelt betalingen per land over Google Wallet en Google Pay, dus je hebt misschien de een, de ander of allebei.</string>
+    <string name="wallet_quick_pkg">Portemonnee voor snelle toegang</string>
+    <string name="wallet_quick_pkg_m">Of dit toestel de ingebouwde Portemonnee voor snelle toegang heeft, de portemonnee op het vergrendelscherm en in het aan/uitmenu die deel uitmaakt van de systeem-UI van Android. Die zit op de meeste toestellen en staat los van de apps Google Wallet en Google Pay.</string>
+    <string name="wallet_allowlist">Toegelaten voor betalingen</string>
+    <string name="wallet_allowlist_m">Of Google dit toestel momenteel toestaat om betaalkaarten toe te voegen of te gebruiken. Het wordt afgeleid uit de betalingsoordelen per app die Google op dit toestel heeft bewaard, dus het blijft Onbekend totdat een app ernaar vraagt.</string>
+    <string name="wallet_allowlist_count">Toegelaten betaal-apps</string>
+    <string name="wallet_allowlist_count_m">Hoeveel van de apps die Google op dit toestel om een betalingsoordeel vroegen, zijn toegelaten, van het totaal dat erom vroeg.</string>
 
     <string name="wallet_sec_att">Attestatie</string>
     <string name="wallet_attested">Toestel geattesteerd</string>

@@ -47,10 +47,10 @@ Cả hai có cùng một lược đồ, vì ứng dụng và WebUI được gi�
 Bản xuất là một đối tượng JSON duy nhất với các khóa cấp cao sau:
 
 - `app`, `surface`, `schemaVersion`, `version`, `exportedAt`, `timezone` - thứ gì đã tạo báo cáo, từ bề mặt nào (ứng dụng hoặc WebUI), phiên bản lược đồ và khi nào, theo múi giờ được gắn nhãn của thiết bị.
-- `rcsConnected`, `walletAttested` - phán quyết chính dưới dạng true hoặc false đơn giản, hoặc null khi thiết bị không đưa ra câu trả lời, để một tác nhân đọc câu trả lời mà không phải suy ra từ chi tiết bên dưới.
+- `rcsConnected`, `walletAttested`, `paymentAllowlisted` - các phán quyết chính dưới dạng true hoặc false đơn giản, hoặc null khi thiết bị không đưa ra câu trả lời, để một tác nhân đọc câu trả lời mà không phải suy ra từ chi tiết bên dưới.
 - `device` - nhà sản xuất, kiểu máy, phiên bản Android và cấp SDK.
 - `rcs` - tính khả dụng, trạng thái, phiên bản cấu hình, các liên hệ tương thích, quyền của nhà mạng, hiện diện (UCE) và các dấu thời gian liên quan.
-- `wallet` - chứng thực thanh toán, phần cứng NFC, trạng thái chạm để thanh toán, việc chấp nhận khóa màn hình và liệu đã từng thêm thẻ hay chưa.
+- `wallet` - ứng dụng thanh toán nào được cài đặt (Google Wallet và Google Pay), chứng thực thanh toán, bản tóm tắt danh sách cho phép thanh toán (bao nhiêu ứng dụng đã hỏi Google về phán quyết thanh toán trên thiết bị này được cho phép), phần cứng NFC, trạng thái chạm để thanh toán, việc chấp nhận khóa màn hình và liệu đã từng thêm thẻ hay chưa.
 - `diagnostics` - một phần tự kiểm tra, dành cho các báo cáo lỗi.
 
 Bản xuất không chứa **dữ liệu cá nhân nào**: không số điện thoại, không thông tin đăng nhập, không nội dung tin nhắn, không tên liên hệ. Mỗi giá trị là kết quả đọc trung thực, một kết quả không thực sự vẫn là không, một bộ nhớ đệm cũ được gắn nhãn là đã lưu đệm, một giá trị thiếu là Không rõ.

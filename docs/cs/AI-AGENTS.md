@@ -47,10 +47,10 @@ Oba mají stejné schéma, protože aplikace a WebUI jsou udržovány identické
 Export je jediný objekt JSON s těmito klíči nejvyšší úrovně:
 
 - `app`, `surface`, `schemaVersion`, `version`, `exportedAt`, `timezone` - co report vytvořilo, z jakého rozhraní (aplikace nebo WebUI), verze schématu a kdy, v označeném časovém pásmu zařízení.
-- `rcsConnected`, `walletAttested` - hlavní verdikt jako prosté true nebo false, nebo null, když zařízení nedává odpověď, aby agent přečetl odpověď, aniž by ji odvozoval z detailů níže.
+- `rcsConnected`, `walletAttested`, `paymentAllowlisted` - hlavní verdikty jako prosté true nebo false, nebo null, když zařízení nedává odpověď, aby agent přečetl odpověď, aniž by ji odvozoval z detailů níže.
 - `device` - výrobce, model, verze Androidu a úroveň SDK.
 - `rcs` - dostupnost, stav, verze konfigurace, kompatibilní kontakty, oprávnění operátora, přítomnost (UCE) a související časové značky.
-- `wallet` - atestace plateb, hardware NFC, stav bezkontaktní platby, přijetí zámku obrazovky a zda byla někdy přidána karta.
+- `wallet` - která platební aplikace je nainstalována (Google Wallet a Google Pay), atestace plateb, souhrn seznamu povolených pro platby (kolik aplikací, které požádaly Google o platební verdikt na tomto zařízení, bylo povoleno), hardware NFC, stav bezkontaktní platby, přijetí zámku obrazovky a zda byla někdy přidána karta.
 - `diagnostics` - sekce vlastní kontroly, určená pro hlášení chyb.
 
 Export neobsahuje **žádné osobní údaje**: žádné telefonní číslo, žádné přihlašovací údaje, žádný obsah zpráv, žádné jméno kontaktu. Každá hodnota je poctivé čtení, skutečné ne zůstává ne, zastaralá mezipaměť je označena jako z mezipaměti, chybějící hodnota je Neznámá.

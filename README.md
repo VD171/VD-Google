@@ -79,8 +79,8 @@ Either way, root is required.
 ### RCS
 Whether RCS is available for your line, your RCS number, the RCS state, the configuration version, how many of your contacts support RCS, the carrier entitlement, presence (UCE), and the related timestamps (provisioning, sync, last message, token expiry, and more). It also shows whether Gemini in Google Messages is ready: Magic Compose (Gemini's writing help), the on-device AI engine (AICore, which runs Gemini Nano), and Gemini chat, which is delivered over RCS.
 
-### Google Wallet
-Whether your device is attested for payments, whether it has NFC hardware, whether Wallet is installed, the payment service and tap-to-pay state, whether your screen lock is accepted, and whether a card has ever been added.
+### Google Wallet and Google Pay
+Which payment app is installed, Google Wallet or Google Pay (Google splits payments between the two by country), whether your device is attested and allowlisted for payments, whether it has NFC hardware, the payment service and tap-to-pay state, whether your screen lock is accepted, and whether a card has ever been added.
 
 ### DroidGuard
 Whether Google Play recognizes this device as certified. This is the Play Protect certification shown in the Play Store. Attestations this device has cached for Play Integrity and DroidGuard. The time shown is when each one expires.

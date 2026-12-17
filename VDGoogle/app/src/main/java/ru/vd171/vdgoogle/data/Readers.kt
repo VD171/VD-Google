@@ -33,6 +33,7 @@ private const val GMS = "/data/data/com.google.android.gms"
 private const val TAP = "$GMS/shared_prefs/com.google.android.gms.tapandpay.service.TapAndPayServiceStorage.xml"
 private const val TAP_SET = "$GMS/shared_prefs/com.google.android.gms.tapandpay.settings.TapAndPaySettingsStorage.xml"
 private const val DG_DB = "$GMS/databases/dg.db"
+private const val ANDROID_PAY = "$GMS/databases/android_pay"
 private const val VENDING = "/data/data/com.android.vending/shared_prefs"
 private const val DEVVERIFY = "/data/data/com.android.vending/files/finsky/shared/device_verification_valuestore.pb"
 private const val TELEPHONY = "/data/user_de/0/com.android.providers.telephony/databases/telephony.db"
@@ -214,7 +215,42 @@ object WalletReader {
             tapAndPayEnabled = boolPref(tap, "tap_and_pay_enabled"),
             passwordSufficient = boolPref(tap, "was_password_sufficient"),
             hadToken = boolPref(tapSet, "device_had_token"),
+            payPkgPresent = Root.present("com.google.android.apps.nbu.paisa.user"),
+            quickWalletPresent = Root.present("com.android.systemui.plugin.globalactions.wallet"),
+            paymentApps = payVerdicts(),
         )
+    }
+
+    private suspend fun payVerdicts(): List<PayVerdict> =
+        RootRepo.queryDb(
+            ANDROID_PAY,
+            "SELECT package_name, hex(package_allowlist_verdict), hex(response_proto) FROM WhitelistVerdicts",
+        ).mapNotNull { row ->
+            val c = row.split('\t')
+            val pkg = c.getOrNull(0)?.takeIf { it.isNotBlank() } ?: return@mapNotNull null
+            val f = protoVarints(c.getOrNull(1)?.takeIf { it.isNotBlank() } ?: c.getOrNull(2))
+            val verdict = f[1] ?: return@mapNotNull null
+            PayVerdict(pkg, verdict == 1L, f[3])
+        }.sortedBy { it.pkg }
+
+    private fun protoVarints(hex: String?): Map<Int, Long> {
+        if (hex.isNullOrEmpty()) return emptyMap()
+        val b = ByteArray(hex.length / 2) { hex.substring(it * 2, it * 2 + 2).toInt(16).toByte() }
+        val out = HashMap<Int, Long>()
+        var i = 0
+        while (i < b.size) {
+            var tag = 0L; var s = 0
+            while (i < b.size) { val x = b[i].toInt() and 0xff; i++; tag = tag or ((x.toLong() and 0x7f) shl s); s += 7; if (x and 0x80 == 0) break }
+            val field = (tag ushr 3).toInt()
+            when ((tag and 7).toInt()) {
+                0 -> { var v = 0L; var sh = 0; while (i < b.size) { val x = b[i].toInt() and 0xff; i++; v = v or ((x.toLong() and 0x7f) shl sh); sh += 7; if (x and 0x80 == 0) break }; if (field !in out) out[field] = v }
+                2 -> { var ln = 0; var sh = 0; while (i < b.size) { val x = b[i].toInt() and 0xff; i++; ln = ln or ((x and 0x7f) shl sh); sh += 7; if (x and 0x80 == 0) break }; i += ln }
+                5 -> i += 4
+                1 -> i += 8
+                else -> return out
+            }
+        }
+        return out
     }
 
     suspend fun resetAttestation(): Boolean =

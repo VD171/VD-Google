@@ -109,8 +109,16 @@
     <string name="wallet_sec_device">Enhet</string>
     <string name="wallet_nfc">NFC-hårdvara</string>
     <string name="wallet_nfc_m">Om den här enheten har NFC-chipet som behövs för att betala genom att hålla mot.</string>
-    <string name="wallet_pkg">Wallet installerat</string>
+    <string name="wallet_pkg">Google Wallet installerat</string>
     <string name="wallet_pkg_m">Om appen Google Wallet är installerad på den här enheten.</string>
+    <string name="wallet_pay_pkg">Google Pay installerat</string>
+    <string name="wallet_pay_pkg_m">Om appen Google Pay är installerad på den här enheten. Google delar upp betalningar mellan Google Wallet och Google Pay beroende på land, så du kan ha den ena, den andra eller båda.</string>
+    <string name="wallet_quick_pkg">Plånbok för snabbåtkomst</string>
+    <string name="wallet_quick_pkg_m">Om den här enheten har den inbyggda Plånboken för snabbåtkomst, alltså plånboken på låsskärmen och i strömmenyn som är en del av Androids systemgränssnitt. Den finns på de flesta enheter och är skild från apparna Google Wallet och Google Pay.</string>
+    <string name="wallet_allowlist">Tillåten för betalningar</string>
+    <string name="wallet_allowlist_m">Om Google för närvarande tillåter den här enheten att lägga till eller använda betalkort. Det härleds från de betalningsutlåtanden per app som Google har sparat på den här enheten, så det förblir Okänt tills en app frågar.</string>
+    <string name="wallet_allowlist_count">Tillåtna betalningsappar</string>
+    <string name="wallet_allowlist_count_m">Hur många av apparna som bad Google om ett betalningsutlåtande på den här enheten som tilläts, av det totala antalet som frågade.</string>
 
     <string name="wallet_sec_att">Attestering</string>
     <string name="wallet_attested">Enhet attesterad</string>

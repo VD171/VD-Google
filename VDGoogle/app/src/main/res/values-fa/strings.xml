@@ -109,8 +109,16 @@
     <string name="wallet_sec_device">دستگاه</string>
     <string name="wallet_nfc">سخت‌افزار NFC</string>
     <string name="wallet_nfc_m">اینکه آیا این دستگاه تراشه NFC لازم برای پرداخت با تماس را دارد.</string>
-    <string name="wallet_pkg">کیف پول نصب‌شده</string>
+    <string name="wallet_pkg">Google Wallet نصب‌شده</string>
     <string name="wallet_pkg_m">اینکه آیا اپ Google Wallet روی این دستگاه نصب است.</string>
+    <string name="wallet_pay_pkg">Google Pay نصب‌شده</string>
+    <string name="wallet_pay_pkg_m">اینکه آیا اپ Google Pay روی این دستگاه نصب است. Google پرداخت‌ها را بسته به کشور بین Google Wallet و Google Pay تقسیم می‌کند، بنابراین ممکن است یکی از آن‌ها یا هر دو را داشته باشید.</string>
+    <string name="wallet_quick_pkg">کیف پول دسترسی سریع</string>
+    <string name="wallet_quick_pkg_m">اینکه آیا این دستگاه کیف پول دسترسی سریع داخلی را دارد، همان کیف پولی که روی صفحه قفل و منوی روشن/خاموش است و بخشی از رابط سیستم Android محسوب می‌شود. این قابلیت در بیشتر دستگاه‌ها هست و از اپ‌های Google Wallet و Google Pay جداست.</string>
+    <string name="wallet_allowlist">مجاز برای پرداخت‌ها</string>
+    <string name="wallet_allowlist_m">اینکه آیا Google در حال حاضر به این دستگاه اجازه می‌دهد کارت‌های پرداخت را اضافه یا استفاده کند. این از احکام پرداخت هر اپ که Google روی این دستگاه ذخیره کرده گرفته می‌شود، بنابراین تا زمانی که اپی درخواست ندهد نامشخص می‌ماند.</string>
+    <string name="wallet_allowlist_count">اپ‌های پرداخت مجاز</string>
+    <string name="wallet_allowlist_count_m">چند مورد از اپ‌هایی که روی این دستگاه از Google حکم پرداخت خواسته‌اند مجاز شده‌اند، از کل اپ‌هایی که درخواست داده‌اند.</string>
 
     <string name="wallet_sec_att">گواهی</string>
     <string name="wallet_attested">دستگاه گواهی‌شده</string>

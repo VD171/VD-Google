@@ -109,8 +109,16 @@
     <string name="wallet_sec_device">Устройство</string>
     <string name="wallet_nfc">Оборудование NFC</string>
     <string name="wallet_nfc_m">Есть ли у этого устройства чип NFC, необходимый для оплаты прикосновением.</string>
-    <string name="wallet_pkg">Кошелёк установлен</string>
+    <string name="wallet_pkg">Google Кошелёк установлен</string>
     <string name="wallet_pkg_m">Установлено ли на этом устройстве приложение Google Кошелёк.</string>
+    <string name="wallet_pay_pkg">Google Pay установлен</string>
+    <string name="wallet_pay_pkg_m">Установлено ли на этом устройстве приложение Google Pay. Google распределяет платежи между Google Кошельком и Google Pay в зависимости от страны, поэтому у вас может быть одно из них или оба сразу.</string>
+    <string name="wallet_quick_pkg">Кошелёк быстрого доступа</string>
+    <string name="wallet_quick_pkg_m">Есть ли на этом устройстве встроенный Кошелёк быстрого доступа, кошелёк на экране блокировки и в меню питания, который является частью системного интерфейса Android. Он есть на большинстве устройств и отделён от приложений Google Кошелёк и Google Pay.</string>
+    <string name="wallet_allowlist">В списке разрешённых для платежей</string>
+    <string name="wallet_allowlist_m">Разрешает ли Google в настоящее время этому устройству добавлять и использовать платёжные карты. Значение выводится из сохранённых Google на этом устройстве платёжных вердиктов по каждому приложению, поэтому остаётся Неизвестно, пока какое-нибудь приложение не сделает запрос.</string>
+    <string name="wallet_allowlist_count">Разрешённые платёжные приложения</string>
+    <string name="wallet_allowlist_count_m">Скольким приложениям, запросившим у Google платёжный вердикт на этом устройстве, он был разрешён, из общего числа запросивших.</string>
 
     <string name="wallet_sec_att">Аттестация</string>
     <string name="wallet_attested">Устройство аттестовано</string>

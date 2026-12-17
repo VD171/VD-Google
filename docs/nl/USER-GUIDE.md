@@ -59,8 +59,8 @@ drie dingen, en het legt elk ervan uit zodat je het echt begrijpt:
 
 - **RCS**: of moderne chat echt werkt op je lijn, met wie je kunt chatten, en of Gemini in
   Google Messages klaar is.
-- **Google Wallet**: of je toestel is ingesteld en geattesteerd voor contactloze
-  betalingen.
+- **Google Wallet / Google Pay**: welke betaalapp je hebt en of je toestel is ingesteld,
+  geattesteerd en op de toelatingslijst staat voor contactloze betalingen.
 - **Play Integrity-attestaties**: welke apps Android hebben gevraagd te bewijzen dat je
   toestel echt is, en of Google het momenteel certificeert.
 
@@ -171,9 +171,15 @@ Connection-regel is wat je vertelt dat het werkt.
   het opgeslagen resultaat ontbreekt, toont VD Google **Unknown** in plaats van een misleidend
   "No".
 - **Last checked**: wanneer die beveiligingscontrole als laatste werd voltooid.
-- **NFC hardware**, **Wallet installed**, **Wallet service**, **Tap and pay**,
-  **Screen lock accepted**, **Card ever added**: de onderdelen die contactloos betalen
-  mogelijk maken.
+- **Google Wallet installed**, **Google Pay installed**: welke betaalapp je hebt. Google
+  verdeelt betalingen per land over Google Wallet en Google Pay, dus je kunt de ene, de andere
+  of beide hebben.
+- **Allowlisted for payments**: of Google dit toestel momenteel toestaat betaalkaarten toe te
+  voegen of te gebruiken, met een telling van hoeveel apps die het vroegen werden toegestaan.
+  Het wordt afgeleid uit de betaaloordelen per app die Google op dit toestel heeft gecachet,
+  dus het is **Unknown** totdat een app erom vraagt.
+- **NFC hardware**, **Wallet service**, **Tap and pay**, **Screen lock accepted**,
+  **Card ever added**: de onderdelen die contactloos betalen mogelijk maken.
 
 ### 6.4 DroidGuard
 

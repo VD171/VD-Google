@@ -79,8 +79,8 @@
 ### RCS
 회선에서 RCS를 사용할 수 있는지, 내 RCS 번호, RCS 상태, 구성 버전, 연락처 중 몇 명이 RCS를 지원하는지, 통신사 권한, 프레즌스(UCE), 그리고 관련 타임스탬프(프로비저닝, 동기화, 마지막 메시지, 토큰 만료 등). 또한 Google Messages의 Gemini 사용 준비 여부도 표시합니다: Magic Compose(Gemini의 작성 도우미), 기기 내 AI 엔진(Gemini Nano를 실행하는 AICore), 그리고 RCS를 통해 제공되는 Gemini 채팅.
 
-### Google 월렛
-기기가 결제용으로 증명되었는지, NFC 하드웨어가 있는지, 월렛이 설치되어 있는지, 결제 서비스와 터치 결제 상태, 화면 잠금이 승인되었는지, 그리고 카드를 추가한 적이 있는지.
+### Google Wallet 및 Google Pay
+어떤 결제 앱이 설치되어 있는지, Google Wallet인지 Google Pay인지(Google은 국가에 따라 두 앱으로 결제를 나눕니다), 기기가 결제용으로 증명되고 허용 목록에 포함되었는지, NFC 하드웨어가 있는지, 결제 서비스와 터치 결제 상태, 화면 잠금이 승인되었는지, 그리고 카드를 추가한 적이 있는지.
 
 ### DroidGuard
 Google Play가 이 기기를 인증된 기기로 인식하는지 여부입니다. Play 스토어에 표시되는 Play 프로텍트 인증입니다. 이 기기가 Play Integrity 및 DroidGuard를 위해 캐시한 증명입니다. 표시된 시간은 각 증명이 만료되는 시점입니다.

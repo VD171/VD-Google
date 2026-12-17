@@ -47,10 +47,10 @@ Hanno lo stesso schema, perché app e WebUI sono mantenute identiche. Non viene 
 L'export è un unico oggetto JSON con queste chiavi di primo livello:
 
 - `app`, `surface`, `schemaVersion`, `version`, `exportedAt`, `timezone` - cosa ha prodotto il report, da quale interfaccia (app o WebUI), la versione dello schema e quando, nel fuso orario etichettato del dispositivo.
-- `rcsConnected`, `walletAttested` - il verdetto principale come semplice true o false, oppure null quando il dispositivo non dà risposta, così un agente legge la risposta senza ricavarla dal dettaglio sottostante.
+- `rcsConnected`, `walletAttested`, `paymentAllowlisted` - i verdetti principali come semplice true o false, oppure null quando il dispositivo non dà risposta, così un agente legge la risposta senza ricavarla dal dettaglio sottostante.
 - `device` - produttore, modello, versione di Android e livello SDK.
 - `rcs` - disponibilità, stato, versione della configurazione, contatti compatibili, abilitazione dell'operatore, presenza (UCE) e i timestamp correlati.
-- `wallet` - attestazione di pagamento, hardware NFC, lo stato del pagamento contactless, accettazione del blocco schermo e se è mai stata aggiunta una carta.
+- `wallet` - quale app di pagamento è installata (Google Wallet e Google Pay), l'attestazione di pagamento, il riepilogo dell'elenco consentito per i pagamenti (quante app che hanno richiesto a Google un verdetto di pagamento su questo dispositivo sono state autorizzate), l'hardware NFC, lo stato del pagamento contactless, accettazione del blocco schermo e se è mai stata aggiunta una carta.
 - `diagnostics` - una sezione di autodiagnosi, pensata per le segnalazioni di bug.
 
 L'export non contiene **nessun dato personale**: nessun numero di telefono, nessuna credenziale, nessun contenuto di messaggi, nessun nome di contatto. Ogni valore è la lettura onesta, un negativo reale resta negativo, una cache obsoleta è etichettata come in cache, un valore mancante è Sconosciuto.

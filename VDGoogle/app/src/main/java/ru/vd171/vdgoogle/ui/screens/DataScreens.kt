@@ -305,6 +305,8 @@ fun WalletScreen(data: WalletData?, onReset: () -> Unit, modifier: Modifier = Mo
         InfoCard {
             boolRow(stringResource(R.string.wallet_nfc), if (data.hasNfc) "true" else "false", stringResource(R.string.wallet_nfc_m))
             boolRow(stringResource(R.string.wallet_pkg), if (data.walletPkgPresent) "true" else "false", stringResource(R.string.wallet_pkg_m))
+            boolRow(stringResource(R.string.wallet_pay_pkg), if (data.payPkgPresent) "true" else "false", stringResource(R.string.wallet_pay_pkg_m))
+            boolRow(stringResource(R.string.wallet_quick_pkg), if (data.quickWalletPresent) "true" else "false", stringResource(R.string.wallet_quick_pkg_m))
         }
 
         SectionTitle(stringResource(R.string.wallet_sec_att))
@@ -315,6 +317,17 @@ fun WalletScreen(data: WalletData?, onReset: () -> Unit, modifier: Modifier = Mo
             boolRow(stringResource(R.string.wallet_tapandpay), data.tapAndPayEnabled, stringResource(R.string.wallet_tapandpay_m))
             boolRow(stringResource(R.string.wallet_password), data.passwordSufficient, stringResource(R.string.wallet_password_m))
             boolRow(stringResource(R.string.wallet_token), data.hadToken, stringResource(R.string.wallet_token_m))
+            boolRow(
+                stringResource(R.string.wallet_allowlist),
+                if (data.paymentApps.isEmpty()) null else if (data.paymentApps.all { it.allowlisted }) "true" else "false",
+                stringResource(R.string.wallet_allowlist_m),
+            )
+            InfoRow(
+                stringResource(R.string.wallet_allowlist_count),
+                if (data.paymentApps.isEmpty()) "-" else "${data.paymentApps.count { it.allowlisted }}/${data.paymentApps.size}",
+                Tone.NEUTRAL,
+                stringResource(R.string.wallet_allowlist_count_m),
+            )
         }
 
         TzFooter()

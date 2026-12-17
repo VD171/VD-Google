@@ -27,6 +27,10 @@
 
 All notable changes to VD Google. Dates are ISO (YYYY-MM-DD).
 
+## [1.20] - 2026-12-17
+
+- VD Google now covers Google Pay, not just Google Wallet. Google splits payments between the two apps by country, so the Wallet tab shows which payment app is installed (Google Wallet, Google Pay, or both) and reads the per-app payment allowlist verdict Google cached on this device, summarised as whether the device is allowlisted for payments and how many apps were allowed.
+
 ## [1.19.2] - 2026-12-16
 
 - Fixed: on some root setups the app could wrongly report Google Wallet (and the Gemini-in-Messages components) as not installed, even when they were. It now detects installed apps through the package service, which is reliable across root solutions and matches the WebUI.

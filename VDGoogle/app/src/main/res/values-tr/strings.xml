@@ -109,8 +109,16 @@
     <string name="wallet_sec_device">Cihaz</string>
     <string name="wallet_nfc">NFC donanımı</string>
     <string name="wallet_nfc_m">Bu cihazda dokunarak ödeme için gereken NFC yongasının olup olmadığı.</string>
-    <string name="wallet_pkg">Cüzdan yüklü</string>
+    <string name="wallet_pkg">Google Cüzdan yüklü</string>
     <string name="wallet_pkg_m">Bu cihazda Google Cüzdan uygulamasının yüklü olup olmadığı.</string>
+    <string name="wallet_pay_pkg">Google Pay yüklü</string>
+    <string name="wallet_pay_pkg_m">Bu cihazda Google Pay uygulamasının yüklü olup olmadığı. Google, ödemeleri ülkeye göre Google Cüzdan ve Google Pay arasında bölüştürür; bu nedenle birine, diğerine veya her ikisine sahip olabilirsiniz.</string>
+    <string name="wallet_quick_pkg">Hızlı Erişim Cüzdanı</string>
+    <string name="wallet_quick_pkg_m">Bu cihazda yerleşik Hızlı Erişim Cüzdanı\'nın olup olmadığı; bu, Android\'in sistem arayüzünün parçası olan, kilit ekranındaki ve güç menüsündeki cüzdandır. Çoğu cihazda bulunur ve Google Cüzdan ile Google Pay uygulamalarından ayrıdır.</string>
+    <string name="wallet_allowlist">Ödemeler için izin listesinde</string>
+    <string name="wallet_allowlist_m">Google\'ın şu anda bu cihaza ödeme kartı ekleme veya kullanma izni verip vermediği. Google\'ın bu cihazda sakladığı uygulama başına ödeme kararlarından türetilir; bu nedenle bir uygulama isteyene kadar Bilinmiyor olarak kalır.</string>
+    <string name="wallet_allowlist_count">İzin verilen ödeme uygulamaları</string>
+    <string name="wallet_allowlist_count_m">Bu cihazda Google\'dan ödeme kararı isteyen uygulamalardan kaçına izin verildiği (isteyen toplam uygulama içinden).</string>
 
     <string name="wallet_sec_att">Tasdik</string>
     <string name="wallet_attested">Cihaz tasdikli</string>

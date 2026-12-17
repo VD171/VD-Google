@@ -60,8 +60,8 @@ entenda:
 
 - **RCS**: se o chat moderno está mesmo funcionando na sua linha, com quem você pode
   conversar e se o Gemini no Google Messages está pronto.
-- **Google Wallet**: se o seu dispositivo está configurado e atestado para pagamentos por
-  aproximação.
+- **Google Wallet / Google Pay**: qual aplicativo de pagamento você tem e se o seu dispositivo
+  está configurado, atestado e autorizado para pagamentos por aproximação.
 - **Atestações do Play Integrity**: quais aplicativos pediram ao Android para provar que
   o seu dispositivo é genuíno, e se o Google atualmente o certifica.
 
@@ -176,9 +176,15 @@ funcionando.
   vez de um "Não" enganoso.
 - **Última verificação**: quando essa verificação de segurança foi concluída pela última
   vez.
-- **Hardware NFC**, **Wallet instalado**, **Serviço do Wallet**, **Tocar e pagar**,
-  **Bloqueio de tela aceito**, **Cartão já adicionado**: as peças que tornam o pagamento
-  por aproximação possível.
+- **Google Wallet instalado**, **Google Pay instalado**: qual aplicativo de pagamento você
+  tem. O Google divide os pagamentos entre o Google Wallet e o Google Pay conforme o país,
+  então você pode ter um, o outro ou ambos.
+- **Autorizado para pagamentos**: se o Google permite atualmente que este dispositivo adicione
+  ou use cartões de pagamento, com a contagem de quantos aplicativos que pediram foram
+  autorizados. É derivado dos vereditos de pagamento por aplicativo que o Google guardou em
+  cache neste dispositivo, então fica **Desconhecido** até que um aplicativo peça.
+- **Hardware NFC**, **Serviço do Wallet**, **Tocar e pagar**, **Bloqueio de tela aceito**,
+  **Cartão já adicionado**: as peças que tornam o pagamento por aproximação possível.
 
 ### 6.4 DroidGuard
 

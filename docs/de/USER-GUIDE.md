@@ -59,7 +59,7 @@ Dinge speichern, und erklärt jedes davon, sodass du es tatsächlich verstehst:
 
 - **RCS**: ob moderner Chat auf deiner Leitung wirklich funktioniert, mit wem du chatten kannst und
   ob Gemini in Google Messages bereit ist.
-- **Google Wallet**: ob dein Gerät für kontaktlose Zahlungen eingerichtet und attestiert ist.
+- **Google Wallet / Google Pay**: welche Zahlungs-App du hast und ob dein Gerät für kontaktlose Zahlungen eingerichtet, attestiert und zugelassen ist.
 - **Play-Integrity-Attestierungen**: welche Apps Android gebeten haben zu beweisen, dass dein Gerät
   echt ist, und ob Google es derzeit zertifiziert.
 
@@ -169,8 +169,15 @@ funktioniert haben. Die Verbindungszeile ist das, was dir sagt, dass es funktion
   sodass es der Wallet-App hinterherhinken kann, bis Google erneut prüft. Wenn das gespeicherte
   Ergebnis fehlt, zeigt VD Google **Unbekannt** statt eines irreführenden "Nein".
 - **Zuletzt geprüft**: wann diese Sicherheitsprüfung zuletzt abgeschlossen wurde.
-- **NFC-Hardware**, **Wallet installiert**, **Wallet-Dienst**, **Tap and Pay**, **Bildschirmsperre
-  akzeptiert**, **Karte jemals hinzugefügt**: die Teile, die kontaktloses Zahlen möglich machen.
+- **Google Wallet installiert**, **Google Pay installiert**: welche Zahlungs-App du hast.
+  Google teilt Zahlungen je nach Land zwischen Google Wallet und Google Pay auf, du kannst
+  also die eine, die andere oder beide haben.
+- **Für Zahlungen zugelassen**: ob Google diesem Gerät derzeit erlaubt, Zahlungskarten
+  hinzuzufügen oder zu verwenden, mit einer Zählung, wie viele anfragende Apps zugelassen
+  wurden. Es wird aus den je App zwischengespeicherten Zahlungsurteilen abgeleitet, die Google
+  auf diesem Gerät gespeichert hat, daher bleibt es **Unbekannt**, bis eine App anfragt.
+- **NFC-Hardware**, **Wallet-Dienst**, **Tap and Pay**, **Bildschirmsperre akzeptiert**,
+  **Karte jemals hinzugefügt**: die Teile, die kontaktloses Zahlen möglich machen.
 
 ### 6.4 DroidGuard
 

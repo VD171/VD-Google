@@ -59,8 +59,8 @@ zaten sakladığı bilgilere bakar ve gerçekten anlamanız için her birini aç
 
 - **RCS**: modern sohbetin hattınızda gerçekten çalışıp çalışmadığı, kimlerle sohbet
   edebileceğiniz ve Google Messages'taki Gemini'nin hazır olup olmadığı.
-- **Google Wallet**: cihazınızın temassız ödemeler için kurulup kurulmadığı ve
-  doğrulanıp doğrulanmadığı.
+- **Google Wallet / Google Pay**: hangi ödeme uygulamasına sahip olduğunuz ve cihazınızın
+  temassız ödemeler için kurulup kurulmadığı, doğrulanıp doğrulanmadığı ve izin listesinde olup olmadığı.
 - **Play Integrity doğrulamaları**: hangi uygulamaların Android'den cihazınızın gerçek
   olduğunu kanıtlamasını istediği ve Google'ın şu anda onu belgeleyip belgelemediği.
 
@@ -172,8 +172,15 @@ ya da "0" olur ve bu doğrudur, eski bir önbellek değildir. RCS'niz bu şekild
   Google yeniden denetleyene kadar Wallet uygulamasının gerisinde kalabilir. Kaydedilen
   sonuç eksikse, VD Google yanıltıcı bir "No" yerine **Unknown** gösterir.
 - **Last checked**: o güvenlik denetiminin en son ne zaman tamamlandığı.
-- **NFC hardware**, **Wallet installed**, **Wallet service**, **Tap and pay**,
-  **Screen lock accepted**, **Card ever added**: temassız ödemeyi mümkün kılan parçalar.
+- **Google Wallet installed**, **Google Pay installed**: hangi ödeme uygulamasına sahip
+  olduğunuz. Google, ödemeleri ülkeye göre Google Wallet ve Google Pay arasında paylaştırır,
+  dolayısıyla birine, diğerine veya her ikisine sahip olabilirsiniz.
+- **Allowlisted for payments**: Google'ın şu anda bu cihazın ödeme kartı eklemesine veya
+  kullanmasına izin verip vermediği ve isteyen uygulamalardan kaçına izin verildiğinin
+  sayısı. Google'ın bu cihazda önbelleğe aldığı uygulama bazlı ödeme kararlarından
+  türetilir, bu yüzden bir uygulama isteyene kadar **Unknown** olur.
+- **NFC hardware**, **Wallet service**, **Tap and pay**, **Screen lock accepted**,
+  **Card ever added**: temassız ödemeyi mümkün kılan parçalar.
 
 ### 6.4 DroidGuard
 

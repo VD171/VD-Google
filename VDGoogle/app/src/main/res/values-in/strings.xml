@@ -109,8 +109,16 @@
     <string name="wallet_sec_device">Perangkat</string>
     <string name="wallet_nfc">Perangkat keras NFC</string>
     <string name="wallet_nfc_m">Apakah perangkat ini memiliki chip NFC yang diperlukan untuk membayar dengan menempelkan.</string>
-    <string name="wallet_pkg">Wallet terpasang</string>
+    <string name="wallet_pkg">Google Wallet terpasang</string>
     <string name="wallet_pkg_m">Apakah aplikasi Google Wallet terpasang di perangkat ini.</string>
+    <string name="wallet_pay_pkg">Google Pay terpasang</string>
+    <string name="wallet_pay_pkg_m">Apakah aplikasi Google Pay terpasang di perangkat ini. Google membagi pembayaran antara Google Wallet dan Google Pay menurut negara, jadi Anda mungkin punya salah satunya, yang lain, atau keduanya.</string>
+    <string name="wallet_quick_pkg">Dompet Akses Cepat</string>
+    <string name="wallet_quick_pkg_m">Apakah perangkat ini memiliki Dompet Akses Cepat bawaan, yaitu dompet di layar kunci dan menu daya yang merupakan bagian dari antarmuka sistem Android. Ini ada di sebagian besar perangkat dan terpisah dari aplikasi Google Wallet dan Google Pay.</string>
+    <string name="wallet_allowlist">Diizinkan untuk pembayaran</string>
+    <string name="wallet_allowlist_m">Apakah Google saat ini mengizinkan perangkat ini menambahkan atau menggunakan kartu pembayaran. Ini diturunkan dari keputusan pembayaran per-aplikasi yang disimpan Google di perangkat ini, jadi tetap Tidak diketahui sampai ada aplikasi yang meminta.</string>
+    <string name="wallet_allowlist_count">Aplikasi pembayaran yang diizinkan</string>
+    <string name="wallet_allowlist_count_m">Berapa banyak aplikasi yang meminta keputusan pembayaran dari Google di perangkat ini yang diizinkan, dari total yang meminta.</string>
 
     <string name="wallet_sec_att">Atestasi</string>
     <string name="wallet_attested">Perangkat teratestasi</string>

@@ -65,7 +65,7 @@ object Export {
         val root = JSONObject()
         root.put("app", "VD Google")
         root.put("surface", "app")
-        root.put("schemaVersion", 1)
+        root.put("schemaVersion", 2)
         root.put(
             "rcsConnected",
             when (rcs?.health) {
@@ -75,6 +75,14 @@ object Export {
             },
         )
         root.put("walletAttested", jb(wallet?.attested))
+        root.put(
+            "paymentAllowlisted",
+            when {
+                wallet == null || wallet.paymentApps.isEmpty() -> JSONObject.NULL
+                wallet.paymentApps.all { it.allowlisted } -> true
+                else -> false
+            },
+        )
         root.put("version", BuildConfig.VERSION_NAME)
         root.put("exportedAt", js(Fmt.tsMs(System.currentTimeMillis())))
         root.put(
@@ -129,6 +137,10 @@ object Export {
             w.put("lastChecked", js(Fmt.tsMs(it.attestedTimeMs)))
             w.put("nfcHardware", it.hasNfc)
             w.put("walletInstalled", it.walletPkgPresent)
+            w.put("payInstalled", it.payPkgPresent)
+            w.put("quickAccessWallet", it.quickWalletPresent)
+            w.put("paymentAppsAllowlisted", it.paymentApps.count { it.allowlisted })
+            w.put("paymentAppsChecked", it.paymentApps.size)
             w.put("walletService", jb(it.serviceEnabled))
             w.put("tapAndPay", jb(it.tapAndPayEnabled))
             w.put("screenLockAccepted", jb(it.passwordSufficient))

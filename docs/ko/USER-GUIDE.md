@@ -58,7 +58,7 @@ VD Google는 리더(reader)입니다. Google의 자체 앱이 세 가지에 대�
 
 - **RCS**: 귀하의 회선에서 최신 채팅이 정말로 작동하고 있는지, 누구와 채팅할 수 있는지,
   그리고 Google Messages의 Gemini가 준비되었는지.
-- **Google Wallet**: 귀하의 기기가 비접촉 결제를 위해 설정되고 증명되었는지.
+- **Google Wallet / Google Pay**: 어떤 결제 앱을 사용하는지, 그리고 귀하의 기기가 비접촉 결제를 위해 설정되고 증명되고 허용 목록에 포함되었는지.
 - **Play Integrity 증명**: 어떤 앱이 귀하의 기기가 정품임을 증명하라고 Android에
   요청했는지, 그리고 현재 Google가 그것을 인증하는지.
 
@@ -163,8 +163,14 @@ presence/UCE, IMS service, configuration version)은 진짜로 "No" 또는 "0"�
   재검사할 때까지 Wallet 앱보다 지연될 수 있습니다. 저장된 결과가 없으면 VD Google는
   오해를 주는 "No" 대신 **Unknown**을 표시합니다.
 - **Last checked**: 그 보안 검사가 마지막으로 완료된 시점.
-- **NFC hardware**, **Wallet installed**, **Wallet service**, **Tap and pay**,
-  **Screen lock accepted**, **Card ever added**: 비접촉 결제를 가능하게 하는 요소들.
+- **Google Wallet installed**, **Google Pay installed**: 어떤 결제 앱을 사용하는지. Google은
+  국가에 따라 Google Wallet과 Google Pay로 결제를 나누므로, 둘 중 하나, 다른 하나, 또는 둘 다
+  가지고 있을 수 있습니다.
+- **Allowlisted for payments**: Google이 현재 이 기기에 결제 카드를 추가하거나 사용하도록
+  허용하는지, 그리고 요청한 앱 중 몇 개가 허용되었는지. 이는 Google이 이 기기에 캐시한 앱별
+  결제 판정에서 도출되므로, 앱이 요청하기 전까지는 **Unknown**입니다.
+- **NFC hardware**, **Wallet service**, **Tap and pay**, **Screen lock accepted**,
+  **Card ever added**: 비접촉 결제를 가능하게 하는 요소들.
 
 ### 6.4 DroidGuard
 

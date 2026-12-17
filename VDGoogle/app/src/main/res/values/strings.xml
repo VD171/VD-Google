@@ -120,8 +120,12 @@
     <string name="wallet_sec_device">Device</string>
     <string name="wallet_nfc">NFC hardware</string>
     <string name="wallet_nfc_m">Whether this device has the NFC chip needed to pay by tapping.</string>
-    <string name="wallet_pkg">Wallet installed</string>
+    <string name="wallet_pkg">Google Wallet installed</string>
     <string name="wallet_pkg_m">Whether the Google Wallet app is installed on this device.</string>
+    <string name="wallet_pay_pkg">Google Pay installed</string>
+    <string name="wallet_pay_pkg_m">Whether the Google Pay app is installed on this device. Google splits payments between Google Wallet and Google Pay by country, so you may have one, the other, or both.</string>
+    <string name="wallet_quick_pkg">Quick Access Wallet</string>
+    <string name="wallet_quick_pkg_m">Whether this device has the built-in Quick Access Wallet, the wallet on the lock screen and power menu that is part of Android\'s system UI. It is present on most devices and is separate from the Google Wallet and Google Pay apps.</string>
 
     <string name="wallet_sec_att">Attestation</string>
     <string name="wallet_attested">Device attested</string>
@@ -136,6 +140,10 @@
     <string name="wallet_password_m">Whether your screen lock was judged strong enough for payments. Wallet requires a secure lock screen.</string>
     <string name="wallet_token">Card ever added</string>
     <string name="wallet_token_m">Whether a payment card has ever been provisioned on this device.</string>
+    <string name="wallet_allowlist">Allowlisted for payments</string>
+    <string name="wallet_allowlist_m">Whether Google currently allows this device to add or use payment cards. It is derived from the per-app payment verdicts Google cached on this device, so it is Unknown until an app asks.</string>
+    <string name="wallet_allowlist_count">Payment apps allowlisted</string>
+    <string name="wallet_allowlist_count_m">How many of the apps that asked Google for a payment verdict on this device were allowed, out of the total that asked.</string>
     <string name="wallet_reset_btn">Reset Wallet security check</string>
     <string name="wallet_reset_msg">Clear Google Wallet\'s last security-check time now, so it re-checks on its next attestation? Google Play services will restart briefly.</string>
     <string name="wallet_reset_confirm">Clear</string>

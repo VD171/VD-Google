@@ -47,10 +47,10 @@ Beide hebben hetzelfde schema, omdat de app en de WebUI identiek worden gehouden
 De export is één JSON-object met deze sleutels op het hoogste niveau:
 
 - `app`, `surface`, `schemaVersion`, `version`, `exportedAt`, `timezone` - wat het rapport heeft gemaakt, vanaf welke interface (app of WebUI), de schemaversie, en wanneer, in de gelabelde tijdzone van het apparaat.
-- `rcsConnected`, `walletAttested` - het belangrijkste oordeel als een simpele true of false, of null wanneer het apparaat geen antwoord geeft, zodat een agent het antwoord leest zonder het uit de details hieronder af te leiden.
+- `rcsConnected`, `walletAttested`, `paymentAllowlisted` - de belangrijkste oordelen als een simpele true of false, of null wanneer het apparaat geen antwoord geeft, zodat een agent het antwoord leest zonder het uit de details hieronder af te leiden.
 - `device` - fabrikant, model, Android-versie en SDK-niveau.
 - `rcs` - beschikbaarheid, status, configuratieversie, geschikte contacten, provider-toegang, aanwezigheid (UCE) en de bijbehorende tijdstempels.
-- `wallet` - betalingsattestatie, NFC-hardware, de tap-to-pay-status, acceptatie van de schermvergrendeling en of er ooit een kaart is toegevoegd.
+- `wallet` - welke betaalapp is geïnstalleerd (Google Wallet en Google Pay), betalingsattestatie, de samenvatting van de betaaltoelatingslijst (hoeveel apps die Google om een betaaloordeel op dit toestel vroegen werden toegestaan), NFC-hardware, de tap-to-pay-status, acceptatie van de schermvergrendeling en of er ooit een kaart is toegevoegd.
 - `diagnostics` - een zelftestsectie, gemaakt voor bugrapporten.
 
 De export bevat **geen persoonsgegevens**: geen telefoonnummer, geen inloggegevens, geen berichtinhoud, geen contactnaam. Elke waarde is de eerlijke meting, een echt nee blijft nee, een verouderde cache wordt als in cache gelabeld, een ontbrekende waarde is Onbekend.

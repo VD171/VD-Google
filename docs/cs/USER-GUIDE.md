@@ -58,7 +58,7 @@ ukládají o třech věcech, a každou vysvětluje tak, abyste jí skutečně ro
 
 - **RCS**: zda na vaší lince opravdu funguje moderní chat, s kým si můžete psát a zda je
   připraveno Gemini v Google Messages.
-- **Google Wallet**: zda je vaše zařízení nastavené a atestované pro bezkontaktní platby.
+- **Google Wallet / Google Pay**: kterou platební aplikaci máte a zda je vaše zařízení nastavené, atestované a zařazené na seznam povolených pro bezkontaktní platby.
 - **Atestace Play Integrity**: které aplikace požádaly Android, aby dokázal, že vaše
   zařízení je pravé, a zda jej Google aktuálně certifikuje.
 
@@ -168,9 +168,15 @@ Připojení.
   opakovanou kontrolu. Pokud uložený výsledek chybí, VD Google zobrazí **Neznámé** místo
   zavádějícího "Ne".
 - **Naposledy zkontrolováno**: kdy naposledy proběhla ta bezpečnostní kontrola.
-- **Hardware NFC**, **Wallet nainstalován**, **Služba Wallet**, **Tap and pay**,
-  **Zámek obrazovky přijat**, **Karta kdy přidána**: součásti, které umožňují
-  bezkontaktní platbu.
+- **Google Wallet nainstalován**, **Google Pay nainstalován**: kterou platební aplikaci
+  máte. Google rozděluje platby mezi Google Wallet a Google Pay podle země, takže můžete
+  mít jednu, druhou, nebo obě.
+- **Zařazeno na seznam povolených pro platby**: zda Google tomuto zařízení aktuálně
+  umožňuje přidávat nebo používat platební karty, s počtem aplikací, které o to požádaly a
+  byly povoleny. Je to odvozeno z verdiktů plateb pro jednotlivé aplikace, které Google na
+  tomto zařízení uložil, takže zůstává **Neznámé**, dokud se nějaká aplikace nezeptá.
+- **Hardware NFC**, **Služba Wallet**, **Tap and pay**, **Zámek obrazovky přijat**,
+  **Karta kdy přidána**: součásti, které umožňují bezkontaktní platbu.
 
 ### 6.4 DroidGuard
 

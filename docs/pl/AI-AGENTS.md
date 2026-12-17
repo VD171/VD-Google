@@ -47,10 +47,10 @@ Oba mają ten sam schemat, ponieważ aplikacja i WebUI są utrzymywane jako iden
 Eksport to jeden obiekt JSON z następującymi kluczami najwyższego poziomu:
 
 - `app`, `surface`, `schemaVersion`, `version`, `exportedAt`, `timezone` - co utworzyło raport, z jakiego interfejsu (aplikacja lub WebUI), wersję schematu i kiedy, w oznaczonej strefie czasowej urządzenia.
-- `rcsConnected`, `walletAttested` - główny werdykt jako zwykłe true lub false albo null, gdy urządzenie nie udziela odpowiedzi, dzięki czemu agent odczytuje odpowiedź bez wyprowadzania jej ze szczegółów poniżej.
+- `rcsConnected`, `walletAttested`, `paymentAllowlisted` - główne werdykty jako zwykłe true lub false albo null, gdy urządzenie nie udziela odpowiedzi, dzięki czemu agent odczytuje odpowiedź bez wyprowadzania jej ze szczegółów poniżej.
 - `device` - producent, model, wersja Androida i poziom SDK.
 - `rcs` - dostępność, stan, wersja konfiguracji, zgodne kontakty, autoryzacja operatora, obecność (UCE) i powiązane znaczniki czasu.
-- `wallet` - atestacja płatności, sprzęt NFC, stan płatności zbliżeniowych, akceptacja blokady ekranu oraz czy kiedykolwiek dodano kartę.
+- `wallet` - która aplikacja płatnicza jest zainstalowana (Google Wallet i Google Pay), atestacja płatności, podsumowanie listy dozwolonych płatności (ile aplikacji, które poprosiły Google o werdykt płatności na tym urządzeniu, zostało dopuszczonych), sprzęt NFC, stan płatności zbliżeniowych, akceptacja blokady ekranu oraz czy kiedykolwiek dodano kartę.
 - `diagnostics` - sekcja autodiagnostyki, stworzona do zgłoszeń błędów.
 
 Eksport nie zawiera **żadnych danych osobowych**: żadnego numeru telefonu, żadnych poświadczeń, żadnej treści wiadomości, żadnej nazwy kontaktu. Każda wartość to uczciwy odczyt, prawdziwe nie pozostaje nie, nieaktualna pamięć podręczna jest oznaczana jako z pamięci podręcznej, brakująca wartość to Nieznane.

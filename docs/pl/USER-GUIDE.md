@@ -58,8 +58,8 @@ urządzeniu w trzech sprawach, i wyjaśnia każdą z nich, abyś naprawdę ją z
 
 - **RCS**: czy nowoczesny czat naprawdę działa na twojej linii, z kim możesz czatować i
   czy Gemini w Google Messages jest gotowy.
-- **Google Wallet**: czy twoje urządzenie jest skonfigurowane i poświadczone dla
-  płatności zbliżeniowych.
+- **Google Wallet / Google Pay**: którą aplikację płatniczą masz i czy twoje urządzenie jest
+  skonfigurowane, poświadczone i dopuszczone do płatności zbliżeniowych.
 - **Atestacje Play Integrity**: które aplikacje poprosiły Androida o udowodnienie, że
   twoje urządzenie jest oryginalne, i czy Google obecnie je certyfikuje.
 
@@ -172,9 +172,17 @@ Połączenie jest tym, co mówi ci, że działa.
   nie sprawdzi ponownie. Jeśli zapisanego wyniku brakuje, VD Google pokazuje **Nieznane**,
   a nie mylące "Nie".
 - **Ostatnio sprawdzone**: kiedy ta kontrola bezpieczeństwa ostatnio się zakończyła.
-- **Sprzęt NFC**, **Wallet zainstalowany**, **Usługa Wallet**, **Zbliżeniowe płatności**,
-  **Blokada ekranu zaakceptowana**, **Karta kiedykolwiek dodana**: elementy, które
-  umożliwiają płatność zbliżeniową.
+- **Google Wallet zainstalowany**, **Google Pay zainstalowany**: którą aplikację płatniczą
+  masz. Google dzieli płatności między Google Wallet i Google Pay w zależności od kraju, więc
+  możesz mieć jedną, drugą albo obie.
+- **Dopuszczone do płatności**: czy Google obecnie zezwala temu urządzeniu na dodawanie lub
+  używanie kart płatniczych, wraz z liczbą aplikacji, które o to poprosiły i uzyskały zgodę.
+  Jest to wyprowadzane z zapisanych w pamięci podręcznej werdyktów płatności dla
+  poszczególnych aplikacji na tym urządzeniu, więc pozostaje **Nieznane**, dopóki jakaś
+  aplikacja nie poprosi.
+- **Sprzęt NFC**, **Usługa Wallet**, **Zbliżeniowe płatności**, **Blokada ekranu
+  zaakceptowana**, **Karta kiedykolwiek dodana**: elementy, które umożliwiają płatność
+  zbliżeniową.
 
 ### 6.4 DroidGuard
 

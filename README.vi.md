@@ -79,8 +79,8 @@ Dù bằng cách nào, vẫn cần quyền root.
 ### RCS
 RCS có khả dụng cho số máy của bạn hay không, số RCS của bạn, trạng thái RCS, phiên bản cấu hình, bao nhiêu liên hệ của bạn hỗ trợ RCS, quyền của nhà mạng, hiện diện (UCE) và các dấu thời gian liên quan (cấp phép, đồng bộ, tin nhắn gần nhất, hết hạn token và hơn thế). Cũng cho biết Gemini trong Google Messages đã sẵn sàng hay chưa: Magic Compose (trợ giúp viết của Gemini), công cụ AI trên thiết bị (AICore, chạy Gemini Nano) và trò chuyện Gemini, được cung cấp qua RCS.
 
-### Google Ví
-Thiết bị của bạn có được chứng thực để thanh toán hay không, có phần cứng NFC hay không, Ví có được cài hay không, trạng thái dịch vụ thanh toán và chạm để thanh toán, khóa màn hình của bạn có được chấp nhận hay không, và đã từng thêm thẻ nào chưa.
+### Google Wallet và Google Pay
+Ứng dụng thanh toán nào được cài đặt, Google Wallet hay Google Pay (Google phân chia thanh toán giữa hai ứng dụng này theo quốc gia), thiết bị của bạn có được chứng thực và có nằm trong danh sách cho phép thanh toán hay không, có phần cứng NFC hay không, trạng thái dịch vụ thanh toán và chạm để thanh toán, khóa màn hình của bạn có được chấp nhận hay không, và đã từng thêm thẻ nào chưa.
 
 ### DroidGuard
 Liệu Google Play có công nhận thiết bị này là đã chứng nhận hay không. Đây là chứng nhận Play Protect hiển thị trong Cửa hàng Play. Các chứng thực mà thiết bị này đã lưu vào bộ nhớ đệm cho Play Integrity và DroidGuard. Thời gian hiển thị là khi mỗi chứng thực hết hạn.

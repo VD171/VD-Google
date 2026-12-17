@@ -109,8 +109,16 @@
     <string name="wallet_sec_device">Dispositivo</string>
     <string name="wallet_nfc">Hardware NFC</string>
     <string name="wallet_nfc_m">Se questo dispositivo ha il chip NFC necessario per pagare in modalità contactless.</string>
-    <string name="wallet_pkg">Wallet installato</string>
+    <string name="wallet_pkg">Google Wallet installato</string>
     <string name="wallet_pkg_m">Se l\'app Google Wallet è installata su questo dispositivo.</string>
+    <string name="wallet_pay_pkg">Google Pay installato</string>
+    <string name="wallet_pay_pkg_m">Se l\'app Google Pay è installata su questo dispositivo. Google suddivide i pagamenti tra Google Wallet e Google Pay in base al Paese, quindi potresti avere l\'una, l\'altra o entrambe.</string>
+    <string name="wallet_quick_pkg">Wallet ad accesso rapido</string>
+    <string name="wallet_quick_pkg_m">Se questo dispositivo ha il Wallet ad accesso rapido integrato, cioè il wallet sulla schermata di blocco e nel menu di accensione che fa parte dell\'interfaccia di sistema di Android. È presente sulla maggior parte dei dispositivi ed è distinto dalle app Google Wallet e Google Pay.</string>
+    <string name="wallet_allowlist">In lista consentiti per i pagamenti</string>
+    <string name="wallet_allowlist_m">Se Google consente attualmente a questo dispositivo di aggiungere o usare carte di pagamento. È ricavato dai verdetti di pagamento per singola app che Google ha memorizzato su questo dispositivo, quindi resta Sconosciuto finché un\'app non lo richiede.</string>
+    <string name="wallet_allowlist_count">App di pagamento consentite</string>
+    <string name="wallet_allowlist_count_m">Quante delle app che hanno chiesto a Google un verdetto di pagamento su questo dispositivo sono state consentite, sul totale di quelle che l\'hanno chiesto.</string>
 
     <string name="wallet_sec_att">Attestazione</string>
     <string name="wallet_attested">Dispositivo attestato</string>

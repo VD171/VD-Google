@@ -109,8 +109,16 @@
     <string name="wallet_sec_device">Thiết bị</string>
     <string name="wallet_nfc">Phần cứng NFC</string>
     <string name="wallet_nfc_m">Thiết bị này có chip NFC cần thiết để thanh toán bằng cách chạm hay không.</string>
-    <string name="wallet_pkg">Đã cài Ví</string>
+    <string name="wallet_pkg">Đã cài Google Ví</string>
     <string name="wallet_pkg_m">Ứng dụng Google Ví có được cài trên thiết bị này hay không.</string>
+    <string name="wallet_pay_pkg">Đã cài Google Pay</string>
+    <string name="wallet_pay_pkg_m">Ứng dụng Google Pay có được cài trên thiết bị này hay không. Google phân chia thanh toán giữa Google Ví và Google Pay theo từng quốc gia, nên bạn có thể có ứng dụng này, ứng dụng kia, hoặc cả hai.</string>
+    <string name="wallet_quick_pkg">Ví truy cập nhanh</string>
+    <string name="wallet_quick_pkg_m">Thiết bị này có Ví truy cập nhanh tích hợp sẵn hay không, tức là ví trên màn hình khóa và menu nguồn, vốn là một phần của giao diện hệ thống Android. Ví này có trên hầu hết thiết bị và tách biệt với ứng dụng Google Ví và Google Pay.</string>
+    <string name="wallet_allowlist">Được cho phép thanh toán</string>
+    <string name="wallet_allowlist_m">Google hiện có cho phép thiết bị này thêm hoặc dùng thẻ thanh toán hay không. Giá trị này được suy ra từ các phán quyết thanh toán theo từng ứng dụng mà Google đã lưu trên thiết bị này, nên vẫn là Không rõ cho đến khi có ứng dụng yêu cầu.</string>
+    <string name="wallet_allowlist_count">Ứng dụng thanh toán được cho phép</string>
+    <string name="wallet_allowlist_count_m">Có bao nhiêu ứng dụng đã yêu cầu Google đưa ra phán quyết thanh toán trên thiết bị này được cho phép, trên tổng số ứng dụng đã yêu cầu.</string>
 
     <string name="wallet_sec_att">Chứng thực</string>
     <string name="wallet_attested">Thiết bị đã chứng thực</string>

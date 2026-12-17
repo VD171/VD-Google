@@ -153,8 +153,12 @@ window.__I18N_EN = {
   "wallet_nfc_m": "Whether this device has the NFC chip needed to pay by tapping.",
   "wallet_password": "Screen lock accepted",
   "wallet_password_m": "Whether your screen lock was judged strong enough for payments. Wallet requires a secure lock screen.",
-  "wallet_pkg": "Wallet installed",
+  "wallet_pkg": "Google Wallet installed",
   "wallet_pkg_m": "Whether the Google Wallet app is installed on this device.",
+  "wallet_pay_pkg": "Google Pay installed",
+  "wallet_pay_pkg_m": "Whether the Google Pay app is installed on this device. Google splits payments between Google Wallet and Google Pay by country, so you may have one, the other, or both.",
+  "wallet_quick_pkg": "Quick Access Wallet",
+  "wallet_quick_pkg_m": "Whether this device has the built-in Quick Access Wallet, the wallet on the lock screen and power menu that is part of Android's system UI. It is present on most devices and is separate from the Google Wallet and Google Pay apps.",
   "wallet_reset_btn": "Reset Wallet security check",
   "wallet_reset_cancel": "Cancel",
   "wallet_reset_confirm": "Clear",
@@ -167,5 +171,9 @@ window.__I18N_EN = {
   "wallet_tapandpay": "Tap and pay",
   "wallet_tapandpay_m": "Whether contactless tap-to-pay is enabled.",
   "wallet_token": "Card ever added",
-  "wallet_token_m": "Whether a payment card has ever been provisioned on this device."
+  "wallet_token_m": "Whether a payment card has ever been provisioned on this device.",
+  "wallet_allowlist": "Allowlisted for payments",
+  "wallet_allowlist_m": "Whether Google currently allows this device to add or use payment cards. It is derived from the per-app payment verdicts Google cached on this device, so it is Unknown until an app asks.",
+  "wallet_allowlist_count": "Payment apps allowlisted",
+  "wallet_allowlist_count_m": "How many of the apps that asked Google for a payment verdict on this device were allowed, out of the total that asked."
 };

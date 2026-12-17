@@ -79,8 +79,8 @@
 ### RCS
 你的号码是否可用 RCS、你的 RCS 号码、RCS 状态、配置版本、有多少联系人支持 RCS、运营商授权、在线状态（UCE），以及相关时间戳（开通、同步、上一条消息、令牌到期等）。 还会显示 Google Messages 中的 Gemini 是否就绪：Magic Compose（Gemini 的写作帮助）、设备端 AI 引擎（运行 Gemini Nano 的 AICore），以及通过 RCS 提供的 Gemini 聊天。
 
-### Google 钱包
-你的设备是否已通过支付认证、是否具备 NFC 硬件、是否已安装钱包、支付服务与刷卡支付状态、你的屏幕锁是否被接受，以及是否曾添加过卡片。
+### Google Wallet 和 Google Pay
+安装的是哪个支付应用，Google Wallet 还是 Google Pay（Google 按国家/地区在两者之间分配支付）、你的设备是否已通过支付认证并被列入支付许可名单、是否具备 NFC 硬件、支付服务与刷卡支付状态、你的屏幕锁是否被接受，以及是否曾添加过卡片。
 
 ### DroidGuard
 Google Play 是否将此设备识别为已认证。这就是 Play 商店中显示的 Play 保护机制认证。 此设备为 Play Integrity 和 DroidGuard 缓存的认证。显示的时间是每项认证的过期时间。

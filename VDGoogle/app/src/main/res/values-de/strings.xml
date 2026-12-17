@@ -109,8 +109,16 @@
     <string name="wallet_sec_device">Gerät</string>
     <string name="wallet_nfc">NFC-Hardware</string>
     <string name="wallet_nfc_m">Ob dieses Gerät den NFC-Chip hat, der zum Bezahlen durch Auflegen nötig ist.</string>
-    <string name="wallet_pkg">Wallet installiert</string>
+    <string name="wallet_pkg">Google Wallet installiert</string>
     <string name="wallet_pkg_m">Ob die Google-Wallet-App auf diesem Gerät installiert ist.</string>
+    <string name="wallet_pay_pkg">Google Pay installiert</string>
+    <string name="wallet_pay_pkg_m">Ob die Google-Pay-App auf diesem Gerät installiert ist. Google teilt Zahlungen je nach Land zwischen Google Wallet und Google Pay auf, du hast also vielleicht nur eine davon oder beide.</string>
+    <string name="wallet_quick_pkg">Schnellzugriff-Wallet</string>
+    <string name="wallet_quick_pkg_m">Ob dieses Gerät die integrierte Schnellzugriff-Wallet hat, also die Wallet auf dem Sperrbildschirm und im Ein/Aus-Menü, die Teil der System-UI von Android ist. Sie ist auf den meisten Geräten vorhanden und von den Apps Google Wallet und Google Pay getrennt.</string>
+    <string name="wallet_allowlist">Für Zahlungen freigegeben</string>
+    <string name="wallet_allowlist_m">Ob Google diesem Gerät derzeit erlaubt, Zahlungskarten hinzuzufügen oder zu verwenden. Es wird aus den app-spezifischen Zahlungsurteilen abgeleitet, die Google auf diesem Gerät gespeichert hat, und bleibt daher Unbekannt, bis eine App danach fragt.</string>
+    <string name="wallet_allowlist_count">Freigegebene Zahlungs-Apps</string>
+    <string name="wallet_allowlist_count_m">Wie vielen der Apps, die Google auf diesem Gerät um ein Zahlungsurteil gebeten haben, es erlaubt wurde, von allen, die gefragt haben.</string>
 
     <string name="wallet_sec_att">Attestierung</string>
     <string name="wallet_attested">Gerät attestiert</string>

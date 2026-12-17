@@ -82,6 +82,15 @@ data class WalletData(
     val tapAndPayEnabled: String? = null,
     val hadToken: String? = null,
     val passwordSufficient: String? = null,
+    val payPkgPresent: Boolean = false,
+    val quickWalletPresent: Boolean = false,
+    val paymentApps: List<PayVerdict> = emptyList(),
+)
+
+data class PayVerdict(
+    val pkg: String,
+    val allowlisted: Boolean,
+    val timeMs: Long?,
 )
 
 data class AttApp(

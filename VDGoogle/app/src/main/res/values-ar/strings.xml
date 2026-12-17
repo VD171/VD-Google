@@ -109,8 +109,16 @@
     <string name="wallet_sec_device">الجهاز</string>
     <string name="wallet_nfc">عتاد NFC</string>
     <string name="wallet_nfc_m">ما إذا كان هذا الجهاز يحتوي على شريحة NFC اللازمة للدفع باللمس.</string>
-    <string name="wallet_pkg">المحفظة مثبَّتة</string>
+    <string name="wallet_pkg">Google Wallet مثبَّت</string>
     <string name="wallet_pkg_m">ما إذا كان تطبيق Google Wallet مثبَّتًا على هذا الجهاز.</string>
+    <string name="wallet_pay_pkg">Google Pay مثبَّت</string>
+    <string name="wallet_pay_pkg_m">ما إذا كان تطبيق Google Pay مثبَّتًا على هذا الجهاز. يوزّع Google المدفوعات بين Google Wallet و Google Pay حسب البلد، لذا قد يكون لديك أحدهما أو الآخر أو كلاهما.</string>
+    <string name="wallet_quick_pkg">محفظة الوصول السريع</string>
+    <string name="wallet_quick_pkg_m">ما إذا كان هذا الجهاز يحتوي على محفظة الوصول السريع المدمجة، وهي المحفظة الموجودة على شاشة القفل وقائمة التشغيل كجزء من واجهة نظام Android. وهي موجودة على معظم الأجهزة ومنفصلة عن تطبيقَي Google Wallet و Google Pay.</string>
+    <string name="wallet_allowlist">مُدرَج في قائمة السماح للمدفوعات</string>
+    <string name="wallet_allowlist_m">ما إذا كان Google يسمح حاليًا لهذا الجهاز بإضافة بطاقات الدفع أو استخدامها. وهو مُستمَد من أحكام الدفع لكل تطبيق التي خزّنها Google على هذا الجهاز، لذا يبقى غير معروف إلى أن يطلبه أحد التطبيقات.</string>
+    <string name="wallet_allowlist_count">تطبيقات الدفع المُدرَجة في قائمة السماح</string>
+    <string name="wallet_allowlist_count_m">كم عدد التطبيقات التي طلبت من Google حُكمًا بشأن الدفع على هذا الجهاز وسُمح لها، من إجمالي التطبيقات التي طلبت ذلك.</string>
 
     <string name="wallet_sec_att">الإثبات</string>
     <string name="wallet_attested">الجهاز مُثبَت</string>

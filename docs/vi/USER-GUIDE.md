@@ -59,8 +59,8 @@ bị của bạn về ba thứ, và nó giải thích từng thứ để bạn t
 
 - **RCS**: liệu trò chuyện hiện đại có thực sự hoạt động trên đường dây của bạn không, bạn
   có thể trò chuyện với ai, và liệu Gemini trong Google Messages đã sẵn sàng chưa.
-- **Google Wallet**: liệu thiết bị của bạn đã được thiết lập và chứng thực cho thanh toán
-  không tiếp xúc chưa.
+- **Google Wallet / Google Pay**: bạn có ứng dụng thanh toán nào và liệu thiết bị của bạn đã
+  được thiết lập, chứng thực và đưa vào danh sách cho phép thanh toán không tiếp xúc hay chưa.
 - **Các chứng thực Play Integrity**: những ứng dụng nào đã yêu cầu Android chứng minh thiết
   bị của bạn là chính hãng, và liệu Google hiện có chứng nhận điều đó không.
 
@@ -170,9 +170,15 @@ nối là thứ cho bạn biết nó đang hoạt động.
   bị này, nên nó có thể trễ hơn ứng dụng Wallet cho đến khi Google kiểm tra lại. Nếu kết quả
   đã lưu bị thiếu, VD Google hiển thị **Không rõ** thay vì một "Không" gây hiểu lầm.
 - **Lần kiểm tra cuối**: khi nào lần kiểm tra bảo mật đó hoàn tất gần nhất.
-- **Phần cứng NFC**, **Wallet đã cài**, **Dịch vụ Wallet**, **Chạm để thanh toán**, **Khóa
-  màn hình được chấp nhận**, **Từng thêm thẻ**: những mảnh ghép làm cho thanh toán không
-  tiếp xúc trở nên khả thi.
+- **Google Wallet đã cài**, **Google Pay đã cài**: bạn có ứng dụng thanh toán nào. Google
+  phân chia thanh toán giữa Google Wallet và Google Pay theo quốc gia, nên bạn có thể có
+  một, cái kia, hoặc cả hai.
+- **Nằm trong danh sách cho phép thanh toán**: liệu Google hiện có cho phép thiết bị này
+  thêm hoặc dùng thẻ thanh toán hay không, kèm số lượng ứng dụng đã hỏi và được cho phép. Nó
+  được suy ra từ các phán quyết thanh toán theo từng ứng dụng mà Google đã lưu đệm trên
+  thiết bị này, nên nó là **Không rõ** cho đến khi một ứng dụng hỏi.
+- **Phần cứng NFC**, **Dịch vụ Wallet**, **Chạm để thanh toán**, **Khóa màn hình được chấp
+  nhận**, **Từng thêm thẻ**: những mảnh ghép làm cho thanh toán không tiếp xúc trở nên khả thi.
 
 ### 6.4 DroidGuard
 

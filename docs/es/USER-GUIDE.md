@@ -58,7 +58,7 @@ sobre tres cosas, y explica cada una para que de verdad la entiendas:
 
 - **RCS**: si el chat moderno realmente funciona en tu línea, con quién puedes chatear y si Gemini en
   Google Messages está listo.
-- **Google Wallet**: si tu dispositivo está configurado y atestado para pagos sin contacto.
+- **Google Wallet / Google Pay**: qué aplicación de pago tienes y si tu dispositivo está configurado, atestado e incluido en la lista de permitidos para pagos sin contacto.
 - **Atestaciones de Play Integrity**: qué apps han pedido a Android que demuestre que tu dispositivo
   es auténtico, y si Google actualmente lo certifica.
 
@@ -166,9 +166,15 @@ Conexión es la que te dice que está funcionando.
   puede ir con retraso respecto a la app de Wallet hasta que Google vuelva a verificar. Si el
   resultado guardado falta, VD Google muestra **Desconocido** en lugar de un "No" engañoso.
 - **Última verificación**: cuándo se completó por última vez esa comprobación de seguridad.
-- **Hardware NFC**, **Wallet instalada**, **Servicio de Wallet**, **Tap and pay**, **Bloqueo de
-  pantalla aceptado**, **Tarjeta agregada alguna vez**: las piezas que hacen posible el pago sin
-  contacto.
+- **Google Wallet instalada**, **Google Pay instalada**: qué aplicación de pago tienes.
+  Google reparte los pagos entre Google Wallet y Google Pay según el país, así que puedes
+  tener una, la otra, o ambas.
+- **Incluido en la lista de permitidos para pagos**: si Google permite actualmente que este
+  dispositivo agregue o use tarjetas de pago, con un recuento de cuántas apps que lo pidieron
+  fueron permitidas. Se deriva de los veredictos de pago por app que Google guardó en caché en
+  este dispositivo, así que es **Desconocido** hasta que una app lo pide.
+- **Hardware NFC**, **Servicio de Wallet**, **Tap and pay**, **Bloqueo de pantalla aceptado**,
+  **Tarjeta agregada alguna vez**: las piezas que hacen posible el pago sin contacto.
 
 ### 6.4 DroidGuard
 

@@ -120,8 +120,16 @@
     <string name="wallet_sec_device">Пристрій</string>
     <string name="wallet_nfc">Модуль NFC</string>
     <string name="wallet_nfc_m">Чи оснащено пристрій модулем NFC, необхідним для безконтактної оплати.</string>
-    <string name="wallet_pkg">Гаманець установлено</string>
+    <string name="wallet_pkg">Google Гаманець установлено</string>
     <string name="wallet_pkg_m">Чи встановлено на цьому пристрої додаток Google Гаманець.</string>
+    <string name="wallet_pay_pkg">Google Pay установлено</string>
+    <string name="wallet_pay_pkg_m">Чи встановлено на цьому пристрої додаток Google Pay. Google розподіляє платежі між Google Гаманцем і Google Pay залежно від країни, тож ви можете мати один із них або обидва.</string>
+    <string name="wallet_quick_pkg">Гаманець швидкого доступу</string>
+    <string name="wallet_quick_pkg_m">Чи має цей пристрій вбудований Гаманець швидкого доступу, гаманець на екрані блокування та в меню живлення, що є частиною системного інтерфейсу Android. Він є на більшості пристроїв і відокремлений від додатків Google Гаманець і Google Pay.</string>
+    <string name="wallet_allowlist">У списку дозволених для платежів</string>
+    <string name="wallet_allowlist_m">Чи дозволяє Google наразі цьому пристрою додавати або використовувати платіжні картки. Значення виводиться зі збережених Google на цьому пристрої платіжних вердиктів для кожного додатка, тож лишається «Невідомо», доки якийсь додаток не надішле запит.</string>
+    <string name="wallet_allowlist_count">Дозволені платіжні додатки</string>
+    <string name="wallet_allowlist_count_m">Скільком додаткам, що запитали в Google платіжний вердикт на цьому пристрої, його було дозволено, із загальної кількості тих, що запитали.</string>
 
     <string name="wallet_sec_att">Атестація</string>
     <string name="wallet_attested">Пристрій пройшов атестацію</string>

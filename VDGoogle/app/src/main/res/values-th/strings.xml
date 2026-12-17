@@ -109,8 +109,16 @@
     <string name="wallet_sec_device">อุปกรณ์</string>
     <string name="wallet_nfc">ฮาร์ดแวร์ NFC</string>
     <string name="wallet_nfc_m">ว่าอุปกรณ์นี้มีชิป NFC ที่จำเป็นสำหรับการชำระเงินแบบแตะหรือไม่</string>
-    <string name="wallet_pkg">ติดตั้ง Wallet แล้ว</string>
+    <string name="wallet_pkg">ติดตั้ง Google Wallet แล้ว</string>
     <string name="wallet_pkg_m">ว่าแอป Google Wallet ติดตั้งอยู่บนอุปกรณ์นี้หรือไม่</string>
+    <string name="wallet_pay_pkg">ติดตั้ง Google Pay แล้ว</string>
+    <string name="wallet_pay_pkg_m">ว่าแอป Google Pay ติดตั้งอยู่บนอุปกรณ์นี้หรือไม่ Google แบ่งการชำระเงินระหว่าง Google Wallet และ Google Pay ตามประเทศ ดังนั้นคุณอาจมีอย่างใดอย่างหนึ่ง หรือทั้งสองอย่าง</string>
+    <string name="wallet_quick_pkg">วอลเล็ตเข้าถึงด่วน</string>
+    <string name="wallet_quick_pkg_m">ว่าอุปกรณ์นี้มีวอลเล็ตเข้าถึงด่วนในตัวหรือไม่ ซึ่งเป็นวอลเล็ตบนหน้าจอล็อกและเมนูปุ่มเปิด/ปิดที่เป็นส่วนหนึ่งของระบบ UI ของ Android มีอยู่ในอุปกรณ์ส่วนใหญ่และแยกจากแอป Google Wallet และ Google Pay</string>
+    <string name="wallet_allowlist">อยู่ในรายการที่อนุญาตให้ชำระเงิน</string>
+    <string name="wallet_allowlist_m">ว่าขณะนี้ Google อนุญาตให้อุปกรณ์นี้เพิ่มหรือใช้บัตรชำระเงินหรือไม่ ค่านี้ได้มาจากผลการตัดสินการชำระเงินของแต่ละแอปที่ Google เก็บไว้บนอุปกรณ์นี้ จึงเป็นไม่ทราบจนกว่าจะมีแอปร้องขอ</string>
+    <string name="wallet_allowlist_count">แอปชำระเงินที่อนุญาต</string>
+    <string name="wallet_allowlist_count_m">มีกี่แอปจากบรรดาแอปที่ขอผลการตัดสินการชำระเงินจาก Google บนอุปกรณ์นี้ที่ได้รับอนุญาต จากจำนวนทั้งหมดที่ขอ</string>
 
     <string name="wallet_sec_att">การรับรอง</string>
     <string name="wallet_attested">อุปกรณ์ได้รับการรับรอง</string>
