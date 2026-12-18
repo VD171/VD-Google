@@ -21,20 +21,7 @@
 #  E-mail         : vd.priv8@pm.me
 # ======================================================================
 
-# github-linguist language detection.
-#
-# VD-Google is a root-assisted Android app: its substance is the Kotlin app; the WebUI
-# is an accessory. The per-language i18n is translation DATA (strings ×22, not logic)
-# and was making JSON masquerade as the repo's language. We classify it honestly so
-# GitHub reflects the Kotlin app. No fake inflation: first-party logic stays counted.
-#
-# i18n translation data (localized strings, not logic):
-VDGoogle/webui/webroot/lang/**  linguist-generated
-#
-# Vendored WebUI framework: the shared shell, i18n engine, boot shim, language
-# dropdown and the live-update widget are copied from the common module kit, not
-# first-party logic. The first-party app (scripts.js, ns.js and the Kotlin app)
-# stays counted, so GitHub reflects the Kotlin app that is the repo's substance.
+VDGoogle/webui/webroot/lang/**         linguist-generated
 VDGoogle/webui/webroot/i18n.js         linguist-vendored
 VDGoogle/webui/webroot/boot.js         linguist-vendored
 VDGoogle/webui/webroot/shell.js        linguist-vendored
