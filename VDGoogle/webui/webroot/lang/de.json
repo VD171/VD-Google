@@ -141,7 +141,7 @@
   "wallet_reset_btn": "Wallet-Sicherheitsprüfung zurücksetzen",
   "wallet_reset_cancel": "Abbrechen",
   "wallet_reset_confirm": "Löschen",
-  "wallet_reset_info": "Löscht das gespeicherte Attestierungsergebnis und seinen Zeitstempel (last_attestation_result*) aus GMS tapandpay und startet die Play-Dienste neu. Wallet behandelt die Prüfung dann als fällig und attestiert bei der nächsten Hintergrund- oder Zahlungsprüfung erneut; bis dahin zeigt der Status Unbekannt. Lokal protokolliert, ohne Internet.",
+  "wallet_reset_info": "Löscht das gespeicherte Attestierungsergebnis und seinen Zeitstempel (last_attestation_result*) aus GMS tapandpay und startet die Play-Dienste neu. Wallet behandelt die Prüfung dann als fällig und attestiert bei der nächsten Hintergrund- oder Zahlungsprüfung erneut; bis dahin zeigt der Status Unbekannt. Lokal protokolliert.",
   "wallet_reset_msg": "Den Zeitpunkt der letzten Sicherheitsprüfung von Google Wallet jetzt löschen, damit bei der nächsten Attestierung neu geprüft wird? Die Google-Play-Dienste starten kurz neu.",
   "wallet_sec_att": "Attestierung",
   "wallet_sec_device": "Gerät",

@@ -46,12 +46,12 @@ Keduanya memiliki skema yang sama, karena aplikasi dan WebUI dijaga tetap identi
 
 Ekspor adalah satu objek JSON dengan kunci tingkat atas berikut:
 
-- `app`, `surface`, `schemaVersion`, `version`, `exportedAt`, `timezone` - apa yang menghasilkan laporan, dari antarmuka mana (aplikasi atau WebUI), versi skema, dan kapan, dalam zona waktu berlabel perangkat.
-- `rcsConnected`, `walletAttested`, `paymentAllowlisted` - putusan utama sebagai true atau false biasa, atau null ketika perangkat tidak memberikan jawaban, sehingga agen membaca jawabannya tanpa menurunkannya dari detail di bawah.
-- `device` - produsen, model, versi Android, dan level SDK.
-- `rcs` - ketersediaan, status, versi konfigurasi, kontak yang kompatibel, otorisasi operator, kehadiran (UCE), dan stempel waktu terkait.
-- `wallet` - aplikasi pembayaran mana yang terpasang (Google Wallet dan Google Pay), atestasi pembayaran, ringkasan daftar izin pembayaran (berapa banyak aplikasi yang meminta putusan pembayaran dari Google di perangkat ini yang diizinkan), perangkat keras NFC, status tap-to-pay, penerimaan kunci layar, dan apakah kartu pernah ditambahkan.
-- `diagnostics` - bagian pemeriksaan mandiri, dibuat untuk laporan bug.
+- `app`, `surface`, `schemaVersion`, `version`, `exportedAt`, `timezone`: apa yang menghasilkan laporan, dari antarmuka mana (aplikasi atau WebUI), versi skema, dan kapan, dalam zona waktu berlabel perangkat.
+- `rcsConnected`, `walletAttested`, `paymentAllowlisted`: putusan utama sebagai true atau false biasa, atau null ketika perangkat tidak memberikan jawaban, sehingga agen membaca jawabannya tanpa menurunkannya dari detail di bawah.
+- `device`: produsen, model, versi Android, dan level SDK.
+- `rcs`: ketersediaan, status, versi konfigurasi, kontak yang kompatibel, otorisasi operator, kehadiran (UCE), dan stempel waktu terkait.
+- `wallet`: aplikasi pembayaran mana yang terpasang (Google Wallet dan Google Pay), atestasi pembayaran, ringkasan daftar izin pembayaran (berapa banyak aplikasi yang meminta putusan pembayaran dari Google di perangkat ini yang diizinkan), perangkat keras NFC, status tap-to-pay, penerimaan kunci layar, dan apakah kartu pernah ditambahkan.
+- `diagnostics`: bagian pemeriksaan mandiri, dibuat untuk laporan bug.
 
 Ekspor tidak membawa **data pribadi apa pun**: tidak ada nomor telepon, tidak ada kredensial, tidak ada isi pesan, tidak ada nama kontak. Setiap nilai adalah pembacaan yang jujur, sebuah negatif yang nyata tetap negatif, cache usang diberi label sebagai tersimpan, nilai yang hilang adalah Tidak diketahui.
 

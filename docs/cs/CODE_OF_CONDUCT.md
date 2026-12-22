@@ -57,7 +57,7 @@ Příklady nepřijatelného chování:
 ## Vymáhání
 
 Případy zneužívajícího, obtěžujícího nebo jinak nepřijatelného chování lze nahlásit
-správci na **vd.priv8@pm.me**. Všechny stížnosti budou přezkoumány a prošetřeny rychle a
+správci (viz [SECURITY.md](SECURITY.md) pro kontakt). Všechny stížnosti budou přezkoumány a prošetřeny rychle a
 spravedlivě. Správce je povinen respektovat soukromí a bezpečnost oznamovatele jakéhokoli
 incidentu.
 

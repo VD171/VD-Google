@@ -141,7 +141,7 @@
   "wallet_reset_btn": "Obnovit bezpečnostní kontrolu Wallet",
   "wallet_reset_cancel": "Zrušit",
   "wallet_reset_confirm": "Vymazat",
-  "wallet_reset_info": "Odstraní uložený výsledek atestace a jeho časové razítko (last_attestation_result*) z GMS tapandpay a restartuje služby Play. Wallet pak považuje kontrolu za nevyřízenou a znovu atestuje při příští kontrole na pozadí nebo při platbě; do té doby stav zobrazuje Neznámé. Zaznamenáno lokálně, bez internetu.",
+  "wallet_reset_info": "Odstraní uložený výsledek atestace a jeho časové razítko (last_attestation_result*) z GMS tapandpay a restartuje služby Play. Wallet pak považuje kontrolu za nevyřízenou a znovu atestuje při příští kontrole na pozadí nebo při platbě; do té doby stav zobrazuje Neznámé. Zaznamenáno lokálně.",
   "wallet_reset_msg": "Vymazat nyní čas poslední bezpečnostní kontroly Google Wallet, aby při příští atestaci zkontroloval znovu? Služby Google Play se krátce restartují.",
   "wallet_sec_att": "Atestace",
   "wallet_sec_device": "Zařízení",

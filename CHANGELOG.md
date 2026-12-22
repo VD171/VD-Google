@@ -27,6 +27,14 @@
 
 All notable changes to VD Google. Dates are ISO (YYYY-MM-DD).
 
+## [1.21] - 2026-12-22
+
+- The WebUI now has an interface-scale control, so you can adjust the display size (DPI) to taste.
+- The payment-app rows (Google Wallet, Google Pay, Quick Access Wallet) are shown in a neutral tone rather than red: having only one of them is normal (it varies by country), not an error.
+- Status colours now follow a forced light or dark theme correctly.
+- More reliable reads and self-update: RCS data falls back correctly when the database journal is stale, the WebUI update no longer hangs on "diffing", and a stuck root command is no longer left running.
+- Internal hardening and documentation tidy-up.
+
 ## [1.20] - 2026-12-17
 
 - VD Google now covers Google Pay, not just Google Wallet. Google splits payments between the two apps by country, so the Wallet tab shows which payment app is installed (Google Wallet, Google Pay, or both) and reads the per-app payment allowlist verdict Google cached on this device, summarised as whether the device is allowlisted for payments and how many apps were allowed.

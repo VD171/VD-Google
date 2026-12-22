@@ -141,7 +141,7 @@
   "wallet_reset_btn": "Setel ulang pemeriksaan keamanan Wallet",
   "wallet_reset_cancel": "Batal",
   "wallet_reset_confirm": "Hapus",
-  "wallet_reset_info": "Menghapus hasil atestasi tersimpan dan stempel waktunya (last_attestation_result*) dari GMS tapandpay dan memulai ulang layanan Play. Wallet lalu menganggap pemeriksaan jatuh tempo dan mengatestasi ulang pada pemeriksaan latar belakang atau pembayaran berikutnya; hingga saat itu status menampilkan Tidak diketahui. Dicatat secara lokal, tanpa internet.",
+  "wallet_reset_info": "Menghapus hasil atestasi tersimpan dan stempel waktunya (last_attestation_result*) dari GMS tapandpay dan memulai ulang layanan Play. Wallet lalu menganggap pemeriksaan jatuh tempo dan mengatestasi ulang pada pemeriksaan latar belakang atau pembayaran berikutnya; hingga saat itu status menampilkan Tidak diketahui. Dicatat secara lokal.",
   "wallet_reset_msg": "Hapus sekarang waktu pemeriksaan keamanan terakhir Google Wallet, agar memeriksa lagi pada atestasi berikutnya? Layanan Google Play akan dimulai ulang sebentar.",
   "wallet_sec_att": "Atestasi",
   "wallet_sec_device": "Perangkat",

@@ -141,7 +141,7 @@
   "wallet_reset_btn": "Limpar verificação de segurança do Wallet",
   "wallet_reset_cancel": "Cancelar",
   "wallet_reset_confirm": "Limpar",
-  "wallet_reset_info": "Apaga o resultado de atestação salvo e o timestamp (last_attestation_result*) do GMS tapandpay e reinicia o Play Services. Aí o Wallet trata a verificação como pendente e reataça na próxima checagem em segundo plano ou de pagamento; até lá o status mostra Desconhecido. Registrado localmente, sem internet.",
+  "wallet_reset_info": "Apaga o resultado de atestação salvo e o timestamp (last_attestation_result*) do GMS tapandpay e reinicia o Play Services. Aí o Wallet trata a verificação como pendente e reataça na próxima checagem em segundo plano ou de pagamento; até lá o status mostra Desconhecido. Registrado localmente.",
   "wallet_reset_msg": "Limpar agora o horário da última verificação de segurança do Google Wallet, pra ele reatestar na próxima checagem? Os serviços do Google Play vão reiniciar por alguns segundos.",
   "wallet_sec_att": "Atestação",
   "wallet_sec_device": "Aparelho",

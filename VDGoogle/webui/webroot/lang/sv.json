@@ -141,7 +141,7 @@
   "wallet_reset_btn": "Återställ Wallets säkerhetskontroll",
   "wallet_reset_cancel": "Avbryt",
   "wallet_reset_confirm": "Rensa",
-  "wallet_reset_info": "Tar bort det sparade attesteringsresultatet och dess tidsstämpel (last_attestation_result*) från GMS tapandpay och startar om Play-tjänsterna. Wallet behandlar då kontrollen som förfallen och attesterar om vid nästa bakgrunds- eller betalningskontroll; fram till dess visar statusen Okänt. Loggas lokalt, utan internet.",
+  "wallet_reset_info": "Tar bort det sparade attesteringsresultatet och dess tidsstämpel (last_attestation_result*) från GMS tapandpay och startar om Play-tjänsterna. Wallet behandlar då kontrollen som förfallen och attesterar om vid nästa bakgrunds- eller betalningskontroll; fram till dess visar statusen Okänt. Loggas lokalt.",
   "wallet_reset_msg": "Rensa tiden för Google Wallets senaste säkerhetskontroll nu, så att det kontrollerar igen vid nästa attestering? Google Play-tjänster startar om en kort stund.",
   "wallet_sec_att": "Attestering",
   "wallet_sec_device": "Enhet",

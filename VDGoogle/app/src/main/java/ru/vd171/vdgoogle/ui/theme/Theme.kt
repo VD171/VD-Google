@@ -28,6 +28,7 @@ import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
@@ -69,7 +70,7 @@ data class StateColors(val good: Color, val bad: Color, val warn: Color)
 
 @Composable
 fun stateColors(): StateColors {
-    val dark = isSystemInDarkTheme()
+    val dark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
     return StateColors(
         good = if (dark) GoodDark else Good,
         bad = if (dark) BadDark else Bad,

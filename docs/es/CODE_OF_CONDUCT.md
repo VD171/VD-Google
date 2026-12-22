@@ -57,7 +57,7 @@ Ejemplos de comportamiento inaceptable:
 ## Aplicación
 
 Las instancias de comportamiento abusivo, acosador o de otro modo inaceptable pueden reportarse al
-mantenedor en **vd.priv8@pm.me**. Todas las quejas serán revisadas e investigadas de forma pronta y
+mantenedor (consulta el [SECURITY.md](SECURITY.md) para contacto). Todas las quejas serán revisadas e investigadas de forma pronta y
 justa. El mantenedor está obligado a respetar la privacidad y la seguridad de quien reporta cualquier
 incidente.
 

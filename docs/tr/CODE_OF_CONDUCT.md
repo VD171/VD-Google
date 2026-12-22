@@ -56,7 +56,7 @@ Kabul edilemez davranış örnekleri:
 ## Uygulama
 
 Taciz edici, rahatsız edici veya başka türlü kabul edilemez davranış örnekleri bakımcıya
-**vd.priv8@pm.me** adresinden bildirilebilir. Tüm şikayetler hızlı ve adil bir şekilde
+[SECURITY.md](SECURITY.md) dosyasındaki iletişim bilgisi aracılığıyla bildirilebilir. Tüm şikayetler hızlı ve adil bir şekilde
 incelenip soruşturulacaktır. Bakımcı, herhangi bir olayı bildiren kişinin gizliliğine ve
 güvenliğine saygı göstermekle yükümlüdür.
 

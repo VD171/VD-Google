@@ -46,12 +46,12 @@ Les deux ont le même schéma, car l'application et la WebUI sont tenues identiq
 
 L'export est un unique objet JSON avec ces clés de premier niveau :
 
-- `app`, `surface`, `schemaVersion`, `version`, `exportedAt`, `timezone` - ce qui a produit le rapport, depuis quelle surface (app ou WebUI), la version du schéma et quand, dans le fuseau horaire étiqueté de l'appareil.
-- `rcsConnected`, `walletAttested`, `paymentAllowlisted` - les verdicts principaux sous forme d'un simple true ou false, ou null quand l'appareil ne donne pas de réponse, pour qu'un agent lise la réponse sans la déduire du détail ci-dessous.
-- `device` - fabricant, modèle, version d'Android et niveau de SDK.
-- `rcs` - disponibilité, état, version de la configuration, contacts compatibles, autorisation de l'opérateur, présence (UCE) et les horodatages associés.
-- `wallet` - quelle application de paiement est installée (Google Wallet et Google Pay), l'attestation de paiement, le résumé de la liste d'autorisation de paiement (combien d'applications ayant demandé à Google un verdict de paiement sur cet appareil ont été autorisées), matériel NFC, l'état du paiement sans contact, acceptation du verrouillage d'écran et si une carte a déjà été ajoutée.
-- `diagnostics` - une section d'auto-vérification, conçue pour les rapports de bug.
+- `app`, `surface`, `schemaVersion`, `version`, `exportedAt`, `timezone`: ce qui a produit le rapport, depuis quelle surface (app ou WebUI), la version du schéma et quand, dans le fuseau horaire étiqueté de l'appareil.
+- `rcsConnected`, `walletAttested`, `paymentAllowlisted`: les verdicts principaux sous forme d'un simple true ou false, ou null quand l'appareil ne donne pas de réponse, pour qu'un agent lise la réponse sans la déduire du détail ci-dessous.
+- `device`: fabricant, modèle, version d'Android et niveau de SDK.
+- `rcs`: disponibilité, état, version de la configuration, contacts compatibles, autorisation de l'opérateur, présence (UCE) et les horodatages associés.
+- `wallet`: quelle application de paiement est installée (Google Wallet et Google Pay), l'attestation de paiement, le résumé de la liste d'autorisation de paiement (combien d'applications ayant demandé à Google un verdict de paiement sur cet appareil ont été autorisées), matériel NFC, l'état du paiement sans contact, acceptation du verrouillage d'écran et si une carte a déjà été ajoutée.
+- `diagnostics`: une section d'auto-vérification, conçue pour les rapports de bug.
 
 L'export ne contient **aucune donnée personnelle** : pas de numéro de téléphone, pas d'identifiant, pas de contenu de message, pas de nom de contact. Chaque valeur est la lecture honnête, un vrai négatif reste négatif, un cache périmé est étiqueté comme en cache, une valeur absente est Inconnu.
 

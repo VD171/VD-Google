@@ -51,7 +51,7 @@ Exemples de comportements inacceptables :
 
 ## Application
 
-Les cas de comportement abusif, harcelant ou autrement inacceptable peuvent être signalés au mainteneur à l'adresse **vd.priv8@pm.me**. Toutes les plaintes seront examinées et instruites rapidement et équitablement. Le mainteneur est tenu de respecter la vie privée et la sécurité de la personne qui signale un incident.
+Les cas de comportement abusif, harcelant ou autrement inacceptable peuvent être signalés au mainteneur (voir le [SECURITY.md](SECURITY.md) pour le contact). Toutes les plaintes seront examinées et instruites rapidement et équitablement. Le mainteneur est tenu de respecter la vie privée et la sécurité de la personne qui signale un incident.
 
 ## Attribution
 

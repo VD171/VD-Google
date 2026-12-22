@@ -46,12 +46,12 @@ Ambas tienen el mismo esquema, porque la app y la WebUI se mantienen idénticas.
 
 La exportación es un único objeto JSON con estas claves de nivel superior:
 
-- `app`, `surface`, `schemaVersion`, `version`, `exportedAt`, `timezone` - qué generó el informe, desde qué superficie (app o WebUI), la versión del esquema y cuándo, en la zona horaria etiquetada del dispositivo.
-- `rcsConnected`, `walletAttested`, `paymentAllowlisted` - los veredictos principales como un simple true o false, o null cuando el dispositivo no da respuesta, para que un agente lea la respuesta sin deducirla del detalle de abajo.
-- `device` - fabricante, modelo, versión de Android y nivel de SDK.
-- `rcs` - disponibilidad, estado, versión de la configuración, contactos compatibles, habilitación del operador, presencia (UCE) y las marcas de tiempo relacionadas.
-- `wallet` - qué aplicación de pago está instalada (Google Wallet y Google Pay), la atestación de pago, el resumen de la lista de permitidos para pagos (cuántas apps que pidieron a Google un veredicto de pago en este dispositivo fueron permitidas), hardware NFC, el estado del pago sin contacto, aceptación del bloqueo de pantalla y si alguna vez se añadió una tarjeta.
-- `diagnostics` - una sección de autocomprobación, pensada para los informes de errores.
+- `app`, `surface`, `schemaVersion`, `version`, `exportedAt`, `timezone`: qué generó el informe, desde qué superficie (app o WebUI), la versión del esquema y cuándo, en la zona horaria etiquetada del dispositivo.
+- `rcsConnected`, `walletAttested`, `paymentAllowlisted`: los veredictos principales como un simple true o false, o null cuando el dispositivo no da respuesta, para que un agente lea la respuesta sin deducirla del detalle de abajo.
+- `device`: fabricante, modelo, versión de Android y nivel de SDK.
+- `rcs`: disponibilidad, estado, versión de la configuración, contactos compatibles, habilitación del operador, presencia (UCE) y las marcas de tiempo relacionadas.
+- `wallet`: qué aplicación de pago está instalada (Google Wallet y Google Pay), la atestación de pago, el resumen de la lista de permitidos para pagos (cuántas apps que pidieron a Google un veredicto de pago en este dispositivo fueron permitidas), hardware NFC, el estado del pago sin contacto, aceptación del bloqueo de pantalla y si alguna vez se añadió una tarjeta.
+- `diagnostics`: una sección de autocomprobación, pensada para los informes de errores.
 
 La exportación no contiene **ningún dato personal**: ni número de teléfono, ni credencial, ni contenido de mensajes, ni nombre de contacto. Cada valor es la lectura honesta, un negativo real sigue siendo negativo, una caché obsoleta se etiqueta como en caché, un valor ausente es Desconocido.
 

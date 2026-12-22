@@ -102,17 +102,17 @@ private fun truthy(v: String?): Boolean? = when (v?.trim()?.lowercase()) {
 }
 
 @Composable
-private fun boolRow(label: String, raw: String?, meaning: String, trueGood: Boolean = true) {
+private fun boolRow(label: String, raw: String?, meaning: String, trueGood: Boolean = true, neutral: Boolean = false) {
     val b = truthy(raw)
     val disp = when (b) {
         true -> stringResource(R.string.v_yes)
         false -> stringResource(R.string.v_no)
         null -> raw ?: stringResource(R.string.v_unknown)
     }
-    val tone = when (b) {
-        null -> Tone.NEUTRAL
-        true -> if (trueGood) Tone.GOOD else Tone.BAD
-        false -> if (trueGood) Tone.BAD else Tone.GOOD
+    val tone = when {
+        neutral || b == null -> Tone.NEUTRAL
+        b == true -> if (trueGood) Tone.GOOD else Tone.BAD
+        else -> if (trueGood) Tone.BAD else Tone.GOOD
     }
     InfoRow(label, disp, tone, meaning)
 }
@@ -304,9 +304,9 @@ fun WalletScreen(data: WalletData?, onReset: () -> Unit, modifier: Modifier = Mo
         SectionTitle(stringResource(R.string.wallet_sec_device))
         InfoCard {
             boolRow(stringResource(R.string.wallet_nfc), if (data.hasNfc) "true" else "false", stringResource(R.string.wallet_nfc_m))
-            boolRow(stringResource(R.string.wallet_pkg), if (data.walletPkgPresent) "true" else "false", stringResource(R.string.wallet_pkg_m))
-            boolRow(stringResource(R.string.wallet_pay_pkg), if (data.payPkgPresent) "true" else "false", stringResource(R.string.wallet_pay_pkg_m))
-            boolRow(stringResource(R.string.wallet_quick_pkg), if (data.quickWalletPresent) "true" else "false", stringResource(R.string.wallet_quick_pkg_m))
+            boolRow(stringResource(R.string.wallet_pkg), if (data.walletPkgPresent) "true" else "false", stringResource(R.string.wallet_pkg_m), neutral = true)
+            boolRow(stringResource(R.string.wallet_pay_pkg), if (data.payPkgPresent) "true" else "false", stringResource(R.string.wallet_pay_pkg_m), neutral = true)
+            boolRow(stringResource(R.string.wallet_quick_pkg), if (data.quickWalletPresent) "true" else "false", stringResource(R.string.wallet_quick_pkg_m), neutral = true)
         }
 
         SectionTitle(stringResource(R.string.wallet_sec_att))

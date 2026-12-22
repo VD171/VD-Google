@@ -141,7 +141,7 @@
   "wallet_reset_btn": "Đặt lại kiểm tra bảo mật Wallet",
   "wallet_reset_cancel": "Hủy",
   "wallet_reset_confirm": "Xóa",
-  "wallet_reset_info": "Xóa kết quả chứng thực đã lưu và dấu thời gian của nó (last_attestation_result*) khỏi GMS tapandpay và khởi động lại dịch vụ Play. Wallet khi đó coi việc kiểm tra là đến hạn và chứng thực lại ở lần kiểm tra nền hoặc thanh toán tiếp theo; cho đến lúc đó trạng thái hiển thị Không rõ. Ghi nhật ký cục bộ, không có internet.",
+  "wallet_reset_info": "Xóa kết quả chứng thực đã lưu và dấu thời gian của nó (last_attestation_result*) khỏi GMS tapandpay và khởi động lại dịch vụ Play. Wallet khi đó coi việc kiểm tra là đến hạn và chứng thực lại ở lần kiểm tra nền hoặc thanh toán tiếp theo; cho đến lúc đó trạng thái hiển thị Không rõ. Ghi nhật ký cục bộ.",
   "wallet_reset_msg": "Xóa thời điểm kiểm tra bảo mật gần nhất của Google Wallet ngay bây giờ, để nó kiểm tra lại ở lần chứng thực tiếp theo? Dịch vụ Google Play sẽ khởi động lại trong giây lát.",
   "wallet_sec_att": "Chứng thực",
   "wallet_sec_device": "Thiết bị",

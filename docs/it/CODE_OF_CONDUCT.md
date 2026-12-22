@@ -57,7 +57,7 @@ Esempi di comportamenti inaccettabili:
 ## Applicazione
 
 Episodi di comportamenti abusivi, molesti o altrimenti inaccettabili possono essere
-segnalati al manutentore all'indirizzo **vd.priv8@pm.me**. Tutti i reclami saranno esaminati
+segnalati al manutentore (vedi [SECURITY.md](SECURITY.md) per il contatto). Tutti i reclami saranno esaminati
 e investigati tempestivamente ed equamente. Il manutentore è tenuto a rispettare la privacy
 e la sicurezza di chi segnala qualsiasi incidente.
 

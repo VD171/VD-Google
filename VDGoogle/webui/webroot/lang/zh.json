@@ -141,7 +141,7 @@
   "wallet_reset_btn": "重置 Wallet 安全检查",
   "wallet_reset_cancel": "取消",
   "wallet_reset_confirm": "清除",
-  "wallet_reset_info": "从 GMS tapandpay 删除已保存的认证结果及其时间戳 (last_attestation_result*) 并重启 Play 服务。随后 Wallet 将该检查视为待执行，并在下次后台或支付检查时重新认证；在此之前状态显示未知。本地记录，无需联网。",
+  "wallet_reset_info": "从 GMS tapandpay 删除已保存的认证结果及其时间戳 (last_attestation_result*) 并重启 Play 服务。随后 Wallet 将该检查视为待执行，并在下次后台或支付检查时重新认证；在此之前状态显示未知。本地记录。",
   "wallet_reset_msg": "现在清除 Google Wallet 上次安全检查的时间，让它在下次证明时重新检查吗？Google Play 服务会短暂重启。",
   "wallet_sec_att": "认证",
   "wallet_sec_device": "设备",

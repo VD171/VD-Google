@@ -31,6 +31,8 @@ import android.os.IBinder
 import android.os.ParcelFileDescriptor
 import com.topjohnwu.superuser.ipc.RootService
 import java.io.File
+import java.io.IOException
+import java.util.concurrent.TimeUnit
 
 class RootSvc : RootService() {
     override fun onCreate() {
@@ -44,6 +46,7 @@ class RootSvc : RootService() {
 private class RootIpc(private val ctx: Context) : IRootIpc.Stub() {
 
     private val dbCopies = HashMap<String, Pair<Long, Long>>()
+    private companion object { const val CMD_TIMEOUT_S = 13L }
 
     override fun openRead(path: String): ParcelFileDescriptor? =
         runCatching { ParcelFileDescriptor.open(File(path), ParcelFileDescriptor.MODE_READ_ONLY) }.getOrNull()
@@ -54,9 +57,14 @@ private class RootIpc(private val ctx: Context) : IRootIpc.Stub() {
     override fun exec(cmd: String): String? = runCatching {
         val p = ProcessBuilder("sh", "-c", cmd).redirectErrorStream(true).start()
         p.outputStream.close()
-        val out = p.inputStream.bufferedReader().use { it.readText() }
-        p.waitFor()
-        out
+        val out = StringBuilder()
+        val reader = Thread { runCatching { p.inputStream.bufferedReader().use { out.append(it.readText()) } } }.apply { start() }
+        if (!p.waitFor(CMD_TIMEOUT_S, TimeUnit.SECONDS)) {
+            p.destroyForcibly(); reader.join(1000)
+            throw IOException("exec timed out")
+        }
+        reader.join(2000)
+        out.toString()
     }.getOrNull()
 
     @Synchronized
@@ -99,12 +107,18 @@ private class RootIpc(private val ctx: Context) : IRootIpc.Stub() {
         pb.environment()["LD_LIBRARY_PATH"] = File(sq.parentFile, "lib").absolutePath
         val p = pb.start()
         p.outputStream.close()
+        val out = StringBuilder()
+        val outReader = Thread { runCatching { p.inputStream.bufferedReader().use { out.append(it.readText()) } } }.apply { start() }
         val errDrain = Thread { runCatching { p.errorStream.bufferedReader().use { it.readText() } } }.apply { start() }
-        val out = p.inputStream.bufferedReader().use { it.readText() }
-        errDrain.join()
-        p.waitFor()
-        if (out.isEmpty()) return emptyList()
-        val rows = out.split("\n")
+        if (!p.waitFor(CMD_TIMEOUT_S, TimeUnit.SECONDS)) {
+            p.destroyForcibly(); outReader.join(1000); errDrain.join(1000)
+            throw IOException("sqlite3 timed out")
+        }
+        outReader.join(2000); errDrain.join(2000)
+        if (p.exitValue() != 0) throw IOException("sqlite3 exit ${p.exitValue()}")
+        val s = out.toString()
+        if (s.isEmpty()) return emptyList()
+        val rows = s.split("\n")
         return if (rows.isNotEmpty() && rows.last().isEmpty()) rows.dropLast(1) else rows
     }
 

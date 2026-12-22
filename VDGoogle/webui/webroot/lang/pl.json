@@ -141,7 +141,7 @@
   "wallet_reset_btn": "Zresetuj kontrolę bezpieczeństwa Wallet",
   "wallet_reset_cancel": "Anuluj",
   "wallet_reset_confirm": "Wyczyść",
-  "wallet_reset_info": "Usuwa zapisany wynik atestacji i jego znacznik czasu (last_attestation_result*) z GMS tapandpay i ponownie uruchamia usługi Play. Wallet traktuje wtedy sprawdzenie jako zaległe i ponownie atestuje przy następnym sprawdzeniu w tle lub płatności; do tego czasu stan pokazuje Nieznane. Zapisywane lokalnie, bez internetu.",
+  "wallet_reset_info": "Usuwa zapisany wynik atestacji i jego znacznik czasu (last_attestation_result*) z GMS tapandpay i ponownie uruchamia usługi Play. Wallet traktuje wtedy sprawdzenie jako zaległe i ponownie atestuje przy następnym sprawdzeniu w tle lub płatności; do tego czasu stan pokazuje Nieznane. Zapisywane lokalnie.",
   "wallet_reset_msg": "Wyczyścić teraz czas ostatniej kontroli bezpieczeństwa Google Wallet, aby sprawdził ponownie przy następnej atestacji? Usługi Google Play na chwilę się zrestartują.",
   "wallet_sec_att": "Atestacja",
   "wallet_sec_device": "Urządzenie",

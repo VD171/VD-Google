@@ -45,7 +45,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 OUT_BASE="$ROOT/VDGoogle/webui/bin"
 MIRROR_BASE="$ROOT/VDGoogle/app/src/main/assets/bin"
-WORK="${WORK:-$(mktemp -d)}"
+if [ -z "${WORK:-}" ]; then WORK="$(mktemp -d)"; trap 'rm -rf "$WORK"' EXIT; fi
 REPO="${TERMUX_REPO:-https://packages.termux.dev/apt/termux-main}"
 
 termux_arch() { case "$1" in

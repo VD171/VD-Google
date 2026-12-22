@@ -36,7 +36,7 @@ WIKI_EXTRA_DOCS=""                  # root-only docs to publish (e.g. CHANGELOG)
 WIKI_PRUNE_STALE="no"               # delete stale top-level *.md before rebuild
 WIKI_FOOTER_MODE="home-note"        # home-note | append-all
 WIKI_FOOTER_NOTE_SKIP_LANGS=""      # langs whose Home note is blanked (reproduces a missing-translation gap; see CLASSIFICATION.md)
-WIKI_SWITCHER_STRIP="line1"         # line1 | anywhere
+WIKI_SWITCHER_STRIP="anywhere"      # anywhere (default) | line1 ; source switchers now sit below the HTML-comment banner, so strip wherever found (line1 missed them -> duplicate switcher + stale links)
 WIKI_LANGUAGES_INDEX_STYLE="plain"  # plain | endonym | rich
 WIKI_LINK_DOTPATHS="no"             # rewrite bare dot-paths ](.gitignore) to repo
 WIKI_DONE_SUFFIX=""                 # trailing text on the final stdout line (log only)
@@ -401,6 +401,18 @@ for _b in $DOCS; do
       if [ "$WIKI_FOOTER_MODE" = append-all ]; then append_foot "$WIKI/${_c}-${_b}.md" "$_c" 2; fi
     fi
   done
+done
+
+# Guard (recurrence): every generated page must carry EXACTLY ONE language switcher. A source
+# switcher the strip missed would double up with the fresh one (the owner's 26/12 duplicate report).
+for _pg in "$WIKI"/*.md; do
+  [ -f "$_pg" ] || continue
+  case "$(basename "$_pg" .md)" in Home|_Sidebar|Languages) continue ;; esac
+  _nsw=$(grep -c '\*\*Languages:\*\*' "$_pg" 2>/dev/null || true)
+  if [ "${_nsw:-0}" -gt 1 ]; then
+    echo "gen_wiki ERROR: $(basename "$_pg") has ${_nsw} language switchers (a source switcher was not stripped; set WIKI_SWITCHER_STRIP=anywhere)" >&2
+    exit 1
+  fi
 done
 
 # Rewrite body cross-doc links (`](path/DOC.md#a)`) to flat wiki page links in the page's own

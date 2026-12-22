@@ -1,6 +1,6 @@
 #!/system/bin/sh
 # ======================================================================
-#  VD-ModuleKit  ::  flash-time .sha256 integrity gate  (STANDARDS 8)
+#  VDGoogle  ::  flash-time .sha256 integrity gate  (STANDARDS 8)
 #
 #  Copyright (C) 2026  VD171
 #  SPDX-License-Identifier: Apache-2.0
@@ -19,20 +19,10 @@
 #  Channel        : @Priv8_VD https://t.me/Priv8_VD
 #  Discord        : @VD.Priv8 https://discord.com/users/1296831918989639721
 #  E-mail         : vd.priv8@pm.me
-#  Vendored from VD-ModuleKit; the host module fills the contact chain and keeps
-#  its own license and product banner.
-#
-#  Source this from customize.sh AFTER the payload is unpacked at $MODPATH:
-#      . "$MODPATH/.vd/sha256-gate.sh"
-#  Owner decision (19/11): ABORT the flash if any shipped file does not match
-#  its <file>.sha256 companion (a corrupted or truncated zip). If the flash
-#  environment has no `sha256sum -c`, the gate SKIPS (a missing tool is not a
-#  mismatch) so a legitimate install is never blocked. Companions are produced
-#  at build by tooling/gen-sha256.sh.
 # ======================================================================
 #
-#  Vendored BYTE-IDENTICAL into each module (keeps this kit banner, VD-Kit-Source
-#  form; see tooling/vendor-parity.sh). Source it from customize.sh AFTER the payload is
+#  Vendored BYTE-IDENTICAL into each module (keeps this shared banner; see the vendor-parity
+#  guard). Source it from customize.sh AFTER the payload is
 #  unpacked at $MODPATH:
 #      . "$MODPATH/.vd/sha256-gate.sh"
 #  Owner decision (19/11): ABORT the flash if any shipped file does not match

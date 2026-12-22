@@ -141,7 +141,7 @@
   "wallet_reset_btn": "Reset Wallet security check",
   "wallet_reset_cancel": "Cancel",
   "wallet_reset_confirm": "Clear",
-  "wallet_reset_info": "Deletes the saved attestation result and its timestamp (last_attestation_result*) from GMS tapandpay and restarts Play services. Wallet then treats the check as due and re-attests on its next background or payment check; until then the status shows Unknown. Logged locally, no internet.",
+  "wallet_reset_info": "Deletes the saved attestation result and its timestamp (last_attestation_result*) from GMS tapandpay and restarts Play services. Wallet then treats the check as due and re-attests on its next background or payment check; until then the status shows Unknown. Logged locally.",
   "wallet_reset_msg": "Clear Google Wallet's last security-check time now, so it re-checks on its next attestation? Google Play services will restart briefly.",
   "wallet_sec_att": "Attestation",
   "wallet_sec_device": "Device",

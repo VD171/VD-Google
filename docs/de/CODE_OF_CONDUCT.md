@@ -58,7 +58,7 @@ Beispiele für inakzeptables Verhalten:
 ## Durchsetzung
 
 Fälle von missbräuchlichem, belästigendem oder anderweitig inakzeptablem Verhalten können dem
-Betreuer unter **vd.priv8@pm.me** gemeldet werden. Alle Beschwerden werden umgehend und fair geprüft
+Betreuer gemeldet werden (siehe [SECURITY.md](SECURITY.md) für den Kontakt). Alle Beschwerden werden umgehend und fair geprüft
 und untersucht. Der Betreuer ist verpflichtet, die Privatsphäre und Sicherheit der meldenden Person
 jedes Vorfalls zu respektieren.
 

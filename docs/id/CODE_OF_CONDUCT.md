@@ -51,7 +51,7 @@ Contoh perilaku yang tidak dapat diterima:
 
 ## Penegakan
 
-Kejadian perilaku yang kasar, melecehkan, atau tidak dapat diterima lainnya dapat dilaporkan kepada pengelola di **vd.priv8@pm.me**. Semua keluhan akan ditinjau dan diselidiki dengan segera dan adil. Pengelola berkewajiban menghormati privasi dan keamanan pelapor setiap insiden.
+Kejadian perilaku yang kasar, melecehkan, atau tidak dapat diterima lainnya dapat dilaporkan kepada pengelola (lihat [SECURITY.md](SECURITY.md) untuk kontak). Semua keluhan akan ditinjau dan diselidiki dengan segera dan adil. Pengelola berkewajiban menghormati privasi dan keamanan pelapor setiap insiden.
 
 ## Atribusi
 

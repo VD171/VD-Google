@@ -141,7 +141,7 @@
   "wallet_reset_btn": "Wallet güvenlik kontrolünü sıfırla",
   "wallet_reset_cancel": "İptal",
   "wallet_reset_confirm": "Sil",
-  "wallet_reset_info": "Kaydedilen doğrulama sonucunu ve zaman damgasını (last_attestation_result*) GMS tapandpay'den siler ve Play hizmetlerini yeniden başlatır. Wallet ardından denetimi gereken olarak değerlendirir ve sonraki arka plan veya ödeme denetiminde yeniden doğrular; o zamana kadar durum Bilinmiyor gösterir. Yerel olarak günlüğe kaydedilir, internet yok.",
+  "wallet_reset_info": "Kaydedilen doğrulama sonucunu ve zaman damgasını (last_attestation_result*) GMS tapandpay'den siler ve Play hizmetlerini yeniden başlatır. Wallet ardından denetimi gereken olarak değerlendirir ve sonraki arka plan veya ödeme denetiminde yeniden doğrular; o zamana kadar durum Bilinmiyor gösterir. Yerel olarak günlüğe kaydedilir.",
   "wallet_reset_msg": "Google Wallet'ın son güvenlik kontrolü zamanı şimdi silinsin mi, böylece bir sonraki doğrulamada yeniden kontrol etsin? Google Play Hizmetleri kısaca yeniden başlar.",
   "wallet_sec_att": "Tasdik",
   "wallet_sec_device": "Cihaz",

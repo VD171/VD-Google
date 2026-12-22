@@ -141,7 +141,7 @@
   "wallet_reset_btn": "Wallet 보안 확인 재설정",
   "wallet_reset_cancel": "취소",
   "wallet_reset_confirm": "지우기",
-  "wallet_reset_info": "저장된 증명 결과와 타임스탬프(last_attestation_result*)를 GMS tapandpay에서 삭제하고 Play 서비스를 다시 시작합니다. 그러면 Wallet은 검사를 대기 중으로 처리하고 다음 백그라운드 또는 결제 검사에서 다시 증명합니다. 그때까지 상태는 알 수 없음으로 표시됩니다. 로컬에 기록, 인터넷 없음.",
+  "wallet_reset_info": "저장된 증명 결과와 타임스탬프(last_attestation_result*)를 GMS tapandpay에서 삭제하고 Play 서비스를 다시 시작합니다. 그러면 Wallet은 검사를 대기 중으로 처리하고 다음 백그라운드 또는 결제 검사에서 다시 증명합니다. 그때까지 상태는 알 수 없음으로 표시됩니다. 로컬에 기록.",
   "wallet_reset_msg": "Google Wallet의 마지막 보안 확인 시각을 지금 지워 다음 증명 때 다시 확인하도록 할까요? Google Play 서비스가 잠시 다시 시작됩니다.",
   "wallet_sec_att": "증명",
   "wallet_sec_device": "기기",

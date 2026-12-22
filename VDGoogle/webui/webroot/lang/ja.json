@@ -141,7 +141,7 @@
   "wallet_reset_btn": "Wallet のセキュリティ確認をリセット",
   "wallet_reset_cancel": "キャンセル",
   "wallet_reset_confirm": "消去",
-  "wallet_reset_info": "GMS tapandpay から保存済みの認証結果とそのタイムスタンプ (last_attestation_result*) を削除し、Play サービスを再起動します。その後 Wallet はチェックを保留中として扱い、次のバックグラウンドまたは支払いチェックで再認証します。それまでステータスは不明と表示されます。ローカルに記録、インターネットなし。",
+  "wallet_reset_info": "GMS tapandpay から保存済みの認証結果とそのタイムスタンプ (last_attestation_result*) を削除し、Play サービスを再起動します。その後 Wallet はチェックを保留中として扱い、次のバックグラウンドまたは支払いチェックで再認証します。それまでステータスは不明と表示されます。ローカルに記録。",
   "wallet_reset_msg": "Google Wallet の最後のセキュリティ確認の時刻を今すぐ消去し、次の認証で再確認させますか？ Google Play サービスが少し再起動します。",
   "wallet_sec_att": "認証",
   "wallet_sec_device": "端末",

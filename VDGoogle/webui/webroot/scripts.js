@@ -242,9 +242,9 @@
       line("wpwd", "grep -oE \"was_password_sufficient\\\" value=\\\"(true|false)\" \"$TAP\" 2>/dev/null | sed \"s/.*\\\"//\" | head -1") +
       line("wtok", "grep -oE \"device_had_token\\\" value=\\\"(true|false)\" \"$TAPSET\" 2>/dev/null | sed \"s/.*\\\"//\" | head -1") +
       "AP=$GMS/databases/android_pay\n" +
-      "cp $AP $Q/ap 2>/dev/null; [ -f $AP-wal ] && cp $AP-wal $Q/ap-wal 2>/dev/null\n" +
+      "cp $AP $Q/ap.db 2>/dev/null; [ -f $AP-wal ] && cp $AP-wal $Q/ap.db-wal 2>/dev/null\n" +
       "echo '---PAYV---'\n" +
-      "sq $Q/ap \"SELECT package_name||'|'||hex(package_allowlist_verdict)||'|'||hex(response_proto) FROM WhitelistVerdicts\" 2>/dev/null\n" +
+      "sq $Q/ap.db \"SELECT package_name||'|'||hex(package_allowlist_verdict)||'|'||hex(response_proto) FROM WhitelistVerdicts\" 2>/dev/null\n" +
       cleanQ();
     var out = await ex(cmd);
     var d = kv(out.split("---PAYV---")[0]);
@@ -459,11 +459,11 @@
       "</div><div class=\"v" + vc + "\">" + v + "</div></div>";
   }
 
-  function boolRow(label, raw, meaning, trueGood) {
+  function boolRow(label, raw, meaning, trueGood, neutral) {
     if (trueGood === undefined) trueGood = true;
     var b = truthy(raw);
     var disp = b === true ? t("v_yes") : b === false ? t("v_no") : (blank(raw) ? t("v_unknown") : raw);
-    var tone = b === null ? "" : (b === trueGood ? "good" : "bad");
+    var tone = (neutral || b === null) ? "" : (b === trueGood ? "good" : "bad");
     return row(label, disp, tone, meaning);
   }
 
@@ -561,9 +561,9 @@
 
     h += "<div class=\"seclabel\">" + esc(t("wallet_sec_device")) + "</div><div class=\"card\">";
     h += boolRow(t("wallet_nfc"), nfc ? "true" : "false", t("wallet_nfc_m"));
-    h += boolRow(t("wallet_pkg"), Number(d.wpkg) > 0 ? "true" : "false", t("wallet_pkg_m"));
-    h += boolRow(t("wallet_pay_pkg"), Number(d.paypkg) > 0 ? "true" : "false", t("wallet_pay_pkg_m"));
-    h += boolRow(t("wallet_quick_pkg"), Number(d.qwpkg) > 0 ? "true" : "false", t("wallet_quick_pkg_m"));
+    h += boolRow(t("wallet_pkg"), Number(d.wpkg) > 0 ? "true" : "false", t("wallet_pkg_m"), true, true);
+    h += boolRow(t("wallet_pay_pkg"), Number(d.paypkg) > 0 ? "true" : "false", t("wallet_pay_pkg_m"), true, true);
+    h += boolRow(t("wallet_quick_pkg"), Number(d.qwpkg) > 0 ? "true" : "false", t("wallet_quick_pkg_m"), true, true);
     h += "</div>";
 
     h += "<div class=\"seclabel\">" + esc(t("wallet_sec_att")) + "</div><div class=\"card\">";
@@ -689,7 +689,7 @@
 
     h += "<div class=\"seclabel\">" + esc(t("action_language")) + "</div><div class=\"card\"><div class=\"row\"><div class=\"k\"><div class=\"label\">" + esc(t("lang_title")) + "</div></div><div class=\"v\"><select id=\"langsel\" data-cs style=\"font-family:inherit; font-size:14px; background:var(--surface-variant); color:var(--on-surface); border:none; border-radius:8px; padding:6px 8px\">" + opts + "</select></div></div></div>";
 
-    h += "<div class=\"seclabel\">" + esc(t("ui_scale")) + "</div><div class=\"card\"><div class=\"row\"><div class=\"k\"><div class=\"label\">" + esc(t("ui_scale")) + "</div></div><div class=\"v\"><input type=\"range\" id=\"scalesel\" min=\"0.85\" max=\"1.2\" step=\"0.05\" value=\"" + Shell.getScale() + "\" style=\"width:150px; accent-color:var(--primary)\"></div></div></div>";
+    h += "<div class=\"seclabel\">" + esc(t("ui_scale")) + "</div><div class=\"card\"><div class=\"row\"><div class=\"k\"><div class=\"label\">" + esc(t("ui_scale")) + "</div></div><div class=\"v\"><input type=\"range\" data-scale min=\"0.85\" max=\"1.2\" step=\"0.05\" style=\"width:150px; accent-color:var(--primary)\"> <span data-scale-readout style=\"margin-left:8px; font-size:13px; color:var(--on-surface-variant)\"></span></div></div></div>";
 
     h += "<div class=\"seclabel\">" + esc(t("about_project")) + "</div><div class=\"card\">";
     h += aboutRow(IC.person, t("about_developer"), "VD171", "https://github.com/VD171");
@@ -1016,8 +1016,6 @@
       var v = e.target.value;
       try { if (v) localStorage.setItem("vdgoogle_lang", v); else localStorage.removeItem("vdgoogle_lang"); } catch (ex) {}
       I18N.set(v || browserLang()).then(function () { applyChrome(); loadTab("about", false); });
-    } else if (e.target.id === "scalesel") {
-      Shell.applyScale(e.target.value);
     }
   });
 

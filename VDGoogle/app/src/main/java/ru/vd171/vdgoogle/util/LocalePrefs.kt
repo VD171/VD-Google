@@ -44,7 +44,7 @@ object LocalePrefs {
         "fa" to "فارسی",
         "fr" to "Français",
         "hi" to "हिन्दी",
-        "in" to "Bahasa Indonesia",
+        "id" to "Bahasa Indonesia",
         "it" to "Italiano",
         "ja" to "日本語",
         "ko" to "한국어",
