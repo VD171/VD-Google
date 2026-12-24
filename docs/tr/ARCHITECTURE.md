@@ -54,7 +54,7 @@ taklit etmek isteyen biri için bir nasıl-yapılır kılavuzuna dönüşemez.
   küçük bir HTML/JS web kökü (web root) olur. Aynı okumaları yöneticinin root köprüsü
   üzerinden gerçekleştirir. Katı bir Content-Security-Policy yalnızca güncelleme akışı kaynağına izin verir ve diğer tümünü engeller, bu yüzden sayfa verilerinizle eve telefon edemez.
 
-Her ikisi de 21 dilde tek bir ortak dize kümesinden üretilir, böylece bir etiket asla
+Her ikisi de 22 dilde tek bir ortak dize kümesinden üretilir, böylece bir etiket asla
 iki kez çevrilmez.
 
 ## Veritabanlarını okumak: paket içindeki sqlite3

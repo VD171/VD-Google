@@ -47,6 +47,7 @@ woorden uit. Het leest alleen op je toestel, en het verandert nooit iets tenzij 
   - [6.3 Wallet](#63-wallet)
   - [6.4 DroidGuard](#64-droidguard)
   - [6.5 Attestaties](#65-attestaties)
+  - [6.6 Updates](#66-updates)
 - [7. Je rapport exporteren](#7-je-rapport-exporteren)
 - [8. Acties die de status wijzigen](#8-acties-die-de-status-wijzigen)
 - [9. Taal en thema](#9-taal-en-thema)
@@ -100,7 +101,9 @@ VD Google wordt op twee manieren geleverd, en ze tonen exact dezelfde informatie
   je root-manager.
 
 Kies wat je verkiest. De schermen, de bewoordingen en het geëxporteerde rapport zijn tussen
-de twee identiek.
+de twee identiek. De WebUI-module voegt één scherm toe dat de app niet nodig heeft: een
+**Updates**-tabblad dat de module zelf actueel houdt (de app wordt bijgewerkt zoals elke
+geïnstalleerde app). Zie [6.6 Updates](#66-updates).
 
 ## 5. Installatie en eerste start
 
@@ -116,8 +119,8 @@ bovenaan.
 
 ## 6. De tabbladen
 
-Onderaan staan vijf tabbladen: Over, DroidGuard, RCS, Wallet en Attestaties. Over opent als
-eerste.
+Onderaan staan vijf leestabbladen: Over, DroidGuard, RCS, Wallet en Attestaties. Over opent als
+eerste. De WebUI-module voegt een zesde tabblad toe, Updates, voor zijn eigen zelf-update.
 
 ### 6.1 Over
 
@@ -194,6 +197,16 @@ De geschiedenis van welke apps Play Integrity op je toestel hebben aangevraagd: 
 wanneer ze het laatst vroegen, en hoe vaak. Zo kun je zien of een bepaalde app op integriteit
 controleert of niet. Gebruik het zoekvak om te filteren op app-naam of pakket.
 
+### 6.6 Updates
+
+*Alleen WebUI-module.* VD Google houdt de module actueel vanuit zijn Updates-tabblad. Het
+controleert op een nieuwe ondertekende versie en past die ter plaatse toe, incrementeel,
+waarbij het alleen de gewijzigde bestanden ophaalt en voortgang toont die je kunt annuleren.
+Automatische updates zijn opt-in: er wordt niets opgehaald of toegepast tenzij je het
+inschakelt of zelf controleert. Dit is het enige deel van VD Google dat het netwerk gebruikt,
+en het ontvangt alleen ooit zijn eigen ondertekende updates, het verstuurt nooit iets over
+jou. De app (APK) heeft zo'n tabblad niet, dus je werkt hem bij zoals elke geïnstalleerde app.
+
 ## 7. Je rapport exporteren
 
 Het downloadicoon schrijft een **JSON**-rapport met je toestel-, RCS-, Wallet- en
@@ -212,7 +225,7 @@ en wordt naar een lokaal JSON-log op het toestel geschreven. Niets verlaat je te
 
 ## 9. Taal en thema
 
-VD Google spreekt 21 talen. Kies de jouwe bij de eerste start, of wijzig die op elk moment
+VD Google spreekt 22 talen. Kies de jouwe bij de eerste start, of wijzig die op elk moment
 via het tandwielicoon (ook beschikbaar op het scherm bij geweigerde root). Het helderheidsicoon
 schakelt tussen licht en donker.
 

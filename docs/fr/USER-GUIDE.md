@@ -44,6 +44,7 @@ Une présentation conviviale et complète de VD Google : ce qu'il affiche, ce qu
   - [6.3 Wallet](#63-wallet)
   - [6.4 DroidGuard](#64-droidguard)
   - [6.5 Attestations](#65-attestations)
+  - [6.6 Mises à jour](#66-mises-à-jour)
 - [7. Exporter votre rapport](#7-exporter-votre-rapport)
 - [8. Les actions qui modifient l'état](#8-les-actions-qui-modifient-letat)
 - [9. Langue et thème](#9-langue-et-thème)
@@ -78,7 +79,7 @@ VD Google se décline de deux façons, et elles affichent exactement les mêmes 
 - **L'application (APK).** Une application Android normale que vous installez et ouvrez. Elle demande le root la première fois, comme toute application root.
 - **Le module WebUI (ZIP).** Flashez-le dans votre gestionnaire de root (KernelSU, APatch ou Magisk) et ouvrez-le depuis là. Rien n'est installé comme application, il s'exécute à l'intérieur de la WebUI de votre gestionnaire de root.
 
-Choisissez celle que vous préférez. Les écrans, les formulations et le rapport exporté sont identiques entre les deux.
+Choisissez celle que vous préférez. Les écrans, les formulations et le rapport exporté sont identiques entre les deux. Le module WebUI ajoute un écran dont l'application n'a pas besoin : un onglet **Mises à jour** qui maintient le module lui-même à jour (l'application se met à jour comme toute application installée). Voir [6.6 Mises à jour](#66-mises-à-jour).
 
 ## 5. Installation et premier lancement
 
@@ -90,7 +91,7 @@ Choisissez celle que vous préférez. Les écrans, les formulations et le rappor
 
 ## 6. Les onglets
 
-Au bas de l'écran se trouvent cinq onglets : À propos, DroidGuard, RCS, Wallet et Attestations. À propos s'ouvre en premier.
+Au bas de l'écran se trouvent cinq onglets de lecture : À propos, DroidGuard, RCS, Wallet et Attestations. À propos s'ouvre en premier. Le module WebUI ajoute un sixième onglet, Mises à jour, pour sa propre mise à jour automatique.
 
 ### 6.1 À propos
 
@@ -130,6 +131,10 @@ C'est l'onglet le plus riche. Les horodatages sont toujours affichés dans le fu
 
 L'historique des applications qui ont demandé Play Integrity sur votre appareil : icône, nom, date de la dernière demande, et nombre de fois. Cela vous permet de savoir si une application donnée vérifie l'intégrité ou non. Utilisez le champ de recherche pour filtrer par nom d'application ou par paquet.
 
+### 6.6 Mises à jour
+
+*Module WebUI uniquement.* VD Google maintient le module à jour depuis son onglet Mises à jour. Il recherche une nouvelle version signée et l'applique sur place, de façon incrémentale, en ne récupérant que les fichiers qui ont changé et en affichant une progression que vous pouvez annuler. Les mises à jour automatiques se font sur option : rien n'est récupéré ni appliqué à moins que vous ne l'activiez ou que vous ne vérifiiez vous-même. C'est la seule partie de VD Google qui utilise le réseau, et elle ne reçoit jamais que ses propres mises à jour signées, elle n'envoie jamais rien à votre sujet. L'application (APK) n'a pas un tel onglet, vous la mettez donc à jour comme toute application installée.
+
 ## 7. Exporter votre rapport
 
 L'icône de téléchargement écrit un rapport **JSON** contenant l'état de votre appareil, du RCS, de Wallet et des attestations. Vous pouvez le partager ou l'enregistrer comme fichier. Le rapport ne contient **aucun numéro de téléphone, aucun identifiant et aucun contenu personnel**: il est assaini avant d'être écrit. Il inclut aussi une section facultative de **diagnostics** (noms de schémas, décomptes et versions, jamais vos données) qui aide à résoudre les problèmes propres à un appareil. L'application et la WebUI écrivent le même rapport.
@@ -140,7 +145,7 @@ VD Google est essentiellement en lecture seule, mais il peut effectuer une **act
 
 ## 9. Langue et thème
 
-VD Google parle 21 langues. Choisissez la vôtre au premier lancement, ou changez-la à tout moment depuis l'icône d'engrenage (également disponible sur l'écran de root refusé). L'icône de luminosité bascule entre le thème clair et le thème sombre.
+VD Google parle 22 langues. Choisissez la vôtre au premier lancement, ou changez-la à tout moment depuis l'icône d'engrenage (également disponible sur l'écran de root refusé). L'icône de luminosité bascule entre le thème clair et le thème sombre.
 
 ## 10. Foire aux questions
 

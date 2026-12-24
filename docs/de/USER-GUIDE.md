@@ -47,6 +47,7 @@ liest nur auf deinem Gerät, und es ändert niemals etwas, es sei denn, du bitte
   - [6.3 Wallet](#63-wallet)
   - [6.4 DroidGuard](#64-droidguard)
   - [6.5 Attestierungen](#65-attestierungen)
+  - [6.6 Aktualisierungen](#66-aktualisierungen)
 - [7. Deinen Bericht exportieren](#7-deinen-bericht-exportieren)
 - [8. Aktionen, die den Zustand ändern](#8-aktionen-die-den-zustand-ändern)
 - [9. Sprache und Design](#9-sprache-und-design)
@@ -97,7 +98,9 @@ VD Google wird auf zwei Arten geliefert, und sie zeigen genau dieselben Informat
   Root-Managers.
 
 Wähle, was du bevorzugst. Die Bildschirme, der Wortlaut und der exportierte Bericht sind zwischen den
-beiden identisch.
+beiden identisch. Das WebUI-Modul fügt einen Bildschirm hinzu, den die App nicht braucht: einen
+**Aktualisierungen**-Tab, der das Modul selbst aktuell hält (die App aktualisierst du wie jede
+installierte App). Siehe [6.6 Aktualisierungen](#66-aktualisierungen).
 
 ## 5. Installation und erster Start
 
@@ -113,8 +116,9 @@ Beim ersten Öffnen kannst du deine Sprache wählen, du kannst sie später über
 
 ## 6. Die Tabs
 
-Am unteren Rand befinden sich fünf Tabs: Über, DroidGuard, RCS, Wallet und Attestierungen. Über
-öffnet sich zuerst.
+Am unteren Rand befinden sich fünf Tabs zum Lesen: Über, DroidGuard, RCS, Wallet und
+Attestierungen. Über öffnet sich zuerst. Das WebUI-Modul fügt einen sechsten Tab hinzu,
+Aktualisierungen, für seine eigene Selbstaktualisierung.
 
 ### 6.1 Über
 
@@ -192,6 +196,16 @@ Die Historie, welche Apps Play Integrity auf deinem Gerät angefordert haben: Sy
 zuletzt gefragt haben und wie oft. Damit kannst du erkennen, ob eine bestimmte App auf Integrität
 prüft oder nicht. Verwende das Suchfeld, um nach App-Name oder Paket zu filtern.
 
+### 6.6 Aktualisierungen
+
+*Nur WebUI-Modul.* VD Google hält das Modul über seinen Aktualisierungen-Tab aktuell. Es sucht nach
+einer neuen signierten Version und wendet sie an Ort und Stelle an, inkrementell, lädt nur die
+geänderten Dateien und zeigt einen Fortschritt, den du abbrechen kannst. Automatische
+Aktualisierungen sind optional: Es wird nichts geladen oder angewendet, es sei denn, du aktivierst es
+oder prüfst selbst. Dies ist der einzige Teil von VD Google, der das Netzwerk nutzt, und er empfängt
+stets nur seine eigenen signierten Updates, er sendet niemals etwas über dich. Die App (APK) hat
+keinen solchen Tab, daher aktualisierst du sie wie jede installierte App.
+
 ## 7. Deinen Bericht exportieren
 
 Das Download-Symbol schreibt einen **JSON**-Bericht mit deinem Geräte-, RCS-, Wallet- und
@@ -211,7 +225,7 @@ Telefon.
 
 ## 9. Sprache und Design
 
-VD Google spricht 21 Sprachen. Wähle deine beim ersten Start oder ändere sie jederzeit über das
+VD Google spricht 22 Sprachen. Wähle deine beim ersten Start oder ändere sie jederzeit über das
 Zahnradsymbol (auch auf dem Bildschirm bei verweigertem Root verfügbar). Das Helligkeitssymbol
 wechselt zwischen hell und dunkel.
 

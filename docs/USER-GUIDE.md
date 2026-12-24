@@ -47,6 +47,7 @@ words. It reads only on your device, and it never changes anything unless you as
   - [6.3 Wallet](#63-wallet)
   - [6.4 DroidGuard](#64-droidguard)
   - [6.5 Attestations](#65-attestations)
+  - [6.6 Updates](#66-updates)
 - [7. Export your report](#7-export-your-report)
 - [8. Actions that change state](#8-actions-that-change-state)
 - [9. Language and theme](#9-language-and-theme)
@@ -98,8 +99,10 @@ VD Google ships two ways, and they show exactly the same information:
   Magisk) and open it from there. Nothing is installed as an app, it runs inside your
   root manager's WebUI.
 
-Pick whichever you prefer. The screens, the wording and the exported report are
-identical between the two.
+Pick whichever you prefer. The reading screens, the wording and the exported report are
+identical between the two. The WebUI module adds one screen the app does not need: an
+**Updates** tab that keeps the module itself current (the app updates like any installed
+app). See [6.6 Updates](#66-updates).
 
 ## 5. Install and first run
 
@@ -115,8 +118,8 @@ icon at the top.
 
 ## 6. The tabs
 
-Across the bottom are five tabs: About, DroidGuard, RCS, Wallet and Attestations.
-About opens first.
+Across the bottom are five reading tabs: About, DroidGuard, RCS, Wallet and Attestations.
+About opens first. The WebUI module adds a sixth tab, Updates, for its own self-update.
 
 ### 6.1 About
 
@@ -144,8 +147,8 @@ the zone labelled.
   Google's backend below.
 - **RCS-capable contacts**: how many of your contacts are currently known to support
   RCS chat.
-- **Feature flag (cached)**: whether the messaging app has the RCS feature switched on;
-  cached, so it can lag.
+- **Feature flag (cached)**: whether the messaging app has the RCS feature switched on. The
+  flag is cached, so it can lag.
 - **Carrier entitlement**, **Presence (UCE)**, **IMS service present**: these describe
   the *carrier's* RCS path (the operator's IMS network). A "No" or "0" here is normal
   when your RCS runs through Google's own backend instead of your carrier. See below.
@@ -192,6 +195,15 @@ The history of which apps requested Play Integrity on your device: icon, name, w
 last asked, and how many times. This lets you tell whether a given app checks for
 integrity or not. Use the search box to filter by app name or package.
 
+### 6.6 Updates
+
+*WebUI module only.* VD Google keeps the module current from its Updates tab. It checks for
+a new signed version and applies it in place, incrementally, fetching only the files that
+changed and showing progress you can cancel. Automatic updates are opt-in: nothing is
+fetched or applied unless you enable it or check for yourself. This is the only part of VD
+Google that uses the network, and it only ever receives its own signed updates, it never
+sends anything about you. The app (APK) has no such tab, so you update it like any installed app.
+
 ## 7. Export your report
 
 The download icon writes a **JSON** report with your device, RCS, Wallet and attestation
@@ -210,7 +222,7 @@ JSON log on the device. Nothing leaves your phone.
 
 ## 9. Language and theme
 
-VD Google speaks 21 languages. Pick yours on first run, or change it any time from the
+VD Google speaks 22 languages. Pick yours on first run, or change it any time from the
 gear icon (also available on the root-denied screen). The brightness icon switches
 between light and dark.
 

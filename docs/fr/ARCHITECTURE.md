@@ -43,7 +43,7 @@ Comment VD Google est conçu, et pourquoi. Cette page explique la conception et 
 - **L'application** est écrite en Kotlin avec Jetpack Compose (Material 3). Elle obtient le root via le `RootService` de libsu, jamais en appelant directement `su`, et elle effectue ses lectures à l'intérieur de ce service privilégié.
 - **Le module WebUI** est un petit web root HTML/JS servi par votre gestionnaire de root (KernelSU, APatch ou Magisk). Il effectue les mêmes lectures via le pont root du gestionnaire. Une Content-Security-Policy stricte n'autorise que l'origine du flux de mise à jour et bloque toutes les autres, de sorte que la page ne peut pas appeler l'extérieur avec vos données.
 
-Les deux sont générés à partir d'un unique jeu de chaînes partagé en 21 langues, de sorte qu'un libellé n'est jamais traduit deux fois.
+Les deux sont générés à partir d'un unique jeu de chaînes partagé en 22 langues, de sorte qu'un libellé n'est jamais traduit deux fois.
 
 ## Lire les bases de données : le sqlite3 embarqué
 

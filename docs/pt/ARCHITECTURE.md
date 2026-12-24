@@ -58,7 +58,7 @@ desviem para um passo a passo útil a quem quer forjar os mesmos valores.
   gerenciador. Uma Content-Security-Policy estrita libera só a origem do feed de atualização e bloqueia
   todas as outras, então a página não pode ligar para casa com os seus dados.
 
-Ambos são gerados a partir de um único conjunto compartilhado de textos em 21 idiomas, de
+Ambos são gerados a partir de um único conjunto compartilhado de textos em 22 idiomas, de
 modo que um rótulo nunca é traduzido duas vezes.
 
 ## Lendo bancos de dados: o sqlite3 embarcado

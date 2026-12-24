@@ -46,6 +46,7 @@ které aplikace vyžadují, a každou položku vysvětluje srozumitelnými slovy
   - [6.3 Wallet](#63-wallet)
   - [6.4 DroidGuard](#64-droidguard)
   - [6.5 Atestace](#65-atestace)
+  - [6.6 Aktualizace](#66-aktualizace)
 - [7. Exportujte svůj report](#7-exportujte-svůj-report)
 - [8. Akce, které mění stav](#8-akce-které-mění-stav)
 - [9. Jazyk a motiv](#9-jazyk-a-motiv)
@@ -96,7 +97,9 @@ VD Google se dodává dvěma způsoby a oba ukazují přesně stejné informace:
   vašeho správce root.
 
 Vyberte si, co preferujete. Obrazovky, znění i exportovaný report jsou mezi oběma
-identické.
+identické. Modul WebUI přidává jednu obrazovku, kterou aplikace nepotřebuje: záložku
+**Aktualizace**, která udržuje samotný modul aktuální (aplikace se aktualizuje jako
+každá nainstalovaná aplikace). Viz [6.6 Aktualizace](#66-aktualizace).
 
 ## 5. Instalace a první spuštění
 
@@ -112,8 +115,9 @@ kola nahoře.
 
 ## 6. Záložky
 
-Dole je pět záložek: O aplikaci, DroidGuard, RCS, Wallet a Atestace. Jako první se otevře
-O aplikaci.
+Dole je pět záložek pro čtení: O aplikaci, DroidGuard, RCS, Wallet a Atestace. Jako první
+se otevře O aplikaci. Modul WebUI přidává šestou záložku, Aktualizace, pro vlastní
+aktualizaci.
 
 ### 6.1 O aplikaci
 
@@ -191,6 +195,16 @@ Historie toho, které aplikace na vašem zařízení vyžádaly Play Integrity: 
 kdy se ptaly naposledy a kolikrát. To vám umožní poznat, zda daná aplikace kontroluje
 integritu, nebo ne. Vyhledávacím polem filtrujte podle názvu aplikace nebo balíčku.
 
+### 6.6 Aktualizace
+
+*Pouze modul WebUI.* VD Google udržuje modul aktuální ze své záložky Aktualizace. Hledá
+novou podepsanou verzi a aplikuje ji na místě, přírůstkově, stahuje jen soubory, které se
+změnily, a ukazuje průběh, který lze zrušit. Automatické aktualizace jsou volitelné: nic
+se nestáhne ani nepoužije, dokud je nezapnete nebo si sami nezkontrolujete. Toto je jediná
+část VD Google, která používá síť, a vždy jen přijímá své vlastní podepsané aktualizace,
+nikdy o vás nic neodesílá. Aplikace (APK) žádnou takovou záložku nemá, takže ji aktualizujete
+jako každou nainstalovanou aplikaci.
+
 ## 7. Exportujte svůj report
 
 Ikona stažení zapíše report ve formátu **JSON** se stavem vašeho zařízení, RCS, Wallet a
@@ -209,7 +223,7 @@ do lokálního logu JSON na zařízení. Z vašeho telefonu nic neodchází.
 
 ## 9. Jazyk a motiv
 
-VD Google mluví 21 jazyky. Vyberte si svůj při prvním spuštění, nebo jej kdykoli změňte
+VD Google mluví 22 jazyky. Vyberte si svůj při prvním spuštění, nebo jej kdykoli změňte
 pomocí ikony ozubeného kola (dostupné i na obrazovce odepřeného rootu). Ikona jasu
 přepíná mezi světlým a tmavým vzhledem.
 

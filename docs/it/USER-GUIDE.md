@@ -47,6 +47,7 @@ parole semplici. Legge solo sul tuo dispositivo, e non cambia mai nulla a meno c
   - [6.3 Wallet](#63-wallet)
   - [6.4 DroidGuard](#64-droidguard)
   - [6.5 Attestazioni](#65-attestazioni)
+  - [6.6 Aggiornamenti](#66-aggiornamenti)
 - [7. Esporta il tuo report](#7-esporta-il-tuo-report)
 - [8. Azioni che cambiano lo stato](#8-azioni-che-cambiano-lo-stato)
 - [9. Lingua e tema](#9-lingua-e-tema)
@@ -99,7 +100,9 @@ VD Google è distribuito in due modi, e mostrano esattamente le stesse informazi
   root.
 
 Scegli quello che preferisci. Le schermate, la formulazione e il report esportato sono
-identici tra i due.
+identici tra i due. Il modulo WebUI aggiunge una schermata di cui l'app non ha bisogno: una
+scheda **Aggiornamenti** che mantiene aggiornato il modulo stesso (l'app si aggiorna come
+qualsiasi app installata). Vedi [6.6 Aggiornamenti](#66-aggiornamenti).
 
 ## 5. Installazione e primo avvio
 
@@ -115,8 +118,9 @@ dell'ingranaggio in alto.
 
 ## 6. Le schede
 
-Lungo la parte inferiore ci sono cinque schede: Informazioni, DroidGuard, RCS, Wallet e
-Attestazioni. Informazioni si apre per prima.
+Lungo la parte inferiore ci sono cinque schede di lettura: Informazioni, DroidGuard, RCS,
+Wallet e Attestazioni. Informazioni si apre per prima. Il modulo WebUI aggiunge una sesta
+scheda, Aggiornamenti, per il proprio auto-aggiornamento.
 
 ### 6.1 Informazioni
 
@@ -198,6 +202,17 @@ quando hanno chiesto l'ultima volta e quante volte. Questo ti permette di capire
 app verifica l'integrità o no. Usa la casella di ricerca per filtrare per nome dell'app o
 package.
 
+### 6.6 Aggiornamenti
+
+*Solo modulo WebUI.* VD Google mantiene aggiornato il modulo dalla sua scheda Aggiornamenti.
+Verifica la presenza di una nuova versione firmata e la applica sul posto, in modo
+incrementale, scaricando solo i file che sono cambiati e mostrando un avanzamento che puoi
+annullare. Gli aggiornamenti automatici sono facoltativi (opt-in): nulla viene scaricato o
+applicato a meno che tu non lo abiliti o non controlli tu stesso. Questa è l'unica parte di
+VD Google che usa la rete, e riceve sempre e solo i propri aggiornamenti firmati, non invia
+mai nulla che ti riguardi. L'app (APK) non ha una scheda del genere, quindi la aggiorni come
+qualsiasi app installata.
+
 ## 7. Esporta il tuo report
 
 L'icona di download scrive un report **JSON** con lo stato del tuo dispositivo, RCS, Wallet
@@ -217,7 +232,7 @@ lascia il tuo telefono.
 
 ## 9. Lingua e tema
 
-VD Google parla 21 lingue. Scegli la tua al primo avvio, o cambiala in qualsiasi momento
+VD Google parla 22 lingue. Scegli la tua al primo avvio, o cambiala in qualsiasi momento
 dall'icona dell'ingranaggio (disponibile anche nella schermata di root negato). L'icona
 della luminosità passa tra chiaro e scuro.
 

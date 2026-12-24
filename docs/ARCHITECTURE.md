@@ -57,7 +57,7 @@ how-to for someone who wants to fake the same values.
   bridge. A strict Content-Security-Policy allows only the update feed origin and blocks
   every other, so the page cannot phone home with your data.
 
-Both are generated from one shared set of strings in 21 languages, so a label is never
+Both are generated from one shared set of strings in 22 languages, so a label is never
 translated twice.
 
 ## Reading databases: the bundled sqlite3

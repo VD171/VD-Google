@@ -54,7 +54,7 @@ bruksanvisning för någon som vill förfalska samma värden.
   (KernelSU, APatch eller Magisk). Den utför samma läsningar via hanterarens root-brygga.
   En strikt Content-Security-Policy tillåter bara uppdateringsflödets källa och blockerar alla andra, så sidan kan inte ringa hem med dina data.
 
-Båda genereras från en enda delad uppsättning strängar på 21 språk, så en etikett
+Båda genereras från en enda delad uppsättning strängar på 22 språk, så en etikett
 översätts aldrig två gånger.
 
 ## Läsa databaser: den medföljande sqlite3

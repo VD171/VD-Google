@@ -44,6 +44,7 @@ Penjelasan yang ramah dan lengkap tentang VD Google: apa yang ditampilkannya, ar
   - [6.3 Wallet](#63-wallet)
   - [6.4 DroidGuard](#64-droidguard)
   - [6.5 Atestasi](#65-atestasi)
+  - [6.6 Pembaruan](#66-pembaruan)
 - [7. Ekspor laporan Anda](#7-ekspor-laporan-anda)
 - [8. Tindakan yang mengubah status](#8-tindakan-yang-mengubah-status)
 - [9. Bahasa dan tema](#9-bahasa-dan-tema)
@@ -78,7 +79,7 @@ VD Google hadir dalam dua cara, dan keduanya menampilkan informasi yang persis s
 - **Aplikasi (APK).** Aplikasi Android biasa yang Anda pasang dan buka. Meminta root pertama kali, seperti aplikasi root mana pun.
 - **Modul WebUI (ZIP).** Flash di pengelola root Anda (KernelSU, APatch, atau Magisk) dan buka dari sana. Tidak ada yang dipasang sebagai aplikasi, ia berjalan di dalam WebUI pengelola root Anda.
 
-Pilih mana pun yang Anda sukai. Layar, kata-kata, dan laporan ekspornya identik di antara keduanya.
+Pilih mana pun yang Anda sukai. Layar, kata-kata, dan laporan ekspornya identik di antara keduanya. Modul WebUI menambahkan satu layar yang tidak dibutuhkan aplikasi: tab **Pembaruan** yang menjaga modul itu sendiri tetap mutakhir (aplikasi diperbarui seperti aplikasi terpasang mana pun). Lihat [6.6 Pembaruan](#66-pembaruan).
 
 ## 5. Instalasi dan menjalankan pertama kali
 
@@ -90,7 +91,7 @@ Pada pembukaan pertama Anda bisa memilih bahasa, Anda bisa mengubahnya nanti dar
 
 ## 6. Tab
 
-Di sepanjang bagian bawah terdapat lima tab: About, DroidGuard, RCS, Wallet, dan Attestations. About terbuka lebih dulu.
+Di sepanjang bagian bawah terdapat lima tab baca: About, DroidGuard, RCS, Wallet, dan Attestations. About terbuka lebih dulu. Modul WebUI menambahkan tab keenam, Pembaruan, untuk pembaruan-mandirinya sendiri.
 
 ### 6.1 Tentang
 
@@ -130,6 +131,10 @@ Ini adalah tab yang paling kaya. Stempel waktu selalu ditampilkan dalam zona wak
 
 Riwayat aplikasi mana yang meminta Play Integrity di perangkat Anda: ikon, nama, kapan terakhir meminta, dan berapa kali. Ini memungkinkan Anda mengetahui apakah suatu aplikasi memeriksa integritas atau tidak. Gunakan kotak pencarian untuk menyaring berdasarkan nama aplikasi atau paket.
 
+### 6.6 Pembaruan
+
+*Hanya modul WebUI.* VD Google menjaga modul tetap mutakhir dari tab Pembaruannya. Ia memeriksa versi bertanda tangan yang baru dan menerapkannya di tempat, secara bertahap, hanya mengambil berkas yang berubah dan menampilkan progres yang bisa Anda batalkan. Pembaruan otomatis bersifat keikutsertaan (opt-in): tidak ada yang diambil atau diterapkan kecuali Anda mengaktifkannya atau memeriksanya sendiri. Ini satu-satunya bagian VD Google yang menggunakan jaringan, dan ia hanya pernah menerima pembaruan bertanda tangannya sendiri, tidak pernah mengirim apa pun tentang Anda. Aplikasi (APK) tidak memiliki tab seperti ini, jadi Anda memperbaruinya seperti aplikasi terpasang mana pun.
+
 ## 7. Ekspor laporan Anda
 
 Ikon unduh menulis laporan **JSON** dengan status perangkat, RCS, Wallet, dan atestasi Anda. Anda bisa membagikannya atau menyimpannya sebagai berkas. Laporan tidak memuat **nomor telepon, kredensial, dan konten pribadi apa pun**: ia dibersihkan sebelum ditulis. Ia juga menyertakan bagian **diagnostik** opsional (nama skema, jumlah, dan versi, tidak pernah data Anda) yang membantu memecahkan masalah khusus perangkat. Aplikasi dan WebUI menulis laporan yang sama.
@@ -140,7 +145,7 @@ VD Google sebagian besar hanya-baca, tetapi ia bisa melakukan satu **tindakan pe
 
 ## 9. Bahasa dan tema
 
-VD Google berbicara dalam 21 bahasa. Pilih bahasa Anda saat pertama kali dijalankan, atau ubah kapan saja dari ikon roda gigi (juga tersedia di layar root-ditolak). Ikon kecerahan beralih antara terang dan gelap.
+VD Google berbicara dalam 22 bahasa. Pilih bahasa Anda saat pertama kali dijalankan, atau ubah kapan saja dari ikon roda gigi (juga tersedia di layar root-ditolak). Ikon kecerahan beralih antara terang dan gelap.
 
 ## 10. Pertanyaan yang sering diajukan
 

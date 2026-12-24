@@ -43,7 +43,7 @@ Bagaimana VD Google dibangun dan mengapa. Halaman ini menjelaskan desain dan pri
 - **Aplikasi** ditulis dengan Kotlin dan Jetpack Compose (Material 3). Ia memperoleh root melalui libsu `RootService`, tidak pernah dengan memanggil `su` secara langsung, dan ia membaca di dalam layanan berprivilese tersebut.
 - **Modul WebUI** adalah root web HTML/JS kecil yang disajikan oleh pengelola root Anda (KernelSU, APatch, atau Magisk). Ia melakukan pembacaan yang sama melalui jembatan root pengelola. Content-Security-Policy yang ketat hanya mengizinkan origin umpan pembaruan dan memblokir semua yang lain, sehingga halaman tidak bisa menghubungi luar dengan data Anda.
 
-Keduanya dihasilkan dari satu set string bersama dalam 21 bahasa, sehingga sebuah label tidak pernah diterjemahkan dua kali.
+Keduanya dihasilkan dari satu set string bersama dalam 22 bahasa, sehingga sebuah label tidak pernah diterjemahkan dua kali.
 
 ## Membaca basis data: sqlite3 yang disertakan
 

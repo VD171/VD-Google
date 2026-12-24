@@ -55,7 +55,7 @@ scivolare in un manuale per chi vuole falsificare gli stessi valori.
   (KernelSU, APatch o Magisk). Esegue le stesse letture attraverso il ponte root del
   gestore. Una rigida Content-Security-Policy consente solo l'origine del feed di aggiornamento e blocca tutte le altre, così la pagina non può telefonare a casa con i tuoi dati.
 
-Entrambi sono generati da un unico insieme condiviso di stringhe in 21 lingue, così
+Entrambi sono generati da un unico insieme condiviso di stringhe in 22 lingue, così
 un'etichetta non viene mai tradotta due volte.
 
 ## Leggere i database: il sqlite3 incluso

@@ -54,7 +54,7 @@ abdriften, der dieselben Werte fälschen möchte.
   APatch oder Magisk) bereitgestellt wird. Es führt dieselben Lesevorgänge über die Root-Brücke des
   Managers aus. Eine strikte Content-Security-Policy erlaubt nur die Herkunft des Update-Feeds und blockiert alle anderen, sodass die Seite nicht mit deinen Daten nach Hause telefonieren kann.
 
-Beide werden aus einem einzigen gemeinsamen Satz von Zeichenketten in 21 Sprachen erzeugt, sodass
+Beide werden aus einem einzigen gemeinsamen Satz von Zeichenketten in 22 Sprachen erzeugt, sodass
 eine Beschriftung niemals zweimal übersetzt wird.
 
 ## Datenbanken lesen: das mitgelieferte sqlite3

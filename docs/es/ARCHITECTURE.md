@@ -56,7 +56,7 @@ quiera falsificar los mismos valores.
   Content-Security-Policy estricta permite únicamente el origen del feed de actualización y
   bloquea todos los demás, de modo que la página no puede llamar a casa con tus datos.
 
-Ambas se generan a partir de un único conjunto compartido de cadenas en 21 idiomas, de modo que una
+Ambas se generan a partir de un único conjunto compartido de cadenas en 22 idiomas, de modo que una
 etiqueta nunca se traduce dos veces.
 
 ## Leer bases de datos: el sqlite3 incluido

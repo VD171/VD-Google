@@ -46,6 +46,7 @@ Play Integrity, o które proszą aplikacje, i wyjaśnia każdy element prostymi 
   - [6.3 Wallet](#63-wallet)
   - [6.4 DroidGuard](#64-droidguard)
   - [6.5 Atestacje](#65-atestacje)
+  - [6.6 Aktualizacje](#66-aktualizacje)
 - [7. Wyeksportuj swój raport](#7-wyeksportuj-swój-raport)
 - [8. Działania, które zmieniają stan](#8-działania-które-zmieniają-stan)
 - [9. Język i motyw](#9-język-i-motyw)
@@ -99,7 +100,9 @@ VD Google jest dostarczany na dwa sposoby i pokazują one dokładnie te same inf
   WebUI twojego menedżera roota.
 
 Wybierz to, co wolisz. Ekrany, sformułowania i eksportowany raport są identyczne między
-tymi dwoma.
+tymi dwoma. Moduł WebUI dodaje jeden ekran, którego aplikacja nie potrzebuje: kartę
+**Aktualizacje**, która utrzymuje sam moduł w aktualności (aplikacja aktualizuje się jak
+każda zainstalowana aplikacja). Zobacz [6.6 Aktualizacje](#66-aktualizacje).
 
 ## 5. Instalacja i pierwsze uruchomienie
 
@@ -115,8 +118,9 @@ zębatego u góry.
 
 ## 6. Karty
 
-Na dole znajduje się pięć kart: Informacje, DroidGuard, RCS, Wallet i Atestacje. Jako
-pierwsza otwiera się Informacje.
+Na dole znajduje się pięć kart do odczytu: Informacje, DroidGuard, RCS, Wallet i Atestacje.
+Jako pierwsza otwiera się Informacje. Moduł WebUI dodaje szóstą kartę, Aktualizacje, do
+własnej samoaktualizacji.
 
 ### 6.1 Informacje
 
@@ -198,6 +202,16 @@ kiedy ostatnio pytały i ile razy. Pozwala to stwierdzić, czy dana aplikacja sp
 integralność, czy nie. Użyj pola wyszukiwania, aby filtrować po nazwie aplikacji lub
 pakiecie.
 
+### 6.6 Aktualizacje
+
+*Tylko moduł WebUI.* VD Google utrzymuje moduł w aktualności z karty Aktualizacje. Sprawdza,
+czy jest nowa podpisana wersja, i stosuje ją w miejscu, przyrostowo, pobierając tylko te
+pliki, które się zmieniły, i pokazując postęp, który możesz anulować. Automatyczne
+aktualizacje są opcjonalne: nic nie jest pobierane ani stosowane, dopóki tego nie włączysz
+lub nie sprawdzisz samodzielnie. To jedyna część VD Google, która korzysta z sieci, i
+odbiera ona wyłącznie własne podpisane aktualizacje, nigdy nie wysyła niczego o tobie.
+Aplikacja (APK) nie ma takiej karty, więc aktualizujesz ją jak każdą zainstalowaną aplikację.
+
 ## 7. Wyeksportuj swój raport
 
 Ikona pobierania zapisuje raport **JSON** ze stanem twojego urządzenia, RCS, Wallet i
@@ -217,7 +231,7 @@ opuszcza twojego telefonu.
 
 ## 9. Język i motyw
 
-VD Google mówi w 21 językach. Wybierz swój przy pierwszym uruchomieniu lub zmień go w
+VD Google mówi w 22 językach. Wybierz swój przy pierwszym uruchomieniu lub zmień go w
 dowolnej chwili z ikony koła zębatego (dostępnej również na ekranie odmowy roota). Ikona
 jasności przełącza między trybem jasnym a ciemnym.
 

@@ -47,6 +47,7 @@ dị. Nó chỉ đọc trên thiết bị của bạn, và nó không bao giờ 
   - [6.3 Wallet](#63-wallet)
   - [6.4 DroidGuard](#64-droidguard)
   - [6.5 Chứng thực](#65-chứng-thực)
+  - [6.6 Cập nhật](#66-cập-nhật)
 - [7. Xuất báo cáo của bạn](#7-xuất-báo-cáo-của-bạn)
 - [8. Các hành động thay đổi trạng thái](#8-các-hành-động-thay-đổi-trạng-thái)
 - [9. Ngôn ngữ và giao diện](#9-ngôn-ngữ-và-giao-diện)
@@ -99,7 +100,9 @@ VD Google đến theo hai cách, và chúng hiển thị chính xác cùng một
   của trình quản lý root của bạn.
 
 Chọn cái bạn thích hơn. Các màn hình, cách diễn đạt và báo cáo xuất ra là giống hệt nhau giữa
-hai bên.
+hai bên. Module WebUI thêm một màn hình mà ứng dụng không cần: một tab **Cập nhật** giữ cho
+chính module luôn mới (ứng dụng được cập nhật như bất kỳ ứng dụng đã cài nào). Xem
+[6.6 Cập nhật](#66-cập-nhật).
 
 ## 5. Cài đặt và lần chạy đầu tiên
 
@@ -115,8 +118,8 @@ trên cùng.
 
 ## 6. Các tab
 
-Dọc dưới cùng là năm tab: Giới thiệu, DroidGuard, RCS, Wallet và Chứng thực. Giới thiệu mở
-trước.
+Dọc dưới cùng là năm tab để đọc: Giới thiệu, DroidGuard, RCS, Wallet và Chứng thực. Giới
+thiệu mở trước. Module WebUI thêm một tab thứ sáu, Cập nhật, để tự cập nhật chính nó.
 
 ### 6.1 Giới thiệu
 
@@ -194,6 +197,16 @@ lần hỏi gần nhất, và bao nhiêu lần. Điều này cho phép bạn bi�
 kiểm tra tính toàn vẹn hay không. Dùng ô tìm kiếm để lọc theo tên ứng dụng hoặc gói
 (package).
 
+### 6.6 Cập nhật
+
+*Chỉ dành cho module WebUI.* VD Google giữ cho module luôn mới từ tab Cập nhật của nó. Nó
+kiểm tra xem có phiên bản đã ký mới hay không và áp dụng tại chỗ, theo từng phần, chỉ tải về
+những tập tin đã thay đổi và hiển thị tiến trình mà bạn có thể hủy. Cập nhật tự động là tùy
+chọn tham gia (opt-in): không có gì được tải về hay áp dụng trừ khi bạn bật nó hoặc tự mình
+kiểm tra. Đây là phần duy nhất của VD Google dùng mạng, và nó chỉ nhận các bản cập nhật đã ký
+của chính nó, không bao giờ gửi bất cứ điều gì về bạn. Ứng dụng (APK) không có tab như vậy, nên
+bạn cập nhật nó như bất kỳ ứng dụng đã cài nào.
+
 ## 7. Xuất báo cáo của bạn
 
 Biểu tượng tải xuống ghi một báo cáo **JSON** với trạng thái thiết bị, RCS, Wallet và chứng
@@ -212,7 +225,7 @@ lai bắt đầu lại từ đầu. Mọi hành động thay đổi trạng thá
 
 ## 9. Ngôn ngữ và giao diện
 
-VD Google nói 21 ngôn ngữ. Chọn ngôn ngữ của bạn ở lần chạy đầu, hoặc đổi nó bất cứ lúc nào
+VD Google nói 22 ngôn ngữ. Chọn ngôn ngữ của bạn ở lần chạy đầu, hoặc đổi nó bất cứ lúc nào
 từ biểu tượng bánh răng (cũng có sẵn trên màn hình bị-từ-chối-root). Biểu tượng độ sáng
 chuyển giữa giao diện sáng và tối.
 

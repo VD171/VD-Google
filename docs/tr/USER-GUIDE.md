@@ -47,6 +47,7 @@ sade sözcüklerle açıklar. Yalnızca cihazınızda okur ve siz istemedikçe h
   - [6.3 Wallet](#63-wallet)
   - [6.4 DroidGuard](#64-droidguard)
   - [6.5 Doğrulamalar](#65-doğrulamalar)
+  - [6.6 Güncellemeler](#66-güncellemeler)
 - [7. Raporunuzu dışa aktarın](#7-raporunuzu-dışa-aktarın)
 - [8. Durumu değiştiren eylemler](#8-durumu-değiştiren-eylemler)
 - [9. Dil ve tema](#9-dil-ve-tema)
@@ -100,7 +101,9 @@ VD Google iki şekilde gelir ve ikisi de tam olarak aynı bilgileri gösterir:
   çalışır.
 
 Hangisini tercih ederseniz onu seçin. Ekranlar, ifadeler ve dışa aktarılan rapor ikisi
-arasında aynıdır.
+arasında aynıdır. WebUI modülü, uygulamanın ihtiyaç duymadığı bir ekran ekler: modülün
+kendisini güncel tutan bir **Güncellemeler** sekmesi (uygulama, kurulu herhangi bir
+uygulama gibi güncellenir). Bkz. [6.6 Güncellemeler](#66-güncellemeler).
 
 ## 5. Kurulum ve ilk çalıştırma
 
@@ -116,8 +119,9 @@ değiştirebilirsiniz.
 
 ## 6. Sekmeler
 
-Alt kısımda beş sekme vardır: Hakkında, DroidGuard, RCS, Wallet ve Doğrulamalar. İlk
-olarak Hakkında açılır.
+Alt kısımda beş okuma sekmesi vardır: Hakkında, DroidGuard, RCS, Wallet ve Doğrulamalar.
+İlk olarak Hakkında açılır. WebUI modülü, kendi kendini güncellemesi için altıncı bir
+sekme, Güncellemeler, ekler.
 
 ### 6.1 Hakkında
 
@@ -196,6 +200,17 @@ zaman istedikleri ve kaç kez. Bu, belirli bir uygulamanın bütünlüğü kontr
 etmediğini anlamanızı sağlar. Uygulama adına veya pakete göre filtrelemek için arama
 kutusunu kullanın.
 
+### 6.6 Güncellemeler
+
+*Yalnızca WebUI modülü.* VD Google, modülü Güncellemeler sekmesinden güncel tutar. Yeni,
+imzalı bir sürüm olup olmadığını denetler ve onu yerinde, artımlı olarak uygular, yalnızca
+değişen dosyaları indirir ve iptal edebileceğiniz bir ilerleme gösterir. Otomatik
+güncellemeler isteğe bağlıdır (opt-in): siz etkinleştirmedikçe veya kendiniz denetlemedikçe
+hiçbir şey indirilmez veya uygulanmaz. Bu, VD Google'ın ağı kullanan tek parçasıdır ve
+yalnızca kendi imzalı güncellemelerini alır, sizinle ilgili asla hiçbir şey göndermez.
+Uygulamada (APK) böyle bir sekme yoktur, bu yüzden onu kurulu herhangi bir uygulama gibi
+güncellersiniz.
+
 ## 7. Raporunuzu dışa aktarın
 
 İndirme simgesi, cihaz, RCS, Wallet ve doğrulama durumunuzla birlikte bir **JSON** raporu
@@ -215,7 +230,7 @@ onaylamanızı ister ve cihazdaki yerel bir JSON günlüğüne yazılır. Hiçbi
 
 ## 9. Dil ve tema
 
-VD Google 21 dil konuşur. İlk çalıştırmada dilinizi seçin veya dişli simgesinden (root
+VD Google 22 dil konuşur. İlk çalıştırmada dilinizi seçin veya dişli simgesinden (root
 reddedildi ekranında da mevcuttur) istediğiniz zaman değiştirin. Parlaklık simgesi açık
 ve koyu arasında geçiş yapar.
 

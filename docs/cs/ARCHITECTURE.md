@@ -54,7 +54,7 @@ pro někoho, kdo chce stejné hodnoty zfalšovat.
   (KernelSU, APatch nebo Magisk). Provádí stejná čtení přes rootovací most správce. Přísná
   Content-Security-Policy povoluje jen původ aktualizačního kanálu a blokuje všechny ostatní, takže stránka nemůže volat domů s vašimi daty.
 
-Obě jsou generovány z jedné sdílené sady řetězců ve 21 jazycích, takže se žádný popisek
+Obě jsou generovány z jedné sdílené sady řetězců ve 22 jazycích, takže se žádný popisek
 nikdy nepřekládá dvakrát.
 
 ## Čtení databází: přibalený sqlite3

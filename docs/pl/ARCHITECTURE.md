@@ -55,7 +55,7 @@ zamieniły się w poradnik dla kogoś, kto chciałby sfałszować te same warto�
   roota (KernelSU, APatch lub Magisk). Wykonuje te same odczyty przez mostek roota
   menedżera. Ścisła Content-Security-Policy zezwala tylko na źródło kanału aktualizacji i blokuje wszystkie inne, więc strona nie może zadzwonić do domu z twoimi danymi.
 
-Oba są generowane z jednego wspólnego zestawu tekstów w 21 językach, więc etykieta nigdy
+Oba są generowane z jednego wspólnego zestawu tekstów w 22 językach, więc etykieta nigdy
 nie jest tłumaczona dwa razy.
 
 ## Czytanie baz danych: wbudowany sqlite3

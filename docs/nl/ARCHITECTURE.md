@@ -54,7 +54,7 @@ naar een handleiding voor iemand die dezelfde waarden wil vervalsen.
   APatch of Magisk) wordt geserveerd. Ze voert dezelfde leesbewerkingen uit via de
   root-brug van de manager. Een strikt Content-Security-Policy staat alleen de oorsprong van de update-feed toe en blokkeert alle andere, zodat de pagina niet met je gegevens naar huis kan bellen.
 
-Beide worden gegenereerd uit één gedeelde set strings in 21 talen, zodat een label nooit
+Beide worden gegenereerd uit één gedeelde set strings in 22 talen, zodat een label nooit
 twee keer wordt vertaald.
 
 ## Databases lezen: de meegeleverde sqlite3

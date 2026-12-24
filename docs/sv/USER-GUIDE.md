@@ -46,6 +46,7 @@ Integrity-attesteringar som appar begär, och förklarar varje post i klartext. 
   - [6.3 Wallet](#63-wallet)
   - [6.4 DroidGuard](#64-droidguard)
   - [6.5 Attesteringar](#65-attesteringar)
+  - [6.6 Uppdateringar](#66-uppdateringar)
 - [7. Exportera din rapport](#7-exportera-din-rapport)
 - [8. Åtgärder som ändrar tillstånd](#8-åtgärder-som-ändrar-tillstånd)
 - [9. Språk och tema](#9-språk-och-tema)
@@ -97,7 +98,9 @@ VD Google levereras på två sätt, och de visar exakt samma information:
   root-hanterares WebUI.
 
 Välj det du föredrar. Skärmarna, formuleringarna och den exporterade rapporten är
-identiska mellan de två.
+identiska mellan de två. WebUI-modulen lägger till en skärm som appen inte behöver: en
+**Uppdateringar**-flik som håller själva modulen aktuell (appen uppdateras som vilken
+installerad app som helst). Se [6.6 Uppdateringar](#66-uppdateringar).
 
 ## 5. Installation och första start
 
@@ -113,8 +116,9 @@ högst upp.
 
 ## 6. Flikarna
 
-Längs botten finns fem flikar: Om, DroidGuard, RCS, Wallet och Attesteringar. Om öppnas
-först.
+Längs botten finns fem läsflikar: Om, DroidGuard, RCS, Wallet och Attesteringar. Om öppnas
+först. WebUI-modulen lägger till en sjätte flik, Uppdateringar, för sin egen
+självuppdatering.
 
 ### 6.1 Om
 
@@ -192,6 +196,16 @@ Historiken över vilka appar som begärde Play Integrity på din enhet: ikon, na
 senast frågade och hur många gånger. Detta låter dig avgöra om en given app kontrollerar
 integritet eller inte. Använd sökrutan för att filtrera på appnamn eller paket.
 
+### 6.6 Uppdateringar
+
+*Endast WebUI-modulen.* VD Google håller modulen aktuell från dess Uppdateringar-flik. Den
+söker efter en ny signerad version och tillämpar den på plats, inkrementellt, och hämtar
+bara de filer som har ändrats och visar förlopp som du kan avbryta. Automatiska
+uppdateringar är opt-in: ingenting hämtas eller tillämpas om du inte aktiverar det eller
+själv söker. Detta är den enda delen av VD Google som använder nätverket, och den tar bara
+emot sina egna signerade uppdateringar, den skickar aldrig något om dig. Appen (APK) har
+ingen sådan flik, så du uppdaterar den som vilken installerad app som helst.
+
 ## 7. Exportera din rapport
 
 Nedladdningsikonen skriver en **JSON**-rapport med din enhet, RCS, Wallet och
@@ -210,7 +224,7 @@ JSON-logg på enheten. Ingenting lämnar din telefon.
 
 ## 9. Språk och tema
 
-VD Google talar 21 språk. Välj ditt vid första start, eller ändra det när som helst från
+VD Google talar 22 språk. Välj ditt vid första start, eller ändra det när som helst från
 kugghjulsikonen (även tillgänglig på skärmen för nekad root). Ljusstyrkeikonen växlar
 mellan ljust och mörkt.
 

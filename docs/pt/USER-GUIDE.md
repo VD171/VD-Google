@@ -47,6 +47,7 @@ cada item em palavras simples. Ele lê apenas no seu aparelho e nunca altera nad
   - [6.3 Wallet](#63-wallet)
   - [6.4 DroidGuard](#64-droidguard)
   - [6.5 Atestações](#65-atestações)
+  - [6.6 Atualizações](#66-atualizações)
 - [7. Exporte seu relatório](#7-exporte-seu-relatório)
 - [8. Ações que alteram o estado](#8-ações-que-alteram-o-estado)
 - [9. Idioma e tema](#9-idioma-e-tema)
@@ -101,7 +102,9 @@ O VD Google é distribuído de duas formas, e elas mostram exatamente as mesmas 
   gerenciador de root.
 
 Escolha o que preferir. As telas, a redação e o relatório exportado são idênticos entre os
-dois.
+dois. O módulo WebUI adiciona uma tela que o aplicativo não precisa: uma aba
+**Atualizações** que mantém o próprio módulo em dia (o aplicativo se atualiza como qualquer
+aplicativo instalado). Veja [6.6 Atualizações](#66-atualizações).
 
 ## 5. Instalação e primeira execução
 
@@ -117,8 +120,9 @@ de engrenagem no topo.
 
 ## 6. As abas
 
-Na parte de baixo há cinco abas: Sobre, DroidGuard, RCS, Wallet e Atestações. A aba Sobre
-abre primeiro.
+Na parte de baixo há cinco abas de leitura: Sobre, DroidGuard, RCS, Wallet e Atestações. A
+aba Sobre abre primeiro. O módulo WebUI adiciona uma sexta aba, Atualizações, para a sua
+própria autoatualização.
 
 ### 6.1 Sobre
 
@@ -200,6 +204,16 @@ nome, quando pediram pela última vez e quantas vezes. Isso permite que você sa
 determinado aplicativo verifica integridade ou não. Use a caixa de busca para filtrar por
 nome do aplicativo ou pacote.
 
+### 6.6 Atualizações
+
+*Apenas módulo WebUI.* O VD Google mantém o módulo em dia pela aba Atualizações. Ele
+verifica se há uma nova versão assinada e a aplica no lugar, de forma incremental, buscando
+apenas os arquivos que mudaram e mostrando um progresso que você pode cancelar. As
+atualizações automáticas são opcionais: nada é buscado ou aplicado a menos que você ative ou
+verifique por conta própria. Esta é a única parte do VD Google que usa a rede, e ela só
+recebe as próprias atualizações assinadas, nunca envia nada sobre você. O aplicativo (APK)
+não tem essa aba, então você o atualiza como qualquer aplicativo instalado.
+
 ## 7. Exporte seu relatório
 
 O ícone de download grava um relatório **JSON** com o estado do seu dispositivo, RCS,
@@ -219,7 +233,7 @@ telefone.
 
 ## 9. Idioma e tema
 
-O VD Google fala 21 idiomas. Escolha o seu na primeira execução, ou mude-o a qualquer
+O VD Google fala 22 idiomas. Escolha o seu na primeira execução, ou mude-o a qualquer
 momento pelo ícone de engrenagem (também disponível na tela de root negado). O ícone de
 brilho alterna entre claro e escuro.
 

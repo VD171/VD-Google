@@ -55,7 +55,7 @@ giờ trôi dạt thành một hướng dẫn cho người muốn giả mạo ch
   APatch hoặc Magisk) phục vụ. Nó thực hiện cùng những thao tác đọc thông qua cầu nối root
   của trình quản lý. Một Content-Security-Policy nghiêm ngặt chỉ cho phép nguồn gốc của luồng cập nhật và chặn mọi nguồn khác, nên trang này không thể gọi về nhà với dữ liệu của bạn.
 
-Cả hai đều được tạo ra từ một bộ chuỗi dùng chung duy nhất trong 21 ngôn ngữ, nên một nhãn
+Cả hai đều được tạo ra từ một bộ chuỗi dùng chung duy nhất trong 22 ngôn ngữ, nên một nhãn
 không bao giờ bị dịch hai lần.
 
 ## Đọc cơ sở dữ liệu: sqlite3 đi kèm

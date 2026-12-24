@@ -46,6 +46,7 @@ Integrity que solicitan las apps, y explica cada elemento en palabras sencillas.
   - [6.3 Wallet](#63-wallet)
   - [6.4 DroidGuard](#64-droidguard)
   - [6.5 Atestaciones](#65-atestaciones)
+  - [6.6 Actualizaciones](#66-actualizaciones)
 - [7. Exporta tu informe](#7-exporta-tu-informe)
 - [8. Acciones que cambian el estado](#8-acciones-que-cambian-el-estado)
 - [9. Idioma y tema](#9-idioma-y-tema)
@@ -96,7 +97,9 @@ VD Google se distribuye de dos maneras, y muestran exactamente la misma informac
   desde ahí. Nada se instala como app, corre dentro de la WebUI de tu gestor de root.
 
 Elige el que prefieras. Las pantallas, la redacción y el informe exportado son idénticos entre los
-dos.
+dos. El módulo WebUI añade una pantalla que la app no necesita: una pestaña **Actualizaciones** que
+mantiene el propio módulo al día (la app se actualiza como cualquier app instalada). Consulta
+[6.6 Actualizaciones](#66-actualizaciones).
 
 ## 5. Instalación y primer uso
 
@@ -112,8 +115,9 @@ engranaje en la parte superior.
 
 ## 6. Las pestañas
 
-En la parte inferior hay cinco pestañas: Acerca de, DroidGuard, RCS, Wallet y Atestaciones. Acerca de
-se abre primero.
+En la parte inferior hay cinco pestañas de lectura: Acerca de, DroidGuard, RCS, Wallet y
+Atestaciones. Acerca de se abre primero. El módulo WebUI añade una sexta pestaña, Actualizaciones,
+para su propia autoactualización.
 
 ### 6.1 Acerca de
 
@@ -189,6 +193,16 @@ El historial de qué apps solicitaron Play Integrity en tu dispositivo: icono, n
 preguntaron por última vez y cuántas veces. Esto te permite saber si una app determinada verifica la
 integridad o no. Usa el cuadro de búsqueda para filtrar por nombre de app o paquete.
 
+### 6.6 Actualizaciones
+
+*Solo módulo WebUI.* VD Google mantiene el módulo al día desde su pestaña Actualizaciones. Busca una
+nueva versión firmada y la aplica en el sitio, de forma incremental, descargando solo los archivos
+que cambiaron y mostrando un progreso que puedes cancelar. Las actualizaciones automáticas son
+opcionales: no se descarga ni se aplica nada a menos que las actives o lo compruebes tú mismo. Esta
+es la única parte de VD Google que usa la red, y solo recibe sus propias actualizaciones firmadas,
+nunca envía nada sobre ti. La app (APK) no tiene una pestaña así, por lo que la actualizas como cualquier app
+instalada.
+
 ## 7. Exporta tu informe
 
 El icono de descarga escribe un informe **JSON** con el estado de tu dispositivo, RCS, Wallet y
@@ -207,7 +221,7 @@ registro JSON local en el dispositivo. Nada sale de tu teléfono.
 
 ## 9. Idioma y tema
 
-VD Google habla 21 idiomas. Elige el tuyo en el primer uso, o cámbialo en cualquier momento desde el
+VD Google habla 22 idiomas. Elige el tuyo en el primer uso, o cámbialo en cualquier momento desde el
 icono del engranaje (también disponible en la pantalla de root denegado). El icono de brillo cambia
 entre claro y oscuro.
 
