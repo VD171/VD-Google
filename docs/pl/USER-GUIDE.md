@@ -206,9 +206,7 @@ pakiecie.
 
 *Tylko moduł WebUI.* VD Google utrzymuje moduł w aktualności z karty Aktualizacje. Sprawdza,
 czy jest nowa podpisana wersja, i stosuje ją w miejscu, przyrostowo, pobierając tylko te
-pliki, które się zmieniły, i pokazując postęp, który możesz anulować. Automatyczne
-aktualizacje są opcjonalne: nic nie jest pobierane ani stosowane, dopóki tego nie włączysz
-lub nie sprawdzisz samodzielnie. To jedyna część VD Google, która korzysta z sieci, i
+pliki, które się zmieniły, i pokazując postęp, który możesz anulować. Automatyczne aktualizacje są domyślnie włączone: moduł szuka ich przy uruchamianiu urządzenia i przy otwieraniu WebUI, a znalezione stosuje. Jedno i drugie możesz wyłączyć w tej karcie. To jedyna część VD Google, która korzysta z sieci, i
 odbiera ona wyłącznie własne podpisane aktualizacje, nigdy nie wysyła niczego o tobie.
 Aplikacja (APK) nie ma takiej karty, więc aktualizujesz ją jak każdą zainstalowaną aplikację.
 

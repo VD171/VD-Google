@@ -202,8 +202,7 @@ controleert of niet. Gebruik het zoekvak om te filteren op app-naam of pakket.
 *Alleen WebUI-module.* VD Google houdt de module actueel vanuit zijn Updates-tabblad. Het
 controleert op een nieuwe ondertekende versie en past die ter plaatse toe, incrementeel,
 waarbij het alleen de gewijzigde bestanden ophaalt en voortgang toont die je kunt annuleren.
-Automatische updates zijn opt-in: er wordt niets opgehaald of toegepast tenzij je het
-inschakelt of zelf controleert. Dit is het enige deel van VD Google dat het netwerk gebruikt,
+Automatische updates staan standaard aan: de module zoekt ernaar wanneer het toestel opstart en wanneer je de WebUI opent, en past toe wat hij vindt. Je kunt beide in dit tabblad uitzetten. Dit is het enige deel van VD Google dat het netwerk gebruikt,
 en het ontvangt alleen ooit zijn eigen ondertekende updates, het verstuurt nooit iets over
 jou. De app (APK) heeft zo'n tabblad niet, dus je werkt hem bij zoals elke geïnstalleerde app.
 

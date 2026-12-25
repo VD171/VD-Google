@@ -201,9 +201,7 @@ kiểm tra tính toàn vẹn hay không. Dùng ô tìm kiếm để lọc theo t
 
 *Chỉ dành cho module WebUI.* VD Google giữ cho module luôn mới từ tab Cập nhật của nó. Nó
 kiểm tra xem có phiên bản đã ký mới hay không và áp dụng tại chỗ, theo từng phần, chỉ tải về
-những tập tin đã thay đổi và hiển thị tiến trình mà bạn có thể hủy. Cập nhật tự động là tùy
-chọn tham gia (opt-in): không có gì được tải về hay áp dụng trừ khi bạn bật nó hoặc tự mình
-kiểm tra. Đây là phần duy nhất của VD Google dùng mạng, và nó chỉ nhận các bản cập nhật đã ký
+những tập tin đã thay đổi và hiển thị tiến trình mà bạn có thể hủy. Cập nhật tự động được bật theo mặc định: module kiểm tra khi thiết bị khởi động và khi bạn mở WebUI, rồi áp dụng những gì tìm thấy. Bạn có thể tắt từng mục trong tab này. Đây là phần duy nhất của VD Google dùng mạng, và nó chỉ nhận các bản cập nhật đã ký
 của chính nó, không bao giờ gửi bất cứ điều gì về bạn. Ứng dụng (APK) không có tab như vậy, nên
 bạn cập nhật nó như bất kỳ ứng dụng đã cài nào.
 

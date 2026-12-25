@@ -200,9 +200,7 @@ integritet eller inte. Använd sökrutan för att filtrera på appnamn eller pak
 
 *Endast WebUI-modulen.* VD Google håller modulen aktuell från dess Uppdateringar-flik. Den
 söker efter en ny signerad version och tillämpar den på plats, inkrementellt, och hämtar
-bara de filer som har ändrats och visar förlopp som du kan avbryta. Automatiska
-uppdateringar är opt-in: ingenting hämtas eller tillämpas om du inte aktiverar det eller
-själv söker. Detta är den enda delen av VD Google som använder nätverket, och den tar bara
+bara de filer som har ändrats och visar förlopp som du kan avbryta. Automatiska uppdateringar är på som standard: modulen söker efter dem när enheten startar och när du öppnar WebUI, och tillämpar det den hittar. Du kan stänga av båda på den här fliken. Detta är den enda delen av VD Google som använder nätverket, och den tar bara
 emot sina egna signerade uppdateringar, den skickar aldrig något om dig. Appen (APK) har
 ingen sådan flik, så du uppdaterar den som vilken installerad app som helst.
 

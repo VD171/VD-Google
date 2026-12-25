@@ -197,8 +197,7 @@ integridad o no. Usa el cuadro de búsqueda para filtrar por nombre de app o paq
 
 *Solo módulo WebUI.* VD Google mantiene el módulo al día desde su pestaña Actualizaciones. Busca una
 nueva versión firmada y la aplica en el sitio, de forma incremental, descargando solo los archivos
-que cambiaron y mostrando un progreso que puedes cancelar. Las actualizaciones automáticas son
-opcionales: no se descarga ni se aplica nada a menos que las actives o lo compruebes tú mismo. Esta
+que cambiaron y mostrando un progreso que puedes cancelar. Las actualizaciones automáticas están activadas de forma predeterminada: el módulo las busca al arrancar el dispositivo y al abrir la WebUI, y aplica lo que encuentra. Puedes desactivar cualquiera de las dos en esta pestaña. Esta
 es la única parte de VD Google que usa la red, y solo recibe sus propias actualizaciones firmadas,
 nunca envía nada sobre ti. La app (APK) no tiene una pestaña así, por lo que la actualizas como cualquier app
 instalada.

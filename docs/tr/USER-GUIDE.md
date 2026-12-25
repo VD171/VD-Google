@@ -204,9 +204,7 @@ kutusunu kullanın.
 
 *Yalnızca WebUI modülü.* VD Google, modülü Güncellemeler sekmesinden güncel tutar. Yeni,
 imzalı bir sürüm olup olmadığını denetler ve onu yerinde, artımlı olarak uygular, yalnızca
-değişen dosyaları indirir ve iptal edebileceğiniz bir ilerleme gösterir. Otomatik
-güncellemeler isteğe bağlıdır (opt-in): siz etkinleştirmedikçe veya kendiniz denetlemedikçe
-hiçbir şey indirilmez veya uygulanmaz. Bu, VD Google'ın ağı kullanan tek parçasıdır ve
+değişen dosyaları indirir ve iptal edebileceğiniz bir ilerleme gösterir. Otomatik güncellemeler varsayılan olarak açıktır: modül, cihaz başlatıldığında ve WebUI'yi açtığınızda güncellemeleri denetler ve bulduğunu uygular. İkisini de bu sekmeden kapatabilirsiniz. Bu, VD Google'ın ağı kullanan tek parçasıdır ve
 yalnızca kendi imzalı güncellemelerini alır, sizinle ilgili asla hiçbir şey göndermez.
 Uygulamada (APK) böyle bir sekme yoktur, bu yüzden onu kurulu herhangi bir uygulama gibi
 güncellersiniz.

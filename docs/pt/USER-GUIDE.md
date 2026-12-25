@@ -208,9 +208,7 @@ nome do aplicativo ou pacote.
 
 *Apenas módulo WebUI.* O VD Google mantém o módulo em dia pela aba Atualizações. Ele
 verifica se há uma nova versão assinada e a aplica no lugar, de forma incremental, buscando
-apenas os arquivos que mudaram e mostrando um progresso que você pode cancelar. As
-atualizações automáticas são opcionais: nada é buscado ou aplicado a menos que você ative ou
-verifique por conta própria. Esta é a única parte do VD Google que usa a rede, e ela só
+apenas os arquivos que mudaram e mostrando um progresso que você pode cancelar. As atualizações automáticas vêm ligadas por padrão: o módulo procura por elas quando o aparelho inicia e quando você abre a WebUI, e aplica o que encontrar. Você pode desligar qualquer uma das duas nesta aba. Esta é a única parte do VD Google que usa a rede, e ela só
 recebe as próprias atualizações assinadas, nunca envia nada sobre você. O aplicativo (APK)
 não tem essa aba, então você o atualiza como qualquer aplicativo instalado.
 

@@ -207,8 +207,7 @@ package.
 *Solo modulo WebUI.* VD Google mantiene aggiornato il modulo dalla sua scheda Aggiornamenti.
 Verifica la presenza di una nuova versione firmata e la applica sul posto, in modo
 incrementale, scaricando solo i file che sono cambiati e mostrando un avanzamento che puoi
-annullare. Gli aggiornamenti automatici sono facoltativi (opt-in): nulla viene scaricato o
-applicato a meno che tu non lo abiliti o non controlli tu stesso. Questa è l'unica parte di
+annullare. Gli aggiornamenti automatici sono attivi per impostazione predefinita: il modulo li cerca all'avvio del dispositivo e all'apertura della WebUI, e applica ciò che trova. Puoi disattivare l'uno o l'altro in questa scheda. Questa è l'unica parte di
 VD Google che usa la rete, e riceve sempre e solo i propri aggiornamenti firmati, non invia
 mai nulla che ti riguardi. L'app (APK) non ha una scheda del genere, quindi la aggiorni come
 qualsiasi app installata.

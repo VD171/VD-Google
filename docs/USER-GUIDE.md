@@ -199,8 +199,7 @@ integrity or not. Use the search box to filter by app name or package.
 
 *WebUI module only.* VD Google keeps the module current from its Updates tab. It checks for
 a new signed version and applies it in place, incrementally, fetching only the files that
-changed and showing progress you can cancel. Automatic updates are opt-in: nothing is
-fetched or applied unless you enable it or check for yourself. This is the only part of VD
+changed and showing progress you can cancel. Automatic updates are on by default: the module checks when the device starts and when you open the WebUI, and applies what it finds. You can turn either one off in this tab. This is the only part of VD
 Google that uses the network, and it only ever receives its own signed updates, it never
 sends anything about you. The app (APK) has no such tab, so you update it like any installed app.
 

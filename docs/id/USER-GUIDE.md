@@ -133,7 +133,7 @@ Riwayat aplikasi mana yang meminta Play Integrity di perangkat Anda: ikon, nama,
 
 ### 6.6 Pembaruan
 
-*Hanya modul WebUI.* VD Google menjaga modul tetap mutakhir dari tab Pembaruannya. Ia memeriksa versi bertanda tangan yang baru dan menerapkannya di tempat, secara bertahap, hanya mengambil berkas yang berubah dan menampilkan progres yang bisa Anda batalkan. Pembaruan otomatis bersifat keikutsertaan (opt-in): tidak ada yang diambil atau diterapkan kecuali Anda mengaktifkannya atau memeriksanya sendiri. Ini satu-satunya bagian VD Google yang menggunakan jaringan, dan ia hanya pernah menerima pembaruan bertanda tangannya sendiri, tidak pernah mengirim apa pun tentang Anda. Aplikasi (APK) tidak memiliki tab seperti ini, jadi Anda memperbaruinya seperti aplikasi terpasang mana pun.
+*Hanya modul WebUI.* VD Google menjaga modul tetap mutakhir dari tab Pembaruannya. Ia memeriksa versi bertanda tangan yang baru dan menerapkannya di tempat, secara bertahap, hanya mengambil berkas yang berubah dan menampilkan progres yang bisa Anda batalkan. Pembaruan otomatis aktif secara bawaan: modul memeriksanya saat perangkat menyala dan saat Anda membuka WebUI, lalu menerapkan yang ditemukan. Anda bisa mematikan salah satunya di tab ini. Ini satu-satunya bagian VD Google yang menggunakan jaringan, dan ia hanya pernah menerima pembaruan bertanda tangannya sendiri, tidak pernah mengirim apa pun tentang Anda. Aplikasi (APK) tidak memiliki tab seperti ini, jadi Anda memperbaruinya seperti aplikasi terpasang mana pun.
 
 ## 7. Ekspor laporan Anda
 

@@ -199,8 +199,7 @@ integritu, nebo ne. Vyhledávacím polem filtrujte podle názvu aplikace nebo ba
 
 *Pouze modul WebUI.* VD Google udržuje modul aktuální ze své záložky Aktualizace. Hledá
 novou podepsanou verzi a aplikuje ji na místě, přírůstkově, stahuje jen soubory, které se
-změnily, a ukazuje průběh, který lze zrušit. Automatické aktualizace jsou volitelné: nic
-se nestáhne ani nepoužije, dokud je nezapnete nebo si sami nezkontrolujete. Toto je jediná
+změnily, a ukazuje průběh, který lze zrušit. Automatické aktualizace jsou ve výchozím stavu zapnuté: modul je hledá při startu zařízení a při otevření WebUI a nalezené použije. Obojí můžete v této záložce vypnout. Toto je jediná
 část VD Google, která používá síť, a vždy jen přijímá své vlastní podepsané aktualizace,
 nikdy o vás nic neodesílá. Aplikace (APK) žádnou takovou záložku nemá, takže ji aktualizujete
 jako každou nainstalovanou aplikaci.

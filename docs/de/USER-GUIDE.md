@@ -200,9 +200,7 @@ prüft oder nicht. Verwende das Suchfeld, um nach App-Name oder Paket zu filtern
 
 *Nur WebUI-Modul.* VD Google hält das Modul über seinen Aktualisierungen-Tab aktuell. Es sucht nach
 einer neuen signierten Version und wendet sie an Ort und Stelle an, inkrementell, lädt nur die
-geänderten Dateien und zeigt einen Fortschritt, den du abbrechen kannst. Automatische
-Aktualisierungen sind optional: Es wird nichts geladen oder angewendet, es sei denn, du aktivierst es
-oder prüfst selbst. Dies ist der einzige Teil von VD Google, der das Netzwerk nutzt, und er empfängt
+geänderten Dateien und zeigt einen Fortschritt, den du abbrechen kannst. Automatische Aktualisierungen sind standardmäßig aktiviert: Das Modul sucht beim Start des Geräts und beim Öffnen der WebUI danach und wendet an, was es findet. Beides kannst du in diesem Tab ausschalten. Dies ist der einzige Teil von VD Google, der das Netzwerk nutzt, und er empfängt
 stets nur seine eigenen signierten Updates, er sendet niemals etwas über dich. Die App (APK) hat
 keinen solchen Tab, daher aktualisierst du sie wie jede installierte App.
 

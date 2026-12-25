@@ -46,7 +46,7 @@ Une présentation conviviale et complète de VD Google : ce qu'il affiche, ce qu
   - [6.5 Attestations](#65-attestations)
   - [6.6 Mises à jour](#66-mises-à-jour)
 - [7. Exporter votre rapport](#7-exporter-votre-rapport)
-- [8. Les actions qui modifient l'état](#8-les-actions-qui-modifient-letat)
+- [8. Les actions qui modifient l'état](#8-les-actions-qui-modifient-létat)
 - [9. Langue et thème](#9-langue-et-thème)
 - [10. Foire aux questions](#10-foire-aux-questions)
 
@@ -133,7 +133,7 @@ L'historique des applications qui ont demandé Play Integrity sur votre appareil
 
 ### 6.6 Mises à jour
 
-*Module WebUI uniquement.* VD Google maintient le module à jour depuis son onglet Mises à jour. Il recherche une nouvelle version signée et l'applique sur place, de façon incrémentale, en ne récupérant que les fichiers qui ont changé et en affichant une progression que vous pouvez annuler. Les mises à jour automatiques se font sur option : rien n'est récupéré ni appliqué à moins que vous ne l'activiez ou que vous ne vérifiiez vous-même. C'est la seule partie de VD Google qui utilise le réseau, et elle ne reçoit jamais que ses propres mises à jour signées, elle n'envoie jamais rien à votre sujet. L'application (APK) n'a pas un tel onglet, vous la mettez donc à jour comme toute application installée.
+*Module WebUI uniquement.* VD Google maintient le module à jour depuis son onglet Mises à jour. Il recherche une nouvelle version signée et l'applique sur place, de façon incrémentale, en ne récupérant que les fichiers qui ont changé et en affichant une progression que vous pouvez annuler. Les mises à jour automatiques sont activées par défaut : le module les recherche au démarrage de l'appareil et à l'ouverture de la WebUI, puis applique ce qu'il trouve. Vous pouvez désactiver l'une ou l'autre dans cet onglet. C'est la seule partie de VD Google qui utilise le réseau, et elle ne reçoit jamais que ses propres mises à jour signées, elle n'envoie jamais rien à votre sujet. L'application (APK) n'a pas un tel onglet, vous la mettez donc à jour comme toute application installée.
 
 ## 7. Exporter votre rapport
 
