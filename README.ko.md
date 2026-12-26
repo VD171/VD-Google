@@ -118,7 +118,7 @@ VD Google 에는 **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)*
 
 - **LIVE 전용** (재부팅 없음): 업데이트는 다음 부팅 때 `service.sh` 를 통해 백그라운드로 적용되며, 도달 가능한 피드가 없으면 아무것도 하지 않습니다.
 - **상태**는 모듈 밖 `/data/adb/vdgoogle/vdlu/` 에 있어 리플래시에도 살아남습니다.
-- **WebUI**: 진행 토스트와 취소가 있는 **Updates** 탭, 자동 업데이트는 선택 사항입니다.
+- **WebUI**: 진행 토스트와 취소가 있는 **Updates** 탭, 자동 업데이트는 기본적으로 켜져 있으며 거기서 끌 수 있습니다.
 
 ## 문서
 
@@ -167,7 +167,7 @@ VD Google은 독립적인 비공식 프로젝트입니다. Google LLC와 제휴,
 
 ## 태그
 
-`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-internet` `root` `kernelsu` `magisk` `lsposed` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
+`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-telemetry` `root` `kernelsu` `magisk` `lsposed` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
 
 ---
 

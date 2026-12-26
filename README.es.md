@@ -118,7 +118,7 @@ VD Google incluye el motor **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdat
 
 - **Solo LIVE** (sin reinicio): las actualizaciones se aplican en el siguiente arranque mediante `service.sh`, en segundo plano, sin efecto cuando no hay un feed accesible.
 - **El estado** vive en `/data/adb/vdgoogle/vdlu/`, fuera del módulo, así que sobrevive a un reflasheo.
-- **WebUI**: una pestaña **Updates** con aviso de progreso y cancelar, la actualización automática es opcional.
+- **WebUI**: una pestaña **Updates** con aviso de progreso y cancelar, la actualización automática está activada de forma predeterminada y se puede desactivar ahí.
 
 ## Documentación
 
@@ -167,7 +167,7 @@ VD Google es un proyecto independiente y no oficial. No está afiliado a Google 
 
 ## Tags
 
-`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-internet` `root` `kernelsu` `magisk` `lsposed` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
+`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-telemetry` `root` `kernelsu` `magisk` `lsposed` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
 
 ---
 

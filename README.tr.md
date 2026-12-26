@@ -118,7 +118,7 @@ VD Google, **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** moto
 
 - **Yalnızca LIVE** (yeniden başlatma yok): güncellemeler sonraki açılışta `service.sh` ile arka planda uygulanır, erişilebilir bir feed yoksa hiçbir şey yapmaz.
 - **Durum** modülün dışında `/data/adb/vdgoogle/vdlu/` içinde yaşar, böylece yeniden flaşlamadan sağ çıkar.
-- **WebUI**: ilerleme bildirimi ve iptali olan bir **Updates** sekmesi, otomatik güncelleme isteğe bağlıdır.
+- **WebUI**: ilerleme bildirimi ve iptali olan bir **Updates** sekmesi, otomatik güncelleme varsayılan olarak açıktır ve oradan kapatılabilir.
 
 ## Belgeler
 
@@ -167,7 +167,7 @@ VD Google bağımsız, resmi olmayan bir projedir. Google LLC ile bağlantılı 
 
 ## Tags
 
-`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-internet` `root` `kernelsu` `magisk` `lsposed` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
+`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-telemetry` `root` `kernelsu` `magisk` `lsposed` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
 
 ---
 

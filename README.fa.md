@@ -118,7 +118,7 @@ VD Google موتور **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VD
 
 - **فقط زنده** (بدون راه‌اندازی مجدد): به‌روزرسانی‌ها در بوت بعدی از طریق `service.sh` اعمال می‌شوند، در پس‌زمینه، و وقتی هیچ فیدی در دسترس نباشد بی‌اثرند.
 - **وضعیت** در `/data/adb/vdgoogle/vdlu/` خارج از ماژول زندگی می‌کند، پس از ری‌فلش جان سالم به در می‌برد.
-- **WebUI**: یک برگهٔ **Updates** با اعلان پیشرفت و لغو، به‌روزرسانی خودکار اختیاری است.
+- **WebUI**: یک برگهٔ **Updates** با اعلان پیشرفت و لغو، به‌روزرسانی خودکار به‌طور پیش‌فرض روشن است و از همان‌جا خاموش می‌شود.
 
 ## مستندات
 
@@ -167,7 +167,7 @@ VD Google یک پروژه مستقل و غیررسمی است. وابسته به
 
 ## Tags
 
-`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-internet` `root` `kernelsu` `magisk` `lsposed` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
+`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-telemetry` `root` `kernelsu` `magisk` `lsposed` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
 
 ---
 

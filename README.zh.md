@@ -118,7 +118,7 @@ VD Google 内置 **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)*
 
 - **仅 LIVE**（无需重启）：更新在下次启动时通过 `service.sh` 在后台应用，当没有可达的 feed 时不做任何操作。
 - **状态**位于模块之外的 `/data/adb/vdgoogle/vdlu/`，因此能在重新刷入后保留。
-- **WebUI**：带进度提示和取消的 **Updates** 标签页，自动更新为可选。
+- **WebUI**：带进度提示和取消的 **Updates** 标签页，自动更新默认开启，可在那里关闭。
 
 ## 文档
 
@@ -167,7 +167,7 @@ VD Google 是一个独立的非官方项目。它与 Google LLC 无关，未获�
 
 ## 标签
 
-`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-internet` `root` `kernelsu` `magisk` `lsposed` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
+`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-telemetry` `root` `kernelsu` `magisk` `lsposed` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
 
 ---
 

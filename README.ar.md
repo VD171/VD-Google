@@ -118,7 +118,7 @@
 
 - **حيّ فقط** (دون إعادة تشغيل): تُطبَّق التحديثات عند الإقلاع التالي عبر `service.sh`، في الخلفية، وتكون بلا أثر عند تعذّر الوصول إلى خلاصة.
 - **الحالة** تعيش في `/data/adb/vdgoogle/vdlu/`، خارج الوحدة، فتنجو من إعادة الفلاش.
-- **WebUI**: تبويب **Updates** مع إشعار تقدّم وإلغاء، والتحديث التلقائي اختياري.
+- **WebUI**: تبويب **Updates** مع إشعار تقدّم وإلغاء، والتحديث التلقائي مفعّل افتراضيًا ويمكن إيقافه من هناك.
 
 ## التوثيق
 
@@ -167,7 +167,7 @@ VD Google مشروع مستقل غير رسمي. وهو غير تابع لـ Goo
 
 ## Tags
 
-`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-internet` `root` `kernelsu` `magisk` `lsposed` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
+`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-telemetry` `root` `kernelsu` `magisk` `lsposed` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
 
 ---
 

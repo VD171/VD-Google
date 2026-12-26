@@ -118,7 +118,7 @@ VD Google में **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDL
 
 - **केवल LIVE** (बिना रिबूट): अपडेट अगले बूट पर `service.sh` के ज़रिए लागू होते हैं, बैकग्राउंड में, और कोई फ़ीड उपलब्ध न हो तो निष्क्रिय रहते हैं।
 - **स्टेट** `/data/adb/vdgoogle/vdlu/` में रहता है, मॉड्यूल के बाहर, इसलिए रीफ़्लैश में बचा रहता है।
-- **WebUI**: प्रगति टोस्ट और रद्द के साथ एक **Updates** टैब, ऑटो-अपडेट वैकल्पिक है।
+- **WebUI**: प्रगति टोस्ट और रद्द के साथ एक **Updates** टैब, ऑटो-अपडेट डिफ़ॉल्ट रूप से चालू है और वहीं बंद किया जा सकता है।
 
 ## दस्तावेज़ीकरण
 
@@ -167,7 +167,7 @@ VD Google एक स्वतंत्र, अनौपचारिक परि
 
 ## Tags
 
-`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-internet` `root` `kernelsu` `magisk` `lsposed` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
+`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-telemetry` `root` `kernelsu` `magisk` `lsposed` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
 
 ---
 

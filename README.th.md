@@ -118,7 +118,7 @@ VD Google มาพร้อมเอนจิน **[VDLiveUpdate](https://githu
 
 - **LIVE เท่านั้น** (ไม่ต้องรีบูต): อัปเดตจะถูกใช้ในการบูตครั้งถัดไปผ่าน `service.sh` แบบเบื้องหลัง และไม่ทำอะไรเมื่อไม่มีฟีดที่เข้าถึงได้
 - **สถานะ** อยู่ใน `/data/adb/vdgoogle/vdlu/` นอกโมดูล จึงอยู่รอดหลังการรีแฟลช
-- **WebUI**: แท็บ **Updates** พร้อมการแจ้งความคืบหน้าและยกเลิก การอัปเดตอัตโนมัติเป็นทางเลือก
+- **WebUI**: แท็บ **Updates** พร้อมการแจ้งความคืบหน้าและยกเลิก การอัปเดตอัตโนมัติเปิดอยู่เป็นค่าเริ่มต้นและปิดได้ที่นั่น
 
 ## เอกสาร
 
@@ -167,7 +167,7 @@ VD Google เป็นโครงการอิสระที่ไม่เ�
 
 ## Tags
 
-`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-internet` `root` `kernelsu` `magisk` `lsposed` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
+`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-telemetry` `root` `kernelsu` `magisk` `lsposed` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
 
 ---
 

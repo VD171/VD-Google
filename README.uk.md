@@ -118,7 +118,7 @@ VD Google містить рушій **[VDLiveUpdate](https://github.com/VD171/VD
 
 - **Лише LIVE** (без перезавантаження): оновлення застосовуються при наступному завантаженні через `service.sh`, у фоні, і нічого не роблять, коли фід недоступний.
 - **Стан** живе в `/data/adb/vdgoogle/vdlu/`, поза модулем, тож переживає переプрошивку.
-- **WebUI**: вкладка **Updates** з індикатором поступу та скасуванням, автооновлення за бажанням.
+- **WebUI**: вкладка **Updates** з індикатором поступу та скасуванням, автооновлення ввімкнене за замовчуванням, і його можна там вимкнути.
 
 ## Документація
 
@@ -167,7 +167,7 @@ VD Google є незалежним, неофіційним проєктом. Ві
 
 ## Теги
 
-`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-internet` `root` `kernelsu` `magisk` `lsposed` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
+`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-telemetry` `root` `kernelsu` `magisk` `lsposed` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
 
 ---
 

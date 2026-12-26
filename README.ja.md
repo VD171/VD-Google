@@ -118,7 +118,7 @@ VD Google は **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** �
 
 - **LIVE のみ** (再起動不要): アップデートは次回起動時に `service.sh` 経由でバックグラウンド適用され、到達可能なフィードがなければ何もしません。
 - **状態**はモジュールの外、`/data/adb/vdgoogle/vdlu/` に置かれるため、再フラッシュでも残ります。
-- **WebUI**: 進捗トーストとキャンセル付きの **Updates** タブ。自動更新は任意です。
+- **WebUI**: 進捗トーストとキャンセル付きの **Updates** タブ。自動更新は既定でオンで、そこでオフにできます。
 
 ## ドキュメント
 
@@ -167,7 +167,7 @@ VD Google は独立した非公式プロジェクトです。Google LLC との�
 
 ## タグ
 
-`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-internet` `root` `kernelsu` `magisk` `lsposed` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
+`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-telemetry` `root` `kernelsu` `magisk` `lsposed` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
 
 ---
 

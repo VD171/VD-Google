@@ -118,7 +118,7 @@ VD Google đi kèm engine **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate
 
 - **Chỉ LIVE** (không khởi động lại): bản cập nhật áp dụng ở lần khởi động kế tiếp qua `service.sh`, chạy nền, và không làm gì khi không có feed nào truy cập được.
 - **Trạng thái** nằm ở `/data/adb/vdgoogle/vdlu/`, ngoài mô-đun, nên sống sót qua một lần nạp lại.
-- **WebUI**: một tab **Updates** với thông báo tiến trình và hủy, tự động cập nhật là tùy chọn.
+- **WebUI**: một tab **Updates** với thông báo tiến trình và hủy, tự động cập nhật được bật theo mặc định và có thể tắt ở đó.
 
 ## Tài liệu
 
@@ -167,7 +167,7 @@ VD Google là một dự án độc lập, không chính thức. Dự án không
 
 ## Thẻ
 
-`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-internet` `root` `kernelsu` `magisk` `lsposed` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
+`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-telemetry` `root` `kernelsu` `magisk` `lsposed` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
 
 ---
 

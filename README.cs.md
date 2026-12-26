@@ -118,7 +118,7 @@ VD Google obsahuje engine **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate
 
 - **Pouze LIVE** (bez restartu): aktualizace se použijí při příštím startu přes `service.sh`, na pozadí, bez efektu, pokud není dostupný feed.
 - **Stav** žije v `/data/adb/vdgoogle/vdlu/`, mimo modul, takže přežije přeflashnutí.
-- **WebUI**: karta **Updates** s ukazatelem průběhu a zrušením, automatická aktualizace je volitelná.
+- **WebUI**: karta **Updates** s ukazatelem průběhu a zrušením, automatická aktualizace je ve výchozím stavu zapnutá a lze ji tam vypnout.
 
 ## Dokumentace
 
@@ -167,7 +167,7 @@ VD Google je nezávislý, neoficiální projekt. Není spojen se společností G
 
 ## Tags
 
-`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-internet` `root` `kernelsu` `magisk` `lsposed` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
+`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-telemetry` `root` `kernelsu` `magisk` `lsposed` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
 
 ---
 

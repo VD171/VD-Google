@@ -118,7 +118,7 @@ VD Google menyertakan mesin **[VDLiveUpdate](https://github.com/VD171/VDLiveUpda
 
 - **Hanya LIVE** (tanpa reboot): pembaruan diterapkan pada boot berikutnya lewat `service.sh`, di latar, dan tanpa efek bila tidak ada feed yang terjangkau.
 - **Status** tinggal di `/data/adb/vdgoogle/vdlu/`, di luar modul, sehingga selamat dari reflash.
-- **WebUI**: tab **Updates** dengan toast progres dan batal, pembaruan otomatis bersifat opsional.
+- **WebUI**: tab **Updates** dengan toast progres dan batal, pembaruan otomatis aktif secara bawaan dan bisa dimatikan di sana.
 
 ## Dokumentasi
 
@@ -167,7 +167,7 @@ VD Google adalah proyek independen dan tidak resmi. Proyek ini tidak berafiliasi
 
 ## Tags
 
-`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-internet` `root` `kernelsu` `magisk` `lsposed` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
+`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-telemetry` `root` `kernelsu` `magisk` `lsposed` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
 
 ---
 
