@@ -33,10 +33,10 @@ Terima kasih atas ketertarikan Anda pada VD Google. Kontribusi disambut baik: te
 
 ## Aturan dasar
 
-- **VD Google membaca kebenaran dan tidak pernah memalsukan apa pun.** Kontribusi harus menjaganya tetap demikian. Nilai negatif yang nyata tetap negatif, cache usang diberi label tersimpan, nilai yang hilang adalah Unknown. Jangan memperhalus suatu pembacaan agar terlihat lebih baik.
-- **Privasi bersifat mutlak.** Aplikasi tidak mendeklarasikan izin apa pun dan WebUI tidak menghubungi origin jarak jauh mana pun. Jangan pernah menambahkan izin, panggilan jaringan, atau apa pun yang mengirim data keluar dari perangkat.
+- **VD Google membaca kebenaran dan tidak pernah memalsukan apa pun.** Kontribusi harus menjaganya tetap demikian. Nilai negatif yang nyata tetap negatif, cache usang diberi label tersimpan, nilai yang hilang adalah Tidak diketahui. Jangan memperhalus suatu pembacaan agar terlihat lebih baik.
+- **Privasi bersifat mutlak.** Aplikasi tidak mendeklarasikan izin apa pun dan hanya membaca di perangkat. WebUI menjangkau jaringan hanya untuk satu hal, mengambil pembaruannya sendiri yang ditandatangani, yang ia terima dan tidak pernah kirim. Jaga tetap demikian: jangan pernah menambahkan izin ke aplikasi, jangan pernah menambahkan telemetri, dan jangan pernah mengirim apa pun tentang pengguna keluar dari perangkat.
 - **Aplikasi dan WebUI identik.** Setiap perubahan pada apa yang ditampilkan, atau pada laporan ekspor, harus diterapkan pada keduanya, dengan kata-kata yang sama. Keduanya tidak boleh melenceng.
-- **Label hidup sekali saja, dalam 21 bahasa.** Setiap string yang dihadapi pengguna didefinisikan untuk aplikasi (`res/values*/strings.xml`) dan WebUI (`webroot/lang/`). Jika Anda menambah atau mengubah sebuah label, perbarui semua bahasa.
+- **Label ada di keduanya, dalam 22 bahasa.** Setiap string yang terlihat oleh pengguna didefinisikan untuk aplikasi (`res/values*/strings.xml`) dan WebUI (`webroot/lang/`). Jika Anda menambah atau mengubah sebuah label, perbarui semua bahasa.
 
 ## Terjemahan
 

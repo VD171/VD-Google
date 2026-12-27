@@ -39,7 +39,7 @@ bruksanvisning för någon som vill förfalska samma värden.
 1. **Läs sanningen.** Visa det som Googles egna appar redan har registrerat, förklara det
    och hitta aldrig på ett värde. När enheten inte har något svar, säg Okänt.
 2. **Noll telemetri.** Appen deklarerar inga behörigheter alls, och ingenting du läser skickas någonsin någonstans. WebUI-modulen når nätverket bara för att hämta sina egna signerade uppdateringar. Dess Content-Security-Policy tillåter bara den källan och blockerar alla andra.
-3. **Ett beteende, två ansikten.** Appen och WebUI-modulen hålls absolut identiska: samma
+3. **Ett beteende, två ansikten.** Appen och WebUI-modulen hålls i takt med varandra: samma
    signaler, samma formuleringar, samma exporterade rapport.
 4. **Ärlig framför smickrande.** Ett verkligt negativt resultat visas som negativt, en
    inaktuell cache märks som cachad, ett saknat värde är Okänt. Detektering mjukas aldrig
@@ -47,15 +47,13 @@ bruksanvisning för någon som vill förfalska samma värden.
 
 ## De två ansiktena
 
-- **Appen** är Kotlin med Jetpack Compose (Material 3). Den får root via libsu-
-  `RootService`, aldrig genom att köra `su` direkt, och den läser inuti den privilegierade
+- **Appen** är Kotlin med Jetpack Compose (Material 3). Den får root via libsus `RootService`, som startas av en liten nativ hjälpare som frågar KernelSU direkt och annars använder din root-hanterares `su`, och den läser inuti den privilegierade
   tjänsten.
 - **WebUI-modulen** är en liten HTML/JS-webbrot som serveras av din root-hanterare
   (KernelSU, APatch eller Magisk). Den utför samma läsningar via hanterarens root-brygga.
   En strikt Content-Security-Policy tillåter bara uppdateringsflödets källa och blockerar alla andra, så sidan kan inte ringa hem med dina data.
 
-Båda genereras från en enda delad uppsättning strängar på 22 språk, så en etikett
-översätts aldrig två gånger.
+Båda innehåller samma strängar på 22 språk, speglade mellan appen och WebUI, så en etikett lyder likadant på båda ansiktena.
 
 ## Läsa databaser: den medföljande sqlite3
 
@@ -63,7 +61,7 @@ En del av tillståndet som VD Google läser lever i SQLite-databaser som tillhö
 appar. Android levererar sitt eget SQLite, men ramverkets SQLite är opålitligt när det
 gäller att öppna en annan apps databas kopierad åt sidan: på vissa tillverkar-ROM:ar
 misslyckas det för *varje* databas och returnerar ingenting. För att läsa på samma sätt på
-varje enhet levererar VD Google sin egen `sqlite3`-binär (arm64 och arm32) och kör frågor
+varje enhet levererar VD Google sin egen `sqlite3`-binär (arm64, arm32, x86_64 och x86) och kör frågor
 genom den som root. Appen och WebUI använder den identiska binären, så de läser alltid
 samma motor och samma resultat. Härkomst och kontrollsummor för den binären finns
 dokumenterade i [Medföljande binärer](BINARIES.md).
@@ -84,11 +82,9 @@ att vilseleda. Se [användarguiden](USER-GUIDE.md) för vad varje rad betyder.
 
 ## Exporten
 
-Exporten är en sanerad JSON-ögonblicksbild. En sanerare körs innan något skrivs: den
-släpper nycklar och värden som ser ut som autentiseringsuppgifter, redigerar bort långa
-sifferföljder och lämnar aldrig ut ditt telefonnummer, meddelandeinnehåll, kontaktnamn
-eller råa kapacitetsblobbar. Det valfria diagnostikavsnittet bär endast schemanamn,
-antal, storlekar och versioner, och även där kollapsas varje per-identitet-fingeravtryck
+Exporten är en sanerad JSON-ögonblicksbild. En sanerare körs innan något skrivs: den tar bort nycklar och värden som ser ut som autentiseringsuppgifter, maskerar långa sifferföljder och lämnar aldrig ut ditt telefonnummer, meddelandeinnehåll, kontaktnamn
+eller råa kapacitetsblobbar. Det valfria diagnostikavsnittet innehåller endast schemanamn,
+antal, storlekar, versioner och RCS-funktionsflaggor, och även där kollapsas varje per-identitet-fingeravtryck
 inbäddat i ett namn bort. Appen och WebUI producerar samma schema.
 
 ## Vad VD Google aldrig gör

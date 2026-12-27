@@ -56,19 +56,19 @@ Quando você exporta um relatório, o VD Google o higieniza antes de gravar:
 
 - **Nunca incluído:** seu número de telefone, qualquer credencial, cookie ou token,
   conteúdo de mensagens, nomes de contatos ou blobs brutos de capacidade.
-- **Redigido:** longas sequências de dígitos e valores que parecem segredos são
-  substituídos por um marcador.
+- **Descartado ou ocultado:** chaves e valores que parecem segredos ficam de fora, e longas sequências de dígitos são
+  substituídas por um marcador.
 - **O diagnóstico** carrega apenas estrutura (nomes de esquema, contagens, tamanhos,
-  versões). Qualquer impressão digital ligada a uma identidade que por acaso apareça
+  versões, flags de recurso do RCS). Qualquer impressão digital ligada a uma identidade que por acaso apareça
   dentro de um nome é removida.
 
-O relatório é seu. Ele é gravado onde você escolher, é compartilhado apenas se você o
+O relatório é seu. O aplicativo o grava onde você escolher, a WebUI o grava na sua pasta Downloads, ele é compartilhado apenas se você o
 compartilhar, e não contém nada que identifique você.
 
 ## As ações são explícitas e registradas
 
-O VD Google pode limpar o resultado de atestação em cache do Google Wallet, para que uma
-futura reavaliação comece do zero. Qualquer ação que altera o estado:
+O VD Google pode limpar o resultado de atestação em cache do Google Wallet / Google Pay, para que uma
+futura reavaliação comece do zero, o que reinicia os serviços do Google Play por um instante. Qualquer ação que altera o estado:
 
 1. pede que você confirme primeiro, e
 2. é gravada em um log JSON local no dispositivo.

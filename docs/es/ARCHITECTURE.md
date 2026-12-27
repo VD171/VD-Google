@@ -41,7 +41,7 @@ quiera falsificar los mismos valores.
 2. **Cero telemetría.** La app no declara ningún permiso en absoluto, y nada de lo que lees se
    envía a ninguna parte. El módulo WebUI accede a la red solo para descargar sus propias
    actualizaciones firmadas. Su Content-Security-Policy permite únicamente ese origen y bloquea los demás.
-3. **Un comportamiento, dos caras.** La app y el módulo WebUI se mantienen absolutamente idénticos:
+3. **Un comportamiento, dos caras.** La app y el módulo WebUI se mantienen a la par:
    las mismas señales, la misma redacción, el mismo informe exportado.
 4. **Honesto antes que halagador.** Un negativo real se muestra como negativo, una caché obsoleta se
    etiqueta como almacenada en caché, un valor ausente es Desconocido. La detección nunca se suaviza
@@ -50,14 +50,13 @@ quiera falsificar los mismos valores.
 ## Las dos caras
 
 - **La app** es Kotlin con Jetpack Compose (Material 3). Obtiene root a través del `RootService` de
-  libsu, nunca invocando `su` directamente, y lee dentro de ese servicio privilegiado.
+  libsu, iniciado por un pequeño auxiliar nativo que pregunta directamente a KernelSU y, si no, usa el `su` de tu gestor de root, y lee dentro de ese servicio privilegiado.
 - **El módulo WebUI** es una pequeña raíz web HTML/JS servida por tu gestor de root (KernelSU, APatch
   o Magisk). Realiza las mismas lecturas a través del puente de root del gestor. Una
   Content-Security-Policy estricta permite únicamente el origen del feed de actualización y
   bloquea todos los demás, de modo que la página no puede llamar a casa con tus datos.
 
-Ambas se generan a partir de un único conjunto compartido de cadenas en 22 idiomas, de modo que una
-etiqueta nunca se traduce dos veces.
+Ambas llevan las mismas cadenas en 22 idiomas, reflejadas entre la app y la WebUI, de modo que una etiqueta se lee igual en cualquiera de las dos caras.
 
 ## Leer bases de datos: el sqlite3 incluido
 
@@ -65,7 +64,7 @@ Parte del estado que lee VD Google vive en bases de datos SQLite que pertenecen 
 Android incluye su propio SQLite, pero el SQLite del framework no es fiable para abrir la copia
 apartada de la base de datos de otra app: en algunas ROM de fabricante falla con *todas* las bases de
 datos, devolviendo nada. Para leer de la misma manera en todos los dispositivos, VD Google incluye su
-propio binario `sqlite3` (arm64 y arm32) y ejecuta las consultas a través de él como root. La app y
+propio binario `sqlite3` (arm64, arm32, x86_64 y x86) y ejecuta las consultas a través de él como root. La app y
 la WebUI usan el binario idéntico, de modo que siempre leen el mismo motor y el mismo resultado. La
 procedencia y las sumas de verificación de ese binario están documentadas en [Binarios
 incluidos](BINARIES.md).
@@ -89,10 +88,10 @@ línea.
 ## La exportación
 
 La exportación es una instantánea JSON saneada. Un saneador se ejecuta antes de que se escriba nada:
-descarta claves y valores que parecen credenciales, redacta largas secuencias de dígitos y nunca
+descarta claves y valores que parecen credenciales, oculta las secuencias largas de dígitos y nunca
 emite tu número de teléfono, el contenido de mensajes, los nombres de contactos ni blobs de
 capacidades en bruto. La sección opcional de diagnósticos lleva solo nombres de esquema, recuentos,
-tamaños y versiones, e incluso ahí, cualquier huella por identidad incrustada en un nombre se
+tamaños, versiones e indicadores de función de RCS, e incluso ahí, cualquier huella por identidad incrustada en un nombre se
 colapsa y elimina. La app y la WebUI producen el mismo esquema.
 
 ## Lo que VD Google nunca hace

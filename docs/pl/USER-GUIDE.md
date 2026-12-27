@@ -30,7 +30,7 @@
 # Przewodnik użytkownika VD Google
 
 Przyjazny, kompletny przewodnik po VD Google: co pokazuje, co oznacza każda linia i jak
-czytać swoje urządzenie uczciwie. VD Google czyta stan RCS, Google Wallet oraz atestacji
+czytać swoje urządzenie uczciwie. VD Google czyta stan RCS, Google Wallet / Google Pay oraz atestacji
 Play Integrity, o które proszą aplikacje, i wyjaśnia każdy element prostymi słowami. Czyta tylko na twoim urządzeniu i nigdy niczego nie zmienia, chyba że o to poprosisz.
 
 ## Spis treści
@@ -41,9 +41,9 @@ Play Integrity, o które proszą aplikacje, i wyjaśnia każdy element prostymi 
 - [4. Aplikacja czy WebUI](#4-aplikacja-czy-webui)
 - [5. Instalacja i pierwsze uruchomienie](#5-instalacja-i-pierwsze-uruchomienie)
 - [6. Karty](#6-karty)
-  - [6.1 Informacje](#61-informacje)
+  - [6.1 O aplikacji](#61-o-aplikacji)
   - [6.2 RCS](#62-rcs)
-  - [6.3 Wallet](#63-wallet)
+  - [6.3 Portfel](#63-portfel)
   - [6.4 DroidGuard](#64-droidguard)
   - [6.5 Atestacje](#65-atestacje)
   - [6.6 Aktualizacje](#66-aktualizacje)
@@ -113,16 +113,15 @@ wyjaśniający, dlaczego root jest wymagany, i oferuje ponowną próbę.
 **WebUI:** zainstaluj ZIP jako moduł w swoim menedżerze roota, a następnie otwórz WebUI
 modułu z menedżera. Czyta, gdy tylko się otworzy.
 
-Przy pierwszym otwarciu możesz wybrać swój język, możesz zmienić go później z ikony koła
-zębatego u góry.
+W aplikacji możesz wybrać swój język przy pierwszym otwarciu i zmienić go później z ikony koła zębatego u góry. WebUI używa języka systemu, a zmienić go możesz na karcie O aplikacji.
 
 ## 6. Karty
 
-Na dole znajduje się pięć kart do odczytu: Informacje, DroidGuard, RCS, Wallet i Atestacje.
-Jako pierwsza otwiera się Informacje. Moduł WebUI dodaje szóstą kartę, Aktualizacje, do
+Jest pięć kart do odczytu, na dole w aplikacji i u góry w WebUI: O aplikacji, DroidGuard, RCS, Portfel i Atestacje.
+Jako pierwsza otwiera się karta O aplikacji. Moduł WebUI dodaje szóstą kartę, Aktualizacje, do
 własnej samoaktualizacji.
 
-### 6.1 Informacje
+### 6.1 O aplikacji
 
 Czym jest aplikacja, obietnica prywatności, wersja i linki. Przeczytaj raz sekcję
 prywatności: to cały sens aplikacji.
@@ -138,25 +137,25 @@ urządzenia, z oznaczoną strefą.
   razie wątpliwości ufaj tej linii.**
 - **Operator**: operator komórkowy twojej linii (nazwa i MCC/MNC), pobrany z twojej
   karty SIM z danymi w telefonach dual-SIM.
-- **Flaga dostępności (zbuforowana)**: zbuforowana flaga, którą aplikacja do wiadomości
+- **Flaga dostępności (w pamięci podręcznej)**: zbuforowana flaga, którą aplikacja do wiadomości
   utrzymuje dla twojego własnego numeru. Może pozostać nieaktualna po tym, jak RCS już
   działa, więc "Nie" tutaj nie oznacza, że RCS jest wyłączony. Ufaj linii Połączenie
   powyżej.
 - **Twój numer RCS**: numer zarejestrowany dla RCS, domyślnie zamaskowany. Dotknij oka,
   aby go odsłonić.
-- **Stan provisioningu (zbuforowany)** i **Wersja konfiguracji**: wartości wewnętrzne,
+- **Stan provisioningu (w pamięci podręcznej)** i **Wersja konfiguracji**: wartości wewnętrzne,
   które utrzymuje aplikacja do wiadomości. Mogą czytać się jako 0, nawet gdy RCS działa.
   Zobacz uwagę o operatorze a zapleczu Google poniżej.
 - **Kontakty obsługujące RCS**: ilu z twoich kontaktów jest obecnie znanych jako
   obsługujący czat RCS.
-- **Flaga funkcji (zbuforowana)**: czy aplikacja do wiadomości ma włączoną funkcję RCS;
-  zbuforowana, więc może być opóźniona.
+- **Flaga funkcji (w pamięci podręcznej)**: czy aplikacja do wiadomości ma włączoną funkcję RCS.
+  Flaga jest zbuforowana, więc może być opóźniona.
 - **Uprawnienie operatora**, **Obecność (UCE)**, **Usługa IMS obecna**: opisują one
   ścieżkę RCS *operatora* (sieć IMS operatora). "Nie" lub "0" tutaj jest normalne, gdy
   twój RCS działa przez własne zaplecze Google zamiast przez operatora. Zobacz poniżej.
 - **Gemini**: czy Gemini w Google Messages jest gotowy: **Magic Compose** (pomoc w
   pisaniu od Gemini), **AICore** (silnik na urządzeniu uruchamiający Gemini Nano) oraz
-  **czat Gemini**, który jest dostarczany przez RCS, a więc wymaga połączonego RCS.
+  **Czat Gemini**, który jest dostarczany przez RCS, a więc wymaga połączonego RCS.
 - **Znaczniki czasu**: provisioning, synchronizacja, ostatnia wiadomość, wygaśnięcie
   tokena i więcej.
 
@@ -168,7 +167,7 @@ operatora, obecność/UCE, usługa IMS, wersja konfiguracji) są naprawdę "Nie"
 jest poprawne, a nie nieaktualna pamięć podręczna. Twój RCS mógł działać tak od lat. Linia
 Połączenie jest tym, co mówi ci, że działa.
 
-### 6.3 Wallet
+### 6.3 Portfel
 
 - **Urządzenie poświadczone**: czy Google uznał to urządzenie za wystarczająco
   oryginalne i bezpieczne, by przechowywać karty płatnicze. To ostatni wynik, który Google
@@ -176,21 +175,22 @@ Połączenie jest tym, co mówi ci, że działa.
   nie sprawdzi ponownie. Jeśli zapisanego wyniku brakuje, VD Google pokazuje **Nieznane**,
   a nie mylące "Nie".
 - **Ostatnio sprawdzone**: kiedy ta kontrola bezpieczeństwa ostatnio się zakończyła.
-- **Google Wallet zainstalowany**, **Google Pay zainstalowany**: którą aplikację płatniczą
+- **Portfel Google zainstalowany**, **Google Pay zainstalowane**: którą aplikację płatniczą
   masz. Google dzieli płatności między Google Wallet i Google Pay w zależności od kraju, więc
   możesz mieć jedną, drugą albo obie.
-- **Dopuszczone do płatności**: czy Google obecnie zezwala temu urządzeniu na dodawanie lub
+- **Portfel szybkiego dostępu**: czy obecny jest własny skrót portfela Androida, ten na ekranie blokady i w menu zasilania. Jest odrębny od dwóch powyższych aplikacji.
+- **Dozwolone do płatności**: czy Google obecnie zezwala temu urządzeniu na dodawanie lub
   używanie kart płatniczych, wraz z liczbą aplikacji, które o to poprosiły i uzyskały zgodę.
   Jest to wyprowadzane z zapisanych w pamięci podręcznej werdyktów płatności dla
   poszczególnych aplikacji na tym urządzeniu, więc pozostaje **Nieznane**, dopóki jakaś
   aplikacja nie poprosi.
-- **Sprzęt NFC**, **Usługa Wallet**, **Zbliżeniowe płatności**, **Blokada ekranu
-  zaakceptowana**, **Karta kiedykolwiek dodana**: elementy, które umożliwiają płatność
+- **Sprzęt NFC**, **Usługa Portfela**, **Płatności zbliżeniowe**, **Blokada ekranu
+  zaakceptowana**, **Kiedykolwiek dodano kartę**: elementy, które umożliwiają płatność
   zbliżeniową.
 
 ### 6.4 DroidGuard
 
-- **Certyfikacja Play Protect**: czy Google Play rozpoznaje twoje urządzenie jako
+- **Certyfikowane przez Play Protect**: czy Google Play rozpoznaje twoje urządzenie jako
   certyfikowane (certyfikacja pokazywana w Sklepie Play).
 - **Pamięć podręczna atestacji**: atestacje Play Integrity i DroidGuard, które twoje
   urządzenie zbuforowało, każda z informacją, kiedy wygasa.
@@ -212,26 +212,26 @@ Aplikacja (APK) nie ma takiej karty, więc aktualizujesz ją jak każdą zainsta
 
 ## 7. Wyeksportuj swój raport
 
-Ikona pobierania zapisuje raport **JSON** ze stanem twojego urządzenia, RCS, Wallet i
-atestacji. Możesz go udostępnić lub zapisać jako plik. Raport nie zawiera **żadnego numeru
+Eksport zapisuje raport **JSON** ze stanem twojego urządzenia, RCS, Wallet i
+atestacji. W aplikacji ikona zapisu zapisuje go do wybranego przez ciebie pliku, a ikona udostępniania wysyła go do innej aplikacji. W WebUI ikona eksportu zapisuje go w `Download/VDGoogle/`. Raport nie zawiera **żadnego numeru
 telefonu, żadnych danych uwierzytelniających ani żadnych treści osobistych**: jest
 oczyszczany przed zapisaniem. Zawiera też opcjonalną sekcję **diagnostyczną** (nazwy
-schematów, liczby i wersje, nigdy twoje dane), która pomaga rozwiązywać problemy specyficzne
+schematów, liczby, wersje i flagi funkcji RCS, nigdy twoje dane), która pomaga rozwiązywać problemy specyficzne
 dla urządzenia. Aplikacja i WebUI zapisują ten sam raport.
 
 ## 8. Działania, które zmieniają stan
 
 VD Google jest w większości tylko do odczytu, ale może wykonać jedno **działanie
-sanityzujące**: wyczyszczenie zbuforowanego wyniku atestacji Google Wallet, co pozwala
-przyszłej ponownej kontroli zacząć od nowa. Każde działanie, które zmienia stan, prosi cię
+sanityzujące**: wyczyszczenie zbuforowanego wyniku atestacji Google Wallet / Google Pay, co pozwala
+przyszłej ponownej kontroli zacząć od nowa. W trakcie tego działania Usługi Google Play na chwilę się restartują. Każde działanie, które zmienia stan, prosi cię
 najpierw o potwierdzenie i jest zapisywane w lokalnym logu JSON na urządzeniu. Nic nie
 opuszcza twojego telefonu.
 
 ## 9. Język i motyw
 
-VD Google mówi w 22 językach. Wybierz swój przy pierwszym uruchomieniu lub zmień go w
-dowolnej chwili z ikony koła zębatego (dostępnej również na ekranie odmowy roota). Ikona
-jasności przełącza między trybem jasnym a ciemnym.
+VD Google mówi w 22 językach. W aplikacji wybierz swój przy pierwszym uruchomieniu lub zmień go w
+dowolnej chwili z ikony koła zębatego (dostępnej również na ekranie odmowy roota). W WebUI zmień go na karcie O aplikacji, która ma też suwak skali interfejsu. Ikona
+jasności przełącza między trybem jasnym a ciemnym, a w WebUI może też dostosowywać się do systemu.
 
 ## 10. Najczęściej zadawane pytania
 

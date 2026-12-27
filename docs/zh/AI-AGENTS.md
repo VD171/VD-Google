@@ -29,7 +29,7 @@
 
 # AI 代理
 
-VD Google 把 Google 在设备上自己的记录，变成**AI 代理一步就能读取**的东西。代理无需打开多个 Google 应用和数据库再去猜测其含义，只需读取单个结构化的**导出**，就能确切知道设备对 RCS、Google Wallet 和 Play Integrity 的报告内容。
+VD Google 把 Google 在设备上自己的记录，变成**AI 代理一步就能读取**的东西。代理无需打开多个 Google 应用和数据库再去猜测其含义，只需读取单个结构化的**导出**，就能确切知道设备对 RCS 和 Google Wallet / Google Pay 的报告内容。
 
 本页对 README 中提出的想法做进一步展开。
 
@@ -46,18 +46,18 @@ VD Google 把 Google 在设备上自己的记录，变成**AI 代理一步就能
 
 导出是一个 JSON 对象，包含以下顶层键：
 
-- `app`、`surface`、`schemaVersion`、`version`、`exportedAt`、`timezone`: 由什么生成报告、来自哪个界面（应用或 WebUI）、结构版本以及何时生成，使用设备带标注的时区。
-- `rcsConnected`、`walletAttested`、`paymentAllowlisted`: 以简单的 true 或 false 给出的总体判定，设备无法给出答案时则为 null，让代理直接读取答案，而无需从下面的细节中推导。
-- `device`: 制造商、型号、Android 版本和 SDK 级别。
-- `rcs`: 可用性、状态、配置版本、支持的联系人、运营商授权、在线状态（UCE）以及相关时间戳。
-- `wallet`: 安装的是哪个支付应用（Google Wallet 和 Google Pay）、支付认证、支付许可名单摘要（在这台设备上有多少个向 Google 请求支付裁定的应用获得允许）、NFC 硬件、一触即付状态、屏幕锁是否被接受，以及是否曾添加过卡片。
-- `diagnostics`: 为错误报告准备的自检部分。
+- `app`、`surface`、`schemaVersion`、`version`、`exportedAt`、`timezone`：由什么生成报告、来自哪个界面（应用或 WebUI）、结构版本以及何时生成，使用设备带标注的时区。
+- `rcsConnected`、`walletAttested`、`paymentAllowlisted`：以简单的 true 或 false 给出的总体判定，设备无法给出答案时则为 null，让代理直接读取答案，而无需从下面的细节中推导。
+- `device`：制造商、型号、Android 版本和 SDK 级别。
+- `rcs`：可用性、状态、配置版本、支持的联系人、运营商授权、在线状态（UCE）以及相关时间戳。
+- `wallet`：安装的是哪个支付应用（Google Wallet 和 Google Pay）、支付认证、支付许可名单摘要（在这台设备上有多少个向 Google 请求支付裁定的应用获得允许）、NFC 硬件、感应式支付状态、屏幕锁是否被接受，以及是否曾添加过卡片。
+- `diagnostics`：为错误报告准备的自检部分。
 
-导出**不包含任何个人数据**：没有电话号码、没有凭据、没有消息内容、没有联系人姓名。每个值都是诚实的读取结果, 真正的否仍然是否，过期的缓存被标注为已缓存，缺失的值是未知。
+导出**不包含任何个人数据**：没有电话号码、没有凭据、没有消息内容、没有联系人姓名。每个值都是诚实的读取结果，真正的否仍然是否，过期的缓存被标注为已缓存，缺失的值是未知。
 
 ## 只读，含一个会被记录的操作
 
-VD Google 只读取。唯一的例外是一个清理操作（清除 Google Wallet 缓存的认证结果，以强制重新评估）。每个更改状态的操作都会在设备上请求确认，并写入本地的 JSON 操作日志。驱动 WebUI 的代理会看到相同的确认和相同的日志；不存在任何隐藏的、未记录的路径。
+VD Google 只读取。唯一的例外是一个清理操作（清除 Google Wallet / Google Pay 缓存的认证结果，以强制重新评估）。每个更改状态的操作都会在设备上请求确认，并写入本地的 JSON 操作日志。驱动 WebUI 的代理会看到相同的确认和相同的日志，不存在任何隐藏的、未记录的路径。
 
 ## 文件，而非网络服务
 
@@ -67,4 +67,4 @@ VD Google 不为你的数据暴露任何网络 API，也没有套接字：应用
 
 ---
 
-> _本文档由 Claude (Anthropic) 生成，并由 VD171 维护。欢迎修正和改进；请参阅 [CONTRIBUTING.md](CONTRIBUTING.md)。_
+> _本文档由 Claude (Anthropic) 生成，并由 VD171 维护。欢迎修正和改进，请参阅 [CONTRIBUTING.md](CONTRIBUTING.md)。_

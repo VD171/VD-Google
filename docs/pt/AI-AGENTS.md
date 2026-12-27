@@ -29,7 +29,7 @@
 
 # Agentes de IA
 
-O VD Google transforma os próprios registros do Google no aparelho em algo que um **agente de IA consegue ler em um único passo**. Em vez de abrir vários apps e bancos de dados do Google e adivinhar o que significam, um agente lê uma única **exportação** estruturada e sabe exatamente o que o aparelho reporta sobre RCS, Google Carteira e Play Integrity.
+O VD Google transforma os próprios registros do Google no aparelho em algo que um **agente de IA consegue ler em um único passo**. Em vez de abrir vários apps e bancos de dados do Google e adivinhar o que significam, um agente lê uma única **exportação** estruturada e sabe exatamente o que o aparelho reporta sobre RCS e Google Wallet / Google Pay.
 
 Esta página expande a ideia apresentada no README.
 
@@ -57,7 +57,7 @@ A exportação não carrega **nenhum dado pessoal**: nenhum número de telefone,
 
 ## Somente leitura, com uma ação registrada
 
-O VD Google lê. A única exceção é uma ação de sanitização (limpar o resultado de atestação em cache do Google Carteira para forçar uma reavaliação). Toda ação que altera estado pede uma confirmação no aparelho e é escrita num log de ações local em JSON. Um agente operando a WebUI vê a mesma confirmação e o mesmo log, não existe caminho oculto nem sem registro.
+O VD Google lê. A única exceção é uma ação de higienização (limpar o resultado de atestação em cache do Google Wallet / Google Pay para forçar uma reavaliação). Toda ação que altera estado pede uma confirmação no aparelho e é escrita num log de ações local em JSON. Um agente operando a WebUI vê a mesma confirmação e o mesmo log, não existe caminho oculto nem sem registro.
 
 ## Um arquivo, não um serviço de rede
 

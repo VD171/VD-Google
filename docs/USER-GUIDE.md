@@ -30,7 +30,7 @@
 # VD Google user guide
 
 A friendly, complete walkthrough of VD Google: what it shows, what every line means,
-and how to read your device honestly. VD Google reads the state of RCS, Google Wallet
+and how to read your device honestly. VD Google reads the state of RCS, Google Wallet / Google Pay
 and the Play Integrity attestations that apps request, and explains each item in plain
 words. It reads only on your device, and it never changes anything unless you ask.
 
@@ -113,13 +113,14 @@ root is required and offers to try again.
 **WebUI:** flash the ZIP as a module in your root manager, then open the module's
 WebUI from the manager. It reads as soon as it opens.
 
-On the first open you can pick your language, you can change it later from the gear
-icon at the top.
+In the app, you can pick your language on the first open and change it later from the
+gear icon at the top. The WebUI follows your system language, and you can change it in
+its About tab.
 
 ## 6. The tabs
 
-Across the bottom are five reading tabs: About, DroidGuard, RCS, Wallet and Attestations.
-About opens first. The WebUI module adds a sixth tab, Updates, for its own self-update.
+There are five reading tabs, along the bottom in the app and along the top in the WebUI:
+About, DroidGuard, RCS, Wallet and Attestations. About opens first. The WebUI module adds a sixth tab, Updates, for its own self-update.
 
 ### 6.1 About
 
@@ -175,6 +176,8 @@ line is what tells you it is working.
 - **Google Wallet installed**, **Google Pay installed**: which payment app you have.
   Google splits payments between Google Wallet and Google Pay by country, so you may
   have one, the other, or both.
+- **Quick Access Wallet**: whether Android's own wallet shortcut, the one on the lock
+  screen and in the power menu, is present. It is separate from the two apps above.
 - **Allowlisted for payments**: whether Google currently allows this device to add or
   use payment cards, with a count of how many apps that asked were allowed. It is
   derived from the per-app payment verdicts Google cached on this device, so it is
@@ -205,25 +208,28 @@ sends anything about you. The app (APK) has no such tab, so you update it like a
 
 ## 7. Export your report
 
-The download icon writes a **JSON** report with your device, RCS, Wallet and attestation
-state. You can share it or save it as a file. The report contains **no phone number, no
+The export writes a **JSON** report with your device, RCS, Wallet and attestation
+state. In the app, the save icon writes it to a file you choose and the share icon sends
+it to another app. In the WebUI, the export icon saves it to `Download/VDGoogle/`. The report contains **no phone number, no
 credentials and no personal content**: it is sanitized before it is written. It also
-includes an optional **diagnostics** section (schema names, counts and versions, never
-your data) that helps troubleshoot device-specific issues. The app and WebUI write the
+includes an optional **diagnostics** section (schema names, counts, versions and RCS
+feature flags, never your data) that helps troubleshoot device-specific issues. The app and WebUI write the
 same report.
 
 ## 8. Actions that change state
 
 VD Google is mostly read-only, but it can perform one **sanitizing action**: clearing
-Google Wallet's cached attestation result, which lets a future re-check start fresh.
+the cached Google Wallet / Google Pay attestation result, which lets a future re-check start fresh.
+Google Play services restarts briefly while it runs.
 Every action that changes state asks you to confirm first, and is written to a local
 JSON log on the device. Nothing leaves your phone.
 
 ## 9. Language and theme
 
-VD Google speaks 22 languages. Pick yours on first run, or change it any time from the
-gear icon (also available on the root-denied screen). The brightness icon switches
-between light and dark.
+VD Google speaks 22 languages. In the app, pick yours on first run, or change it any
+time from the gear icon (also available on the root-denied screen). In the WebUI, change
+it in the About tab, which also has an interface scale slider. The brightness icon
+switches between light and dark, and in the WebUI it can also follow the system.
 
 ## 10. Frequently asked questions
 

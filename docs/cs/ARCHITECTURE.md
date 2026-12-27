@@ -39,23 +39,22 @@ pro někoho, kdo chce stejné hodnoty zfalšovat.
 1. **Číst pravdu.** Ukázat to, co si samy aplikace Google už zaznamenaly, vysvětlit to a
    nikdy žádnou hodnotu nevymýšlet. Když zařízení odpověď nemá, řekni Neznámé.
 2. **Nulová telemetrie.** Aplikace nedeklaruje vůbec žádná oprávnění a nic z toho, co čtete, se nikdy nikam neodesílá. Modul WebUI přistupuje k síti jen pro stažení vlastních podepsaných aktualizací. Jeho Content-Security-Policy povoluje jen tento původ a blokuje všechny ostatní.
-3. **Jedno chování, dvě tváře.** Aplikace a modul WebUI jsou udržovány naprosto
-   identické: stejné signály, stejné znění, stejný exportovaný report.
-4. **Raději upřímné než lichotivé.** Skutečné záporné zjištění je zobrazeno jako záporné;
+3. **Jedno chování, dvě tváře.** Aplikace a modul WebUI jsou udržovány ve vzájemném
+   souladu: stejné signály, stejné znění, stejný exportovaný report.
+4. **Raději upřímné než lichotivé.** Skutečné záporné zjištění je zobrazeno jako záporné,
    zastaralá mezipaměť je označena jako uložená v mezipaměti, chybějící hodnota je
    Neznámé. Detekce se nikdy nezměkčuje, aby vypadala hezčeji.
 
 ## Dvě tváře
 
 - **Aplikace** je napsaná v Kotlinu s Jetpack Compose (Material 3). Root získává přes
-  `RootService` z libsu, nikdy přímým voláním `su`, a čte uvnitř této privilegované
+  `RootService` z libsu, kterou spouští malý nativní pomocník, jenž se ptá přímo KernelSU a jinak použije `su` vašeho správce root, a čte uvnitř této privilegované
   služby.
 - **Modul WebUI** je malý webový root v HTML/JS, obsluhovaný vaším správcem root
   (KernelSU, APatch nebo Magisk). Provádí stejná čtení přes rootovací most správce. Přísná
   Content-Security-Policy povoluje jen původ aktualizačního kanálu a blokuje všechny ostatní, takže stránka nemůže volat domů s vašimi daty.
 
-Obě jsou generovány z jedné sdílené sady řetězců ve 22 jazycích, takže se žádný popisek
-nikdy nepřekládá dvakrát.
+Obě obsahují stejné řetězce ve 22 jazycích, zrcadlené mezi aplikací a WebUI, takže popisek zní v obou tvářích stejně.
 
 ## Čtení databází: přibalený sqlite3
 
@@ -63,7 +62,7 @@ nikdy nepřekládá dvakrát.
 Google. Android dodává vlastní SQLite, ale frameworkové SQLite není spolehlivé pro
 otevírání databáze jiné aplikace zkopírované stranou: na některých výrobcovských ROM
 selhává u *každé* databáze a nevrací nic. Aby VD Google četl na každém zařízení stejně,
-přibaluje si vlastní binárku `sqlite3` (arm64 a arm32) a spouští přes ni dotazy jako root.
+přibaluje si vlastní binárku `sqlite3` (arm64, arm32, x86_64 a x86) a spouští přes ni dotazy jako root.
 Aplikace a WebUI používají identickou binárku, takže čtou vždy stejným enginem a dostanou
 stejný výsledek. Původ a kontrolní součty této binárky jsou zdokumentovány v
 [Přibalené binárky](BINARIES.md).
@@ -87,8 +86,8 @@ v mezipaměti, aby informovaly, ale nematly. Co která linka znamená, najdete v
 Export je očištěný snímek JSON. Před čímkoli zapsaným se spustí čistič: zahodí klíče a
 hodnoty, které vypadají jako přihlašovací údaje, zredukuje dlouhé posloupnosti číslic a
 nikdy nevydá vaše telefonní číslo, obsah zpráv, jména kontaktů ani surové bloby
-schopností. Volitelná diagnostická sekce nese jen názvy schémat, počty, velikosti a verze
-- a i tam se jakýkoli otisk vázaný na konkrétní identitu, vložený do nějakého názvu,
+schopností. Volitelná diagnostická sekce nese jen názvy schémat, počty, velikosti, verze a příznaky funkcí RCS,
+a i tam se jakýkoli otisk vázaný na konkrétní identitu, vložený do nějakého názvu,
 sbalí pryč. Aplikace i WebUI produkují stejné schéma.
 
 ## Co VD Google nikdy nedělá

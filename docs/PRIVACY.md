@@ -52,18 +52,20 @@ When you export a report, VD Google sanitizes it before writing:
 
 - **Never included:** your phone number, any credential, cookie or token, message
   content, contact names, or raw capability blobs.
-- **Redacted:** long digit runs and values that look like secrets are replaced with a
-  placeholder.
-- **Diagnostics** carry only structure (schema names, counts, sizes, versions). Any
+- **Dropped or redacted:** keys and values that look like secrets are left out, and long
+  digit runs are replaced with a placeholder.
+- **Diagnostics** carry only structure (schema names, counts, sizes, versions, RCS
+  feature flags). Any
   per-identity fingerprint that happens to appear inside a name is collapsed away.
 
-The report is yours. It is written where you choose, it is shared only if you share it,
+The report is yours. The app writes it where you choose, the WebUI writes it to your
+Downloads folder, it is shared only if you share it,
 and it contains nothing that identifies you.
 
 ## Actions are explicit and logged
 
-VD Google can clear Google Wallet's cached attestation result so a future re-check
-starts fresh. Any action that changes state:
+VD Google can clear the cached Google Wallet / Google Pay attestation result so a future re-check
+starts fresh, which restarts Google Play services briefly. Any action that changes state:
 
 1. asks you to confirm first, and
 2. is written to a local JSON log on the device.

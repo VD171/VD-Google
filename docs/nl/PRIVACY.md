@@ -45,7 +45,7 @@ verifiëren.
 
 De RCS-, Wallet- en attestatiestatus die VD Google uitlegt, leeft in beschermde,
 systeem-only delen van Android die gewone apps niet kunnen zien. VD Google leest ze met root
-in plaats van je om brede permissies te vragen. Root is de smalle, controleerbare toegang;
+in plaats van je om brede permissies te vragen. Root is de smalle, controleerbare toegang,
 een stapel runtime-permissies zou de brede, lekkende weg zijn. De app kiest de smalle.
 
 ## De export is opgeschoond
@@ -54,18 +54,18 @@ Wanneer je een rapport exporteert, schoont VD Google het op voordat het wordt we
 
 - **Nooit opgenomen:** je telefoonnummer, enige inloggegevens, cookie of token,
   berichtinhoud, contactnamen, of ruwe capability-blobs.
-- **Geredigeerd:** lange cijferreeksen en waarden die op geheimen lijken, worden vervangen
+- **Weggelaten of gemaskeerd:** sleutels en waarden die op geheimen lijken, worden weggelaten, en lange cijferreeksen worden vervangen
   door een tijdelijke aanduiding.
-- **Diagnostiek** bevat alleen structuur (schemanamen, aantallen, groottes, versies). Elke
+- **Diagnostiek** bevat alleen structuur (schemanamen, aantallen, groottes, versies, RCS-featureflags). Elke
   per-identiteit-vingerafdruk die toevallig binnen een naam voorkomt, wordt weggevouwen.
 
-Het rapport is van jou. Het wordt geschreven waar jij kiest, het wordt alleen gedeeld als
+Het rapport is van jou. De app schrijft het naar de plek die jij kiest, de WebUI schrijft het naar je map Downloads, het wordt alleen gedeeld als
 jij het deelt, en het bevat niets dat jou identificeert.
 
 ## Acties zijn expliciet en gelogd
 
-VD Google kan het gecachete attestatieresultaat van Google Wallet wissen, zodat een
-toekomstige hercontrole opnieuw begint. Elke actie die de status wijzigt:
+VD Google kan het gecachete attestatieresultaat van Google Wallet / Google Pay wissen, zodat een
+toekomstige hercontrole opnieuw begint, waardoor Google Play-services kort opnieuw opstarten. Elke actie die de status wijzigt:
 
 1. vraagt je eerst om bevestiging, en
 2. wordt naar een lokaal JSON-log op het toestel geschreven.

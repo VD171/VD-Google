@@ -31,7 +31,7 @@
 
 Een vriendelijke, volledige rondleiding door VD Google: wat het toont, wat elke regel
 betekent, en hoe je je toestel eerlijk leest. VD Google leest de status van RCS, Google
-Wallet en de Play Integrity-attestaties die apps aanvragen, en legt elk item in gewone
+Wallet / Google Pay en de Play Integrity-attestaties die apps aanvragen, en legt elk item in gewone
 woorden uit. Het leest alleen op je toestel, en het verandert nooit iets tenzij je erom vraagt.
 
 ## Inhoudsopgave
@@ -66,7 +66,7 @@ drie dingen, en het legt elk ervan uit zodat je het echt begrijpt:
   toestel echt is, en of Google het momenteel certificeert.
 
 Alles wordt lokaal gelezen, via root, en getoond met een uitleg. Geen enkele waarde wordt
-verzonnen: als het toestel geen antwoord heeft, zegt VD Google "Unknown" in plaats van te
+verzonnen: als het toestel geen antwoord heeft, zegt VD Google "Onbekend" in plaats van te
 gokken.
 
 ## 2. Wat het niet is
@@ -114,12 +114,12 @@ root vereist is en biedt aan het opnieuw te proberen.
 **WebUI:** flash de ZIP als een module in je root-manager, en open dan de WebUI van de module
 vanuit de manager. Het leest zodra het opent.
 
-Bij de eerste opening kun je je taal kiezen, je kunt die later wijzigen via het tandwielicoon
-bovenaan.
+In de app kun je bij het eerste openen je taal kiezen en die later wijzigen via het tandwielicoon
+bovenaan. De WebUI volgt je systeemtaal, en je kunt die wijzigen in het tabblad Over.
 
 ## 6. De tabbladen
 
-Onderaan staan vijf leestabbladen: Over, DroidGuard, RCS, Wallet en Attestaties. Over opent als
+Er zijn vijf leestabbladen, onderaan in de app en bovenaan in de WebUI: Over, DroidGuard, RCS, Wallet en Attestaties. Over opent als
 eerste. De WebUI-module voegt een zesde tabblad toe, Updates, voor zijn eigen zelf-update.
 
 ### 6.1 Over
@@ -132,63 +132,59 @@ is het hele punt van de app.
 Dit is het rijkste tabblad. Tijdstempels worden altijd getoond in de tijdzone van je
 toestel, met de zone gelabeld.
 
-- **Connection**: de ene regel die de waarheid vertelt. Ze wordt berekend uit de echte
-  chatconfiguratie en de provisioning-engine, dus ze zegt Connected wanneer RCS werkelijk
+- **Verbinding**: de ene regel die de waarheid vertelt. Ze wordt berekend uit de echte
+  chatconfiguratie en de provisioning-engine, dus ze zegt Verbonden wanneer RCS werkelijk
   werkt op je lijn, zelfs op nieuwere Android waar de oudere vlaggen liegen. **Vertrouw bij
   twijfel op deze regel.**
-- **Carrier**: de mobiele provider voor je lijn (naam en MCC/MNC), genomen van je data-SIM
+- **Provider**: de mobiele provider voor je lijn (naam en MCC/MNC), genomen van je data-SIM
   op dual-SIM-telefoons.
-- **Availability flag (cached)**: een gecachete vlag die de berichten-app bijhoudt voor je
-  eigen nummer. Ze kan verouderd blijven nadat RCS al werkt, dus een "No" hier betekent niet
-  dat RCS uit staat. Vertrouw op de Connection-regel hierboven.
-- **Your RCS number**: het voor RCS geregistreerde nummer, standaard gemaskeerd. Tik op het
+- **Beschikbaarheidsvlag (in cache)**: een gecachete vlag die de berichten-app bijhoudt voor je
+  eigen nummer. Ze kan verouderd blijven nadat RCS al werkt, dus een "Nee" hier betekent niet dat RCS uit staat. Vertrouw op de regel Verbinding hierboven.
+- **Je RCS-nummer**: het voor RCS geregistreerde nummer, standaard gemaskeerd. Tik op het
   oog om het te onthullen.
-- **Provisioning state (cached)** en **Configuration version**: interne waarden die de
-  berichten-app bijhoudt. Ze kunnen 0 lezen terwijl RCS werkt. Zie de opmerking over
+- **Provisioningstatus (in cache)** en **Configuratieversie**: interne waarden die de
+  berichten-app bijhoudt. Ze kunnen 0 aangeven terwijl RCS werkt. Zie de opmerking over
   provider versus Googles backend hieronder.
-- **RCS-capable contacts**: hoeveel van je contacten momenteel bekend zijn als
-  ondersteunend voor RCS-chat.
-- **Feature flag (cached)**: of de berichten-app de RCS-functie heeft ingeschakeld;
-  gecachet, dus kan achterlopen.
-- **Carrier entitlement**, **Presence (UCE)**, **IMS service present**: deze beschrijven het
-  RCS-pad van de *provider* (het IMS-netwerk van de operator). Een "No" of "0" hier is normaal
+- **RCS-geschikte contacten**: van hoeveel van je contacten momenteel bekend is dat ze RCS-chat ondersteunen.
+- **Functievlag (in cache)**: of de berichten-app de RCS-functie heeft ingeschakeld.
+  De vlag is gecachet, dus ze kan achterlopen.
+- **Providerrechten**, **Aanwezigheid (UCE)**, **IMS-dienst aanwezig**: deze beschrijven het
+  RCS-pad van de *provider* (het IMS-netwerk van de operator). Een "Nee" of "0" hier is normaal
   wanneer je RCS via Googles eigen backend loopt in plaats van via je provider. Zie hieronder.
 - **Gemini**: of Gemini in Google Messages klaar is: **Magic Compose** (Gemini's schrijfhulp),
-  **AICore** (de on-device engine die Gemini Nano draait), en **Gemini chat**, die over RCS
-  wordt geleverd en dus RCS verbonden nodig heeft.
-- **Timestamps**: provisioning, synchronisatie, laatste bericht, tokenvervaldatum en meer.
+  **AICore** (de on-device engine die Gemini Nano draait), en **Gemini-chat**, die over RCS
+  wordt geleverd en dus een werkende RCS-verbinding nodig heeft.
+- **Tijdstempels**: provisioning, synchronisatie, laatste bericht, tokenvervaldatum en meer.
 
 **Provider-RCS versus Googles backend.** Er zijn twee manieren waarop RCS je telefoon
 bereikt. Eén is de RCS van je *provider* over hun IMS-netwerk, de andere is *Googles eigen
 backend* (Jibe), die over-the-top werkt, onafhankelijk van de provider. Als je RCS via Googles
-backend loopt, zoals bij de meeste mensen, dan zijn de provider-zijde regels (carrier
-entitlement, presence/UCE, IMS service, configuration version) oprecht "No" of "0", en dat is
-correct, geen verouderde cache. Je RCS kan op deze manier jarenlang hebben gewerkt. De
-Connection-regel is wat je vertelt dat het werkt.
+backend loopt, zoals bij de meeste mensen, dan zijn de regels aan providerzijde (providerrechten, aanwezigheid/UCE, IMS-dienst, configuratieversie) oprecht "Nee" of "0", en dat is
+correct, geen verouderde cache. Je RCS kan op deze manier jarenlang hebben gewerkt. De regel Verbinding is wat je vertelt dat het werkt.
 
 ### 6.3 Wallet
 
-- **Device attested**: of Google dit toestel echt en veilig genoeg oordeelde om
+- **Toestel geattesteerd**: of Google dit toestel echt en veilig genoeg oordeelde om
   betaalkaarten te bevatten. Het is het laatste resultaat dat Google op dit toestel heeft
   opgeslagen, dus het kan achterlopen op de Wallet-app totdat Google opnieuw controleert. Als
-  het opgeslagen resultaat ontbreekt, toont VD Google **Unknown** in plaats van een misleidend
-  "No".
-- **Last checked**: wanneer die beveiligingscontrole als laatste werd voltooid.
-- **Google Wallet installed**, **Google Pay installed**: welke betaalapp je hebt. Google
+  het opgeslagen resultaat ontbreekt, toont VD Google **Onbekend** in plaats van een misleidend "Nee".
+- **Laatst gecontroleerd**: wanneer die beveiligingscontrole als laatste werd voltooid.
+- **Google Wallet geïnstalleerd**, **Google Pay geïnstalleerd**: welke betaalapp je hebt. Google
   verdeelt betalingen per land over Google Wallet en Google Pay, dus je kunt de ene, de andere
   of beide hebben.
-- **Allowlisted for payments**: of Google dit toestel momenteel toestaat betaalkaarten toe te
+- **Portemonnee voor snelle toegang**: of Androids eigen portemonnee-snelkoppeling, die op het vergrendelscherm en in het aan/uitmenu, aanwezig is. Die staat los van de twee apps hierboven.
+- **Toegelaten voor betalingen**: of Google dit toestel momenteel toestaat betaalkaarten toe te
   voegen of te gebruiken, met een telling van hoeveel apps die het vroegen werden toegestaan.
   Het wordt afgeleid uit de betaaloordelen per app die Google op dit toestel heeft gecachet,
-  dus het is **Unknown** totdat een app erom vraagt.
-- **NFC hardware**, **Wallet service**, **Tap and pay**, **Screen lock accepted**,
-  **Card ever added**: de onderdelen die contactloos betalen mogelijk maken.
+  dus het is **Onbekend** totdat een app erom vraagt.
+- **NFC-hardware**, **Wallet-dienst**, **Tikken om te betalen**, **Schermvergrendeling geaccepteerd**,
+  **Ooit kaart toegevoegd**: de onderdelen die contactloos betalen mogelijk maken.
 
 ### 6.4 DroidGuard
 
-- **Play Protect certified**: of Google Play je toestel als gecertificeerd herkent (de
+- **Play Protect-gecertificeerd**: of Google Play je toestel als gecertificeerd herkent (de
   certificering die in de Play Store wordt getoond).
-- **Attestation cache**: de Play Integrity- en DroidGuard-attestaties die je toestel heeft
+- **Attestatiecache**: de Play Integrity- en DroidGuard-attestaties die je toestel heeft
   gecachet, elk met wanneer ze vervallen.
 
 ### 6.5 Attestaties
@@ -208,34 +204,34 @@ jou. De app (APK) heeft zo'n tabblad niet, dus je werkt hem bij zoals elke geïn
 
 ## 7. Je rapport exporteren
 
-Het downloadicoon schrijft een **JSON**-rapport met je toestel-, RCS-, Wallet- en
-attestatiestatus. Je kunt het delen of als bestand opslaan. Het rapport bevat **geen
+De export schrijft een **JSON**-rapport met je toestel-, RCS-, Wallet- en
+attestatiestatus. In de app schrijft het opslaan-icoon het naar een bestand dat je kiest en stuurt het deel-icoon het naar een andere app. In de WebUI slaat het export-icoon het op in `Download/VDGoogle/`. Het rapport bevat **geen
 telefoonnummer, geen inloggegevens en geen persoonlijke inhoud**: het wordt opgeschoond
 voordat het wordt geschreven. Het bevat ook een optionele **diagnostiek**-sectie (schemanamen,
-aantallen en versies, nooit je gegevens) die helpt bij het oplossen van toestelspecifieke
+aantallen, versies en RCS-featureflags, nooit je gegevens) die helpt bij het oplossen van toestelspecifieke
 problemen. De app en de WebUI schrijven hetzelfde rapport.
 
 ## 8. Acties die de status wijzigen
 
 VD Google is grotendeels alleen-lezen, maar het kan één **opschonende actie** uitvoeren: het
-wissen van het gecachete attestatieresultaat van Google Wallet, waardoor een toekomstige
-hercontrole opnieuw begint. Elke actie die de status wijzigt, vraagt je eerst om bevestiging,
+wissen van het gecachete attestatieresultaat van Google Wallet / Google Pay, waardoor een toekomstige
+hercontrole opnieuw begint. Google Play-services starten kort opnieuw op terwijl de actie loopt. Elke actie die de status wijzigt, vraagt je eerst om bevestiging,
 en wordt naar een lokaal JSON-log op het toestel geschreven. Niets verlaat je telefoon.
 
 ## 9. Taal en thema
 
-VD Google spreekt 22 talen. Kies de jouwe bij de eerste start, of wijzig die op elk moment
-via het tandwielicoon (ook beschikbaar op het scherm bij geweigerde root). Het helderheidsicoon
-schakelt tussen licht en donker.
+VD Google spreekt 22 talen. Kies in de app de jouwe bij de eerste start, of wijzig die op elk moment
+via het tandwielicoon (ook beschikbaar op het scherm bij geweigerde root). In de WebUI wijzig je die in het tabblad Over, dat ook een schuifregelaar voor de interfaceschaal heeft. Het helderheidsicoon
+schakelt tussen licht en donker, en in de WebUI kan het ook het systeem volgen.
 
 ## 10. Veelgestelde vragen
 
-**RCS zegt Connected maar meerdere regels zeggen No of 0. Waarom?** Omdat je RCS via Googles
+**RCS zegt Verbonden maar meerdere regels zeggen Nee of 0. Waarom?** Omdat je RCS via Googles
 eigen backend loopt, niet via je provider. De provider-zijde regels zijn correct negatief. Zie
 [6.2 RCS](#62-rcs).
 
-**Device attested zegt Unknown.** Het gecachete Wallet-resultaat ontbreekt op je toestel. Dat
-is eerlijk: VD Google toont geen "No" die het niet kan staven.
+**Toestel geattesteerd zegt Onbekend.** Het gecachete Wallet-resultaat ontbreekt op je toestel. Dat
+is eerlijk: VD Google toont geen "Nee" die het niet kan staven.
 
 **Waar is mijn Play Integrity-oordeel?** Het staat niet op je toestel. Zie [2. Wat het niet
 is](#2-wat-het-niet-is).

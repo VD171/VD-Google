@@ -35,15 +35,17 @@ Dokumentation und Code.
 ## Grundregeln
 
 - **VD Google liest die Wahrheit und fälscht niemals etwas.** Beiträge müssen das so bewahren. Ein
-  echtes Negativ bleibt negativ, ein veralteter Cache wird als zwischengespeichert gekennzeichnet;
-  ein fehlender Wert ist Unbekannt. Schwäche eine Lesung nicht ab, damit sie schöner aussieht.
-- **Privatsphäre ist absolut.** Die App deklariert keine Berechtigungen und die WebUI kontaktiert
-  keine entfernte Herkunft. Füge niemals eine Berechtigung, einen Netzwerkaufruf oder irgendetwas
-  hinzu, das Daten vom Gerät verschickt.
+  echtes Negativ bleibt negativ, ein veralteter Cache wird als zwischengespeichert gekennzeichnet,
+  ein fehlender Wert ist Unbekannt. Schwäche einen angezeigten Wert nicht ab, damit er schöner aussieht.
+- **Privatsphäre ist absolut.** Die App deklariert keine Berechtigungen und liest nur auf dem Gerät.
+  Die WebUI greift für genau eine Sache auf das Netzwerk zu, um ihre eigenen signierten
+  Aktualisierungen abzurufen, die sie empfängt und niemals sendet. Bewahre das so: Füge der App
+  niemals eine Berechtigung hinzu, füge niemals Telemetrie hinzu und sende niemals irgendetwas über
+  den Benutzer vom Gerät fort.
 - **Die App und die WebUI sind identisch.** Jede Änderung an dem, was angezeigt wird, oder am
   exportierten Bericht muss in beiden landen, mit demselben Wortlaut. Sie dürfen niemals
   auseinanderdriften.
-- **Beschriftungen leben einmal, in 21 Sprachen.** Jede für den Benutzer sichtbare Zeichenkette ist
+- **Beschriftungen leben in beiden, in 22 Sprachen.** Jede für den Benutzer sichtbare Zeichenkette ist
   für die App (`res/values*/strings.xml`) und die WebUI (`webroot/lang/`) definiert. Wenn du eine
   Beschriftung hinzufügst oder änderst, aktualisiere alle Sprachen.
 
@@ -56,7 +58,7 @@ und übersetze niemals maschinell einen technischen Begriff, bei dem du dir unsi
 
 ## Einen Fehler melden
 
-Eröffne ein Issue mit deinem Gerätemodell, deiner Android-Version und, wenn es um eine Lesung geht,
+Eröffne ein Issue mit deinem Gerätemodell, deiner Android-Version und, wenn es um einen angezeigten Wert geht,
 einem **Export** (er enthält keine persönlichen Daten). Der Diagnoseabschnitt des Exports ist genau
 dafür gebaut.
 

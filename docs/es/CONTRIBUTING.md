@@ -37,12 +37,13 @@ errores, documentación y código.
 - **VD Google lee la verdad y nunca falsifica nada.** Las contribuciones deben mantenerlo así. Un
   negativo real sigue siendo negativo, una caché obsoleta se etiqueta como almacenada en caché, un
   valor ausente es Desconocido. No suavices una lectura para que se vea mejor.
-- **La privacidad es absoluta.** La app no declara permisos y la WebUI no contacta ningún origen
-  remoto. Nunca agregues un permiso, una llamada de red ni nada que envíe datos fuera del
-  dispositivo.
+- **La privacidad es absoluta.** La app no declara permisos y lee solo en el dispositivo. La WebUI
+  accede a la red para una sola cosa, para obtener sus propias actualizaciones firmadas, que recibe y
+  nunca envía. Mantenlo así: nunca agregues un permiso a la app, nunca agregues telemetría y nunca
+  envíes nada sobre el usuario fuera del dispositivo.
 - **La app y la WebUI son idénticas.** Cualquier cambio en lo que se muestra, o en el informe
   exportado, debe aterrizar en ambas, con la misma redacción. Nunca deben derivar.
-- **Las etiquetas viven una sola vez, en 21 idiomas.** Cada cadena visible para el usuario está
+- **Las etiquetas viven en ambas, en 22 idiomas.** Cada cadena visible para el usuario está
   definida para la app (`res/values*/strings.xml`) y la WebUI (`webroot/lang/`). Si agregas o cambias
   una etiqueta, actualiza todos los idiomas.
 

@@ -37,13 +37,14 @@ dokumentace a kód.
 - **VD Google čte pravdu a nikdy nic nefalšuje.** Příspěvky to tak musí zachovat.
   Skutečné záporné zjištění zůstává záporné, zastaralá mezipaměť je označena jako uložená
   v mezipaměti, chybějící hodnota je Neznámé. Nezměkčujte čtení, aby vypadalo hezčeji.
-- **Soukromí je absolutní.** Aplikace nedeklaruje žádná oprávnění a WebUI nekontaktuje
-  žádný vzdálený původ. Nikdy nepřidávejte oprávnění, síťové volání ani cokoli, co posílá
-  data mimo zařízení.
+- **Soukromí je absolutní.** Aplikace nedeklaruje žádná oprávnění a čte jen na zařízení.
+  WebUI sahá na síť kvůli jediné věci, aby stáhlo vlastní podepsané aktualizace, které
+  přijímá a nikdy neodesílá. Ať to tak zůstane: nikdy nepřidávejte oprávnění do aplikace,
+  nikdy nepřidávejte telemetrii a nikdy neodesílejte nic o uživateli mimo zařízení.
 - **Aplikace a WebUI jsou identické.** Jakákoli změna toho, co se zobrazuje, nebo
   exportovaného reportu musí dopadnout do obou, se stejným zněním. Nesmějí se nikdy
   rozejít.
-- **Popisky žijí jen jednou, ve 21 jazycích.** Každý řetězec viditelný uživateli je
+- **Popisky žijí na obou místech, ve 22 jazycích.** Každý řetězec viditelný uživateli je
   definován pro aplikaci (`res/values*/strings.xml`) a pro WebUI (`webroot/lang/`). Pokud
   přidáte nebo změníte popisek, aktualizujte všechny jazyky.
 

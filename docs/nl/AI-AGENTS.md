@@ -29,7 +29,7 @@
 
 # AI-agents
 
-VD Google maakt van Googles eigen registraties op het apparaat iets dat een **AI-agent in één stap kan lezen**. In plaats van meerdere Google-apps en databases te openen en naar hun betekenis te raden, leest een agent één gestructureerde **export** en weet precies wat het apparaat meldt over RCS, Google Wallet en Play Integrity.
+VD Google maakt van Googles eigen registraties op het apparaat iets dat een **AI-agent in één stap kan lezen**. In plaats van meerdere Google-apps en databases te openen en naar hun betekenis te raden, leest een agent één gestructureerde **export** en weet precies wat het apparaat meldt over RCS en Google Wallet / Google Pay.
 
 Deze pagina werkt het idee uit het README verder uit.
 
@@ -57,7 +57,7 @@ De export bevat **geen persoonsgegevens**: geen telefoonnummer, geen inloggegeve
 
 ## Alleen-lezen, met één gelogde actie
 
-VD Google leest. De enige uitzondering is een opschoonactie (het in de cache opgeslagen attestatieresultaat van Google Wallet wissen om een hercontrole af te dwingen). Elke actie die de staat wijzigt vraagt om een bevestiging op het apparaat en wordt naar een lokaal JSON-actielogboek geschreven. Een agent die de WebUI aanstuurt ziet dezelfde bevestiging en hetzelfde logboek, er is geen verborgen, niet-gelogd pad.
+VD Google leest. De enige uitzondering is een opschoonactie (het in de cache opgeslagen attestatieresultaat van Google Wallet / Google Pay wissen om een hercontrole af te dwingen). Elke actie die de staat wijzigt vraagt om een bevestiging op het apparaat en wordt naar een lokaal JSON-actielogboek geschreven. Een agent die de WebUI aanstuurt ziet dezelfde bevestiging en hetzelfde logboek, er is geen verborgen, niet-gelogd pad.
 
 ## Een bestand, geen netwerkdienst
 

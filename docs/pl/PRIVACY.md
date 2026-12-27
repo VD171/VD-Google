@@ -55,19 +55,18 @@ Gdy eksportujesz raport, VD Google oczyszcza go przed zapisaniem:
 
 - **Nigdy nieuwzględniane:** twój numer telefonu, jakiekolwiek dane uwierzytelniające,
   pliki cookie czy tokeny, treść wiadomości, nazwy kontaktów ani surowe bloby możliwości.
-- **Redagowane:** długie ciągi cyfr i wartości wyglądające jak sekrety są zastępowane
-  symbolem zastępczym.
-- **Diagnostyka** niesie tylko strukturę (nazwy schematów, liczby, rozmiary, wersje).
+- **Pomijane lub maskowane:** klucze i wartości wyglądające jak sekrety są pomijane, a długie ciągi cyfr są zastępowane symbolem zastępczym.
+- **Diagnostyka** niesie tylko strukturę (nazwy schematów, liczby, rozmiary, wersje, flagi funkcji RCS).
   Każdy odcisk powiązany z tożsamością, który przypadkiem pojawi się wewnątrz nazwy, jest
   usuwany.
 
-Raport należy do ciebie. Jest zapisywany tam, gdzie wybierzesz, jest udostępniany tylko
+Raport należy do ciebie. Aplikacja zapisuje go tam, gdzie wybierzesz, WebUI zapisuje go w twoim folderze Pobrane, jest udostępniany tylko
 jeśli go udostępnisz, i nie zawiera niczego, co cię identyfikuje.
 
 ## Działania są wyraźne i logowane
 
-VD Google może wyczyścić zbuforowany wynik atestacji Google Wallet, aby przyszła ponowna
-kontrola zaczęła od nowa. Każde działanie, które zmienia stan:
+VD Google może wyczyścić zbuforowany wynik atestacji Google Wallet / Google Pay, aby przyszła ponowna
+kontrola zaczęła się od nowa, co na chwilę restartuje Usługi Google Play. Każde działanie, które zmienia stan:
 
 1. prosi cię najpierw o potwierdzenie, oraz
 2. jest zapisywane w lokalnym logu JSON na urządzeniu.

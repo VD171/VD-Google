@@ -41,8 +41,8 @@ how-to for someone who wants to fake the same values.
 2. **Zero telemetry.** The app declares no permissions at all, and nothing you read is
    ever sent anywhere. The WebUI module reaches the network only to fetch its own signed
    updates, and its Content-Security-Policy allows that one origin and blocks all others.
-3. **One behaviour, two faces.** The app and the WebUI module are kept absolutely
-   identical: same signals, same wording, same exported report.
+3. **One behaviour, two faces.** The app and the WebUI module are kept in step: same
+   signals, same wording, same exported report.
 4. **Honest over flattering.** A real negative is shown as negative, a stale cache is
    labelled as cached, a missing value is Unknown. Detection is never softened to look
    nicer.
@@ -50,15 +50,15 @@ how-to for someone who wants to fake the same values.
 ## The two faces
 
 - **The app** is Kotlin with Jetpack Compose (Material 3). It gets root through the
-  libsu `RootService`, never by shelling out to `su` directly, and it reads inside that
-  privileged service.
+  libsu `RootService`, started by a small native helper that asks KernelSU directly and
+  otherwise uses your root manager's `su`, and it reads inside that privileged service.
 - **The WebUI module** is a small HTML/JS web root served by your root manager
   (KernelSU, APatch or Magisk). It performs the same reads through the manager's root
   bridge. A strict Content-Security-Policy allows only the update feed origin and blocks
   every other, so the page cannot phone home with your data.
 
-Both are generated from one shared set of strings in 22 languages, so a label is never
-translated twice.
+Both carry the same strings in 22 languages, mirrored between the app and the WebUI, so
+a label reads the same on either face.
 
 ## Reading databases: the bundled sqlite3
 
@@ -66,7 +66,7 @@ Some of the state VD Google reads lives in SQLite databases that belong to Googl
 apps. Android ships its own SQLite, but the framework SQLite is unreliable for opening
 another app's database copied aside: on some manufacturer ROMs it fails for *every*
 database, returning nothing. To read the same way on every device, VD Google bundles
-its own `sqlite3` binary (arm64 and arm32) and runs queries through it as root. The app
+its own `sqlite3` binary (arm64, arm32, x86_64 and x86) and runs queries through it as root. The app
 and the WebUI use the identical binary, so they always read the same engine and the same
 result. The provenance and checksums of that binary are documented in
 [Bundled binaries](BINARIES.md).
@@ -90,7 +90,8 @@ the lying flags clearly labelled as cached so they inform without misleading. Se
 The export is a sanitized JSON snapshot. A sanitizer runs before anything is written: it
 drops keys and values that look like credentials, redacts long digit runs, and never
 emits your phone number, message content, contact names or raw capability blobs. The
-optional diagnostics section carries only schema names, counts, sizes and versions, and
+optional diagnostics section carries only schema names, counts, sizes, versions and RCS
+feature flags, and
 even there, any per-identity fingerprint embedded in a name is collapsed away. The app
 and the WebUI produce the same schema.
 

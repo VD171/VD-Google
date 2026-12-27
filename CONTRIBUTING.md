@@ -38,12 +38,13 @@ reports, documentation and code.
 - **VD Google reads the truth and never fakes anything.** Contributions must keep it
   that way. A real negative stays negative, a stale cache is labelled cached, a missing
   value is Unknown. Do not soften a reading to make it look nicer.
-- **Privacy is absolute.** The app declares no permissions and the WebUI contacts no
-  remote origin. Never add a permission, a network call, or anything that sends data off
-  the device.
+- **Privacy is absolute.** The app declares no permissions and reads only on the device.
+  The WebUI reaches the network for one thing only, to fetch its own signed updates, which
+  it receives and never sends. Keep it that way: never add a permission to the app, never
+  add telemetry, and never send anything about the user off the device.
 - **The app and the WebUI are identical.** Any change to what is shown, or to the
   exported report, must land in both, with the same wording. They must never drift.
-- **Labels live once, in 21 languages.** Every user-facing string is defined for the
+- **Labels live in both, in 22 languages.** Every user-facing string is defined for the
   app (`res/values*/strings.xml`) and the WebUI (`webroot/lang/`). If you add or change
   a label, update all languages.
 

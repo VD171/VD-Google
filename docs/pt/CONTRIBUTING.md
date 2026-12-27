@@ -37,13 +37,15 @@ relatórios de bugs, documentação e código.
 - **O VD Google lê a verdade e nunca falsifica nada.** As contribuições devem manter isso.
   Um negativo real continua negativo, um cache desatualizado é rotulado como em cache, um
   valor ausente é Desconhecido. Não suavize uma leitura para fazê-la parecer mais bonita.
-- **A privacidade é absoluta.** O aplicativo não declara permissões e a WebUI não contata
-  nenhuma origem remota. Nunca adicione uma permissão, uma chamada de rede ou qualquer
-  coisa que envie dados para fora do dispositivo.
+- **A privacidade é absoluta.** O aplicativo não declara permissões e lê apenas no
+  dispositivo. A WebUI acessa a rede para uma única coisa, buscar as suas próprias atualizações
+  assinadas, que ela recebe e nunca envia. Mantenha assim: nunca adicione uma permissão ao
+  aplicativo, nunca adicione telemetria e nunca envie nada sobre o usuário para fora do
+  dispositivo.
 - **O aplicativo e a WebUI são idênticos.** Qualquer mudança no que é mostrado, ou no
   relatório exportado, deve chegar aos dois, com a mesma redação. Eles nunca podem se
   desviar.
-- **Os rótulos vivem uma vez, em 21 idiomas.** Todo texto exibido ao usuário é definido
+- **Os rótulos ficam nos dois, em 22 idiomas.** Todo texto exibido ao usuário é definido
   para o aplicativo (`res/values*/strings.xml`) e para a WebUI (`webroot/lang/`). Se você
   adicionar ou alterar um rótulo, atualize todos os idiomas.
 

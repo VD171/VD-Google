@@ -37,7 +37,7 @@ VD Google 是一款隐私工具。它以 root 身份运行并读取敏感状态�
 
 - 发送电子邮件至 **vd.priv8@pm.me**。
 - 描述问题、受影响的版本，以及如何复现它。
-- 如果它涉及数据暴露，请描述问题的类别；你无需附上一个可用的利用程序（exploit）。
+- 如果它涉及数据暴露，请描述问题的类别，你无需附上一个可用的利用程序（exploit）。
 
 你会尽快收到回复。在任何公开披露之前，请给予合理的时间窗口以修复该问题。
 
@@ -51,8 +51,7 @@ VD Google 是一款隐私工具。它以 root 身份运行并读取敏感状态�
 
 ## 什么不算安全问题
 
-- 一项看起来"错误"、但其实是诚实真相的读数（例如，当 RCS 运行在 Google 后端时，运营商侧的 RCS 行读
-  出否（No））。参见[用户指南](USER-GUIDE.md)。
+- 一项看起来"错误"、但其实是诚实真相的读数（例如，当 RCS 运行在 Google 后端时，运营商侧的 RCS 行读出否（No））。参见[用户指南](USER-GUIDE.md)。
 - 缺少 Play Integrity 判定。该判定并不在设备上，VD Google 也不会臆造它。
 
 ## 受支持的版本
@@ -63,4 +62,4 @@ VD Google 是一款隐私工具。它以 root 身份运行并读取敏感状态�
 
 ---
 
-> _本文档由 Claude (Anthropic) 生成，并由 VD171 维护。欢迎修正和改进；请参阅 [CONTRIBUTING.md](CONTRIBUTING.md)。_
+> _本文档由 Claude (Anthropic) 生成，并由 VD171 维护。欢迎修正和改进，请参阅 [CONTRIBUTING.md](CONTRIBUTING.md)。_

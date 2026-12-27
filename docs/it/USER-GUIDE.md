@@ -31,7 +31,7 @@
 
 Una panoramica amichevole e completa di VD Google: cosa mostra, cosa significa ogni riga e
 come leggere il tuo dispositivo in modo onesto. VD Google legge lo stato di RCS, Google
-Wallet e le attestazioni Play Integrity che le app richiedono, e spiega ogni elemento con
+Wallet / Google Pay e le attestazioni Play Integrity che le app richiedono, e spiega ogni elemento con
 parole semplici. Legge solo sul tuo dispositivo, e non cambia mai nulla a meno che tu non lo chieda.
 
 ## Indice
@@ -42,7 +42,7 @@ parole semplici. Legge solo sul tuo dispositivo, e non cambia mai nulla a meno c
 - [4. App o WebUI](#4-app-o-webui)
 - [5. Installazione e primo avvio](#5-installazione-e-primo-avvio)
 - [6. Le schede](#6-le-schede)
-  - [6.1 Informazioni](#61-informazioni)
+  - [6.1 Info](#61-info)
   - [6.2 RCS](#62-rcs)
   - [6.3 Wallet](#63-wallet)
   - [6.4 DroidGuard](#64-droidguard)
@@ -113,16 +113,16 @@ il root è necessario e offre di riprovare.
 **WebUI:** installa lo ZIP come modulo nel tuo gestore di root, poi apri la WebUI del modulo
 dal gestore. Legge non appena si apre.
 
-Alla prima apertura puoi scegliere la tua lingua, puoi cambiarla in seguito dall'icona
-dell'ingranaggio in alto.
+Nell'app, puoi scegliere la tua lingua alla prima apertura e cambiarla in seguito dall'icona
+dell'ingranaggio in alto. La WebUI segue la lingua del tuo sistema, e puoi cambiarla nella sua scheda Info.
 
 ## 6. Le schede
 
-Lungo la parte inferiore ci sono cinque schede di lettura: Informazioni, DroidGuard, RCS,
-Wallet e Attestazioni. Informazioni si apre per prima. Il modulo WebUI aggiunge una sesta
+Ci sono cinque schede di lettura, in basso nell'app e in alto nella WebUI: Info, DroidGuard, RCS,
+Wallet e Attestazioni. Info si apre per prima. Il modulo WebUI aggiunge una sesta
 scheda, Aggiornamenti, per il proprio auto-aggiornamento.
 
-### 6.1 Informazioni
+### 6.1 Info
 
 Cos'è l'app, la promessa di privacy, la versione e i link. Leggi la sezione sulla privacy
 una volta: è l'intero scopo dell'app.
@@ -146,25 +146,25 @@ dispositivo, con il fuso etichettato.
 - **Stato di provisioning (in cache)** e **Versione della configurazione**: valori interni
   che l'app di messaggistica tiene. Possono risultare 0 anche mentre l'RCS funziona. Vedi la
   nota su operatore vs backend di Google qui sotto.
-- **Contatti con RCS**: quanti dei tuoi contatti sono attualmente noti per supportare la
+- **Contatti compatibili con RCS**: quanti dei tuoi contatti sono attualmente noti per supportare la
   chat RCS.
-- **Flag della funzionalità (in cache)**: se l'app di messaggistica ha la funzionalità RCS
-  attivata, in cache, quindi può essere in ritardo.
-- **Entitlement dell'operatore**, **Presenza (UCE)**, **Servizio IMS presente**: questi
+- **Flag di funzione (in cache)**: se l'app di messaggistica ha la funzionalità RCS
+  attivata. Il flag è in cache, quindi può essere in ritardo.
+- **Abilitazione dell'operatore**, **Presenza (UCE)**, **Servizio IMS presente**: questi
   descrivono il percorso RCS *dell'operatore* (la rete IMS dell'operatore). Un "No" o "0"
   qui è normale quando il tuo RCS gira attraverso il backend di Google anziché il tuo
   operatore. Vedi sotto.
 - **Gemini**: se Gemini in Google Messages è pronto: **Magic Compose** (l'aiuto alla
   scrittura di Gemini), **AICore** (il motore sul dispositivo che esegue Gemini Nano) e
-  **Gemini chat**, che viene erogato tramite RCS e quindi richiede l'RCS connesso.
-- **Timestamp**: provisioning, sincronizzazione, ultimo messaggio, scadenza del token e
+  **Chat di Gemini**, che viene erogata tramite RCS e quindi richiede l'RCS connesso.
+- **Date e orari**: provisioning, sincronizzazione, ultimo messaggio, scadenza del token e
   altro.
 
 **RCS dell'operatore vs backend di Google.** Ci sono due modi in cui l'RCS raggiunge il tuo
 telefono. Uno è l'RCS *del tuo operatore* sulla sua rete IMS, l'altro è il *backend proprio
 di Google* (Jibe), che funziona over-the-top, indipendente dall'operatore. Se il tuo RCS
 gira attraverso il backend di Google, come accade per la maggior parte delle persone,
-allora le righe lato operatore (entitlement dell'operatore, presenza/UCE, servizio IMS,
+allora le righe lato operatore (abilitazione dell'operatore, presenza/UCE, servizio IMS,
 versione della configurazione) sono genuinamente "No" o "0", e questo è corretto, non una
 cache obsoleta. Il tuo RCS può aver funzionato per anni in questo modo. La riga Connessione
 è ciò che ti dice che funziona.
@@ -176,23 +176,24 @@ cache obsoleta. Il tuo RCS può aver funzionato per anni in questo modo. La riga
   salvato su questo dispositivo, quindi può essere in ritardo rispetto all'app Wallet finché
   Google non effettua una nuova verifica. Se il risultato salvato manca, VD Google mostra
   **Sconosciuto** anziché un fuorviante "No".
-- **Ultima verifica**: quando quel controllo di sicurezza si è completato l'ultima volta.
+- **Ultimo controllo**: quando quel controllo di sicurezza si è completato l'ultima volta.
 - **Google Wallet installato**, **Google Pay installato**: quale app di pagamento hai. Google
   suddivide i pagamenti tra Google Wallet e Google Pay in base al paese, quindi puoi averne
   una, l'altra o entrambe.
-- **Autorizzato per i pagamenti**: se Google al momento consente a questo dispositivo di
+- **Wallet ad accesso rapido**: se è presente la scorciatoia al wallet propria di Android, quella nella schermata di blocco e nel menu di accensione. È separata dalle due app qui sopra.
+- **In lista consentiti per i pagamenti**: se Google al momento consente a questo dispositivo di
   aggiungere o usare carte di pagamento, con il conteggio di quante app che l'hanno richiesto
   sono state autorizzate. Deriva dai verdetti di pagamento per singola app che Google ha
   memorizzato nella cache su questo dispositivo, quindi è **Sconosciuto** finché un'app non lo
   richiede.
-- **Hardware NFC**, **Servizio Wallet**, **Tocca e paga**, **Blocco schermo accettato**,
+- **Hardware NFC**, **Servizio Wallet**, **Pagamento contactless**, **Blocco schermo accettato**,
   **Carta mai aggiunta**: gli elementi che rendono possibile il pagamento contactless.
 
 ### 6.4 DroidGuard
 
 - **Certificato Play Protect**: se Google Play riconosce il tuo dispositivo come
   certificato (la certificazione mostrata nel Play Store).
-- **Cache di attestazione**: le attestazioni Play Integrity e DroidGuard che il tuo
+- **Cache delle attestazioni**: le attestazioni Play Integrity e DroidGuard che il tuo
   dispositivo ha memorizzato in cache, ciascuna con la propria scadenza.
 
 ### 6.5 Attestazioni
@@ -214,26 +215,26 @@ qualsiasi app installata.
 
 ## 7. Esporta il tuo report
 
-L'icona di download scrive un report **JSON** con lo stato del tuo dispositivo, RCS, Wallet
-e attestazioni. Puoi condividerlo o salvarlo come file. Il report non contiene **alcun
+L'esportazione scrive un report **JSON** con lo stato del tuo dispositivo, RCS, Wallet
+e attestazioni. Nell'app, l'icona di salvataggio lo scrive in un file che scegli tu e l'icona di condivisione lo invia a un'altra app. Nella WebUI, l'icona di esportazione lo salva in `Download/VDGoogle/`. Il report non contiene **alcun
 numero di telefono, alcuna credenziale e alcun contenuto personale**: viene sanificato
 prima di essere scritto. Include anche una sezione **diagnostica** opzionale (nomi di
-schema, conteggi e versioni, mai i tuoi dati) che aiuta a risolvere problemi specifici del
+schema, conteggi, versioni e flag delle funzionalità RCS, mai i tuoi dati) che aiuta a risolvere problemi specifici del
 dispositivo. L'app e la WebUI scrivono lo stesso report.
 
 ## 8. Azioni che cambiano lo stato
 
 VD Google è per lo più di sola lettura, ma può eseguire un'**azione di sanificazione**:
-cancellare il risultato di attestazione memorizzato in cache di Google Wallet, il che
-permette a una futura verifica di ripartire da zero. Ogni azione che cambia lo stato ti
+cancellare il risultato di attestazione memorizzato in cache di Google Wallet / Google Pay, il che
+permette a una futura verifica di ripartire da zero. I servizi Google Play si riavviano brevemente mentre viene eseguita. Ogni azione che cambia lo stato ti
 chiede prima di confermare, e viene scritta in un log JSON locale sul dispositivo. Niente
 lascia il tuo telefono.
 
 ## 9. Lingua e tema
 
-VD Google parla 22 lingue. Scegli la tua al primo avvio, o cambiala in qualsiasi momento
-dall'icona dell'ingranaggio (disponibile anche nella schermata di root negato). L'icona
-della luminosità passa tra chiaro e scuro.
+VD Google parla 22 lingue. Nell'app, scegli la tua al primo avvio, o cambiala in qualsiasi momento
+dall'icona dell'ingranaggio (disponibile anche nella schermata di root negato). Nella WebUI, cambiala nella scheda Info, che ha anche un cursore per la scala dell'interfaccia. L'icona
+della luminosità passa tra chiaro e scuro, e nella WebUI può anche seguire il sistema.
 
 ## 10. Domande frequenti
 

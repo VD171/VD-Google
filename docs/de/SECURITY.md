@@ -57,7 +57,7 @@ Wegen dem, was VD Google verspricht, sind diese besonders wichtig:
 
 ## Was kein Sicherheitsproblem ist
 
-- Eine Lesung, die "falsch" aussieht, aber die ehrliche Wahrheit ist (zum Beispiel
+- Ein angezeigter Wert, der "falsch" aussieht, aber die ehrliche Wahrheit ist (zum Beispiel
   mobilfunkanbieterseitige RCS-Zeilen, die Nein anzeigen, während RCS über Googles Backend läuft).
   Siehe die [Bedienungsanleitung](USER-GUIDE.md).
 - Das Fehlen eines Play-Integrity-Urteils. Dieses Urteil liegt nicht auf dem Gerät, und VD Google

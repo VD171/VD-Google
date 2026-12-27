@@ -39,7 +39,7 @@ taklit etmek isteyen biri için bir nasıl-yapılır kılavuzuna dönüşemez.
 1. **Gerçeği oku.** Google'ın kendi uygulamalarının zaten kaydettiğini göster, açıkla ve
    asla bir değer uydurma. Cihaz bir yanıt tutmadığında Unknown de.
 2. **Sıfır telemetri.** Uygulama hiçbir izin beyan etmez ve okuduğunuz hiçbir şey asla hiçbir yere gönderilmez. WebUI modülü ağa yalnızca kendi imzalı güncellemelerini indirmek için erişir. Content-Security-Policy'si yalnızca o kaynağa izin verir ve diğer tümünü engeller.
-3. **Tek davranış, iki yüz.** Uygulama ve WebUI modülü kesinlikle aynı tutulur: aynı
+3. **Tek davranış, iki yüz.** Uygulama ve WebUI modülü birbiriyle uyum içinde tutulur: aynı
    sinyaller, aynı ifadeler, aynı dışa aktarılan rapor.
 4. **Yaltaklanmaktansa dürüst.** Gerçek bir olumsuz, olumsuz olarak gösterilir, eski bir
    önbellek, önbelleklenmiş olarak etiketlenir, eksik bir değer Unknown'dır. Algılama,
@@ -47,15 +47,12 @@ taklit etmek isteyen biri için bir nasıl-yapılır kılavuzuna dönüşemez.
 
 ## İki yüz
 
-- **Uygulama**, Jetpack Compose (Material 3) ile Kotlin'dir. Root'u doğrudan `su`
-  çağırarak değil, libsu `RootService` aracılığıyla alır ve okumayı o ayrıcalıklı servis
-  içinde yapar.
+- **Uygulama**, Jetpack Compose (Material 3) ile Kotlin'dir. Root'u libsu `RootService` aracılığıyla alır, bu servisi doğrudan KernelSU'ya soran ve aksi halde root yöneticinizin `su` komutunu kullanan küçük bir yerel yardımcı başlatır, uygulama da okumayı o ayrıcalıklı servis içinde yapar.
 - **WebUI modülü**, root yöneticiniz (KernelSU, APatch veya Magisk) tarafından sunulan
   küçük bir HTML/JS web kökü (web root) olur. Aynı okumaları yöneticinin root köprüsü
   üzerinden gerçekleştirir. Katı bir Content-Security-Policy yalnızca güncelleme akışı kaynağına izin verir ve diğer tümünü engeller, bu yüzden sayfa verilerinizle eve telefon edemez.
 
-Her ikisi de 22 dilde tek bir ortak dize kümesinden üretilir, böylece bir etiket asla
-iki kez çevrilmez.
+Her ikisi de uygulama ile WebUI arasında yansıtılan aynı dizeleri 22 dilde taşır, böylece bir etiket her iki yüzde de aynı şekilde okunur.
 
 ## Veritabanlarını okumak: paket içindeki sqlite3
 
@@ -63,7 +60,7 @@ VD Google'ın okuduğu durumun bir kısmı, Google'ın uygulamalarına ait SQLit
 veritabanlarında bulunur. Android kendi SQLite'ını içerir, ancak çerçeve SQLite'ı başka
 bir uygulamanın kenara kopyalanmış veritabanını açmakta güvenilir değildir: bazı üretici
 ROM'larında *her* veritabanı için başarısız olur ve hiçbir şey döndürmez. Her cihazda
-aynı şekilde okumak için VD Google kendi `sqlite3` ikilisini (arm64 ve arm32) paketler
+aynı şekilde okumak için VD Google kendi `sqlite3` ikilisini (arm64, arm32, x86_64 ve x86) paketler
 ve sorguları root olarak onun aracılığıyla çalıştırır. Uygulama ve WebUI aynı ikiliyi
 kullanır, böylece her zaman aynı motoru ve aynı sonucu okurlar. O ikilinin kaynağı ve
 sağlama toplamları [Paket içindeki ikililer](BINARIES.md) belgesinde belgelenmiştir.
@@ -90,7 +87,7 @@ Dışa aktarma, temizlenmiş bir JSON anlık görüntüsüdür. Herhangi bir şe
 bir temizleyici çalışır: kimlik bilgisi gibi görünen anahtarları ve değerleri atar, uzun
 rakam dizilerini karartır ve asla telefon numaranızı, mesaj içeriğini, kişi adlarını veya
 ham yetenek bloblarını yaymaz. İsteğe bağlı tanılama bölümü yalnızca şema adlarını,
-sayıları, boyutları ve sürümleri taşır, ve orada bile, bir ada gömülü kimlik başına
+sayıları, boyutları, sürümleri ve RCS özellik bayraklarını taşır ve orada bile, bir ada gömülü kimlik başına
 parmak izi varsa çökertilerek kaldırılır. Uygulama ve WebUI aynı şemayı üretir.
 
 ## VD Google'ın asla yapmadıkları

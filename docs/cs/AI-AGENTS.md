@@ -29,7 +29,7 @@
 
 # AI agenti
 
-VD Google promění vlastní záznamy Googlu v zařízení v něco, co **agent s AI přečte v jediném kroku**. Místo otevírání několika aplikací a databází Googlu a hádání jejich významu přečte agent jediný strukturovaný **export** a přesně ví, co zařízení hlásí o RCS, Google Wallet a Play Integrity.
+VD Google promění vlastní záznamy Googlu v zařízení v něco, co **agent s AI přečte v jediném kroku**. Místo otevírání několika aplikací a databází Googlu a hádání jejich významu přečte agent jediný strukturovaný **export** a přesně ví, co zařízení hlásí o RCS a Google Wallet / Google Pay.
 
 Tato stránka rozvíjí myšlenku představenou v README.
 
@@ -57,7 +57,7 @@ Export neobsahuje **žádné osobní údaje**: žádné telefonní číslo, žá
 
 ## Jen pro čtení, s jednou zaznamenanou akcí
 
-VD Google čte. Jedinou výjimkou je sanitizační akce (vymazání výsledku atestace uloženého v mezipaměti Google Wallet, aby se vynutila nová kontrola). Každá akce měnící stav vyžaduje potvrzení v zařízení a zapisuje se do místního protokolu akcí ve formátu JSON. Agent ovládající WebUI vidí stejné potvrzení a stejný protokol, neexistuje žádná skrytá ani nezaznamenaná cesta.
+VD Google čte. Jedinou výjimkou je sanitizační akce (vymazání výsledku atestace uloženého v mezipaměti Google Wallet / Google Pay, aby se vynutila nová kontrola). Každá akce měnící stav vyžaduje potvrzení v zařízení a zapisuje se do místního protokolu akcí ve formátu JSON. Agent ovládající WebUI vidí stejné potvrzení a stejný protokol, neexistuje žádná skrytá ani nezaznamenaná cesta.
 
 ## Soubor, nikoli síťová služba
 

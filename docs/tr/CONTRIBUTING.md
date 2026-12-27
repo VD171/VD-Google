@@ -38,12 +38,13 @@ VD Google'a gösterdiğiniz ilgi için teşekkürler. Katkılar memnuniyetle kar
   tutmalıdır. Gerçek bir olumsuz, olumsuz kalır, eski bir önbellek, önbelleklenmiş olarak
   etiketlenir, eksik bir değer Unknown'dır. Bir okumayı daha hoş görünsün diye
   yumuşatmayın.
-- **Gizlilik mutlaktır.** Uygulama hiçbir izin beyan etmez ve WebUI hiçbir uzak kaynağa
-  bağlanmaz. Asla bir izin, bir ağ çağrısı veya verileri cihazdan dışarı gönderen hiçbir
-  şey eklemeyin.
+- **Gizlilik mutlaktır.** Uygulama hiçbir izin beyan etmez ve yalnızca cihaz üzerinde okur.
+  WebUI ağa tek bir şey için ulaşır, kendi imzalı güncellemelerini getirmek için, ki bunları
+  alır ve asla göndermez. Böyle tutun: uygulamaya asla bir izin eklemeyin, asla telemetri
+  eklemeyin ve kullanıcı hakkında hiçbir şeyi asla cihazdan dışarı göndermeyin.
 - **Uygulama ve WebUI aynıdır.** Gösterilen şeye ya da dışa aktarılan rapora yapılan
   herhangi bir değişiklik, aynı ifadelerle her ikisinde de yer almalıdır. Asla ayrışmamalıdırlar.
-- **Etiketler bir kez, 21 dilde yaşar.** Kullanıcıya görünen her dize, uygulama
+- **Etiketler her ikisinde de, 22 dilde yaşar.** Kullanıcıya görünen her dize, uygulama
   (`res/values*/strings.xml`) ve WebUI (`webroot/lang/`) için tanımlanır. Bir etiket
   ekler veya değiştirirseniz, tüm dilleri güncelleyin.
 

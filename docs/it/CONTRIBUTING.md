@@ -38,13 +38,14 @@ segnalazioni di bug, documentazione e codice.
   tale. Un vero esito negativo resta negativo, una cache obsoleta è etichettata come
   memorizzata in cache, un valore mancante è Sconosciuto. Non ammorbidire una lettura per
   farla apparire più gradevole.
-- **La privacy è assoluta.** L'app non dichiara alcun permesso e la WebUI non contatta alcuna
-  origine remota. Non aggiungere mai un permesso, una chiamata di rete o qualunque cosa che
-  invii dati fuori dal dispositivo.
+- **La privacy è assoluta.** L'app non dichiara alcun permesso e legge solo sul dispositivo.
+  La WebUI raggiunge la rete per una cosa soltanto, recuperare i propri aggiornamenti firmati,
+  che riceve e non invia mai. Mantienila così: non aggiungere mai un permesso all'app, non
+  aggiungere mai telemetria e non inviare mai nulla sull'utente fuori dal dispositivo.
 - **L'app e la WebUI sono identiche.** Qualsiasi modifica a ciò che viene mostrato, o al
   report esportato, deve approdare in entrambe, con la stessa formulazione. Non devono mai
   divergere.
-- **Le etichette vivono una sola volta, in 21 lingue.** Ogni stringa rivolta all'utente è
+- **Le etichette vivono in entrambe, in 22 lingue.** Ogni stringa rivolta all'utente è
   definita per l'app (`res/values*/strings.xml`) e per la WebUI (`webroot/lang/`). Se
   aggiungi o modifichi un'etichetta, aggiorna tutte le lingue.
 

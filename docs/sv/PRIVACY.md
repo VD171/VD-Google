@@ -53,18 +53,16 @@ När du exporterar en rapport sanerar VD Google den innan den skrivs:
 
 - **Aldrig inkluderat:** ditt telefonnummer, någon autentiseringsuppgift, cookie eller
   token, meddelandeinnehåll, kontaktnamn eller råa kapacitetsblobbar.
-- **Redigerat bort:** långa sifferföljder och värden som ser ut som hemligheter ersätts
-  med en platshållare.
-- **Diagnostik** bär endast struktur (schemanamn, antal, storlekar, versioner). Varje
+- **Utelämnat eller maskerat:** nycklar och värden som ser ut som hemligheter utelämnas, och långa sifferföljder ersätts med en platshållare.
+- **Diagnostik** innehåller endast struktur (schemanamn, antal, storlekar, versioner, RCS-funktionsflaggor). Varje
   per-identitet-fingeravtryck som råkar förekomma inuti ett namn kollapsas bort.
 
-Rapporten är din. Den skrivs där du väljer, delas endast om du delar den, och innehåller
-inget som identifierar dig.
+Rapporten är din. Appen skriver den dit du väljer, WebUI skriver den till din mapp Nedladdningar, den delas endast om du delar den, och den innehåller inget som identifierar dig.
 
 ## Åtgärder är uttryckliga och loggade
 
-VD Google kan rensa Google Wallets cachade attesteringsresultat så att en framtida
-omkontroll startar på nytt. Varje åtgärd som ändrar tillstånd:
+VD Google kan rensa Google Wallet / Google Pays cachade attesteringsresultat så att en framtida
+omkontroll startar på nytt, vilket startar om Google Play-tjänster en kort stund. Varje åtgärd som ändrar tillstånd:
 
 1. ber dig bekräfta först, och
 2. skrivs till en lokal JSON-logg på enheten.

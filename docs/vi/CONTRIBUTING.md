@@ -37,13 +37,15 @@ lỗi, tài liệu và mã nguồn.
 - **VD Google đọc sự thật và không bao giờ giả mạo bất cứ điều gì.** Các đóng góp phải giữ
   nguyên điều đó. Một kết quả âm thật sự vẫn là âm, một bộ nhớ đệm cũ được ghi nhãn là đã lưu
   đệm, một giá trị thiếu là Không rõ. Đừng làm dịu một kết quả đọc để nó trông đẹp hơn.
-- **Quyền riêng tư là tuyệt đối.** Ứng dụng không khai báo quyền nào và WebUI không liên lạc
-  với nguồn gốc từ xa nào. Không bao giờ thêm một quyền, một lệnh gọi mạng, hay bất cứ thứ gì
-  gửi dữ liệu ra khỏi thiết bị.
+- **Quyền riêng tư là tuyệt đối.** Ứng dụng không khai báo quyền nào và chỉ đọc trên thiết bị.
+  WebUI chạm tới mạng chỉ vì một việc duy nhất, là lấy các bản cập nhật đã được ký của chính
+  nó, những thứ nó nhận về và không bao giờ gửi đi. Hãy giữ nguyên như vậy: không bao giờ thêm
+  một quyền cho ứng dụng, không bao giờ thêm đo lường từ xa, và không bao giờ gửi bất cứ điều
+  gì về người dùng ra khỏi thiết bị.
 - **Ứng dụng và WebUI là giống hệt nhau.** Bất kỳ thay đổi nào về nội dung hiển thị, hoặc về
   báo cáo xuất ra, đều phải có mặt ở cả hai, với cùng cách diễn đạt. Chúng không bao giờ được
   phép trôi dạt.
-- **Nhãn tồn tại một lần duy nhất, trong 21 ngôn ngữ.** Mọi chuỗi hướng tới người dùng đều
+- **Nhãn nằm ở cả hai nơi, bằng 22 ngôn ngữ.** Mọi chuỗi hiển thị cho người dùng đều
   được định nghĩa cho ứng dụng (`res/values*/strings.xml`) và WebUI (`webroot/lang/`). Nếu
   bạn thêm hoặc đổi một nhãn, hãy cập nhật tất cả các ngôn ngữ.
 

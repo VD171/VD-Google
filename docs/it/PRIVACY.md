@@ -53,19 +53,18 @@ Quando esporti un report, VD Google lo sanifica prima di scriverlo:
 
 - **Mai incluso:** il tuo numero di telefono, qualsiasi credenziale, cookie o token, il
   contenuto dei messaggi, i nomi dei contatti o i blob grezzi di capacità.
-- **Oscurato:** le lunghe sequenze di cifre e i valori che somigliano a segreti vengono
-  sostituiti con un segnaposto.
-- **La diagnostica** porta solo la struttura (nomi di schema, conteggi, dimensioni,
-  versioni). Qualsiasi impronta per-identità che dovesse comparire all'interno di un nome
-  viene collassata via.
+- **Omesso o oscurato:** le chiavi e i valori che somigliano a segreti vengono omessi, e le lunghe sequenze di cifre vengono
+  sostituite con un segnaposto.
+- **La diagnostica** contiene solo la struttura (nomi di schema, conteggi, dimensioni,
+  versioni, flag delle funzionalità RCS). Qualsiasi impronta per-identità che dovesse comparire all'interno di un nome viene compattata ed eliminata.
 
-Il report è tuo. Viene scritto dove scegli, viene condiviso solo se lo condividi tu, e non
+Il report è tuo. L'app lo scrive dove scegli tu, la WebUI lo scrive nella tua cartella Download, viene condiviso solo se lo condividi tu, e non
 contiene nulla che ti identifichi.
 
 ## Le azioni sono esplicite e registrate
 
-VD Google può cancellare il risultato di attestazione memorizzato in cache di Google Wallet
-affinché una futura verifica riparta da zero. Qualsiasi azione che cambia lo stato:
+VD Google può cancellare il risultato di attestazione memorizzato in cache di Google Wallet / Google Pay
+affinché una futura verifica riparta da zero, il che riavvia brevemente i servizi Google Play. Qualsiasi azione che cambia lo stato:
 
 1. ti chiede prima di confermare, e
 2. viene scritta in un log JSON locale sul dispositivo.

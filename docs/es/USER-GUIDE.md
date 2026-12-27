@@ -30,7 +30,7 @@
 # Guía del usuario de VD Google
 
 Un recorrido amigable y completo por VD Google: qué muestra, qué significa cada línea y cómo leer tu
-dispositivo con honestidad. VD Google lee el estado de RCS, Google Wallet y las atestaciones de Play
+dispositivo con honestidad. VD Google lee el estado de RCS, Google Wallet / Google Pay y las atestaciones de Play
 Integrity que solicitan las apps, y explica cada elemento en palabras sencillas. Lee solo en tu dispositivo, y nunca cambia nada a menos que se lo pidas.
 
 ## Tabla de contenidos
@@ -110,12 +110,12 @@ ofrece volver a intentarlo.
 **WebUI:** flashea el ZIP como módulo en tu gestor de root, luego abre la WebUI del módulo desde el
 gestor. Lee en cuanto se abre.
 
-En la primera apertura puedes elegir tu idioma, puedes cambiarlo más tarde desde el icono del
-engranaje en la parte superior.
+En la app, puedes elegir tu idioma en la primera apertura y cambiarlo más tarde desde el icono del
+engranaje en la parte superior. La WebUI sigue el idioma de tu sistema, y puedes cambiarlo en su pestaña Acerca de.
 
 ## 6. Las pestañas
 
-En la parte inferior hay cinco pestañas de lectura: Acerca de, DroidGuard, RCS, Wallet y
+Hay cinco pestañas de lectura, en la parte inferior en la app y en la parte superior en la WebUI: Acerca de, DroidGuard, RCS, Wallet y
 Atestaciones. Acerca de se abre primero. El módulo WebUI añade una sexta pestaña, Actualizaciones,
 para su propia autoactualización.
 
@@ -133,33 +133,30 @@ dispositivo, con la zona etiquetada.
   real y el motor de aprovisionamiento, de modo que dice Conectado cuando RCS realmente funciona en
   tu línea, incluso en versiones de Android más nuevas donde las banderas antiguas mienten. **En caso
   de duda, confía en esta línea.**
-- **Operadora**: la operadora móvil de tu línea (nombre y MCC/MNC), tomada de tu SIM de datos en
+- **Operador**: el operador móvil de tu línea (nombre y MCC/MNC), tomado de tu SIM de datos en
   teléfonos con doble SIM.
-- **Bandera de disponibilidad (en caché)**: una bandera en caché que la app de mensajería mantiene
-  para tu propio número. Puede quedar desactualizada después de que RCS ya funcione, así que un "No"
+- **Indicador de disponibilidad (en caché)**: un indicador en caché que la app de mensajería mantiene para tu propio número. Puede quedar desactualizado después de que RCS ya funcione, así que un "No"
   aquí no significa que RCS esté apagado. Confía en la línea de Conexión de arriba.
-- **Tu número de RCS**: el número registrado para RCS, enmascarado por defecto. Toca el ojo para
+- **Tu número RCS**: el número registrado para RCS, enmascarado por defecto. Toca el ojo para
   revelarlo.
-- **Estado de aprovisionamiento (en caché)** y **Versión de configuración**: valores internos que
-  mantiene la app de mensajería. Pueden leer 0 incluso mientras RCS funciona. Consulta la nota sobre
+- **Estado de aprovisionamiento (en caché)** y **Versión de la configuración**: valores internos que
+  mantiene la app de mensajería. Pueden mostrar 0 incluso mientras RCS funciona. Consulta la nota sobre
   operadora frente al backend de Google más abajo.
 - **Contactos compatibles con RCS**: cuántos de tus contactos se sabe actualmente que admiten chat
   por RCS.
-- **Bandera de característica (en caché)**: si la app de mensajería tiene activada la característica
-  RCS, en caché, así que puede ir con retraso.
-- **Habilitación de operadora**, **Presencia (UCE)**, **Servicio IMS presente**: estas describen la
+- **Indicador de función (en caché)**: si la app de mensajería tiene activada la función RCS. El indicador está en caché, así que puede ir con retraso.
+- **Autorización del operador**, **Presencia (UCE)**, **Servicio IMS presente**: estas describen la
   ruta de RCS de la *operadora* (la red IMS del operador). Un "No" o "0" aquí es normal cuando tu RCS
   corre a través del propio backend de Google en lugar de tu operadora. Consulta más abajo.
 - **Gemini**: si Gemini en Google Messages está listo: **Magic Compose** (la ayuda de escritura de
-  Gemini), **AICore** (el motor en el dispositivo que ejecuta Gemini Nano) y **chat de Gemini**, que
+  Gemini), **AICore** (el motor en el dispositivo que ejecuta Gemini Nano) y **Chat de Gemini**, que
   se entrega sobre RCS y por tanto necesita RCS conectado.
 - **Marcas de tiempo**: aprovisionamiento, sincronización, último mensaje, caducidad de token y más.
 
 **RCS de operadora frente al backend de Google.** Hay dos maneras en que RCS llega a tu teléfono. Una
 es el RCS de tu *operadora* sobre su red IMS, la otra es el *propio backend de Google* (Jibe), que
 funciona por encima, independiente de la operadora. Si tu RCS corre a través del backend de Google,
-como ocurre para la mayoría de la gente, entonces las líneas del lado de la operadora (habilitación
-de operadora, presencia/UCE, servicio IMS, versión de configuración) son genuinamente "No" o "0", y
+como ocurre para la mayoría de la gente, entonces las líneas del lado de la operadora (autorización del operador, presencia/UCE, servicio IMS, versión de configuración) son genuinamente "No" o "0", y
 eso es correcto, no una caché obsoleta. Tu RCS puede haber funcionado así durante años. La línea de
 Conexión es la que te dice que está funcionando.
 
@@ -169,22 +166,23 @@ Conexión es la que te dice que está funcionando.
   guardar tarjetas de pago. Es el último resultado que Google guardó en este dispositivo, así que
   puede ir con retraso respecto a la app de Wallet hasta que Google vuelva a verificar. Si el
   resultado guardado falta, VD Google muestra **Desconocido** en lugar de un "No" engañoso.
-- **Última verificación**: cuándo se completó por última vez esa comprobación de seguridad.
+- **Última comprobación**: cuándo se completó por última vez esa comprobación de seguridad.
 - **Google Wallet instalada**, **Google Pay instalada**: qué aplicación de pago tienes.
   Google reparte los pagos entre Google Wallet y Google Pay según el país, así que puedes
   tener una, la otra, o ambas.
-- **Incluido en la lista de permitidos para pagos**: si Google permite actualmente que este
+- **Cartera de acceso rápido**: si está presente el acceso directo a la cartera del propio Android, el de la pantalla de bloqueo y el menú de encendido. Es independiente de las dos apps anteriores.
+- **En la lista de permitidos para pagos**: si Google permite actualmente que este
   dispositivo agregue o use tarjetas de pago, con un recuento de cuántas apps que lo pidieron
   fueron permitidas. Se deriva de los veredictos de pago por app que Google guardó en caché en
   este dispositivo, así que es **Desconocido** hasta que una app lo pide.
-- **Hardware NFC**, **Servicio de Wallet**, **Tap and pay**, **Bloqueo de pantalla aceptado**,
-  **Tarjeta agregada alguna vez**: las piezas que hacen posible el pago sin contacto.
+- **Hardware NFC**, **Servicio de Wallet**, **Pago sin contacto**, **Bloqueo de pantalla aceptado**,
+  **Tarjeta añadida alguna vez**: las piezas que hacen posible el pago sin contacto.
 
 ### 6.4 DroidGuard
 
 - **Certificado por Play Protect**: si Google Play reconoce tu dispositivo como certificado (la
   certificación que se muestra en la Play Store).
-- **Caché de atestación**: las atestaciones de Play Integrity y DroidGuard que tu dispositivo tiene en
+- **Caché de atestaciones**: las atestaciones de Play Integrity y DroidGuard que tu dispositivo tiene en
   caché, cada una con cuándo caduca.
 
 ### 6.5 Atestaciones
@@ -204,25 +202,25 @@ instalada.
 
 ## 7. Exporta tu informe
 
-El icono de descarga escribe un informe **JSON** con el estado de tu dispositivo, RCS, Wallet y
-atestación. Puedes compartirlo o guardarlo como archivo. El informe no contiene **ningún número de
+La exportación escribe un informe **JSON** con el estado de tu dispositivo, RCS, Wallet y
+atestación. En la app, el icono de guardar lo escribe en un archivo que tú eliges y el icono de compartir lo envía a otra app. En la WebUI, el icono de exportar lo guarda en `Download/VDGoogle/`. El informe no contiene **ningún número de
 teléfono, ninguna credencial ni ningún contenido personal**: se sanea antes de escribirse. También
-incluye una sección opcional de **diagnósticos** (nombres de esquema, recuentos y versiones, nunca
+incluye una sección opcional de **diagnósticos** (nombres de esquema, recuentos, versiones e indicadores de función de RCS, nunca
 tus datos) que ayuda a solucionar problemas específicos del dispositivo. La app y la WebUI escriben el
 mismo informe.
 
 ## 8. Acciones que cambian el estado
 
 VD Google es mayormente de solo lectura, pero puede realizar una **acción de saneamiento**: borrar el
-resultado de atestación en caché de Google Wallet, lo que permite que una futura reverificación
-empiece de cero. Cada acción que cambia el estado te pide confirmación primero y se escribe en un
+resultado de atestación en caché de Google Wallet / Google Pay, lo que permite que una futura reverificación
+empiece de cero. Los servicios de Google Play se reinician brevemente mientras se ejecuta. Cada acción que cambia el estado te pide confirmación primero y se escribe en un
 registro JSON local en el dispositivo. Nada sale de tu teléfono.
 
 ## 9. Idioma y tema
 
-VD Google habla 22 idiomas. Elige el tuyo en el primer uso, o cámbialo en cualquier momento desde el
-icono del engranaje (también disponible en la pantalla de root denegado). El icono de brillo cambia
-entre claro y oscuro.
+VD Google habla 22 idiomas. En la app, elige el tuyo en el primer uso, o cámbialo en cualquier momento desde el
+icono del engranaje (también disponible en la pantalla de root denegado). En la WebUI, cámbialo en la pestaña Acerca de, que también tiene un control deslizante de escala de la interfaz. El icono de brillo cambia
+entre claro y oscuro, y en la WebUI también puede seguir al sistema.
 
 ## 10. Preguntas frecuentes
 

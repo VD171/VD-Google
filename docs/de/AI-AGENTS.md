@@ -29,7 +29,7 @@
 
 # KI-Agenten
 
-VD Google macht Googles eigene Aufzeichnungen auf dem Gerät zu etwas, das ein **KI-Agent in einem einzigen Schritt lesen kann**. Statt mehrere Google-Apps und Datenbanken zu öffnen und ihre Bedeutung zu erraten, liest ein Agent einen einzigen strukturierten **Export** und weiß genau, was das Gerät über RCS, Google Wallet und Play Integrity meldet.
+VD Google macht Googles eigene Aufzeichnungen auf dem Gerät zu etwas, das ein **KI-Agent in einem einzigen Schritt lesen kann**. Statt mehrere Google-Apps und Datenbanken zu öffnen und ihre Bedeutung zu erraten, liest ein Agent einen einzigen strukturierten **Export** und weiß genau, was das Gerät über RCS und Google Wallet / Google Pay meldet.
 
 Diese Seite vertieft die im README vorgestellte Idee.
 
@@ -57,7 +57,7 @@ Der Export enthält **keine personenbezogenen Daten**: keine Telefonnummer, kein
 
 ## Nur lesend, mit einer protokollierten Aktion
 
-VD Google liest. Die einzige Ausnahme ist eine Bereinigungsaktion (Löschen des zwischengespeicherten Attestierungsergebnisses von Google Wallet, um eine erneute Prüfung zu erzwingen). Jede zustandsändernde Aktion verlangt eine Bestätigung auf dem Gerät und wird in ein lokales JSON-Aktionsprotokoll geschrieben. Ein Agent, der die WebUI steuert, sieht dieselbe Bestätigung und dasselbe Protokoll, es gibt keinen versteckten, nicht protokollierten Weg.
+VD Google liest. Die einzige Ausnahme ist eine Bereinigungsaktion (Löschen des zwischengespeicherten Attestierungsergebnisses von Google Wallet / Google Pay, um eine erneute Prüfung zu erzwingen). Jede zustandsändernde Aktion verlangt eine Bestätigung auf dem Gerät und wird in ein lokales JSON-Aktionsprotokoll geschrieben. Ein Agent, der die WebUI steuert, sieht dieselbe Bestätigung und dasselbe Protokoll, es gibt keinen versteckten, nicht protokollierten Weg.
 
 ## Eine Datei, kein Netzwerkdienst
 

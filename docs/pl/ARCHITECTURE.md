@@ -39,8 +39,8 @@ zamieniły się w poradnik dla kogoś, kto chciałby sfałszować te same warto�
 1. **Czytaj prawdę.** Pokazuj to, co zapisały już własne aplikacje Google, wyjaśniaj to i
    nigdy nie wymyślaj wartości. Gdy urządzenie nie ma odpowiedzi, napisz Nieznane.
 2. **Zero telemetrii.** Aplikacja nie deklaruje żadnych uprawnień, a nic z tego, co czytasz, nigdy nie jest nigdzie wysyłane. Moduł WebUI łączy się z siecią tylko po to, by pobrać własne podpisane aktualizacje. Jego Content-Security-Policy zezwala tylko na to źródło i blokuje wszystkie inne.
-3. **Jedno zachowanie, dwie twarze.** Aplikacja i moduł WebUI są utrzymywane jako
-   absolutnie identyczne: te same sygnały, te same sformułowania, ten sam eksportowany
+3. **Jedno zachowanie, dwie twarze.** Aplikacja i moduł WebUI są utrzymywane w zgodzie
+   ze sobą: te same sygnały, te same sformułowania, ten sam eksportowany
    raport.
 4. **Uczciwie, nie pochlebnie.** Prawdziwy wynik negatywny jest pokazywany jako
    negatywny, nieaktualna pamięć podręczna jest oznaczana jako zbuforowana, brakująca
@@ -49,14 +49,13 @@ zamieniły się w poradnik dla kogoś, kto chciałby sfałszować te same warto�
 ## Dwie twarze
 
 - **Aplikacja** jest napisana w Kotlinie z Jetpack Compose (Material 3). Uzyskuje roota
-  przez `RootService` z biblioteki libsu, nigdy przez bezpośrednie wywołanie `su`, i
+  przez `RootService` z biblioteki libsu, uruchamiany przez mały natywny program pomocniczy, który pyta bezpośrednio KernelSU, a w przeciwnym razie używa `su` twojego menedżera roota, i
   czyta wewnątrz tej uprzywilejowanej usługi.
 - **Moduł WebUI** to niewielki web root w HTML/JS udostępniany przez twojego menedżera
   roota (KernelSU, APatch lub Magisk). Wykonuje te same odczyty przez mostek roota
   menedżera. Ścisła Content-Security-Policy zezwala tylko na źródło kanału aktualizacji i blokuje wszystkie inne, więc strona nie może zadzwonić do domu z twoimi danymi.
 
-Oba są generowane z jednego wspólnego zestawu tekstów w 22 językach, więc etykieta nigdy
-nie jest tłumaczona dwa razy.
+Obie twarze zawierają te same teksty w 22 językach, odwzorowane między aplikacją a WebUI, więc etykieta brzmi tak samo w każdej z nich.
 
 ## Czytanie baz danych: wbudowany sqlite3
 
@@ -64,8 +63,8 @@ Część stanu, który czyta VD Google, znajduje się w bazach danych SQLite nal
 aplikacji Google. Android dostarcza własny SQLite, ale frameworkowy SQLite jest zawodny
 przy otwieraniu skopiowanej na bok bazy innej aplikacji: na niektórych ROM-ach
 producentów zawodzi dla *każdej* bazy danych, nie zwracając nic. Aby czytać w ten sam
-sposób na każdym urządzeniu, VD Google dołącza własny plik wykonywalny `sqlite3` (arm64 i
-arm32) i uruchamia zapytania przez niego jako root. Aplikacja i WebUI używają identycznego
+sposób na każdym urządzeniu, VD Google dołącza własny plik wykonywalny `sqlite3` (arm64, arm32, x86_64 i
+x86) i uruchamia zapytania przez niego jako root. Aplikacja i WebUI używają identycznego
 pliku binarnego, więc zawsze czytają tym samym silnikiem i otrzymują ten sam wynik.
 Pochodzenie i sumy kontrolne tego pliku są udokumentowane w
 [Wbudowane pliki binarne](BINARIES.md).
@@ -89,10 +88,10 @@ co oznacza każda linia.
 ## Eksport
 
 Eksport to oczyszczony zrzut JSON. Przed zapisaniem czegokolwiek uruchamia się sanityzer:
-usuwa klucze i wartości, które wyglądają jak dane uwierzytelniające, redaguje długie ciągi
+usuwa klucze i wartości, które wyglądają jak dane uwierzytelniające, maskuje długie ciągi
 cyfr i nigdy nie emituje twojego numeru telefonu, treści wiadomości, nazw kontaktów ani
 surowych blobów możliwości. Opcjonalna sekcja diagnostyczna niesie tylko nazwy schematów,
-liczby, rozmiary i wersje, a nawet tam każdy odcisk powiązany z tożsamością osadzony w
+liczby, rozmiary, wersje i flagi funkcji RCS, a nawet tam każdy odcisk powiązany z tożsamością osadzony w
 nazwie jest usuwany. Aplikacja i WebUI produkują ten sam schemat.
 
 ## Czego VD Google nigdy nie robi

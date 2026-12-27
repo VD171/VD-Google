@@ -35,19 +35,19 @@ Comment VD Google est conçu, et pourquoi. Cette page explique la conception et 
 
 1. **Lire la vérité.** Montrer ce que les applications de Google elles-mêmes ont déjà enregistré, l'expliquer, et ne jamais inventer de valeur. Lorsque l'appareil ne détient aucune réponse, afficher Inconnu.
 2. **Zéro télémétrie.** L'application ne déclare aucune permission, et rien de ce qu'elle lit n'est jamais envoyé où que ce soit. Le module WebUI n'accède au réseau que pour récupérer ses propres mises à jour signées. Sa Content-Security-Policy n'autorise que cette origine et bloque toutes les autres.
-3. **Un seul comportement, deux visages.** L'application et le module WebUI sont tenus absolument identiques: mêmes signaux, mêmes formulations, même rapport exporté.
+3. **Un seul comportement, deux visages.** L'application et le module WebUI avancent du même pas : mêmes signaux, mêmes formulations, même rapport exporté.
 4. **Honnête plutôt que flatteur.** Un vrai négatif est affiché comme négatif, un cache périmé est signalé comme mis en cache, une valeur absente est Inconnu. La détection n'est jamais adoucie pour faire plus joli.
 
 ## Les deux visages
 
-- **L'application** est écrite en Kotlin avec Jetpack Compose (Material 3). Elle obtient le root via le `RootService` de libsu, jamais en appelant directement `su`, et elle effectue ses lectures à l'intérieur de ce service privilégié.
+- **L'application** est écrite en Kotlin avec Jetpack Compose (Material 3). Elle obtient le root via le `RootService` de libsu, démarré par un petit assistant natif qui interroge directement KernelSU et, sinon, utilise le `su` de votre gestionnaire de root, et elle effectue ses lectures à l'intérieur de ce service privilégié.
 - **Le module WebUI** est un petit web root HTML/JS servi par votre gestionnaire de root (KernelSU, APatch ou Magisk). Il effectue les mêmes lectures via le pont root du gestionnaire. Une Content-Security-Policy stricte n'autorise que l'origine du flux de mise à jour et bloque toutes les autres, de sorte que la page ne peut pas appeler l'extérieur avec vos données.
 
-Les deux sont générés à partir d'un unique jeu de chaînes partagé en 22 langues, de sorte qu'un libellé n'est jamais traduit deux fois.
+Les deux embarquent les mêmes chaînes en 22 langues, en miroir entre l'application et la WebUI, de sorte qu'un libellé se lit de la même façon sur l'un comme sur l'autre visage.
 
 ## Lire les bases de données : le sqlite3 embarqué
 
-Une partie de l'état que lit VD Google réside dans des bases de données SQLite appartenant aux applications de Google. Android fournit son propre SQLite, mais le SQLite du framework n'est pas fiable pour ouvrir la base de données d'une autre application copiée à part : sur certaines ROM de fabricants, il échoue pour *chaque* base de données et ne renvoie rien. Pour lire de la même manière sur tous les appareils, VD Google embarque son propre binaire `sqlite3` (arm64 et arm32) et exécute les requêtes au travers de celui-ci en root. L'application et la WebUI utilisent le binaire identique, de sorte qu'elles lisent toujours avec le même moteur et obtiennent le même résultat. La provenance et les sommes de contrôle de ce binaire sont documentées dans [Binaires embarqués](BINARIES.md).
+Une partie de l'état que lit VD Google réside dans des bases de données SQLite appartenant aux applications de Google. Android fournit son propre SQLite, mais le SQLite du framework n'est pas fiable pour ouvrir la base de données d'une autre application copiée à part : sur certaines ROM de fabricants, il échoue pour *chaque* base de données et ne renvoie rien. Pour lire de la même manière sur tous les appareils, VD Google embarque son propre binaire `sqlite3` (arm64, arm32, x86_64 et x86) et exécute les requêtes au travers de celui-ci en root. L'application et la WebUI utilisent le binaire identique, de sorte qu'elles lisent toujours avec le même moteur et obtiennent le même résultat. La provenance et les sommes de contrôle de ce binaire sont documentées dans [Binaires embarqués](BINARIES.md).
 
 Les lectures copient la base de données à part avant de l'ouvrir, sans jamais toucher au fichier actif, et sans jamais copier l'index en mémoire partagée, qu'une base de données en cours d'exécution peut signaler comme corrompu.
 
@@ -57,7 +57,7 @@ Le plus difficile, pour lire le RCS honnêtement, c'est que les indicateurs évi
 
 ## L'export
 
-L'export est un instantané JSON assaini. Un assainisseur s'exécute avant toute écriture : il supprime les clés et valeurs qui ressemblent à des identifiants, masque les longues suites de chiffres, et n'émet jamais votre numéro de téléphone, le contenu des messages, les noms de contacts ou les blobs de capacités bruts. La section facultative de diagnostics ne contient que des noms de schémas, des décomptes, des tailles et des versions, et même là, toute empreinte propre à une identité intégrée dans un nom est réduite à néant. L'application et la WebUI produisent le même schéma.
+L'export est un instantané JSON assaini. Un assainisseur s'exécute avant toute écriture : il supprime les clés et valeurs qui ressemblent à des identifiants, masque les longues suites de chiffres, et n'émet jamais votre numéro de téléphone, le contenu des messages, les noms de contacts ou les blobs de capacités bruts. La section facultative de diagnostics ne contient que des noms de schémas, des décomptes, des tailles, des versions et des indicateurs de fonctionnalité RCS, et même là, toute empreinte propre à une identité intégrée dans un nom est réduite à néant. L'application et la WebUI produisent le même schéma.
 
 ## Ce que VD Google ne fait jamais
 

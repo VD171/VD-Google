@@ -29,11 +29,11 @@
 
 # Confidentialité
 
-La confidentialité n'est pas une fonctionnalité de VD Google: c'est toute sa raison d'être. Cette page énonce exactement ce que l'application fait et ne fait pas de vos données, en termes clairs que vous pouvez vérifier.
+La confidentialité n'est pas une fonctionnalité de VD Google : c'est toute sa raison d'être. Cette page énonce exactement ce que l'application fait et ne fait pas de vos données, en termes clairs que vous pouvez vérifier.
 
 ## La promesse
 
-- **Aucune permission internet n'est accordée.** Le manifeste de l'application ne déclare aucune permission: ni internet, ni stockage, ni contacts, rien. Il n'y a rien à autoriser.
+- **Aucune permission internet n'est accordée.** Le manifeste de l'application ne déclare aucune permission : ni internet, ni stockage, ni contacts, rien. Il n'y a rien à autoriser.
 - **Rien de ce qu'elle lit n'est stocké, envoyé ou transmis** en dehors de votre appareil. Le module WebUI peut récupérer ses propres mises à jour signées, mais il n'envoie rien à votre sujet.
 - Chaque lecture se produit **localement, via le root**, et reste sur l'appareil.
 
@@ -46,14 +46,14 @@ L'état du RCS, de Wallet et des attestations que VD Google explique réside dan
 Lorsque vous exportez un rapport, VD Google l'assainit avant de l'écrire :
 
 - **Jamais inclus :** votre numéro de téléphone, tout identifiant, cookie ou jeton, le contenu des messages, les noms de contacts, ou les blobs de capacités bruts.
-- **Masqué :** les longues suites de chiffres et les valeurs qui ressemblent à des secrets sont remplacées par un espace réservé.
-- **Les diagnostics** ne contiennent que la structure (noms de schémas, décomptes, tailles, versions). Toute empreinte propre à une identité qui se trouverait à l'intérieur d'un nom est réduite à néant.
+- **Écarté ou masqué :** les clés et les valeurs qui ressemblent à des secrets sont écartées, et les longues suites de chiffres sont remplacées par un espace réservé.
+- **Les diagnostics** ne contiennent que la structure (noms de schémas, décomptes, tailles, versions, indicateurs de fonctionnalité RCS). Toute empreinte propre à une identité qui se trouverait à l'intérieur d'un nom est réduite à néant.
 
-Le rapport est le vôtre. Il est écrit à l'endroit que vous choisissez, il n'est partagé que si vous le partagez, et il ne contient rien qui vous identifie.
+Le rapport est le vôtre. L'application l'écrit à l'endroit que vous choisissez, la WebUI l'écrit dans votre dossier Téléchargements, il n'est partagé que si vous le partagez, et il ne contient rien qui vous identifie.
 
 ## Les actions sont explicites et consignées
 
-VD Google peut effacer le résultat d'attestation mis en cache par Google Wallet, afin qu'une future revérification reparte de zéro. Toute action qui modifie l'état :
+VD Google peut effacer le résultat d'attestation mis en cache par Google Wallet / Google Pay, afin qu'une future revérification reparte de zéro, ce qui redémarre brièvement les services Google Play. Toute action qui modifie l'état :
 
 1. vous demande d'abord de confirmer, et
 2. est écrite dans un journal JSON local sur l'appareil.

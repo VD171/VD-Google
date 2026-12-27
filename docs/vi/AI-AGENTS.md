@@ -29,7 +29,7 @@
 
 # Tác nhân AI
 
-VD Google biến chính các bản ghi của Google trên thiết bị thành thứ mà một **tác nhân AI có thể đọc trong một bước**. Thay vì mở nhiều ứng dụng và cơ sở dữ liệu của Google rồi đoán ý nghĩa của chúng, một tác nhân đọc một **bản xuất** có cấu trúc duy nhất và biết chính xác thiết bị báo cáo gì về RCS, Google Wallet và Play Integrity.
+VD Google biến chính các bản ghi của Google trên thiết bị thành thứ mà một **tác nhân AI có thể đọc trong một bước**. Thay vì mở nhiều ứng dụng và cơ sở dữ liệu của Google rồi đoán ý nghĩa của chúng, một tác nhân đọc một **bản xuất** có cấu trúc duy nhất và biết chính xác thiết bị báo cáo gì về RCS và Google Wallet / Google Pay.
 
 Trang này mở rộng ý tưởng được giới thiệu trong README.
 
@@ -57,7 +57,7 @@ Bản xuất không chứa **dữ liệu cá nhân nào**: không số điện t
 
 ## Chỉ đọc, với một hành động được ghi lại
 
-VD Google đọc. Ngoại lệ duy nhất là một hành động làm sạch (xóa kết quả chứng thực đã lưu đệm của Google Wallet để buộc đánh giá lại). Mọi hành động làm thay đổi trạng thái đều yêu cầu một xác nhận trên thiết bị và được ghi vào một nhật ký hành động cục bộ dạng JSON. Một tác nhân điều khiển WebUI thấy cùng một xác nhận và cùng một nhật ký, không có con đường ẩn hay không được ghi lại nào.
+VD Google đọc. Ngoại lệ duy nhất là một hành động làm sạch (xóa kết quả chứng thực đã lưu đệm của Google Wallet / Google Pay để buộc đánh giá lại). Mọi hành động làm thay đổi trạng thái đều yêu cầu một xác nhận trên thiết bị và được ghi vào một nhật ký hành động cục bộ dạng JSON. Một tác nhân điều khiển WebUI thấy cùng một xác nhận và cùng một nhật ký, không có con đường ẩn hay không được ghi lại nào.
 
 ## Một tệp, không phải dịch vụ mạng
 

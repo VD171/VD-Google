@@ -36,14 +36,16 @@ documentatie en code.
 
 - **VD Google leest de waarheid en vervalst nooit iets.** Bijdragen moeten dat zo houden.
   Een echte negatief blijft negatief, een verouderde cache wordt gecachet gelabeld, een
-  ontbrekende waarde is Unknown. Zwak een aflezing niet af om er mooier uit te laten zien.
-- **Privacy is absoluut.** De app declareert geen permissies en de WebUI contacteert geen
-  externe oorsprong. Voeg nooit een permissie, een netwerkoproep, of iets dat gegevens van
-  het toestel verstuurt toe.
+  ontbrekende waarde is Onbekend. Zwak een aflezing niet af om er mooier uit te laten zien.
+- **Privacy is absoluut.** De app declareert geen permissies en leest alleen op het toestel.
+  De WebUI gebruikt het netwerk voor één ding alleen, om haar eigen ondertekende updates op
+  te halen, die ze ontvangt en nooit verstuurt. Houd het zo: voeg nooit een permissie aan de
+  app toe, voeg nooit telemetrie toe, en verstuur nooit iets over de gebruiker van het
+  toestel af.
 - **De app en de WebUI zijn identiek.** Elke wijziging aan wat wordt getoond, of aan het
   geëxporteerde rapport, moet in beide landen, met dezelfde bewoordingen. Ze mogen nooit
   uit elkaar gaan lopen.
-- **Labels leven één keer, in 21 talen.** Elke voor de gebruiker zichtbare string is
+- **Labels staan op beide plekken, in 22 talen.** Elke voor de gebruiker zichtbare string is
   gedefinieerd voor de app (`res/values*/strings.xml`) en de WebUI (`webroot/lang/`). Als je
   een label toevoegt of wijzigt, werk dan alle talen bij.
 

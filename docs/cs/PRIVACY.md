@@ -52,19 +52,18 @@ Když exportujete report, VD Google jej před zápisem očistí:
 
 - **Nikdy nezahrnuje:** vaše telefonní číslo, žádné přihlašovací údaje, cookie ani token,
   obsah zpráv, jména kontaktů ani surové bloby schopností.
-- **Redaguje:** dlouhé posloupnosti číslic a hodnoty, které vypadají jako tajemství, se
-  nahradí zástupným symbolem.
-- **Diagnostika** nese jen strukturu (názvy schémat, počty, velikosti, verze). Jakýkoli
+- **Vynechává nebo začerňuje:** klíče a hodnoty, které vypadají jako tajemství, se vynechají a dlouhé posloupnosti číslic se nahradí zástupným symbolem.
+- **Diagnostika** nese jen strukturu (názvy schémat, počty, velikosti, verze, příznaky funkcí RCS). Jakýkoli
   otisk vázaný na konkrétní identitu, který se náhodou objeví uvnitř nějakého názvu, se
   sbalí pryč.
 
-Report je váš. Zapisuje se tam, kam zvolíte, sdílí se jen tehdy, když jej sdílíte vy, a
+Report je váš. Aplikace jej zapisuje tam, kam zvolíte, WebUI jej zapisuje do vaší složky stažených souborů, sdílí se jen tehdy, když jej sdílíte vy, a
 neobsahuje nic, co by vás identifikovalo.
 
 ## Akce jsou výslovné a logované
 
-VD Google může vymazat uložený výsledek atestace Google Wallet, aby budoucí opakovaná
-kontrola začala načisto. Jakákoli akce, která mění stav:
+VD Google může vymazat uložený výsledek atestace Google Wallet / Google Pay, aby budoucí opakovaná
+kontrola začala načisto, což krátce restartuje služby Google Play. Jakákoli akce, která mění stav:
 
 1. vás nejprve požádá o potvrzení a
 2. je zapsána do lokálního logu JSON na zařízení.

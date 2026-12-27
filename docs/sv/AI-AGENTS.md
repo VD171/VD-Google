@@ -29,7 +29,7 @@
 
 # AI-agenter
 
-VD Google gör Googles egna registreringar på enheten till något som en **AI-agent kan läsa i ett enda steg**. I stället för att öppna flera Google-appar och databaser och gissa deras betydelse läser en agent en enda strukturerad **export** och vet exakt vad enheten rapporterar om RCS, Google Wallet och Play Integrity.
+VD Google gör Googles egna registreringar på enheten till något som en **AI-agent kan läsa i ett enda steg**. I stället för att öppna flera Google-appar och databaser och gissa deras betydelse läser en agent en enda strukturerad **export** och vet exakt vad enheten rapporterar om RCS och Google Wallet / Google Pay.
 
 Den här sidan utvecklar idén som presenteras i README.
 
@@ -57,7 +57,7 @@ Exporten innehåller **inga personuppgifter**: inget telefonnummer, inga autenti
 
 ## Skrivskyddad, med en loggad åtgärd
 
-VD Google läser. Det enda undantaget är en saneringsåtgärd (att rensa Google Wallets cachade attesteringsresultat för att tvinga fram en ny kontroll). Varje åtgärd som ändrar tillstånd ber om en bekräftelse på enheten och skrivs till en lokal JSON-åtgärdslogg. En agent som styr WebUI ser samma bekräftelse och samma logg, det finns ingen dold, ologgad väg.
+VD Google läser. Det enda undantaget är en saneringsåtgärd (att rensa Google Wallet / Google Pays cachade attesteringsresultat för att tvinga fram en ny kontroll). Varje åtgärd som ändrar tillstånd ber om en bekräftelse på enheten och skrivs till en lokal JSON-åtgärdslogg. En agent som styr WebUI ser samma bekräftelse och samma logg, det finns ingen dold, ologgad väg.
 
 ## En fil, inte en nätverkstjänst
 

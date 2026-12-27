@@ -30,7 +30,7 @@
 # VD Google Bedienungsanleitung
 
 Eine freundliche, vollständige Durchgehung von VD Google: was es anzeigt, was jede Zeile bedeutet und
-wie du dein Gerät ehrlich liest. VD Google liest den Zustand von RCS, Google Wallet und die
+wie du dein Gerät ehrlich liest. VD Google liest den Zustand von RCS, Google Wallet / Google Pay und die
 Play-Integrity-Attestierungen, die Apps anfordern, und erklärt jeden Punkt in klaren Worten. Es
 liest nur auf deinem Gerät, und es ändert niemals etwas, es sei denn, du bittest darum.
 
@@ -42,7 +42,7 @@ liest nur auf deinem Gerät, und es ändert niemals etwas, es sei denn, du bitte
 - [4. App oder WebUI](#4-app-oder-webui)
 - [5. Installation und erster Start](#5-installation-und-erster-start)
 - [6. Die Tabs](#6-die-tabs)
-  - [6.1 Über](#61-über)
+  - [6.1 Info](#61-info)
   - [6.2 RCS](#62-rcs)
   - [6.3 Wallet](#63-wallet)
   - [6.4 DroidGuard](#64-droidguard)
@@ -111,16 +111,15 @@ Root erforderlich ist, und bietet an, es erneut zu versuchen.
 **WebUI:** Flashe die ZIP als Modul in deinem Root-Manager, dann öffne die WebUI des Moduls aus dem
 Manager. Es liest, sobald es sich öffnet.
 
-Beim ersten Öffnen kannst du deine Sprache wählen, du kannst sie später über das Zahnradsymbol oben
-ändern.
+In der App kannst du deine Sprache beim ersten Öffnen wählen und sie später über das Zahnradsymbol oben ändern. Die WebUI folgt deiner Systemsprache, und du kannst sie in ihrem Tab Info ändern.
 
 ## 6. Die Tabs
 
-Am unteren Rand befinden sich fünf Tabs zum Lesen: Über, DroidGuard, RCS, Wallet und
-Attestierungen. Über öffnet sich zuerst. Das WebUI-Modul fügt einen sechsten Tab hinzu,
+Es gibt fünf Tabs zum Lesen, in der App am unteren Rand und in der WebUI am oberen Rand: Info, DroidGuard, RCS, Wallet und
+Attestierungen. Info öffnet sich zuerst. Das WebUI-Modul fügt einen sechsten Tab hinzu,
 Aktualisierungen, für seine eigene Selbstaktualisierung.
 
-### 6.1 Über
+### 6.1 Info
 
 Was die App ist, das Datenschutzversprechen, die Version und Links. Lies den Datenschutzabschnitt
 einmal: Er ist der ganze Sinn der App.
@@ -131,38 +130,38 @@ Dies ist der umfangreichste Tab. Zeitstempel werden immer in der Zeitzone deines
 mit gekennzeichneter Zone.
 
 - **Verbindung**: die eine Zeile, die die Wahrheit sagt. Sie wird aus der echten Chat-Konfiguration
-  und der Provisionierungs-Engine berechnet, sodass sie Verbunden sagt, wenn RCS auf deiner Leitung
+  und der Bereitstellungs-Engine berechnet, sodass sie Verbunden sagt, wenn RCS auf deiner Leitung
   tatsächlich funktioniert, selbst auf neueren Android-Versionen, wo die älteren Flags lügen. **Im
   Zweifel vertraue dieser Zeile.**
 - **Mobilfunkanbieter**: der Mobilfunkanbieter für deine Leitung (Name und MCC/MNC), entnommen
   deiner Daten-SIM auf Dual-SIM-Telefonen.
-- **Verfügbarkeits-Flag (zwischengespeichert)**: ein zwischengespeichertes Flag, das die
+- **Verfügbarkeits-Flag (im Cache)**: ein zwischengespeichertes Flag, das die
   Messaging-App für deine eigene Nummer führt. Es kann veraltet bleiben, nachdem RCS bereits
   funktioniert, sodass ein "Nein" hier nicht bedeutet, dass RCS aus ist. Vertraue der Verbindungszeile
   oben.
 - **Deine RCS-Nummer**: die für RCS registrierte Nummer, standardmäßig maskiert. Tippe auf das Auge,
   um sie aufzudecken.
-- **Provisionierungszustand (zwischengespeichert)** und **Konfigurationsversion**: interne Werte,
+- **Bereitstellungszustand (im Cache)** und **Konfigurationsversion**: interne Werte,
   die die Messaging-App führt. Sie können 0 anzeigen, selbst während RCS funktioniert. Siehe die
   Anmerkung zu Mobilfunkanbieter gegenüber Googles Backend unten.
 - **RCS-fähige Kontakte**: wie viele deiner Kontakte derzeit bekannt dafür sind, RCS-Chat zu
   unterstützen.
-- **Feature-Flag (zwischengespeichert)**: ob die Messaging-App das RCS-Feature eingeschaltet hat;
-  zwischengespeichert, also kann es hinterherhinken.
-- **Carrier Entitlement**, **Presence (UCE)**, **IMS-Dienst vorhanden**: diese beschreiben den
+- **Funktions-Flag (im Cache)**: ob die Messaging-App das RCS-Feature eingeschaltet hat.
+  Das Flag ist zwischengespeichert, also kann es hinterherhinken.
+- **Anbieter-Berechtigung**, **Präsenz (UCE)**, **IMS-Dienst vorhanden**: diese beschreiben den
   RCS-Pfad des *Mobilfunkanbieters* (das IMS-Netz des Betreibers). Ein "Nein" oder "0" hier ist
   normal, wenn dein RCS über Googles eigenes Backend statt über deinen Mobilfunkanbieter läuft. Siehe
   unten.
 - **Gemini**: ob Gemini in Google Messages bereit ist: **Magic Compose** (Geminis Schreibhilfe),
   **AICore** (die geräteinterne Engine, die Gemini Nano ausführt) und **Gemini-Chat**, der über RCS
   bereitgestellt wird und daher eine verbundene RCS-Verbindung benötigt.
-- **Zeitstempel**: Provisionierung, Synchronisierung, letzte Nachricht, Token-Ablauf und mehr.
+- **Zeitstempel**: Bereitstellung, Synchronisierung, letzte Nachricht, Token-Ablauf und mehr.
 
 **Mobilfunkanbieter-RCS gegenüber Googles Backend.** Es gibt zwei Wege, auf denen RCS dein Telefon
 erreicht. Einer ist das RCS deines *Mobilfunkanbieters* über dessen IMS-Netz, der andere ist *Googles
 eigenes Backend* (Jibe), das obendrauf funktioniert, unabhängig vom Mobilfunkanbieter. Wenn dein RCS
 über Googles Backend läuft, wie bei den meisten Menschen, dann sind die mobilfunkanbieterseitigen
-Zeilen (Carrier Entitlement, Presence/UCE, IMS-Dienst, Konfigurationsversion) tatsächlich "Nein" oder
+Zeilen (Anbieter-Berechtigung, Präsenz/UCE, IMS-Dienst, Konfigurationsversion) tatsächlich "Nein" oder
 "0", und das ist korrekt, kein veralteter Cache. Dein RCS kann auf diese Weise seit Jahren
 funktioniert haben. Die Verbindungszeile ist das, was dir sagt, dass es funktioniert.
 
@@ -176,12 +175,13 @@ funktioniert haben. Die Verbindungszeile ist das, was dir sagt, dass es funktion
 - **Google Wallet installiert**, **Google Pay installiert**: welche Zahlungs-App du hast.
   Google teilt Zahlungen je nach Land zwischen Google Wallet und Google Pay auf, du kannst
   also die eine, die andere oder beide haben.
-- **Für Zahlungen zugelassen**: ob Google diesem Gerät derzeit erlaubt, Zahlungskarten
+- **Schnellzugriff-Wallet**: ob Androids eigene Wallet-Verknüpfung, die auf dem Sperrbildschirm und im Ein/Aus-Menü, vorhanden ist. Sie ist von den beiden Apps oben getrennt.
+- **Für Zahlungen freigegeben**: ob Google diesem Gerät derzeit erlaubt, Zahlungskarten
   hinzuzufügen oder zu verwenden, mit einer Zählung, wie viele anfragende Apps zugelassen
   wurden. Es wird aus den je App zwischengespeicherten Zahlungsurteilen abgeleitet, die Google
   auf diesem Gerät gespeichert hat, daher bleibt es **Unbekannt**, bis eine App anfragt.
-- **NFC-Hardware**, **Wallet-Dienst**, **Tap and Pay**, **Bildschirmsperre akzeptiert**,
-  **Karte jemals hinzugefügt**: die Teile, die kontaktloses Zahlen möglich machen.
+- **NFC-Hardware**, **Wallet-Dienst**, **Durch Auflegen bezahlen**, **Bildschirmsperre akzeptiert**,
+  **Jemals Karte hinzugefügt**: die Teile, die kontaktloses Bezahlen möglich machen.
 
 ### 6.4 DroidGuard
 
@@ -206,26 +206,26 @@ keinen solchen Tab, daher aktualisierst du sie wie jede installierte App.
 
 ## 7. Deinen Bericht exportieren
 
-Das Download-Symbol schreibt einen **JSON**-Bericht mit deinem Geräte-, RCS-, Wallet- und
-Attestierungszustand. Du kannst ihn teilen oder als Datei speichern. Der Bericht enthält **keine
+Der Export schreibt einen **JSON**-Bericht mit deinem Geräte-, RCS-, Wallet- und
+Attestierungszustand. In der App schreibt das Speichern-Symbol ihn in eine Datei deiner Wahl, und das Teilen-Symbol sendet ihn an eine andere App. In der WebUI speichert das Export-Symbol ihn unter `Download/VDGoogle/`. Der Bericht enthält **keine
 Telefonnummer, keine Anmeldedaten und keinen persönlichen Inhalt**: er wird bereinigt, bevor er
-geschrieben wird. Er enthält außerdem einen optionalen **Diagnose**-Abschnitt (Schemanamen, Zählwerte
-und Versionen, niemals deine Daten), der hilft, gerätespezifische Probleme zu beheben. Die App und die
+geschrieben wird. Er enthält außerdem einen optionalen **Diagnose**-Abschnitt (Schemanamen, Zählwerte, Versionen
+und RCS-Feature-Flags, niemals deine Daten), der hilft, gerätespezifische Probleme zu beheben. Die App und die
 WebUI schreiben denselben Bericht.
 
 ## 8. Aktionen, die den Zustand ändern
 
-VD Google ist größtenteils schreibgeschützt, kann aber eine **bereinigende Aktion** ausführen: das
-Löschen des zwischengespeicherten Attestierungsergebnisses von Google Wallet, was eine künftige
-Neuprüfung frisch beginnen lässt. Jede Aktion, die den Zustand ändert, bittet dich zuerst um
+VD Google liest größtenteils nur, kann aber eine **bereinigende Aktion** ausführen: das
+Löschen des zwischengespeicherten Attestierungsergebnisses von Google Wallet / Google Pay, was eine künftige
+Neuprüfung frisch beginnen lässt. Die Google-Play-Dienste starten kurz neu, während sie läuft. Jede Aktion, die den Zustand ändert, bittet dich zuerst um
 Bestätigung und wird in ein lokales JSON-Protokoll auf dem Gerät geschrieben. Nichts verlässt dein
 Telefon.
 
 ## 9. Sprache und Design
 
-VD Google spricht 22 Sprachen. Wähle deine beim ersten Start oder ändere sie jederzeit über das
-Zahnradsymbol (auch auf dem Bildschirm bei verweigertem Root verfügbar). Das Helligkeitssymbol
-wechselt zwischen hell und dunkel.
+VD Google spricht 22 Sprachen. Wähle deine in der App beim ersten Start oder ändere sie jederzeit über das
+Zahnradsymbol (auch auf dem Bildschirm bei verweigertem Root verfügbar). In der WebUI änderst du sie im Tab Info, der auch einen Schieberegler für die Oberflächenskalierung hat. Das Helligkeitssymbol
+wechselt zwischen hell und dunkel, und in der WebUI kann es auch dem System folgen.
 
 ## 10. Häufig gestellte Fragen
 

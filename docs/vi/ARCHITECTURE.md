@@ -30,8 +30,8 @@
 # Kiến trúc
 
 VD Google được xây dựng như thế nào và vì sao. Trang này giải thích thiết kế và các nguyên
-tắc. Nó không liệt kê chính xác những tập tin, bảng hay truy vấn mà mỗi phần đọc sử dụng;
-điều đó chỉ tồn tại trong mã nguồn, một cách có chủ đích, để ứng dụng và tài liệu không bao
+tắc. Nó không liệt kê chính xác những tập tin, bảng hay truy vấn mà mỗi phần đọc sử dụng.
+Điều đó chỉ tồn tại trong mã nguồn, một cách có chủ đích, để ứng dụng và tài liệu không bao
 giờ trôi dạt thành một hướng dẫn cho người muốn giả mạo chính những giá trị đó.
 
 ## Mục tiêu thiết kế
@@ -40,7 +40,7 @@ giờ trôi dạt thành một hướng dẫn cho người muốn giả mạo ch
    nó, và không bao giờ bịa ra một giá trị. Khi thiết bị không giữ câu trả lời, hãy nói
    Không rõ.
 2. **Không thu thập dữ liệu.** Ứng dụng không khai báo bất kỳ quyền nào, và không gì bạn đọc từng được gửi đi đâu cả. Mô-đun WebUI chỉ truy cập mạng để tải về các bản cập nhật có chữ ký của chính nó. Content-Security-Policy của nó chỉ cho phép nguồn gốc đó và chặn mọi nguồn khác.
-3. **Một hành vi, hai bộ mặt.** Ứng dụng và module WebUI được giữ hoàn toàn giống hệt nhau:
+3. **Một hành vi, hai bộ mặt.** Ứng dụng và module WebUI được giữ đồng bộ với nhau:
    cùng tín hiệu, cùng cách diễn đạt, cùng báo cáo xuất ra.
 4. **Trung thực hơn là tâng bốc.** Một kết quả âm thật sự được hiển thị là âm, một bộ nhớ
    đệm cũ được ghi nhãn là đã lưu đệm, một giá trị thiếu là Không rõ. Việc phát hiện không
@@ -48,15 +48,12 @@ giờ trôi dạt thành một hướng dẫn cho người muốn giả mạo ch
 
 ## Hai bộ mặt
 
-- **Ứng dụng** được viết bằng Kotlin với Jetpack Compose (Material 3). Nó lấy quyền root qua
-  `RootService` của libsu, không bao giờ bằng cách gọi thẳng `su`, và nó đọc bên trong dịch
-  vụ đặc quyền đó.
+- **Ứng dụng** được viết bằng Kotlin với Jetpack Compose (Material 3). Nó lấy quyền root qua `RootService` của libsu, được khởi chạy bởi một trình trợ giúp native nhỏ, trình này hỏi thẳng KernelSU và nếu không được thì dùng `su` của trình quản lý root của bạn, và ứng dụng đọc bên trong dịch vụ đặc quyền đó.
 - **Module WebUI** là một web root HTML/JS nhỏ được trình quản lý root của bạn (KernelSU,
   APatch hoặc Magisk) phục vụ. Nó thực hiện cùng những thao tác đọc thông qua cầu nối root
   của trình quản lý. Một Content-Security-Policy nghiêm ngặt chỉ cho phép nguồn gốc của luồng cập nhật và chặn mọi nguồn khác, nên trang này không thể gọi về nhà với dữ liệu của bạn.
 
-Cả hai đều được tạo ra từ một bộ chuỗi dùng chung duy nhất trong 22 ngôn ngữ, nên một nhãn
-không bao giờ bị dịch hai lần.
+Cả hai đều chứa cùng những chuỗi bằng 22 ngôn ngữ, được phản chiếu giữa ứng dụng và WebUI, nên một nhãn đọc lên giống nhau ở cả hai bộ mặt.
 
 ## Đọc cơ sở dữ liệu: sqlite3 đi kèm
 
@@ -65,7 +62,7 @@ dụng của Google. Android đi kèm SQLite của riêng nó, nhưng SQLite c�
 tin cậy khi mở bản sao cơ sở dữ liệu của một ứng dụng khác được tách riêng ra: trên một số
 ROM của nhà sản xuất, nó thất bại với *mọi* cơ sở dữ liệu, không trả về gì cả. Để đọc theo
 cùng một cách trên mọi thiết bị, VD Google đi kèm tệp nhị phân `sqlite3` của riêng mình
-(arm64 và arm32) và chạy truy vấn qua nó với quyền root. Ứng dụng và WebUI dùng tệp nhị phân
+(arm64, arm32, x86_64 và x86) và chạy truy vấn qua nó với quyền root. Ứng dụng và WebUI dùng tệp nhị phân
 giống hệt nhau, nên chúng luôn đọc cùng một engine và cùng một kết quả. Nguồn gốc và tổng
 kiểm (checksum) của tệp nhị phân đó được ghi lại trong [Tệp nhị phân đi kèm](BINARIES.md).
 
@@ -87,10 +84,8 @@ dụng](USER-GUIDE.md) để biết mỗi dòng có nghĩa gì.
 ## Phần xuất
 
 Phần xuất là một ảnh chụp JSON đã được làm sạch. Một bộ làm sạch chạy trước khi bất cứ thứ
-gì được ghi: nó loại bỏ các khóa và giá trị trông giống thông tin xác thực, biên tập ẩn đi
-những chuỗi chữ số dài, và không bao giờ phát ra số điện thoại, nội dung tin nhắn, tên liên
-hệ hay các khối dữ liệu khả năng (capability blob) thô của bạn. Phần chẩn đoán tùy chọn chỉ
-mang theo tên lược đồ, số đếm, kích thước và phiên bản, và ngay cả ở đó, bất kỳ dấu vân tay
+gì được ghi: nó loại bỏ các khóa và giá trị trông giống thông tin xác thực, che đi những chuỗi chữ số dài, và không bao giờ phát ra số điện thoại, nội dung tin nhắn, tên liên
+hệ hay các khối dữ liệu khả năng (capability blob) thô của bạn. Phần chẩn đoán tùy chọn chỉ chứa tên lược đồ, số đếm, kích thước, phiên bản và các cờ tính năng RCS, và ngay cả ở đó, bất kỳ dấu vân tay
 theo-danh-tính nào được nhúng trong một tên đều bị thu gọn đi. Ứng dụng và WebUI tạo ra cùng
 một lược đồ.
 

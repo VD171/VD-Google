@@ -52,18 +52,18 @@ Cuando exportas un informe, VD Google lo sanea antes de escribir:
 
 - **Nunca se incluye:** tu número de teléfono, ninguna credencial, cookie o token, el contenido de
   mensajes, los nombres de contactos ni blobs de capacidades en bruto.
-- **Redactado:** las largas secuencias de dígitos y los valores que parecen secretos se reemplazan por
+- **Omitido u ocultado:** las claves y los valores que parecen secretos se omiten, y las secuencias largas de dígitos se reemplazan por
   un marcador de posición.
-- **Los diagnósticos** solo llevan estructura (nombres de esquema, recuentos, tamaños, versiones).
+- **Los diagnósticos** solo llevan estructura (nombres de esquema, recuentos, tamaños, versiones, indicadores de función de RCS).
   Cualquier huella por identidad que aparezca dentro de un nombre se colapsa y elimina.
 
-El informe es tuyo. Se escribe donde tú elijas, se comparte solo si tú lo compartes, y no contiene
+El informe es tuyo. La app lo escribe donde tú elijas, la WebUI lo escribe en tu carpeta de Descargas, se comparte solo si tú lo compartes, y no contiene
 nada que te identifique.
 
 ## Las acciones son explícitas y quedan registradas
 
-VD Google puede borrar el resultado de atestación en caché de Google Wallet para que una futura
-reverificación empiece de cero. Cualquier acción que cambie el estado:
+VD Google puede borrar el resultado de atestación en caché de Google Wallet / Google Pay para que una futura
+reverificación empiece de cero, lo que reinicia brevemente los servicios de Google Play. Cualquier acción que cambie el estado:
 
 1. te pide confirmación primero, y
 2. se escribe en un registro JSON local en el dispositivo.

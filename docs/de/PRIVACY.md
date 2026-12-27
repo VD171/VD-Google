@@ -53,19 +53,19 @@ Wenn du einen Bericht exportierst, bereinigt VD Google ihn, bevor es schreibt:
 
 - **Niemals enthalten:** deine Telefonnummer, irgendwelche Anmeldedaten, Cookies oder Tokens,
   Nachrichteninhalte, Kontaktnamen oder rohe Capability-Blobs.
-- **Geschwärzt:** lange Ziffernfolgen und Werte, die wie Geheimnisse aussehen, werden durch einen
+- **Weggelassen oder geschwärzt:** Schlüssel und Werte, die wie Geheimnisse aussehen, werden weggelassen, und lange Ziffernfolgen werden durch einen
   Platzhalter ersetzt.
-- **Diagnose** trägt nur Struktur (Schemanamen, Zählwerte, Größen, Versionen). Jeder
+- **Diagnose** trägt nur Struktur (Schemanamen, Zählwerte, Größen, Versionen, RCS-Feature-Flags). Jeder
   pro-Identität-Fingerabdruck, der zufällig in einem Namen auftaucht, wird zusammengefaltet und
   entfernt.
 
-Der Bericht gehört dir. Er wird dort geschrieben, wo du es wählst, er wird nur geteilt, wenn du ihn
+Der Bericht gehört dir. Die App schreibt ihn an den Ort deiner Wahl, die WebUI schreibt ihn in deinen Downloads-Ordner, er wird nur geteilt, wenn du ihn
 teilst, und er enthält nichts, was dich identifiziert.
 
 ## Aktionen sind ausdrücklich und protokolliert
 
-VD Google kann das zwischengespeicherte Attestierungsergebnis von Google Wallet löschen, sodass eine
-künftige Neuprüfung frisch beginnt. Jede Aktion, die den Zustand ändert:
+VD Google kann das zwischengespeicherte Attestierungsergebnis von Google Wallet / Google Pay löschen, sodass eine
+künftige Neuprüfung frisch beginnt, was die Google-Play-Dienste kurz neu startet. Jede Aktion, die den Zustand ändert:
 
 1. bittet dich zuerst um Bestätigung, und
 2. wird in ein lokales JSON-Protokoll auf dem Gerät geschrieben.

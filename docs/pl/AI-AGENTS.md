@@ -29,7 +29,7 @@
 
 # Agenci AI
 
-VD Google zamienia własne zapisy Google na urządzeniu w coś, co **agent AI może odczytać w jednym kroku**. Zamiast otwierać kilka aplikacji i baz danych Google i zgadywać ich znaczenie, agent czyta jeden ustrukturyzowany **eksport** i wie dokładnie, co urządzenie zgłasza na temat RCS, Google Wallet i Play Integrity.
+VD Google zamienia własne zapisy Google na urządzeniu w coś, co **agent AI może odczytać w jednym kroku**. Zamiast otwierać kilka aplikacji i baz danych Google i zgadywać ich znaczenie, agent czyta jeden ustrukturyzowany **eksport** i wie dokładnie, co urządzenie zgłasza na temat RCS i Google Wallet / Google Pay.
 
 Ta strona rozwija pomysł przedstawiony w README.
 
@@ -57,7 +57,7 @@ Eksport nie zawiera **żadnych danych osobowych**: żadnego numeru telefonu, ża
 
 ## Tylko do odczytu, z jedną rejestrowaną akcją
 
-VD Google czyta. Jedynym wyjątkiem jest akcja sanityzacji (wyczyszczenie zapisanego w pamięci podręcznej wyniku atestacji Google Wallet, aby wymusić ponowne sprawdzenie). Każda akcja zmieniająca stan prosi o potwierdzenie na urządzeniu i jest zapisywana w lokalnym dzienniku akcji w formacie JSON. Agent sterujący WebUI widzi to samo potwierdzenie i ten sam dziennik, nie ma ukrytej, nierejestrowanej ścieżki.
+VD Google czyta. Jedynym wyjątkiem jest akcja sanityzacji (wyczyszczenie zapisanego w pamięci podręcznej wyniku atestacji Google Wallet / Google Pay, aby wymusić ponowne sprawdzenie). Każda akcja zmieniająca stan prosi o potwierdzenie na urządzeniu i jest zapisywana w lokalnym dzienniku akcji w formacie JSON. Agent sterujący WebUI widzi to samo potwierdzenie i ten sam dziennik, nie ma ukrytej, nierejestrowanej ścieżki.
 
 ## Plik, a nie usługa sieciowa
 

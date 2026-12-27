@@ -29,7 +29,7 @@
 
 # Agenti AI
 
-VD Google trasforma i registri che Google tiene sul dispositivo in qualcosa che un **agente AI può leggere in un solo passaggio**. Invece di aprire diverse app e database di Google e indovinarne il significato, un agente legge un unico **export** strutturato e sa esattamente cosa il dispositivo riporta su RCS, Google Wallet e Play Integrity.
+VD Google trasforma i registri che Google tiene sul dispositivo in qualcosa che un **agente AI può leggere in un solo passaggio**. Invece di aprire diverse app e database di Google e indovinarne il significato, un agente legge un unico **export** strutturato e sa esattamente cosa il dispositivo riporta su RCS e Google Wallet / Google Pay.
 
 Questa pagina approfondisce l'idea presentata nel README.
 
@@ -57,7 +57,7 @@ L'export non contiene **nessun dato personale**: nessun numero di telefono, ness
 
 ## Sola lettura, con un'azione registrata
 
-VD Google legge. L'unica eccezione è un'azione di sanificazione (cancellare il risultato di attestazione in cache di Google Wallet per forzare una nuova verifica). Ogni azione che modifica lo stato chiede una conferma sul dispositivo e viene scritta in un registro azioni locale in JSON. Un agente che guida la WebUI vede la stessa conferma e lo stesso registro, non c'è alcun percorso nascosto o non registrato.
+VD Google legge. L'unica eccezione è un'azione di sanificazione (cancellare il risultato di attestazione in cache di Google Wallet / Google Pay per forzare una nuova verifica). Ogni azione che modifica lo stato chiede una conferma sul dispositivo e viene scritta in un registro azioni locale in JSON. Un agente che guida la WebUI vede la stessa conferma e lo stesso registro, non c'è alcun percorso nascosto o non registrato.
 
 ## Un file, non un servizio di rete
 

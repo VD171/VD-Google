@@ -42,9 +42,9 @@ belirtir.
 
 ## Neden izinler yerine root'a ihtiyaç duyar
 
-VD Google'ın açıkladığı RCS, Wallet ve doğrulama durumu, Android'in normal uygulamaların
+VD Google'ın açıkladığı RCS, Wallet ve tasdik durumu, Android'in normal uygulamaların
 göremediği, korumalı, yalnızca sisteme özel alanlarında yaşar. VD Google bunları, sizden
-geniş izinler isteyerek değil, root ile okur. Root, dar ve denetlenebilir giriş yoludur;
+geniş izinler isteyerek değil, root ile okur. Root, dar ve denetlenebilir giriş yoludur,
 bir yığın çalışma zamanı izni ise geniş ve sızıntılı yol olurdu. Uygulama dar olanı seçer.
 
 ## Dışa aktarma temizlenir
@@ -53,18 +53,17 @@ Bir rapor dışa aktardığınızda, VD Google onu yazmadan önce temizler:
 
 - **Asla dahil edilmez:** telefon numaranız, herhangi bir kimlik bilgisi, çerez veya
   jeton, mesaj içeriği, kişi adları ya da ham yetenek blobları.
-- **Karartılır:** uzun rakam dizileri ve sır gibi görünen değerler bir yer tutucuyla
-  (placeholder) değiştirilir.
-- **Tanılama** yalnızca yapıyı taşır (şema adları, sayılar, boyutlar, sürümler). Bir ad
+- **Atılır veya karartılır:** sır gibi görünen anahtarlar ve değerler dışarıda bırakılır, uzun rakam dizileri ise bir yer tutucuyla (placeholder) değiştirilir.
+- **Tanılama** yalnızca yapıyı taşır (şema adları, sayılar, boyutlar, sürümler, RCS özellik bayrakları). Bir ad
   içinde tesadüfen beliren herhangi bir kimlik başına parmak izi çökertilerek kaldırılır.
 
-Rapor sizindir. Seçtiğiniz yere yazılır, yalnızca siz paylaşırsanız paylaşılır ve sizi
+Rapor sizindir. Uygulama onu seçtiğiniz yere yazar, WebUI İndirilenler klasörünüze yazar, yalnızca siz paylaşırsanız paylaşılır ve sizi
 tanımlayan hiçbir şey içermez.
 
 ## Eylemler açıktır ve günlüğe kaydedilir
 
-VD Google, gelecekteki bir yeniden denetimin sıfırdan başlaması için Google Wallet'ın
-önbelleklenmiş doğrulama sonucunu temizleyebilir. Durumu değiştiren herhangi bir eylem:
+VD Google, gelecekteki bir yeniden denetimin sıfırdan başlaması için Google Wallet / Google Pay'in
+önbelleklenmiş tasdik sonucunu temizleyebilir, bu da Google Play hizmetlerini kısa süreliğine yeniden başlatır. Durumu değiştiren herhangi bir eylem:
 
 1. önce onaylamanızı ister ve
 2. cihazdaki yerel bir JSON günlüğüne yazılır.

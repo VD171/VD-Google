@@ -30,7 +30,7 @@
 # VD Google användarguide
 
 En vänlig, komplett genomgång av VD Google: vad det visar, vad varje rad betyder och hur
-du läser din enhet ärligt. VD Google läser tillståndet för RCS, Google Wallet och de Play
+du läser din enhet ärligt. VD Google läser tillståndet för RCS, Google Wallet / Google Pay och de Play
 Integrity-attesteringar som appar begär, och förklarar varje post i klartext. Det läser bara på din enhet, och det ändrar aldrig något om du inte ber om det.
 
 ## Innehållsförteckning
@@ -111,12 +111,11 @@ krävs och erbjuder att försöka igen.
 **WebUI:** flasha ZIP:en som en modul i din root-hanterare, öppna sedan modulens WebUI från
 hanteraren. Den läser så snart den öppnas.
 
-Vid första öppningen kan du välja ditt språk, du kan ändra det senare från kugghjulsikonen
-högst upp.
+I appen kan du välja ditt språk första gången du öppnar den och ändra det senare från kugghjulsikonen högst upp. WebUI följer ditt systemspråk, och du kan ändra det i dess flik Om.
 
 ## 6. Flikarna
 
-Längs botten finns fem läsflikar: Om, DroidGuard, RCS, Wallet och Attesteringar. Om öppnas
+Det finns fem läsflikar, längs botten i appen och längs toppen i WebUI: Om, DroidGuard, RCS, Wallet och Attesteringar. Om öppnas
 först. WebUI-modulen lägger till en sjätte flik, Uppdateringar, för sin egen
 självuppdatering.
 
@@ -136,19 +135,18 @@ med zonen märkt.
   tvekan, lita på den här raden.**
 - **Operatör**: mobiloperatören för din linje (namn och MCC/MNC), hämtad från ditt
   data-SIM på telefoner med dubbla SIM.
-- **Tillgänglighetsflagga (cachad)**: en cachad flagga som meddelandeappen håller för ditt
+- **Tillgänglighetsflagga (cachelagrad)**: en cachad flagga som meddelandeappen håller för ditt
   eget nummer. Den kan förbli inaktuell efter att RCS redan fungerar, så ett "Nej" här
-  betyder inte att RCS är av. Lita på Anslutnings-raden ovan.
+  betyder inte att RCS är av. Lita på raden Anslutning ovan.
 - **Ditt RCS-nummer**: numret som registrerats för RCS, maskerat som standard. Tryck på
   ögat för att visa det.
-- **Provisioneringstillstånd (cachat)** och **Konfigurationsversion**: interna värden som
-  meddelandeappen håller. De kan läsa 0 även medan RCS fungerar. Se noten om operatör kontra
+- **Provisioneringstillstånd (cachelagrat)** och **Konfigurationsversion**: interna värden som
+  meddelandeappen håller. De kan visa 0 även medan RCS fungerar. Se noten om operatör kontra
   Googles backend nedan.
 - **RCS-kapabla kontakter**: hur många av dina kontakter som för närvarande är kända för
   att stödja RCS-chatt.
-- **Funktionsflagga (cachad)**: om meddelandeappen har RCS-funktionen påslagen, cachad, så
-  den kan släpa efter.
-- **Operatörsberättigande (entitlement)**, **Närvaro (UCE)**, **IMS-tjänst närvarande**:
+- **Funktionsflagga (cachelagrad)**: om meddelandeappen har RCS-funktionen påslagen. Flaggan är cachad, så den kan släpa efter.
+- **Operatörsbehörighet**, **Närvaro (UCE)**, **IMS-tjänst finns**:
   dessa beskriver *operatörens* RCS-väg (operatörens IMS-nätverk). Ett "Nej" eller "0" här
   är normalt när din RCS körs genom Googles egen backend i stället för din operatör. Se
   nedan.
@@ -161,10 +159,10 @@ med zonen märkt.
 **Operatörs-RCS kontra Googles backend.** Det finns två sätt som RCS når din telefon. Det
 ena är din *operatörs* RCS över deras IMS-nätverk, det andra är *Googles egen backend*
 (Jibe), som fungerar ovanpå, oberoende av operatören. Om din RCS körs genom Googles backend,
-som den gör för de flesta, då är raderna på operatörssidan (operatörsberättigande,
+som den gör för de flesta, då är raderna på operatörssidan (operatörsbehörighet,
 närvaro/UCE, IMS-tjänst, konfigurationsversion) genuint "Nej" eller "0", och det är
 korrekt, inte en inaktuell cache. Din RCS kan ha fungerat i åratal på det här sättet.
-Anslutnings-raden är det som talar om för dig att den fungerar.
+Raden Anslutning är det som talar om för dig att den fungerar.
 
 ### 6.3 Wallet
 
@@ -173,14 +171,15 @@ Anslutnings-raden är det som talar om för dig att den fungerar.
   kan släpa efter Wallet-appen tills Google kontrollerar på nytt. Om det sparade resultatet
   saknas visar VD Google **Okänt** i stället för ett vilseledande "Nej".
 - **Senast kontrollerad**: när den säkerhetskontrollen senast slutfördes.
-- **Google Wallet installerad**, **Google Pay installerad**: vilken betalapp du har. Google
+- **Google Wallet installerat**, **Google Pay installerat**: vilken betalapp du har. Google
   fördelar betalningar mellan Google Wallet och Google Pay beroende på land, så du kan ha
   den ena, den andra eller båda.
+- **Plånbok för snabbåtkomst**: om Androids egen plånboksgenväg, den på låsskärmen och i strömmenyn, finns. Den är skild från de två apparna ovan.
 - **Tillåten för betalningar**: om Google för närvarande tillåter den här enheten att lägga
   till eller använda betalkort, med en räkning av hur många appar som frågade som tilläts.
   Det härleds från de per-app-betalningsutlåtanden som Google cachat på den här enheten, så
   det är **Okänt** tills en app frågar.
-- **NFC-hårdvara**, **Wallet-tjänst**, **Tap and pay**, **Skärmlås accepterat**,
+- **NFC-hårdvara**, **Wallet-tjänst**, **Betala genom att hålla mot**, **Skärmlås accepterat**,
   **Kort någonsin tillagt**: delarna som gör kontaktlös betalning möjlig.
 
 ### 6.4 DroidGuard
@@ -206,25 +205,24 @@ ingen sådan flik, så du uppdaterar den som vilken installerad app som helst.
 
 ## 7. Exportera din rapport
 
-Nedladdningsikonen skriver en **JSON**-rapport med din enhet, RCS, Wallet och
-attesteringstillstånd. Du kan dela den eller spara den som en fil. Rapporten innehåller
+Exporten skriver en **JSON**-rapport med tillståndet för din enhet, RCS, Wallet och attestering. I appen skriver sparikonen den till en fil du väljer och delningsikonen skickar den till en annan app. I WebUI sparar exportikonen den i `Download/VDGoogle/`. Rapporten innehåller
 **inget telefonnummer, inga autentiseringsuppgifter och inget personligt innehåll**: den
 saneras innan den skrivs. Den innehåller också ett valfritt **diagnostik**-avsnitt
-(schemanamn, antal och versioner, aldrig dina data) som hjälper till att felsöka
+(schemanamn, antal, versioner och RCS-funktionsflaggor, aldrig dina data) som hjälper till att felsöka
 enhetsspecifika problem. Appen och WebUI skriver samma rapport.
 
 ## 8. Åtgärder som ändrar tillstånd
 
 VD Google är mestadels skrivskyddat, men det kan utföra en **sanerande åtgärd**: att rensa
-Google Wallets cachade attesteringsresultat, vilket låter en framtida omkontroll starta på
-nytt. Varje åtgärd som ändrar tillstånd ber dig bekräfta först och skrivs till en lokal
+Google Wallet / Google Pays cachade attesteringsresultat, vilket låter en framtida omkontroll starta på
+nytt. Google Play-tjänster startas om en kort stund medan den körs. Varje åtgärd som ändrar tillstånd ber dig bekräfta först och skrivs till en lokal
 JSON-logg på enheten. Ingenting lämnar din telefon.
 
 ## 9. Språk och tema
 
-VD Google talar 22 språk. Välj ditt vid första start, eller ändra det när som helst från
-kugghjulsikonen (även tillgänglig på skärmen för nekad root). Ljusstyrkeikonen växlar
-mellan ljust och mörkt.
+VD Google talar 22 språk. I appen väljer du ditt vid första start, eller ändrar det när som helst från
+kugghjulsikonen (även tillgänglig på skärmen för nekad root). I WebUI ändrar du det i fliken Om, som också har ett reglage för gränssnittsskala. Ljusstyrkeikonen växlar
+mellan ljust och mörkt, och i WebUI kan den också följa systemet.
 
 ## 10. Vanliga frågor
 

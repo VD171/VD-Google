@@ -40,8 +40,8 @@ scivolare in un manuale per chi vuole falsificare gli stessi valori.
    spiegarlo e non inventare mai un valore. Quando il dispositivo non ha una risposta,
    dire Sconosciuto.
 2. **Zero telemetria.** L'app non dichiara alcun permesso, e niente di ciò che legge viene mai inviato da nessuna parte. Il modulo WebUI accede alla rete solo per scaricare i propri aggiornamenti firmati. La sua Content-Security-Policy consente solo quell'origine e blocca tutte le altre.
-3. **Un comportamento, due volti.** L'app e il modulo WebUI sono mantenuti assolutamente
-   identici: stessi segnali, stessa formulazione, stesso report esportato.
+3. **Un comportamento, due volti.** L'app e il modulo WebUI sono mantenuti allineati:
+   stessi segnali, stessa formulazione, stesso report esportato.
 4. **Onesti più che lusinghieri.** Un vero esito negativo è mostrato come negativo, una
    cache obsoleta è etichettata come memorizzata in cache, un valore mancante è
    Sconosciuto. Il rilevamento non viene mai ammorbidito per apparire più gradevole.
@@ -49,14 +49,13 @@ scivolare in un manuale per chi vuole falsificare gli stessi valori.
 ## I due volti
 
 - **L'app** è in Kotlin con Jetpack Compose (Material 3). Ottiene i permessi di root
-  tramite il `RootService` di libsu, mai invocando direttamente `su` dalla shell, e legge
+  tramite il `RootService` di libsu, avviato da un piccolo helper nativo che interroga direttamente KernelSU e altrimenti usa il `su` del tuo gestore di root, e legge
   all'interno di quel servizio privilegiato.
 - **Il modulo WebUI** è una piccola web root in HTML/JS servita dal tuo gestore di root
   (KernelSU, APatch o Magisk). Esegue le stesse letture attraverso il ponte root del
   gestore. Una rigida Content-Security-Policy consente solo l'origine del feed di aggiornamento e blocca tutte le altre, così la pagina non può telefonare a casa con i tuoi dati.
 
-Entrambi sono generati da un unico insieme condiviso di stringhe in 22 lingue, così
-un'etichetta non viene mai tradotta due volte.
+Entrambi contengono le stesse stringhe in 22 lingue, rispecchiate tra l'app e la WebUI, così un'etichetta si legge allo stesso modo su entrambi i volti.
 
 ## Leggere i database: il sqlite3 incluso
 
@@ -64,7 +63,7 @@ Parte dello stato che VD Google legge risiede in database SQLite che appartengon
 di Google. Android include il proprio SQLite, ma il SQLite del framework è inaffidabile per
 aprire la copia del database di un'altra app messa da parte: su alcune ROM dei produttori
 fallisce per *ogni* database, restituendo nulla. Per leggere allo stesso modo su ogni
-dispositivo, VD Google include il proprio binario `sqlite3` (arm64 e arm32) ed esegue le
+dispositivo, VD Google include il proprio binario `sqlite3` (arm64, arm32, x86_64 e x86) ed esegue le
 query tramite esso come root. L'app e la WebUI usano il binario identico, così leggono
 sempre lo stesso motore e lo stesso risultato. La provenienza e i checksum di quel binario
 sono documentati in [Binari inclusi](BINARIES.md).
@@ -90,9 +89,8 @@ memorizzati in cache, così informano senza ingannare. Vedi la
 L'esportazione è un'istantanea JSON sanificata. Un sanificatore viene eseguito prima che
 qualsiasi cosa venga scritta: scarta chiavi e valori che somigliano a credenziali, oscura
 le lunghe sequenze di cifre e non emette mai il tuo numero di telefono, il contenuto dei
-messaggi, i nomi dei contatti o i blob grezzi di capacità. La sezione diagnostica opzionale
-porta solo nomi di schema, conteggi, dimensioni e versioni, e anche lì, qualsiasi
-impronta per-identità incorporata in un nome viene collassata via. L'app e la WebUI
+messaggi, i nomi dei contatti o i blob grezzi di capacità. La sezione diagnostica opzionale contiene solo nomi di schema, conteggi, dimensioni, versioni e flag delle funzionalità RCS, e anche lì, qualsiasi
+impronta per-identità incorporata in un nome viene compattata ed eliminata. L'app e la WebUI
 producono lo stesso schema.
 
 ## Cosa VD Google non fa mai

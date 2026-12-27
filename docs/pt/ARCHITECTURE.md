@@ -43,7 +43,7 @@ desviem para um passo a passo útil a quem quer forjar os mesmos valores.
    enviado a lugar nenhum. O módulo WebUI acessa a rede apenas para buscar as próprias
    atualizações assinadas. Sua Content-Security-Policy libera só essa origem e bloqueia as outras.
 3. **Um comportamento, duas faces.** O aplicativo e o módulo WebUI são mantidos
-   absolutamente idênticos: mesmos sinais, mesma redação, mesmo relatório exportado.
+   em sincronia: mesmos sinais, mesma redação, mesmo relatório exportado.
 4. **Honesto, não bajulador.** Um negativo real é mostrado como negativo, um cache
    desatualizado é rotulado como em cache, um valor ausente é Desconhecido. A detecção
    nunca é suavizada para parecer mais bonita.
@@ -51,15 +51,14 @@ desviem para um passo a passo útil a quem quer forjar os mesmos valores.
 ## As duas faces
 
 - **O aplicativo** é Kotlin com Jetpack Compose (Material 3). Ele obtém root pelo
-  `RootService` da libsu, nunca invocando `su` diretamente, e faz as leituras dentro desse
+  `RootService` da libsu, iniciado por um pequeno auxiliar nativo que pede direto ao KernelSU e, caso contrário, usa o `su` do seu gerenciador de root, e faz as leituras dentro desse
   serviço privilegiado.
 - **O módulo WebUI** é uma pequena web root em HTML/JS servida pelo seu gerenciador de
   root (KernelSU, APatch ou Magisk). Ele realiza as mesmas leituras pela ponte de root do
   gerenciador. Uma Content-Security-Policy estrita libera só a origem do feed de atualização e bloqueia
   todas as outras, então a página não pode ligar para casa com os seus dados.
 
-Ambos são gerados a partir de um único conjunto compartilhado de textos em 22 idiomas, de
-modo que um rótulo nunca é traduzido duas vezes.
+Ambos carregam os mesmos textos em 22 idiomas, espelhados entre o aplicativo e a WebUI, de modo que um rótulo se lê igual em qualquer uma das faces.
 
 ## Lendo bancos de dados: o sqlite3 embarcado
 
@@ -68,7 +67,7 @@ aplicativos do Google. O Android traz o seu próprio SQLite, mas o SQLite do fra
 pouco confiável para abrir o banco de dados de outro aplicativo copiado para o lado: em
 algumas ROMs de fabricantes ele falha com *todos* os bancos de dados, não retornando nada.
 Para ler da mesma forma em todo dispositivo, o VD Google embarca seu próprio executável
-`sqlite3` (arm64 e arm32) e roda as consultas por meio dele como root. O aplicativo e a
+`sqlite3` (arm64, arm32, x86_64 e x86) e roda as consultas por meio dele como root. O aplicativo e a
 WebUI usam o binário idêntico, então sempre leem o mesmo motor e o mesmo resultado. A
 procedência e as somas de verificação desse binário estão documentadas em
 [Binários embarcados](BINARIES.md).
@@ -92,10 +91,9 @@ cada linha significa.
 ## A exportação
 
 A exportação é um instantâneo JSON higienizado. Um higienizador roda antes de qualquer
-coisa ser gravada: ele descarta chaves e valores que parecem credenciais, redige longas
-sequências de dígitos e nunca emite seu número de telefone, conteúdo de mensagens, nomes
+coisa ser gravada: ele descarta chaves e valores que parecem credenciais, oculta longas sequências de dígitos e nunca emite seu número de telefone, conteúdo de mensagens, nomes
 de contatos ou blobs brutos de capacidade. A seção opcional de diagnóstico carrega apenas
-nomes de esquema, contagens, tamanhos e versões, e mesmo ali, qualquer impressão digital
+nomes de esquema, contagens, tamanhos, versões e flags de recurso do RCS, e mesmo ali, qualquer impressão digital
 ligada a uma identidade embutida num nome é removida. O aplicativo e a WebUI produzem o
 mesmo esquema.
 

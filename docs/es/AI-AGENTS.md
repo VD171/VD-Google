@@ -29,7 +29,7 @@
 
 # Agentes de IA
 
-VD Google convierte los propios registros de Google en el dispositivo en algo que un **agente de IA puede leer en un solo paso**. En lugar de abrir varias apps y bases de datos de Google y adivinar su significado, un agente lee una única **exportación** estructurada y sabe exactamente qué informa el dispositivo sobre RCS, Google Wallet y Play Integrity.
+VD Google convierte los propios registros de Google en el dispositivo en algo que un **agente de IA puede leer en un solo paso**. En lugar de abrir varias apps y bases de datos de Google y adivinar su significado, un agente lee una única **exportación** estructurada y sabe exactamente qué informa el dispositivo sobre RCS y Google Wallet / Google Pay.
 
 Esta página amplía la idea presentada en el README.
 
@@ -49,7 +49,7 @@ La exportación es un único objeto JSON con estas claves de nivel superior:
 - `app`, `surface`, `schemaVersion`, `version`, `exportedAt`, `timezone`: qué generó el informe, desde qué superficie (app o WebUI), la versión del esquema y cuándo, en la zona horaria etiquetada del dispositivo.
 - `rcsConnected`, `walletAttested`, `paymentAllowlisted`: los veredictos principales como un simple true o false, o null cuando el dispositivo no da respuesta, para que un agente lea la respuesta sin deducirla del detalle de abajo.
 - `device`: fabricante, modelo, versión de Android y nivel de SDK.
-- `rcs`: disponibilidad, estado, versión de la configuración, contactos compatibles, habilitación del operador, presencia (UCE) y las marcas de tiempo relacionadas.
+- `rcs`: disponibilidad, estado, versión de la configuración, contactos compatibles, autorización del operador, presencia (UCE) y las marcas de tiempo relacionadas.
 - `wallet`: qué aplicación de pago está instalada (Google Wallet y Google Pay), la atestación de pago, el resumen de la lista de permitidos para pagos (cuántas apps que pidieron a Google un veredicto de pago en este dispositivo fueron permitidas), hardware NFC, el estado del pago sin contacto, aceptación del bloqueo de pantalla y si alguna vez se añadió una tarjeta.
 - `diagnostics`: una sección de autocomprobación, pensada para los informes de errores.
 
@@ -57,7 +57,7 @@ La exportación no contiene **ningún dato personal**: ni número de teléfono, 
 
 ## Solo lectura, con una acción registrada
 
-VD Google lee. La única excepción es una acción de saneamiento (borrar el resultado de atestación en caché de Google Wallet para forzar una reevaluación). Toda acción que cambia el estado pide una confirmación en el dispositivo y se escribe en un registro de acciones local en JSON. Un agente que maneja la WebUI ve la misma confirmación y el mismo registro, no hay ninguna vía oculta ni sin registrar.
+VD Google lee. La única excepción es una acción de saneamiento (borrar el resultado de atestación en caché de Google Wallet / Google Pay para forzar una reevaluación). Toda acción que cambia el estado pide una confirmación en el dispositivo y se escribe en un registro de acciones local en JSON. Un agente que maneja la WebUI ve la misma confirmación y el mismo registro, no hay ninguna vía oculta ni sin registrar.
 
 ## Un archivo, no un servicio de red
 

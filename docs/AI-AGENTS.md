@@ -29,7 +29,7 @@
 
 # AI agents
 
-VD Google turns Google's own on-device records into something an **AI agent can read in one step**. Instead of opening several Google apps and databases and guessing at their meaning, an agent reads a single structured **export** and knows exactly what the device reports about RCS, Google Wallet and Play Integrity.
+VD Google turns Google's own on-device records into something an **AI agent can read in one step**. Instead of opening several Google apps and databases and guessing at their meaning, an agent reads a single structured **export** and knows exactly what the device reports about RCS and Google Wallet / Google Pay.
 
 This page expands on the idea introduced in the README.
 
@@ -57,7 +57,7 @@ The export carries **no personal data**: no phone number, no credential, no mess
 
 ## Read-only, with one logged action
 
-VD Google reads. The one exception is a sanitizing action (clearing Google Wallet's cached attestation result to force a re-check). Every state-changing action asks for an on-device confirmation and is written to a local JSON action log. An agent driving the WebUI sees the same confirmation and the same log, there is no hidden, unlogged path.
+VD Google reads. The one exception is a sanitizing action (clearing the cached Google Wallet / Google Pay attestation result to force a re-check). Every state-changing action asks for an on-device confirmation and is written to a local JSON action log. An agent driving the WebUI sees the same confirmation and the same log, there is no hidden, unlogged path.
 
 ## A file, not a network service
 

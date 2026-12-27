@@ -54,18 +54,17 @@ Khi bạn xuất một báo cáo, VD Google làm sạch nó trước khi ghi:
 - **Không bao giờ bao gồm:** số điện thoại của bạn, bất kỳ thông tin xác thực, cookie hay
   token nào, nội dung tin nhắn, tên liên hệ, hay các khối dữ liệu khả năng (capability blob)
   thô.
-- **Biên tập ẩn:** những chuỗi chữ số dài và những giá trị trông giống bí mật được thay bằng
-  một chỗ giữ chỗ (placeholder).
-- **Phần chẩn đoán** chỉ mang theo cấu trúc (tên lược đồ, số đếm, kích thước, phiên bản). Bất
+- **Loại bỏ hoặc che đi:** những khóa và giá trị trông giống bí mật bị bỏ ra ngoài, còn những chuỗi chữ số dài được thay bằng một chỗ giữ chỗ (placeholder).
+- **Phần chẩn đoán** chỉ chứa cấu trúc (tên lược đồ, số đếm, kích thước, phiên bản, các cờ tính năng RCS). Bất
   kỳ dấu vân tay theo-danh-tính nào tình cờ xuất hiện bên trong một tên đều bị thu gọn đi.
 
-Báo cáo là của bạn. Nó được ghi ở nơi bạn chọn, nó chỉ được chia sẻ nếu bạn chia sẻ nó, và
+Báo cáo là của bạn. Ứng dụng ghi nó ở nơi bạn chọn, WebUI ghi nó vào thư mục Tải xuống của bạn, nó chỉ được chia sẻ nếu bạn chia sẻ nó, và
 nó không chứa gì nhận diện bạn.
 
 ## Các hành động là tường minh và được ghi nhật ký
 
-VD Google có thể xóa kết quả chứng thực được lưu đệm của Google Wallet để một lần kiểm tra
-lại trong tương lai bắt đầu lại từ đầu. Bất kỳ hành động nào thay đổi trạng thái:
+VD Google có thể xóa kết quả chứng thực được lưu đệm của Google Wallet / Google Pay để một lần kiểm tra
+lại trong tương lai bắt đầu lại từ đầu, việc này khởi động lại Dịch vụ Google Play trong chốc lát. Bất kỳ hành động nào thay đổi trạng thái:
 
 1. yêu cầu bạn xác nhận trước, và
 2. được ghi vào một nhật ký JSON cục bộ trên thiết bị.

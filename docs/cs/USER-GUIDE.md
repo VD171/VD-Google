@@ -30,7 +30,7 @@
 # Uživatelská příručka VD Google
 
 Přátelský, kompletní průvodce VD Google: co ukazuje, co znamená každý řádek a jak své
-zařízení číst upřímně. VD Google čte stav RCS, Google Wallet a atestací Play Integrity,
+zařízení číst upřímně. VD Google čte stav RCS, Google Wallet / Google Pay a atestací Play Integrity,
 které aplikace vyžadují, a každou položku vysvětluje srozumitelnými slovy. Čte jen ve vašem zařízení a nikdy nic nemění, pokud o to nepožádáte.
 
 ## Obsah
@@ -43,7 +43,7 @@ které aplikace vyžadují, a každou položku vysvětluje srozumitelnými slovy
 - [6. Záložky](#6-záložky)
   - [6.1 O aplikaci](#61-o-aplikaci)
   - [6.2 RCS](#62-rcs)
-  - [6.3 Wallet](#63-wallet)
+  - [6.3 Peněženka](#63-peněženka)
   - [6.4 DroidGuard](#64-droidguard)
   - [6.5 Atestace](#65-atestace)
   - [6.6 Aktualizace](#66-aktualizace)
@@ -110,12 +110,11 @@ vysvětlující, proč je root potřeba, a nabídne nový pokus.
 **WebUI:** nainstalujte ZIP jako modul ve svém správci root a pak otevřete WebUI modulu
 ze správce. Čte hned, jakmile se otevře.
 
-Při prvním otevření si můžete vybrat jazyk, změnit jej lze později pomocí ikony ozubeného
-kola nahoře.
+V aplikaci si můžete jazyk vybrat při prvním otevření a později jej změnit pomocí ikony ozubeného kola nahoře. WebUI se řídí jazykem systému a změnit jej můžete na záložce O aplikaci.
 
 ## 6. Záložky
 
-Dole je pět záložek pro čtení: O aplikaci, DroidGuard, RCS, Wallet a Atestace. Jako první
+Záložek pro čtení je pět, v aplikaci dole a ve WebUI nahoře: O aplikaci, DroidGuard, RCS, Peněženka a Atestace. Jako první
 se otevře O aplikaci. Modul WebUI přidává šestou záložku, Aktualizace, pro vlastní
 aktualizaci.
 
@@ -143,16 +142,16 @@ zařízení, s označeným pásmem.
 - **Stav provisioningu (v mezipaměti)** a **Verze konfigurace**: interní hodnoty, které
   si aplikace pro zprávy drží. Mohou ukazovat 0, i když RCS funguje. Viz poznámka o
   operátorovi vs. backendu Google níže.
-- **Kontakty podporující RCS**: kolik z vašich kontaktů je aktuálně známo, že podporuje
+- **Kontakty s podporou RCS**: kolik z vašich kontaktů je aktuálně známo, že podporuje
   chat RCS.
-- **Příznak funkce (v mezipaměti)**: zda má aplikace pro zprávy zapnutou funkci RCS;
-  uloženo v mezipaměti, takže se může zpožďovat.
-- **Nárok operátora (entitlement)**, **Přítomnost (UCE)**, **Služba IMS přítomna**: tyto
+- **Příznak funkce (v mezipaměti)**: zda má aplikace pro zprávy zapnutou funkci RCS.
+  Příznak je uložen v mezipaměti, takže se může zpožďovat.
+- **Oprávnění operátora**, **Přítomnost (UCE)**, **Služba IMS přítomna**: tyto
   popisují cestu RCS *operátora* (síť IMS operátora). "Ne" nebo "0" zde je normální, když
   vaše RCS běží přes vlastní backend Google místo přes operátora. Viz níže.
 - **Gemini**: zda je Gemini v Google Messages připraveno: **Magic Compose** (pomoc s
-  psaním od Gemini), **AICore** (engine na zařízení, který pohání Gemini Nano) a **chat
-  Gemini**, který se doručuje přes RCS, a proto potřebuje připojené RCS.
+  psaním od Gemini), **AICore** (engine na zařízení, který pohání Gemini Nano) a **Chat
+  s Gemini**, který se doručuje přes RCS, a proto potřebuje připojené RCS.
 - **Časové značky**: provisioning, synchronizace, poslední zpráva, expirace tokenu a
   další.
 
@@ -164,7 +163,7 @@ přítomnost/UCE, služba IMS, verze konfigurace) skutečně "Ne" nebo "0", a to
 zastaralá mezipaměť. Vaše RCS mohlo takto fungovat celé roky. Že funguje, vám říká řádek
 Připojení.
 
-### 6.3 Wallet
+### 6.3 Peněženka
 
 - **Zařízení atestováno**: zda Google posoudil toto zařízení jako dost pravé a bezpečné,
   aby drželo platební karty. Je to poslední výsledek, který Google na tomto zařízení
@@ -172,15 +171,16 @@ Připojení.
   opakovanou kontrolu. Pokud uložený výsledek chybí, VD Google zobrazí **Neznámé** místo
   zavádějícího "Ne".
 - **Naposledy zkontrolováno**: kdy naposledy proběhla ta bezpečnostní kontrola.
-- **Google Wallet nainstalován**, **Google Pay nainstalován**: kterou platební aplikaci
+- **Peněženka Google nainstalována**, **Google Pay nainstalováno**: kterou platební aplikaci
   máte. Google rozděluje platby mezi Google Wallet a Google Pay podle země, takže můžete
   mít jednu, druhou, nebo obě.
-- **Zařazeno na seznam povolených pro platby**: zda Google tomuto zařízení aktuálně
+- **Peněženka s rychlým přístupem**: zda je k dispozici vlastní zkratka peněženky Androidu, ta na zamykací obrazovce a v nabídce vypínače. Je oddělená od obou aplikací výše.
+- **Na seznamu povolených pro platby**: zda Google tomuto zařízení aktuálně
   umožňuje přidávat nebo používat platební karty, s počtem aplikací, které o to požádaly a
   byly povoleny. Je to odvozeno z verdiktů plateb pro jednotlivé aplikace, které Google na
   tomto zařízení uložil, takže zůstává **Neznámé**, dokud se nějaká aplikace nezeptá.
-- **Hardware NFC**, **Služba Wallet**, **Tap and pay**, **Zámek obrazovky přijat**,
-  **Karta kdy přidána**: součásti, které umožňují bezkontaktní platbu.
+- **Hardware NFC**, **Služba Peněženky**, **Placení přiložením**, **Zámek obrazovky přijat**,
+  **Karta někdy přidána**: součásti, které umožňují bezkontaktní platbu.
 
 ### 6.4 DroidGuard
 
@@ -206,25 +206,25 @@ jako každou nainstalovanou aplikaci.
 
 ## 7. Exportujte svůj report
 
-Ikona stažení zapíše report ve formátu **JSON** se stavem vašeho zařízení, RCS, Wallet a
-atestací. Můžete jej sdílet nebo uložit jako soubor. Report neobsahuje **žádné telefonní
+Export zapíše report ve formátu **JSON** se stavem vašeho zařízení, RCS, Wallet a
+atestací. V aplikaci jej ikona uložení zapíše do souboru, který zvolíte, a ikona sdílení jej odešle jiné aplikaci. Ve WebUI jej ikona exportu uloží do `Download/VDGoogle/`. Report neobsahuje **žádné telefonní
 číslo, žádné přihlašovací údaje a žádný osobní obsah**: před zápisem se očistí. Obsahuje
-také volitelnou sekci **diagnostiky** (názvy schémat, počty a verze, nikdy vaše data),
+také volitelnou sekci **diagnostiky** (názvy schémat, počty, verze a příznaky funkcí RCS, nikdy vaše data),
 která pomáhá řešit problémy specifické pro zařízení. Aplikace a WebUI zapisují stejný
 report.
 
 ## 8. Akce, které mění stav
 
 VD Google je převážně jen pro čtení, ale umí provést jednu **očišťovací akci**: vymazání
-uloženého výsledku atestace Google Wallet, což umožní, aby budoucí opakovaná kontrola
-začala načisto. Každá akce, která mění stav, vás nejprve požádá o potvrzení a je zapsána
+uloženého výsledku atestace Google Wallet / Google Pay, což umožní, aby budoucí opakovaná kontrola
+začala načisto. Během ní se služby Google Play krátce restartují. Každá akce, která mění stav, vás nejprve požádá o potvrzení a je zapsána
 do lokálního logu JSON na zařízení. Z vašeho telefonu nic neodchází.
 
 ## 9. Jazyk a motiv
 
-VD Google mluví 22 jazyky. Vyberte si svůj při prvním spuštění, nebo jej kdykoli změňte
-pomocí ikony ozubeného kola (dostupné i na obrazovce odepřeného rootu). Ikona jasu
-přepíná mezi světlým a tmavým vzhledem.
+VD Google mluví 22 jazyky. V aplikaci si vyberte svůj při prvním spuštění, nebo jej kdykoli změňte
+pomocí ikony ozubeného kola (dostupné i na obrazovce odepřeného rootu). Ve WebUI jej změníte na záložce O aplikaci, která má také posuvník měřítka rozhraní. Ikona jasu
+přepíná mezi světlým a tmavým vzhledem a ve WebUI se může řídit i systémem.
 
 ## 10. Často kladené otázky
 

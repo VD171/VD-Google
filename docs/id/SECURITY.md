@@ -51,7 +51,7 @@ Karena apa yang dijanjikan VD Google, hal-hal berikut sangat penting:
 
 ## Apa yang bukan masalah keamanan
 
-- Sebuah pembacaan yang tampak "salah" tetapi merupakan kebenaran yang jujur (misalnya, baris RCS sisi-operator terbaca No padahal RCS berjalan di backend Google). Lihat [panduan pengguna](USER-GUIDE.md).
+- Sebuah pembacaan yang tampak "salah" tetapi merupakan kebenaran yang jujur (misalnya, baris RCS sisi-operator terbaca Tidak padahal RCS berjalan di backend Google). Lihat [panduan pengguna](USER-GUIDE.md).
 - Ketiadaan putusan Play Integrity. Putusan itu tidak ada di perangkat dan VD Google tidak akan mengarangnya.
 
 ## Versi yang didukung

@@ -30,8 +30,8 @@
 # VD Google kullanıcı kılavuzu
 
 VD Google'ın dostça ve eksiksiz bir tanıtımı: neyi gösterdiği, her satırın ne anlama
-geldiği ve cihazınızı dürüstçe nasıl okuyacağınız. VD Google, RCS, Google Wallet ve
-uygulamaların istediği Play Integrity doğrulamalarının durumunu okur ve her maddeyi
+geldiği ve cihazınızı dürüstçe nasıl okuyacağınız. VD Google, RCS, Google Wallet / Google Pay ve
+uygulamaların istediği Play Integrity tasdiklerinin durumunu okur ve her maddeyi
 sade sözcüklerle açıklar. Yalnızca cihazınızda okur ve siz istemedikçe hiçbir şeyi asla değiştirmez.
 
 ## İçindekiler
@@ -44,9 +44,9 @@ sade sözcüklerle açıklar. Yalnızca cihazınızda okur ve siz istemedikçe h
 - [6. Sekmeler](#6-sekmeler)
   - [6.1 Hakkında](#61-hakkında)
   - [6.2 RCS](#62-rcs)
-  - [6.3 Wallet](#63-wallet)
+  - [6.3 Cüzdan](#63-cüzdan)
   - [6.4 DroidGuard](#64-droidguard)
-  - [6.5 Doğrulamalar](#65-doğrulamalar)
+  - [6.5 Tasdikler](#65-tasdikler)
   - [6.6 Güncellemeler](#66-güncellemeler)
 - [7. Raporunuzu dışa aktarın](#7-raporunuzu-dışa-aktarın)
 - [8. Durumu değiştiren eylemler](#8-durumu-değiştiren-eylemler)
@@ -61,12 +61,12 @@ zaten sakladığı bilgilere bakar ve gerçekten anlamanız için her birini aç
 - **RCS**: modern sohbetin hattınızda gerçekten çalışıp çalışmadığı, kimlerle sohbet
   edebileceğiniz ve Google Messages'taki Gemini'nin hazır olup olmadığı.
 - **Google Wallet / Google Pay**: hangi ödeme uygulamasına sahip olduğunuz ve cihazınızın
-  temassız ödemeler için kurulup kurulmadığı, doğrulanıp doğrulanmadığı ve izin listesinde olup olmadığı.
-- **Play Integrity doğrulamaları**: hangi uygulamaların Android'den cihazınızın gerçek
+  temassız ödemeler için kurulup kurulmadığı, tasdik edilip edilmediği ve izin listesinde olup olmadığı.
+- **Play Integrity tasdikleri**: hangi uygulamaların Android'den cihazınızın gerçek
   olduğunu kanıtlamasını istediği ve Google'ın şu anda onu belgeleyip belgelemediği.
 
 Her şey yerel olarak, root aracılığıyla okunur ve bir açıklamayla gösterilir. Hiçbir
-değer uydurulmaz: cihaz bir yanıt tutmadığında, VD Google tahmin etmek yerine "Unknown"
+değer uydurulmaz: cihaz bir yanıt tutmadığında, VD Google tahmin etmek yerine "Bilinmiyor"
 der.
 
 ## 2. Ne değildir
@@ -114,12 +114,11 @@ açıklayan bir ekran gösterir ve tekrar denemeyi önerir.
 **WebUI:** ZIP'i root yöneticinizde bir modül olarak flaşlayın, ardından modülün WebUI'sini
 yöneticiden açın. Açılır açılmaz okur.
 
-İlk açılışta dilinizi seçebilirsiniz, daha sonra üstteki dişli simgesinden
-değiştirebilirsiniz.
+Uygulamada, ilk açılışta dilinizi seçebilir ve daha sonra üstteki dişli simgesinden değiştirebilirsiniz. WebUI sistem dilinize uyar, dili de Hakkında sekmesinden değiştirebilirsiniz.
 
 ## 6. Sekmeler
 
-Alt kısımda beş okuma sekmesi vardır: Hakkında, DroidGuard, RCS, Wallet ve Doğrulamalar.
+Beş okuma sekmesi vardır, uygulamada alt kısımda, WebUI'de ise üst kısımda yer alırlar: Hakkında, DroidGuard, RCS, Cüzdan ve Tasdikler.
 İlk olarak Hakkında açılır. WebUI modülü, kendi kendini güncellemesi için altıncı bir
 sekme, Güncellemeler, ekler.
 
@@ -133,67 +132,68 @@ okuyun: uygulamanın tüm amacı budur.
 Bu en zengin sekmedir. Zaman damgaları, bölge etiketiyle birlikte her zaman cihazınızın
 saat diliminde gösterilir.
 
-- **Connection**: gerçeği söyleyen tek satır. Gerçek sohbet yapılandırmasından ve
-  provizyon motorundan hesaplanır, bu yüzden eski bayrakların yalan söylediği yeni
-  Android'de bile, RCS hattınızda gerçekten çalışırken Connected der. **Şüphe
+- **Bağlantı**: gerçeği söyleyen tek satır. Gerçek sohbet yapılandırmasından ve
+  sağlama motorundan hesaplanır, bu yüzden eski bayrakların yalan söylediği yeni
+  Android'de bile, RCS hattınızda gerçekten çalışırken Bağlı der. **Şüphe
   duyduğunuzda bu satıra güvenin.**
-- **Carrier**: hattınız için mobil operatör (ad ve MCC/MNC), çift SIM'li telefonlarda
+- **Operatör**: hattınız için mobil operatör (ad ve MCC/MNC), çift SIM'li telefonlarda
   veri SIM'inizden alınır.
-- **Availability flag (cached)**: mesajlaşma uygulamasının kendi numaranız için tuttuğu
+- **Uygunluk bayrağı (önbellekte)**: mesajlaşma uygulamasının kendi numaranız için tuttuğu
   önbelleklenmiş bir bayrak. RCS zaten çalışmaya başladıktan sonra güncelliğini
-  yitirebilir, bu yüzden buradaki bir "No", RCS'nin kapalı olduğu anlamına gelmez.
-  Yukarıdaki Connection satırına güvenin.
+  yitirebilir, bu yüzden buradaki bir "Hayır", RCS'nin kapalı olduğu anlamına gelmez.
+  Yukarıdaki Bağlantı satırına güvenin.
 - **RCS numaranız**: RCS için kayıtlı numara, varsayılan olarak maskelenir. Göstermek
   için göz simgesine dokunun.
-- **Provisioning state (cached)** ve **Configuration version**: mesajlaşma uygulamasının
+- **Sağlama durumu (önbellekte)** ve **Yapılandırma sürümü**: mesajlaşma uygulamasının
   tuttuğu dahili değerler. RCS çalışırken bile 0 okuyabilirler. Aşağıdaki operatör ve
   Google'ın arka ucu notuna bakın.
-- **RCS destekli kişiler**: kişilerinizden kaçının şu anda RCS sohbetini desteklediğinin
+- **RCS destekleyen kişiler**: kişilerinizden kaçının şu anda RCS sohbetini desteklediğinin
   bilindiği.
-- **Feature flag (cached)**: mesajlaşma uygulamasının RCS özelliğinin açık olup
+- **Özellik bayrağı (önbellekte)**: mesajlaşma uygulamasının RCS özelliğinin açık olup
   olmadığı, önbelleklenmiş olduğundan geride kalabilir.
-- **Carrier entitlement**, **Presence (UCE)**, **IMS service present**: bunlar
+- **Operatör yetkisi**, **Mevcudiyet (UCE)**, **IMS hizmeti mevcut**: bunlar
   *operatörün* RCS yolunu (operatörün IMS ağı) tanımlar. RCS'niz operatörünüz yerine
-  Google'ın kendi arka ucu üzerinden çalıştığında, buradaki bir "No" ya da "0" normaldir.
+  Google'ın kendi arka ucu üzerinden çalıştığında, buradaki bir "Hayır" ya da "0" normaldir.
   Aşağıya bakın.
 - **Gemini**: Google Messages'taki Gemini'nin hazır olup olmadığı: **Magic Compose**
   (Gemini'nin yazma yardımı), **AICore** (Gemini Nano'yu çalıştıran cihaz üzerindeki
-  motor) ve RCS üzerinden sunulan ve bu yüzden bağlı bir RCS gerektiren **Gemini chat**.
-- **Zaman damgaları**: provizyon, eşitleme, son mesaj, jeton süresi ve dahası.
+  motor) ve RCS üzerinden sunulan ve bu yüzden bağlı bir RCS gerektiren **Gemini sohbeti**.
+- **Zaman damgaları**: sağlama, eşitleme, son mesaj, jeton süresi ve dahası.
 
 **Operatör RCS'si ve Google'ın arka ucu.** RCS'nin telefonunuza ulaşmasının iki yolu
 vardır. Biri *operatörünüzün* IMS ağı üzerinden RCS'si, diğeri operatörden bağımsız
 olarak, üstten çalışan *Google'ın kendi arka ucudur* (Jibe). RCS'niz Google'ın arka ucu
 üzerinden çalışıyorsa (çoğu insanda olduğu gibi) o zaman operatör tarafı satırlar
-(carrier entitlement, presence/UCE, IMS service, configuration version) gerçekten "No"
+(operatör yetkisi, mevcudiyet/UCE, IMS hizmeti, yapılandırma sürümü) gerçekten "Hayır"
 ya da "0" olur ve bu doğrudur, eski bir önbellek değildir. RCS'niz bu şekilde yıllardır
-çalışıyor olabilir. Çalıştığını size söyleyen şey Connection satırıdır.
+çalışıyor olabilir. Çalıştığını size söyleyen şey Bağlantı satırıdır.
 
-### 6.3 Wallet
+### 6.3 Cüzdan
 
-- **Device attested**: Google'ın bu cihazı ödeme kartlarını tutacak kadar gerçek ve
+- **Cihaz tasdikli**: Google'ın bu cihazı ödeme kartlarını tutacak kadar gerçek ve
   güvenli bulup bulmadığı. Bu, Google'ın bu cihazda sakladığı son sonuçtur, bu yüzden
   Google yeniden denetleyene kadar Wallet uygulamasının gerisinde kalabilir. Kaydedilen
-  sonuç eksikse, VD Google yanıltıcı bir "No" yerine **Unknown** gösterir.
-- **Last checked**: o güvenlik denetiminin en son ne zaman tamamlandığı.
-- **Google Wallet installed**, **Google Pay installed**: hangi ödeme uygulamasına sahip
+  sonuç eksikse, VD Google yanıltıcı bir "Hayır" yerine **Bilinmiyor** gösterir.
+- **Son kontrol**: o güvenlik denetiminin en son ne zaman tamamlandığı.
+- **Google Cüzdan yüklü**, **Google Pay yüklü**: hangi ödeme uygulamasına sahip
   olduğunuz. Google, ödemeleri ülkeye göre Google Wallet ve Google Pay arasında paylaştırır,
   dolayısıyla birine, diğerine veya her ikisine sahip olabilirsiniz.
-- **Allowlisted for payments**: Google'ın şu anda bu cihazın ödeme kartı eklemesine veya
+- **Hızlı Erişim Cüzdanı**: Android'in kendi cüzdan kısayolunun, yani kilit ekranındaki ve güç menüsündeki kısayolun mevcut olup olmadığı. Yukarıdaki iki uygulamadan ayrıdır.
+- **Ödemeler için izin listesinde**: Google'ın şu anda bu cihazın ödeme kartı eklemesine veya
   kullanmasına izin verip vermediği ve isteyen uygulamalardan kaçına izin verildiğinin
   sayısı. Google'ın bu cihazda önbelleğe aldığı uygulama bazlı ödeme kararlarından
-  türetilir, bu yüzden bir uygulama isteyene kadar **Unknown** olur.
-- **NFC hardware**, **Wallet service**, **Tap and pay**, **Screen lock accepted**,
-  **Card ever added**: temassız ödemeyi mümkün kılan parçalar.
+  türetilir, bu yüzden bir uygulama isteyene kadar **Bilinmiyor** olur.
+- **NFC donanımı**, **Cüzdan hizmeti**, **Dokunarak öde**, **Ekran kilidi kabul edildi**,
+  **Hiç kart eklendi mi**: temassız ödemeyi mümkün kılan parçalar.
 
 ### 6.4 DroidGuard
 
-- **Play Protect certified**: Google Play'in cihazınızı belgelenmiş olarak tanıyıp
+- **Play Protect sertifikalı**: Google Play'in cihazınızı belgelenmiş olarak tanıyıp
   tanımadığı (Play Store'da gösterilen belgelendirme).
-- **Attestation cache**: cihazınızın önbelleğe aldığı Play Integrity ve DroidGuard
-  doğrulamaları, her biri ne zaman süresinin dolacağıyla birlikte.
+- **Tasdik önbelleği**: cihazınızın önbelleğe aldığı Play Integrity ve DroidGuard
+  tasdikleri, her biri ne zaman süresinin dolacağıyla birlikte.
 
-### 6.5 Doğrulamalar
+### 6.5 Tasdikler
 
 Cihazınızda hangi uygulamaların Play Integrity istediğinin geçmişi: simge, ad, en son ne
 zaman istedikleri ve kaç kez. Bu, belirli bir uygulamanın bütünlüğü kontrol edip
@@ -211,35 +211,32 @@ güncellersiniz.
 
 ## 7. Raporunuzu dışa aktarın
 
-İndirme simgesi, cihaz, RCS, Wallet ve doğrulama durumunuzla birlikte bir **JSON** raporu
-yazar. Onu paylaşabilir veya bir dosya olarak kaydedebilirsiniz. Rapor **hiçbir telefon
+Dışa aktarma, cihaz, RCS, Wallet ve tasdik durumunuzu içeren bir **JSON** raporu yazar. Uygulamada kaydetme simgesi onu seçtiğiniz bir dosyaya yazar, paylaşma simgesi ise başka bir uygulamaya gönderir. WebUI'de dışa aktarma simgesi onu `Download/VDGoogle/` içine kaydeder. Rapor **hiçbir telefon
 numarası, hiçbir kimlik bilgisi ve hiçbir kişisel içerik** içermez: yazılmadan önce
 temizlenir. Ayrıca, cihaza özgü sorunları gidermeye yardımcı olan isteğe bağlı bir
-**tanılama** bölümü de içerir (şema adları, sayılar ve sürümler, asla verileriniz değil).
+**tanılama** bölümü de içerir (şema adları, sayılar, sürümler ve RCS özellik bayrakları, asla verileriniz değil).
 Uygulama ve WebUI aynı raporu yazar.
 
 ## 8. Durumu değiştiren eylemler
 
-VD Google çoğunlukla yalnızca okunur, ancak bir **temizleme eylemi** gerçekleştirebilir:
-Google Wallet'ın önbelleklenmiş doğrulama sonucunu temizlemek, bu da gelecekteki bir
-yeniden denetimin sıfırdan başlamasını sağlar. Durumu değiştiren her eylem önce
+VD Google çoğunlukla yalnızca okuma yapar, ancak bir **temizleme eylemi** gerçekleştirebilir:
+Google Wallet / Google Pay'in önbelleklenmiş tasdik sonucunu temizlemek, bu da gelecekteki bir
+yeniden denetimin sıfırdan başlamasını sağlar. Eylem çalışırken Google Play hizmetleri kısa süreliğine yeniden başlar. Durumu değiştiren her eylem önce
 onaylamanızı ister ve cihazdaki yerel bir JSON günlüğüne yazılır. Hiçbir şey telefonunuzdan
 çıkmaz.
 
 ## 9. Dil ve tema
 
-VD Google 22 dil konuşur. İlk çalıştırmada dilinizi seçin veya dişli simgesinden (root
-reddedildi ekranında da mevcuttur) istediğiniz zaman değiştirin. Parlaklık simgesi açık
-ve koyu arasında geçiş yapar.
+VD Google 22 dil konuşur. Uygulamada, ilk çalıştırmada dilinizi seçin veya dişli simgesinden (root reddedildi ekranında da mevcuttur) istediğiniz zaman değiştirin. WebUI'de dili, arayüz ölçeği kaydırıcısının da bulunduğu Hakkında sekmesinden değiştirin. Parlaklık simgesi açık ve koyu arasında geçiş yapar, WebUI'de sistem temasına da uyabilir.
 
 ## 10. Sık sorulan sorular
 
-**RCS Connected diyor ama birkaç satır No veya 0 diyor. Neden?** Çünkü RCS'niz
+**RCS Bağlı diyor ama birkaç satır Hayır veya 0 diyor. Neden?** Çünkü RCS'niz
 operatörünüz üzerinden değil, Google'ın kendi arka ucu üzerinden çalışıyor. Operatör
 tarafı satırlar doğru biçimde olumsuzdur. [6.2 RCS](#62-rcs) bölümüne bakın.
 
-**Device attested, Unknown diyor.** Önbelleklenmiş Wallet sonucu cihazınızda eksik. Bu
-dürüstçedir: VD Google destekleyemeyeceği bir "No" göstermez.
+**Cihaz tasdikli, Bilinmiyor diyor.** Önbelleklenmiş Wallet sonucu cihazınızda eksik. Bu
+dürüstçedir: VD Google destekleyemeyeceği bir "Hayır" göstermez.
 
 **Play Integrity kararım nerede?** Cihazınızda değil.
 [2. Ne değildir](#2-ne-değildir) bölümüne bakın.

@@ -38,13 +38,15 @@ błędów, dokumentacja i kod.
   Prawdziwy wynik negatywny pozostaje negatywny, nieaktualna pamięć podręczna jest
   oznaczana jako zbuforowana, brakująca wartość to Nieznane. Nie łagodź odczytu, by
   wyglądał ładniej.
-- **Prywatność jest absolutna.** Aplikacja nie deklaruje żadnych uprawnień, a WebUI nie
-  kontaktuje się z żadnym zdalnym źródłem. Nigdy nie dodawaj uprawnienia, wywołania
-  sieciowego ani niczego, co wysyła dane poza urządzenie.
+- **Prywatność jest absolutna.** Aplikacja nie deklaruje żadnych uprawnień i czyta wyłącznie
+  na urządzeniu. WebUI sięga do sieci tylko po jedno, aby pobrać własne podpisane
+  aktualizacje, które odbiera i nigdy nie wysyła. Niech tak zostanie: nigdy nie dodawaj
+  uprawnienia do aplikacji, nigdy nie dodawaj telemetrii i nigdy nie wysyłaj niczego o
+  użytkowniku poza urządzenie.
 - **Aplikacja i WebUI są identyczne.** Każda zmiana tego, co jest pokazywane, lub
   eksportowanego raportu musi trafić do obu, z tym samym sformułowaniem. Nigdy nie mogą
   się rozjechać.
-- **Etykiety żyją raz, w 21 językach.** Każdy tekst widoczny dla użytkownika jest
+- **Etykiety żyją w obu miejscach, w 22 językach.** Każdy tekst widoczny dla użytkownika jest
   zdefiniowany dla aplikacji (`res/values*/strings.xml`) i dla WebUI (`webroot/lang/`).
   Jeśli dodajesz lub zmieniasz etykietę, zaktualizuj wszystkie języki.
 

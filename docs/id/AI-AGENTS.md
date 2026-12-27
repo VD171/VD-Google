@@ -29,7 +29,7 @@
 
 # Agen AI
 
-VD Google mengubah catatan milik Google di perangkat menjadi sesuatu yang **dapat dibaca agen AI dalam satu langkah**. Alih-alih membuka beberapa aplikasi dan basis data Google lalu menebak maknanya, agen membaca satu **ekspor** terstruktur dan tahu persis apa yang dilaporkan perangkat tentang RCS, Google Wallet, dan Play Integrity.
+VD Google mengubah catatan milik Google di perangkat menjadi sesuatu yang **dapat dibaca agen AI dalam satu langkah**. Alih-alih membuka beberapa aplikasi dan basis data Google lalu menebak maknanya, agen membaca satu **ekspor** terstruktur dan tahu persis apa yang dilaporkan perangkat tentang RCS dan Google Wallet / Google Pay.
 
 Halaman ini memperluas gagasan yang diperkenalkan di README.
 
@@ -57,7 +57,7 @@ Ekspor tidak membawa **data pribadi apa pun**: tidak ada nomor telepon, tidak ad
 
 ## Hanya-baca, dengan satu tindakan tercatat
 
-VD Google membaca. Satu-satunya pengecualian adalah tindakan sanitasi (menghapus hasil atestasi Google Wallet yang tersimpan di cache untuk memaksa pemeriksaan ulang). Setiap tindakan yang mengubah status meminta konfirmasi di perangkat dan ditulis ke log tindakan lokal dalam JSON. Agen yang mengendalikan WebUI melihat konfirmasi yang sama dan log yang sama, tidak ada jalur tersembunyi atau tak tercatat.
+VD Google membaca. Satu-satunya pengecualian adalah tindakan sanitasi (menghapus hasil atestasi Google Wallet / Google Pay yang tersimpan di cache untuk memaksa pemeriksaan ulang). Setiap tindakan yang mengubah status meminta konfirmasi di perangkat dan ditulis ke log tindakan lokal dalam JSON. Agen yang mengendalikan WebUI melihat konfirmasi yang sama dan log yang sama, tidak ada jalur tersembunyi atau tak tercatat.
 
 ## Berkas, bukan layanan jaringan
 

@@ -29,7 +29,7 @@
 
 # Agents d'IA
 
-VD Google transforme les propres relevés de Google sur l'appareil en quelque chose qu'un **agent d'IA peut lire en une seule étape**. Au lieu d'ouvrir plusieurs applis et bases de données Google et d'en deviner le sens, un agent lit un unique **export** structuré et sait exactement ce que l'appareil rapporte sur le RCS, Google Wallet et Play Integrity.
+VD Google transforme les propres relevés de Google sur l'appareil en quelque chose qu'un **agent d'IA peut lire en une seule étape**. Au lieu d'ouvrir plusieurs applis et bases de données Google et d'en deviner le sens, un agent lit un unique **export** structuré et sait exactement ce que l'appareil rapporte sur le RCS et Google Wallet / Google Pay.
 
 Cette page développe l'idée présentée dans le README.
 
@@ -37,8 +37,8 @@ Cette page développe l'idée présentée dans le README.
 
 L'application et la WebUI produisent le même export JSON :
 
-- **Application** : l'action **Exporter** partage ou enregistre le rapport.
-- **WebUI** : l'action **Exporter** l'écrit dans `/sdcard/Download/VDGoogle/vdgoogle-<timestamp>.json`.
+- **Application**: l'action **Exporter** partage ou enregistre le rapport.
+- **WebUI**: l'action **Exporter** l'écrit dans `/sdcard/Download/VDGoogle/vdgoogle-<timestamp>.json`.
 
 Les deux ont le même schéma, car l'application et la WebUI sont tenues identiques. Rien n'est envoyé nulle part : l'export est écrit sur l'appareil et y reste.
 
@@ -46,18 +46,18 @@ Les deux ont le même schéma, car l'application et la WebUI sont tenues identiq
 
 L'export est un unique objet JSON avec ces clés de premier niveau :
 
-- `app`, `surface`, `schemaVersion`, `version`, `exportedAt`, `timezone`: ce qui a produit le rapport, depuis quelle surface (app ou WebUI), la version du schéma et quand, dans le fuseau horaire étiqueté de l'appareil.
-- `rcsConnected`, `walletAttested`, `paymentAllowlisted`: les verdicts principaux sous forme d'un simple true ou false, ou null quand l'appareil ne donne pas de réponse, pour qu'un agent lise la réponse sans la déduire du détail ci-dessous.
-- `device`: fabricant, modèle, version d'Android et niveau de SDK.
-- `rcs`: disponibilité, état, version de la configuration, contacts compatibles, autorisation de l'opérateur, présence (UCE) et les horodatages associés.
-- `wallet`: quelle application de paiement est installée (Google Wallet et Google Pay), l'attestation de paiement, le résumé de la liste d'autorisation de paiement (combien d'applications ayant demandé à Google un verdict de paiement sur cet appareil ont été autorisées), matériel NFC, l'état du paiement sans contact, acceptation du verrouillage d'écran et si une carte a déjà été ajoutée.
-- `diagnostics`: une section d'auto-vérification, conçue pour les rapports de bug.
+- `app`, `surface`, `schemaVersion`, `version`, `exportedAt`, `timezone` : ce qui a produit le rapport, depuis quelle surface (app ou WebUI), la version du schéma et quand, dans le fuseau horaire étiqueté de l'appareil.
+- `rcsConnected`, `walletAttested`, `paymentAllowlisted` : les verdicts principaux sous forme d'un simple true ou false, ou null quand l'appareil ne donne pas de réponse, pour qu'un agent lise la réponse sans la déduire du détail ci-dessous.
+- `device` : fabricant, modèle, version d'Android et niveau de SDK.
+- `rcs` : disponibilité, état, version de la configuration, contacts compatibles, autorisation de l'opérateur, présence (UCE) et les horodatages associés.
+- `wallet` : quelle application de paiement est installée (Google Wallet et Google Pay), l'attestation de paiement, le résumé de la liste d'autorisation de paiement (combien d'applications ayant demandé à Google un verdict de paiement sur cet appareil ont été autorisées), le matériel NFC, l'état du paiement sans contact, l'acceptation du verrouillage d'écran et si une carte a déjà été ajoutée.
+- `diagnostics` : une section d'auto-vérification, conçue pour les rapports de bug.
 
 L'export ne contient **aucune donnée personnelle** : pas de numéro de téléphone, pas d'identifiant, pas de contenu de message, pas de nom de contact. Chaque valeur est la lecture honnête, un vrai négatif reste négatif, un cache périmé est étiqueté comme en cache, une valeur absente est Inconnu.
 
 ## Lecture seule, avec une action journalisée
 
-VD Google lit. La seule exception est une action d'assainissement (effacer le résultat d'attestation mis en cache de Google Wallet pour forcer une réévaluation). Toute action qui modifie l'état demande une confirmation sur l'appareil et est écrite dans un journal d'actions local en JSON. Un agent qui pilote la WebUI voit la même confirmation et le même journal, il n'existe aucun chemin caché ou non journalisé.
+VD Google lit. La seule exception est une action d'assainissement (effacer le résultat d'attestation mis en cache de Google Wallet / Google Pay pour forcer une réévaluation). Toute action qui modifie l'état demande une confirmation sur l'appareil et est écrite dans un journal d'actions local en JSON. Un agent qui pilote la WebUI voit la même confirmation et le même journal, il n'existe aucun chemin caché ou non journalisé.
 
 ## Un fichier, pas un service réseau
 

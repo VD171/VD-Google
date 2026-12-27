@@ -46,14 +46,14 @@ Status RCS, Wallet, dan atestasi yang dijelaskan VD Google berada di area Androi
 Ketika Anda mengekspor sebuah laporan, VD Google membersihkannya sebelum menulis:
 
 - **Tidak pernah disertakan:** nomor telepon Anda, kredensial, cookie, atau token apa pun, isi pesan, nama kontak, atau blob kapabilitas mentah.
-- **Disunting:** rangkaian digit panjang dan nilai yang tampak seperti rahasia diganti dengan placeholder.
-- **Diagnostik** hanya membawa struktur (nama skema, jumlah, ukuran, versi). Setiap sidik jari per-identitas yang kebetulan muncul di dalam sebuah nama diringkas hingga hilang.
+- **Dibuang atau disamarkan:** kunci dan nilai yang tampak seperti rahasia tidak disertakan, dan rangkaian digit panjang diganti dengan placeholder.
+- **Diagnostik** hanya memuat struktur (nama skema, jumlah, ukuran, versi, flag fitur RCS). Setiap sidik jari per-identitas yang kebetulan muncul di dalam sebuah nama diringkas hingga hilang.
 
-Laporan itu milik Anda. Ia ditulis di tempat yang Anda pilih, hanya dibagikan jika Anda membagikannya, dan tidak memuat apa pun yang mengidentifikasi Anda.
+Laporan itu milik Anda. Aplikasi menulisnya di tempat yang Anda pilih, WebUI menulisnya ke folder Unduhan Anda, ia hanya dibagikan jika Anda membagikannya, dan tidak memuat apa pun yang mengidentifikasi Anda.
 
 ## Tindakan bersifat eksplisit dan dicatat
 
-VD Google dapat menghapus hasil atestasi Google Wallet yang tersimpan di cache sehingga pemeriksaan ulang di masa depan dimulai dari awal. Setiap tindakan yang mengubah status:
+VD Google dapat menghapus hasil atestasi Google Wallet / Google Pay yang tersimpan di cache sehingga pemeriksaan ulang di masa depan dimulai dari awal, yang memulai ulang layanan Google Play sebentar. Setiap tindakan yang mengubah status:
 
 1. meminta Anda mengonfirmasi terlebih dahulu, dan
 2. ditulis ke log JSON lokal di perangkat.

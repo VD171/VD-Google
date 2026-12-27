@@ -39,7 +39,7 @@ abdriften, der dieselben Werte fälschen möchte.
 1. **Die Wahrheit lesen.** Zeigen, was Googles eigene Apps bereits aufgezeichnet haben, es erklären
    und niemals einen Wert erfinden. Wenn das Gerät keine Antwort bereithält, sage Unbekannt.
 2. **Null Telemetrie.** Die App deklariert überhaupt keine Berechtigungen, und nichts, was du liest, wird jemals irgendwohin gesendet. Das WebUI-Modul greift nur auf das Netzwerk zu, um seine eigenen signierten Updates abzurufen. Seine Content-Security-Policy erlaubt nur diese Herkunft und blockiert alle anderen.
-3. **Ein Verhalten, zwei Gesichter.** Die App und das WebUI-Modul werden absolut identisch gehalten:
+3. **Ein Verhalten, zwei Gesichter.** Die App und das WebUI-Modul werden im Gleichschritt gehalten:
    dieselben Signale, derselbe Wortlaut, derselbe exportierte Bericht.
 4. **Ehrlich statt schmeichelhaft.** Ein echtes Negativ wird als negativ gezeigt, ein veralteter
    Cache wird als zwischengespeichert gekennzeichnet, ein fehlender Wert ist Unbekannt. Die Erkennung
@@ -48,14 +48,13 @@ abdriften, der dieselben Werte fälschen möchte.
 ## Die zwei Gesichter
 
 - **Die App** ist Kotlin mit Jetpack Compose (Material 3). Sie erhält Root über den libsu
-  `RootService`, niemals indem sie direkt `su` aufruft, und sie liest innerhalb dieses
+  `RootService`, gestartet von einem kleinen nativen Helfer, der sich direkt an KernelSU wendet und andernfalls das `su` deines Root-Managers verwendet, und sie liest innerhalb dieses
   privilegierten Dienstes.
 - **Das WebUI-Modul** ist ein kleiner HTML/JS-Web-Root, der von deinem Root-Manager (KernelSU,
   APatch oder Magisk) bereitgestellt wird. Es führt dieselben Lesevorgänge über die Root-Brücke des
   Managers aus. Eine strikte Content-Security-Policy erlaubt nur die Herkunft des Update-Feeds und blockiert alle anderen, sodass die Seite nicht mit deinen Daten nach Hause telefonieren kann.
 
-Beide werden aus einem einzigen gemeinsamen Satz von Zeichenketten in 22 Sprachen erzeugt, sodass
-eine Beschriftung niemals zweimal übersetzt wird.
+Beide enthalten dieselben Zeichenketten in 22 Sprachen, gespiegelt zwischen der App und der WebUI, sodass eine Beschriftung auf beiden Gesichtern gleich lautet.
 
 ## Datenbanken lesen: das mitgelieferte sqlite3
 
@@ -63,7 +62,7 @@ Ein Teil des Zustands, den VD Google liest, lebt in SQLite-Datenbanken, die zu G
 Android liefert sein eigenes SQLite mit, aber das Framework-SQLite ist unzuverlässig, wenn es die
 beiseitegelegte Kopie der Datenbank einer anderen App öffnen soll: Auf manchen Hersteller-ROMs
 scheitert es bei *jeder* Datenbank und gibt nichts zurück. Um auf jedem Gerät auf dieselbe Weise zu
-lesen, liefert VD Google seine eigene `sqlite3`-Binärdatei mit (arm64 und arm32) und führt Abfragen
+lesen, liefert VD Google seine eigene `sqlite3`-Binärdatei mit (arm64, arm32, x86_64 und x86) und führt Abfragen
 als Root darüber aus. Die App und die WebUI verwenden dieselbe Binärdatei, sodass sie stets dieselbe
 Engine und dasselbe Ergebnis lesen. Die Herkunft und die Prüfsummen dieser Binärdatei sind in
 [Mitgelieferte Binärdateien](BINARIES.md) dokumentiert.
@@ -89,8 +88,8 @@ bedeutet.
 Der Export ist ein bereinigter JSON-Schnappschuss. Ein Bereiniger läuft, bevor irgendetwas
 geschrieben wird: Er verwirft Schlüssel und Werte, die wie Anmeldedaten aussehen, schwärzt lange
 Ziffernfolgen und gibt niemals deine Telefonnummer, Nachrichteninhalte, Kontaktnamen oder rohe
-Capability-Blobs aus. Der optionale Diagnoseabschnitt trägt nur Schemanamen, Zählwerte, Größen und
-Versionen, und selbst dort wird jeder in einem Namen eingebettete pro-Identität-Fingerabdruck
+Capability-Blobs aus. Der optionale Diagnoseabschnitt trägt nur Schemanamen, Zählwerte, Größen, Versionen und
+RCS-Feature-Flags, und selbst dort wird jeder in einem Namen eingebettete pro-Identität-Fingerabdruck
 zusammengefaltet und entfernt. Die App und die WebUI erzeugen dasselbe Schema.
 
 ## Was VD Google niemals tut

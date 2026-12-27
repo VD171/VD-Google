@@ -58,7 +58,7 @@ Vanwege wat VD Google belooft, zijn deze bijzonder belangrijk:
 ## Wat geen beveiligingsprobleem is
 
 - Een aflezing die er "verkeerd" uitziet maar de eerlijke waarheid is (bijvoorbeeld
-  provider-zijde RCS-regels die No lezen terwijl RCS op Googles backend draait). Zie de
+  provider-zijde RCS-regels die Nee aangeven terwijl RCS op Googles backend draait). Zie de
   [gebruikershandleiding](USER-GUIDE.md).
 - De afwezigheid van een Play Integrity-oordeel. Dat oordeel staat niet op het toestel en VD
   Google zal het niet verzinnen.

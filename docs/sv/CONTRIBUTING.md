@@ -37,13 +37,14 @@ dokumentation och kod.
 - **VD Google läser sanningen och förfalskar aldrig något.** Bidrag måste bevara det. Ett
   verkligt negativt resultat förblir negativt, en inaktuell cache märks som cachad, ett
   saknat värde är Okänt. Mjuka inte upp en avläsning för att få den att se snyggare ut.
-- **Integritet är absolut.** Appen deklarerar inga behörigheter och WebUI kontaktar inget
-  fjärrursprung. Lägg aldrig till en behörighet, ett nätverksanrop eller något som skickar
-  data från enheten.
+- **Integritet är absolut.** Appen deklarerar inga behörigheter och läser enbart på enheten.
+  WebUI når nätverket för en enda sak, att hämta sina egna signerade uppdateringar, som den
+  tar emot och aldrig skickar. Håll det så: lägg aldrig till en behörighet till appen, lägg
+  aldrig till telemetri och skicka aldrig något om användaren bort från enheten.
 - **Appen och WebUI är identiska.** Varje ändring av vad som visas, eller av den
   exporterade rapporten, måste landa i båda, med samma formuleringar. De får aldrig glida
   isär.
-- **Etiketter lever en gång, på 21 språk.** Varje sträng som användaren ser definieras för
+- **Etiketterna finns i båda, på 22 språk.** Varje sträng som användaren ser definieras för
   appen (`res/values*/strings.xml`) och WebUI (`webroot/lang/`). Om du lägger till eller
   ändrar en etikett, uppdatera alla språk.
 
