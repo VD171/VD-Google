@@ -69,7 +69,7 @@
 
 Her sürüm iki biçimde gelir ve ikisi de aynı bilgileri cihazınızda okur:
 
-- **App**: `.apk` dosyası, normal bir Android uygulaması.
+- **Uygulama**: `.apk` dosyası, normal bir Android uygulaması.
 - **WebUI**: `.zip` dosyası, root yöneticinize (KernelSU, APatch veya Magisk) kurup oradan açtığınız bir modül.
 
 Her iki durumda da root gereklidir.
@@ -83,7 +83,7 @@ Hattınız için RCS'nin kullanılabilir olup olmadığı, RCS numaranız, RCS d
 Hangi ödeme uygulamasının yüklü olduğu, Google Wallet mı yoksa Google Pay mi (Google, ödemeleri ülkeye göre ikisi arasında paylaştırır), cihazınızın ödemeler için tasdikli ve izin listesinde olup olmadığı, NFC donanımı olup olmadığı, ödeme hizmeti ve dokunarak ödeme durumu, ekran kilidinizin kabul edilip edilmediği ve hiç kart eklenip eklenmediği.
 
 ### DroidGuard
-Google Play'in bu cihazı sertifikalı olarak tanıyıp tanımadığı. Play Store'da gösterilen Play Protect sertifikasıdır. Bu cihazın Play Integrity ve DroidGuard için önbelleğe aldığı doğrulamalar. Gösterilen saat, her birinin sona erdiği zamandır.
+Google Play'in bu cihazı sertifikalı olarak tanıyıp tanımadığı. Play Store'da gösterilen Play Protect sertifikasıdır. Bu cihazın Play Integrity ve DroidGuard için önbelleğe aldığı tasdikler. Gösterilen saat, her birinin sona erdiği zamandır.
 
 ### Tasdikler (Play Integrity)
 Yakın zamanda Google Play Integrity'den cihazınıza kefil olmasını isteyen uygulamalar, her biri simgesi, adı, son isteğinin tam zamanı ve geçerli penceredeki istek sayısıyla.
@@ -106,7 +106,7 @@ Tüm saatler cihazınızın geçerli saat diliminde gösterilir ve saat dilimi h
 
 ## Yapay zekâ ajanları
 
-VD Google tek bir JSON **dışa aktarım** yazar: Google'ın cihazınızda RCS, Wallet ve Play Integrity hakkında tuttuğu kayıtların, içinde hiçbir kişisel veri olmayan, yapılandırılmış ve makinece okunabilir bir anlık görüntüsü. Bir cihazı denetleyen bir ajan, birkaç Google uygulamasını ve veritabanını elle taramak yerine o tek dosyayı okur. Uygulama ve WebUI tamamen aynı şemayı üretir ve dışa aktarımı oluşturmak ağa asla dokunmaz. Bkz. [docs/AI-AGENTS.md](docs/AI-AGENTS.md).
+VD Google tek bir JSON **dışa aktarım** yazar: Google'ın cihazınızda RCS ve Google Wallet / Google Pay hakkında tuttuğu kayıtların, içinde hiçbir kişisel veri olmayan, yapılandırılmış ve makinece okunabilir bir anlık görüntüsü. Bir cihazı denetleyen bir ajan, birkaç Google uygulamasını ve veritabanını elle taramak yerine o tek dosyayı okur. Uygulama ve WebUI tamamen aynı şemayı üretir ve dışa aktarımı oluşturmak ağa asla dokunmaz. Bkz. [docs/tr/AI-AGENTS.md](docs/tr/AI-AGENTS.md).
 
 ## Derleme
 
@@ -116,9 +116,9 @@ Her zaman release, asla debug. Android uygulaması `VDGoogle/` dizininden `./gra
 
 VD Google, **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** motorunu içerir (`webui/vdlu/` içine gömülü): WebUI modülü tüm `.zip` dosyasını yeniden indirmek yerine yalnızca değişen dosyaları çekerek kendini günceller (içerik adresli bloblar ve imzalı bir `manifest.json`). **Sertleştirilmiş** profil ed25519 imzasını zorunlu kılar ve sürüm düşürmeyi engeller, tam `.zip` ise yedek olarak geçerli kalır. `.apk` uygulaması bundan etkilenmez ve cihaz üzerindeki okumalarını hiçbir izin olmadan sürdürür.
 
-- **Yalnızca LIVE** (yeniden başlatma yok): güncellemeler sonraki açılışta `service.sh` ile arka planda uygulanır, erişilebilir bir feed yoksa hiçbir şey yapmaz.
+- **Canlı, yeniden flaşlama yok**: bir güncelleme, WebUI'yi açtığınızda veya Güncellemeler sekmesinden yerinde uygulanır, `service.sh` de açılışta arka planda denetler. Erişilebilir bir feed yoksa hiçbir şey yapmaz.
 - **Durum** modülün dışında `/data/adb/vdgoogle/vdlu/` içinde yaşar, böylece yeniden flaşlamadan sağ çıkar.
-- **WebUI**: ilerleme bildirimi ve iptali olan bir **Updates** sekmesi, otomatik güncelleme varsayılan olarak açıktır ve oradan kapatılabilir.
+- **WebUI**: ilerleme bildirimi ve iptali olan bir **Güncellemeler** sekmesi, otomatik güncelleme varsayılan olarak açıktır ve oradan kapatılabilir.
 
 ## Belgeler
 
@@ -126,7 +126,7 @@ VD Google, **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** moto
 - **[Kullanıcı kılavuzu](https://github.com/VD171/VD-Google/wiki/tr-USER-GUIDE)**: her ekranın ne okuduğu ve her sonucun ne anlama geldiği.
 - **[Mimari](https://github.com/VD171/VD-Google/wiki/tr-ARCHITECTURE)** ve **[Dosya yapısı](https://github.com/VD171/VD-Google/wiki/tr-FILE-STRUCTURE)**: nasıl çalıştığı ve her şeyin nerede olduğu.
 - **[Gizlilik](https://github.com/VD171/VD-Google/wiki/tr-PRIVACY)**: her okuma root üzerinden geçer, telemetri yok, gördüğünüz hiçbir şey cihazdan asla çıkmaz.
-- **[Paketlenmiş ikili dosyalar](https://github.com/VD171/VD-Google/wiki/tr-BINARIES)**: her önceden derlenmiş ikili dosyanın kaynağı ve SHA-256'sı, tam denetim için.
+- **[Paketlenmiş ikili dosyalar](https://github.com/VD171/VD-Google/wiki/tr-BINARIES)**: her paketlenmiş ikili dosyanın kaynağı ve SHA-256'sı, tam denetim için.
 - **[Katkıda bulunma](https://github.com/VD171/VD-Google/wiki/tr-CONTRIBUTING)** ve **[Güvenlik](https://github.com/VD171/VD-Google/wiki/tr-SECURITY)**.
 - **[Değişiklik günlüğü](CHANGELOG.md)** ve **[Davranış kuralları](https://github.com/VD171/VD-Google/wiki/tr-CODE_OF_CONDUCT)**.
 
@@ -134,7 +134,7 @@ VD Google, **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** moto
 
 ## Ayrıca bakınız
 
-- **[COPG-VD](https://github.com/VD171/COPG-VD)**: tüm cihaz çapında, uygulama başına kapsam ve WebUI ile genel cihaz parmak izi ve Play Integrity sahteleme.
+- **[COPG-VD](https://github.com/VD171/COPG-VD)**: tüm cihaz çapında, uygulama başına kapsam ve WebUI ile genel cihaz parmak izi sahteleme.
 - **[VDBackup](https://github.com/VD171/VD-Backup)**: root ile tam uygulama ve veri yedekleme ve geri yükleme, tamamen bir WebUI üzerinden yönetilir.
 - **[VDdropbear](https://github.com/VD171/VD-dropbear)**: bağımsız, root ile çalışan bir SSH arka plan hizmeti (Dropbear).
 - **[VDInstaller](https://github.com/VD171/VD-Installer)**: tekli, toplu ve bölünmüş APK'lar için sorunsuz bir root yandan yükleme kurucusu, Play Protect doğrulayıcı anahtarı ve yükleme kaynağı sahteleme ile.
@@ -144,7 +144,7 @@ VD Google, **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** moto
 - **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: Pixel `build.prop` parmak izlerinden oluşan bir veri kümesi ([@T3SL4](https://github.com/0x11DFE) fork'u).
 - **[@VictorGabriel7Dev/mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: Telegram'ı küçük bir Go CLI üzerinden nesne deposu olarak kullanın.
 
-## Contacts
+## İletişim
 
 - https://vd171.ru
 - https://vd.priv8.ru
@@ -163,11 +163,11 @@ VD Google, **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** moto
 
 ## Ticari markalar
 
-VD Google bağımsız, resmi olmayan bir projedir. Google LLC ile bağlantılı değildir, onun tarafından onaylanmamış veya desteklenmemiştir. "Google", "Google Wallet", "Google Play", "Play Integrity", "Android" ve ilgili adlar ve logolar Google LLC'nin ticari markalarıdır. VD Google yalnızca cihazınızda zaten bulunanı okur ve hiçbir yere hiçbir şey göndermez.
+VD Google bağımsız, resmi olmayan bir projedir. Google LLC ile bağlantılı değildir, onun tarafından onaylanmamış veya desteklenmemiştir. "Google", "Google Wallet", "Google Pay", "Google Play", "Play Integrity", "Android" ve ilgili adlar ve logolar Google LLC'nin ticari markalarıdır. VD Google yalnızca cihazınızda zaten bulunanı okur ve hiçbir yere hiçbir şey göndermez.
 
-## Tags
+## Etiketler
 
-`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-telemetry` `root` `kernelsu` `magisk` `lsposed` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
+`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-telemetry` `root` `kernelsu` `apatch` `magisk` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
 
 ---
 

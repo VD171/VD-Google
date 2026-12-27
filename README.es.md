@@ -77,7 +77,7 @@ En cualquier caso, se requiere root.
 ## Qué muestra
 
 ### RCS
-Si RCS está disponible para tu línea, tu número RCS, el estado de RCS, la versión de la configuración, cuántos de tus contactos admiten RCS, la autorización del operador, la presencia (UCE) y las marcas de tiempo relacionadas (aprovisionamiento, sincronización, último mensaje, caducidad del token y más). También muestra si Gemini en Google Messages está listo: Magic Compose (la ayuda de escritura de Gemini), el modelo en el dispositivo (AICore, que ejecuta Gemini Nano) y el chat de Gemini, que se entrega por RCS.
+Si RCS está disponible para tu línea, tu número RCS, el estado de RCS, la versión de la configuración, cuántos de tus contactos admiten RCS, la autorización del operador, la presencia (UCE) y las marcas de tiempo relacionadas (aprovisionamiento, sincronización, último mensaje, caducidad del token y más). También muestra si Gemini en Google Messages está listo: Magic Compose (la ayuda de escritura de Gemini), el motor de IA en el dispositivo (AICore, que ejecuta Gemini Nano) y el chat de Gemini, que se entrega por RCS.
 
 ### Google Wallet y Google Pay
 Qué aplicación de pago está instalada, Google Wallet o Google Pay (Google reparte los pagos entre ambas según el país), si tu dispositivo está atestado e incluido en la lista de permitidos para pagos, si tiene hardware NFC, el estado del servicio de pago y del pago sin contacto, si tu bloqueo de pantalla se acepta y si alguna vez se ha añadido una tarjeta.
@@ -106,7 +106,7 @@ Todas las horas se muestran en la zona horaria actual de tu dispositivo, y la zo
 
 ## Agentes de IA
 
-VD Google escribe una única **exportación** JSON: una instantánea estructurada y legible por máquina de lo que Google registra en tu dispositivo sobre RCS, Wallet y Play Integrity, sin ningún dato personal. Un agente que audita un dispositivo lee ese único archivo en lugar de rastrear varias apps y bases de datos de Google a mano. La App y la WebUI producen exactamente el mismo esquema, y generar la exportación nunca toca la red. Consulta [docs/AI-AGENTS.md](docs/AI-AGENTS.md).
+VD Google escribe una única **exportación** JSON: una instantánea estructurada y legible por máquina de lo que Google registra en tu dispositivo sobre RCS y Google Wallet / Google Pay, sin ningún dato personal. Un agente que audita un dispositivo lee ese único archivo en lugar de rastrear varias apps y bases de datos de Google a mano. La App y la WebUI producen exactamente el mismo esquema, y generar la exportación nunca toca la red. Consulta [docs/es/AI-AGENTS.md](docs/es/AI-AGENTS.md).
 
 ## Compilación
 
@@ -116,9 +116,9 @@ Siempre release, nunca debug. La app de Android se compila desde `VDGoogle/` con
 
 VD Google incluye el motor **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** (incorporado en `webui/vdlu/`): el módulo WebUI se actualiza descargando solo los archivos que cambiaron (blobs direccionados por contenido más un `manifest.json` firmado), en vez de volver a descargar todo el `.zip`. El perfil **reforzado** hace obligatoria la firma ed25519 y bloquea los downgrades, y el `.zip` completo sigue siendo válido como alternativa. La app `.apk` no se ve afectada y mantiene sus lecturas en el dispositivo sin ningún permiso.
 
-- **Solo LIVE** (sin reinicio): las actualizaciones se aplican en el siguiente arranque mediante `service.sh`, en segundo plano, sin efecto cuando no hay un feed accesible.
+- **En vivo, sin volver a flashear**: una actualización se aplica in situ cuando abres la WebUI o desde la pestaña Actualizaciones, y `service.sh` también comprueba en segundo plano al arrancar. Si no hay ningún feed accesible, no hace nada.
 - **El estado** vive en `/data/adb/vdgoogle/vdlu/`, fuera del módulo, así que sobrevive a un reflasheo.
-- **WebUI**: una pestaña **Updates** con aviso de progreso y cancelar, la actualización automática está activada de forma predeterminada y se puede desactivar ahí.
+- **WebUI**: una pestaña **Actualizaciones** con aviso de progreso y opción de cancelar, la actualización automática está activada de forma predeterminada y se puede desactivar ahí.
 
 ## Documentación
 
@@ -126,7 +126,7 @@ VD Google incluye el motor **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdat
 - **[Guía de usuario](https://github.com/VD171/VD-Google/wiki/es-USER-GUIDE)**: qué muestra cada pantalla y qué significa cada resultado.
 - **[Arquitectura](https://github.com/VD171/VD-Google/wiki/es-ARCHITECTURE)** y **[Estructura de archivos](https://github.com/VD171/VD-Google/wiki/es-FILE-STRUCTURE)**: cómo funciona y dónde está cada cosa.
 - **[Privacidad](https://github.com/VD171/VD-Google/wiki/es-PRIVACY)**: cada lectura pasa por root, sin telemetría, nada de lo que ves sale jamás del dispositivo.
-- **[Binarios incluidos](https://github.com/VD171/VD-Google/wiki/es-BINARIES)**: procedencia y SHA-256 de cada binario precompilado, para una auditoría completa.
+- **[Binarios incluidos](https://github.com/VD171/VD-Google/wiki/es-BINARIES)**: procedencia y SHA-256 de cada binario incluido, para una auditoría completa.
 - **[Contribuir](https://github.com/VD171/VD-Google/wiki/es-CONTRIBUTING)** y **[Seguridad](https://github.com/VD171/VD-Google/wiki/es-SECURITY)**.
 - **[Changelog](CHANGELOG.md)** y **[Código de conducta](https://github.com/VD171/VD-Google/wiki/es-CODE_OF_CONDUCT)**.
 
@@ -134,7 +134,7 @@ VD Google incluye el motor **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdat
 
 ## Ver también
 
-- **[COPG-VD](https://github.com/VD171/COPG-VD)**: falsificación global de la huella del dispositivo y de Play Integrity, en todo el dispositivo con alcance por app y una WebUI.
+- **[COPG-VD](https://github.com/VD171/COPG-VD)**: falsificación global de la huella del dispositivo, en todo el dispositivo con alcance por app y una WebUI.
 - **[VDBackup](https://github.com/VD171/VD-Backup)**: copia de seguridad y restauración completa de apps y datos con root, controlada por completo desde una WebUI.
 - **[VDdropbear](https://github.com/VD171/VD-dropbear)**: un demonio SSH con root independiente (Dropbear).
 - **[VDInstaller](https://github.com/VD171/VD-Installer)**: un instalador de carga lateral con root sin fricciones para APKs únicos, por lotes y divididos, con un interruptor del verificador de Play Protect y falsificación del origen de instalación.
@@ -163,11 +163,11 @@ VD Google incluye el motor **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdat
 
 ## Marcas comerciales
 
-VD Google es un proyecto independiente y no oficial. No está afiliado a Google LLC ni cuenta con su respaldo o patrocinio. "Google", "Google Wallet", "Google Play", "Play Integrity", "Android" y los nombres y logotipos relacionados son marcas comerciales de Google LLC. VD Google solo lee lo que ya está en tu dispositivo y no envía nada a ninguna parte.
+VD Google es un proyecto independiente y no oficial. No está afiliado a Google LLC ni cuenta con su respaldo o patrocinio. "Google", "Google Wallet", "Google Pay", "Google Play", "Play Integrity", "Android" y los nombres y logotipos relacionados son marcas comerciales de Google LLC. VD Google solo lee lo que ya está en tu dispositivo y no envía nada a ninguna parte.
 
-## Tags
+## Etiquetas
 
-`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-telemetry` `root` `kernelsu` `magisk` `lsposed` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
+`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-telemetry` `root` `kernelsu` `apatch` `magisk` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
 
 ---
 

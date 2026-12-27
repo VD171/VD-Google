@@ -77,7 +77,7 @@ Keduanya memerlukan root.
 ## Apa yang ditampilkan
 
 ### RCS
-Apakah RCS tersedia untuk jalur Anda, nomor RCS Anda, status RCS, versi konfigurasi, berapa banyak kontak Anda yang mendukung RCS, hak operator, kehadiran (UCE), dan stempel waktu terkait (provisioning, sinkronisasi, pesan terakhir, kedaluwarsa token, dan lainnya). Juga menampilkan apakah Gemini di Google Messages siap: Magic Compose (bantuan menulis dari Gemini), mesin AI di perangkat (AICore, yang menjalankan Gemini Nano), dan chat Gemini, yang dikirim melalui RCS.
+Apakah RCS tersedia untuk nomor Anda, nomor RCS Anda, status RCS, versi konfigurasi, berapa banyak kontak Anda yang mendukung RCS, hak operator, kehadiran (UCE), dan stempel waktu terkait (provisioning, sinkronisasi, pesan terakhir, kedaluwarsa token, dan lainnya). Juga menampilkan apakah Gemini di Google Messages siap: Magic Compose (bantuan menulis dari Gemini), mesin AI di perangkat (AICore, yang menjalankan Gemini Nano), dan chat Gemini, yang dikirim melalui RCS.
 
 ### Google Wallet dan Google Pay
 Aplikasi pembayaran mana yang terpasang, Google Wallet atau Google Pay (Google membagi pembayaran di antara keduanya menurut negara), apakah perangkat Anda teratestasi dan masuk daftar izin untuk pembayaran, apakah memiliki perangkat keras NFC, status layanan pembayaran dan bayar dengan menempelkan, apakah kunci layar Anda diterima, dan apakah kartu pernah ditambahkan.
@@ -106,7 +106,7 @@ Semua waktu ditampilkan dalam zona waktu perangkat Anda saat ini, dan zona waktu
 
 ## Agen AI
 
-VD Google menulis satu **ekspor** JSON: cuplikan terstruktur dan terbaca mesin tentang apa yang Google catat di perangkat Anda mengenai RCS, Wallet, dan Play Integrity, tanpa data pribadi di dalamnya. Agen yang mengaudit perangkat membaca satu berkas itu alih-alih mengorek beberapa aplikasi dan basis data Google secara manual. Aplikasi dan WebUI menghasilkan skema yang persis sama, dan membuat ekspor tidak pernah menyentuh jaringan. Lihat [docs/AI-AGENTS.md](docs/AI-AGENTS.md).
+VD Google menulis satu **ekspor** JSON: cuplikan terstruktur dan terbaca mesin tentang apa yang Google catat di perangkat Anda mengenai RCS dan Google Wallet / Google Pay, tanpa data pribadi di dalamnya. Agen yang mengaudit perangkat membaca satu berkas itu alih-alih mengorek beberapa aplikasi dan basis data Google secara manual. Aplikasi dan WebUI menghasilkan skema yang persis sama, dan membuat ekspor tidak pernah menyentuh jaringan. Lihat [docs/id/AI-AGENTS.md](docs/id/AI-AGENTS.md).
 
 ## Build
 
@@ -114,11 +114,11 @@ Selalu release, tidak pernah debug. Aplikasi Android dibangun dari `VDGoogle/` d
 
 ## Pembaruan inkremental (VDLU)
 
-VD Google menyertakan mesin **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** (di-vendor di `webui/vdlu/`): modul WebUI memperbarui dirinya dengan mengambil hanya berkas yang berubah (blob beralamat-konten plus `manifest.json` bertanda tangan), alih-alih mengunduh ulang seluruh `.zip`. Profil **hardened** mewajibkan tanda tangan ed25519 dan memblokir downgrade, dan `.zip` lengkap tetap sah sebagai cadangan. Aplikasi `.apk` tidak terpengaruh dan tetap membaca di perangkat tanpa izin apa pun.
+VD Google menyertakan mesin **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** (di-vendor di `webui/vdlu/`): modul WebUI memperbarui dirinya dengan mengambil hanya berkas yang berubah (blob beralamat-konten plus `manifest.json` bertanda tangan), alih-alih mengunduh ulang seluruh `.zip`. Profil **hardened** mewajibkan tanda tangan ed25519 dan memblokir downgrade, dan `.zip` lengkap tetap sah sebagai cadangan. Aplikasi `.apk` tidak terpengaruh dan tetap membaca di perangkat tanpa memerlukan izin aplikasi apa pun.
 
-- **Hanya LIVE** (tanpa reboot): pembaruan diterapkan pada boot berikutnya lewat `service.sh`, di latar, dan tanpa efek bila tidak ada feed yang terjangkau.
+- **Langsung, tanpa flash ulang**: pembaruan diterapkan di tempat saat Anda membuka WebUI atau dari tab Pembaruan, dan `service.sh` juga memeriksa di latar belakang saat boot. Bila tidak ada feed yang terjangkau, ia tidak melakukan apa pun.
 - **Status** tinggal di `/data/adb/vdgoogle/vdlu/`, di luar modul, sehingga selamat dari reflash.
-- **WebUI**: tab **Updates** dengan toast progres dan batal, pembaruan otomatis aktif secara bawaan dan bisa dimatikan di sana.
+- **WebUI**: tab **Pembaruan** dengan toast progres dan tombol batal, pembaruan otomatis aktif secara bawaan dan bisa dimatikan di sana.
 
 ## Dokumentasi
 
@@ -126,7 +126,7 @@ VD Google menyertakan mesin **[VDLiveUpdate](https://github.com/VD171/VDLiveUpda
 - **[Panduan pengguna](https://github.com/VD171/VD-Google/wiki/id-USER-GUIDE)**: apa yang dibaca setiap layar dan apa arti setiap hasilnya.
 - **[Arsitektur](https://github.com/VD171/VD-Google/wiki/id-ARCHITECTURE)** dan **[Struktur berkas](https://github.com/VD171/VD-Google/wiki/id-FILE-STRUCTURE)**: cara kerjanya dan di mana semuanya berada.
 - **[Privasi](https://github.com/VD171/VD-Google/wiki/id-PRIVACY)**: setiap pembacaan melewati root, tanpa telemetri, tidak ada yang Anda lihat yang pernah keluar dari perangkat.
-- **[Biner yang disertakan](https://github.com/VD171/VD-Google/wiki/id-BINARIES)**: asal-usul dan SHA-256 dari setiap biner prakompilasi, untuk audit penuh.
+- **[Biner yang disertakan](https://github.com/VD171/VD-Google/wiki/id-BINARIES)**: asal-usul dan SHA-256 dari setiap biner yang disertakan, untuk audit penuh.
 - **[Berkontribusi](https://github.com/VD171/VD-Google/wiki/id-CONTRIBUTING)** dan **[Keamanan](https://github.com/VD171/VD-Google/wiki/id-SECURITY)**.
 - **[Changelog](CHANGELOG.md)** dan **[Kode etik](https://github.com/VD171/VD-Google/wiki/id-CODE_OF_CONDUCT)**.
 
@@ -134,10 +134,10 @@ VD Google menyertakan mesin **[VDLiveUpdate](https://github.com/VD171/VDLiveUpda
 
 ## Lihat juga
 
-- **[COPG-VD](https://github.com/VD171/COPG-VD)**: pemalsuan sidik jari perangkat global dan Play Integrity, seluruh perangkat dengan cakupan per-aplikasi dan sebuah WebUI.
+- **[COPG-VD](https://github.com/VD171/COPG-VD)**: pemalsuan sidik jari perangkat global, seluruh perangkat dengan cakupan per-aplikasi dan sebuah WebUI.
 - **[VDBackup](https://github.com/VD171/VD-Backup)**: pencadangan dan pemulihan penuh aplikasi dan data sebagai root, dikendalikan sepenuhnya dari sebuah WebUI.
 - **[VDdropbear](https://github.com/VD171/VD-dropbear)**: sebuah daemon SSH ber-root mandiri (Dropbear).
-- **[VDInstaller](https://github.com/VD171/VD-Installer)**: penginstal sideload root yang mulus untuk APK tunggal, massal, dan terpisah, dengan sakelar verifier Play Protect dan pemalsuan sumber pemasangan.
+- **[VDInstaller](https://github.com/VD171/VD-Installer)**: penginstal sideload root yang mulus untuk APK tunggal, massal, dan split, dengan sakelar verifier Play Protect dan pemalsuan sumber pemasangan.
 - **[VDInfos](https://github.com/VD171/VD-Infos)**: debugger metode perangkat yang membaca setiap item melalui semua metode yang bisa membacanya lalu membandingkannya secara berdampingan.
 - **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)**: mesin pembaruan mandiri inkremental tanpa flash yang disematkan ke dalam modul KernelSU, APatch, dan Magisk.
 - **[VDModules](https://github.com/VD171/VD-Modules)**: rumah dan katalog ekosistem Android VD171.
@@ -163,11 +163,11 @@ VD Google menyertakan mesin **[VDLiveUpdate](https://github.com/VD171/VDLiveUpda
 
 ## Merek dagang
 
-VD Google adalah proyek independen dan tidak resmi. Proyek ini tidak berafiliasi dengan, didukung oleh, atau disponsori oleh Google LLC. "Google", "Google Wallet", "Google Play", "Play Integrity", "Android" serta nama dan logo terkait adalah merek dagang dari Google LLC. VD Google hanya membaca apa yang sudah ada di perangkat Anda dan tidak mengirim apa pun ke mana pun.
+VD Google adalah proyek independen dan tidak resmi. Proyek ini tidak berafiliasi dengan, didukung oleh, atau disponsori oleh Google LLC. "Google", "Google Wallet", "Google Pay", "Google Play", "Play Integrity", "Android" serta nama dan logo terkait adalah merek dagang dari Google LLC. VD Google hanya membaca apa yang sudah ada di perangkat Anda dan tidak mengirim apa pun ke mana pun.
 
-## Tags
+## Tag
 
-`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-telemetry` `root` `kernelsu` `magisk` `lsposed` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
+`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-telemetry` `root` `kernelsu` `apatch` `magisk` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
 
 ---
 

@@ -106,7 +106,7 @@ All times are shown in your device's current timezone, and the timezone is alway
 
 ## AI agents
 
-VD Google writes a single JSON **export**: a structured, machine-readable snapshot of what Google records on your device about RCS, Wallet and Play Integrity, with no personal data in it. An agent auditing a device reads that one file instead of scraping several Google apps and databases by hand. The App and the WebUI produce the exact same schema, and generating the export never touches the network. See [docs/AI-AGENTS.md](docs/AI-AGENTS.md).
+VD Google writes a single JSON **export**: a structured, machine-readable snapshot of what Google records on your device about RCS and Google Wallet / Google Pay, with no personal data in it. An agent auditing a device reads that one file instead of scraping several Google apps and databases by hand. The App and the WebUI produce the exact same schema, and generating the export never touches the network. See [docs/AI-AGENTS.md](docs/AI-AGENTS.md).
 
 ## Build
 
@@ -116,7 +116,7 @@ Always release, never debug. The Android app builds from `VDGoogle/` with `./gra
 
 VD Google ships the **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** engine (vendored in `webui/vdlu/`): the WebUI module updates itself by fetching only the files that changed (content-addressed blobs plus a signed `manifest.json`), instead of re-downloading the whole `.zip`. The **hardened** profile makes the ed25519 signature mandatory and blocks downgrades, and the full `.zip` stays valid as a fallback. The app `.apk` is unaffected and keeps its zero-permission, on-device reads.
 
-- **LIVE-only** (no reboot): updates apply on the next boot via `service.sh`, backgrounded, a no-op when no feed is reachable.
+- **Live, no reflash**: an update applies in place when you open the WebUI or from the Updates tab, and `service.sh` also checks in the background at boot. With no feed reachable it does nothing.
 - **State** lives in `/data/adb/vdgoogle/vdlu/`, outside the module, so it survives a reflash.
 - **WebUI**: an **Updates** tab with a progress toast and cancel, auto-update is on by default and can be turned off there.
 
@@ -126,7 +126,7 @@ VD Google ships the **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDL
 - **[User guide](https://github.com/VD171/VD-Google/wiki/USER-GUIDE)**: what each screen reads and what every result means.
 - **[Architecture](https://github.com/VD171/VD-Google/wiki/ARCHITECTURE)** and **[File structure](https://github.com/VD171/VD-Google/wiki/FILE-STRUCTURE)**: how it works and where everything lives.
 - **[Privacy](https://github.com/VD171/VD-Google/wiki/PRIVACY)**: every read goes through root, no telemetry, nothing you see ever leaves the device.
-- **[Bundled binaries](https://github.com/VD171/VD-Google/wiki/BINARIES)**: provenance and SHA-256 of every prebuilt binary, for full auditing.
+- **[Bundled binaries](https://github.com/VD171/VD-Google/wiki/BINARIES)**: provenance and SHA-256 of every bundled binary, for full auditing.
 - **[Contributing](https://github.com/VD171/VD-Google/wiki/CONTRIBUTING)** and **[Security](https://github.com/VD171/VD-Google/wiki/SECURITY)**.
 - **[Changelog](CHANGELOG.md)** and **[Code of Conduct](https://github.com/VD171/VD-Google/wiki/CODE_OF_CONDUCT)**.
 
@@ -134,7 +134,7 @@ VD Google ships the **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDL
 
 ## See also
 
-- **[COPG-VD](https://github.com/VD171/COPG-VD)**: global device fingerprint and Play Integrity spoofing, whole-device with per-app scope and a WebUI.
+- **[COPG-VD](https://github.com/VD171/COPG-VD)**: global device fingerprint spoofing, whole-device with per-app scope and a WebUI.
 - **[VDBackup](https://github.com/VD171/VD-Backup)**: full app and data backup and restore as root, driven entirely from a WebUI.
 - **[VDdropbear](https://github.com/VD171/VD-dropbear)**: a standalone rooted SSH daemon (Dropbear).
 - **[VDInstaller](https://github.com/VD171/VD-Installer)**: a frictionless root sideload installer for single, batch and split APKs, with a Play Protect verifier toggle and install-source spoofing.
@@ -163,11 +163,11 @@ VD Google ships the **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDL
 
 ## Trademarks
 
-VD Google is an independent, unofficial project. It is not affiliated with, endorsed by, or sponsored by Google LLC. "Google", "Google Wallet", "Google Play", "Play Integrity", "Android" and related names and logos are trademarks of Google LLC. VD Google only reads what is already on your device and sends nothing anywhere.
+VD Google is an independent, unofficial project. It is not affiliated with, endorsed by, or sponsored by Google LLC. "Google", "Google Wallet", "Google Pay", "Google Play", "Play Integrity", "Android" and related names and logos are trademarks of Google LLC. VD Google only reads what is already on your device and sends nothing anywhere.
 
 ## Tags
 
-`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-telemetry` `root` `kernelsu` `magisk` `lsposed` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
+`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-telemetry` `root` `kernelsu` `apatch` `magisk` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
 
 ---
 

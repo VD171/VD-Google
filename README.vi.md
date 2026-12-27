@@ -106,9 +106,9 @@ Mọi thời gian được hiển thị theo múi giờ hiện tại của thi�
 
 ## Tác nhân AI
 
-VD Google ghi một **bản xuất** JSON duy nhất: một ảnh chụp có cấu trúc, máy đọc được về những gì Google ghi lại trên thiết bị của bạn về RCS, Wallet và Play Integrity, không có dữ liệu cá nhân nào trong đó. Một tác nhân kiểm tra thiết bị đọc một tệp duy nhất đó thay vì phải thu thập thủ công từ nhiều ứng dụng và cơ sở dữ liệu của Google. Ứng dụng và WebUI tạo ra cùng một lược đồ y hệt, và việc tạo bản xuất không bao giờ chạm tới mạng. Xem [docs/AI-AGENTS.md](docs/AI-AGENTS.md).
+VD Google ghi một **bản xuất** JSON duy nhất: một ảnh chụp có cấu trúc, máy đọc được về những gì Google ghi lại trên thiết bị của bạn về RCS và Google Wallet / Google Pay, không có dữ liệu cá nhân nào trong đó. Một tác nhân kiểm tra thiết bị đọc một tệp duy nhất đó thay vì phải thu thập thủ công từ nhiều ứng dụng và cơ sở dữ liệu của Google. Ứng dụng và WebUI tạo ra cùng một lược đồ y hệt, và việc tạo bản xuất không bao giờ chạm tới mạng. Xem [docs/vi/AI-AGENTS.md](docs/vi/AI-AGENTS.md).
 
-## Build
+## Xây dựng
 
 Luôn release, không bao giờ debug. Ứng dụng Android được build từ `VDGoogle/` bằng `./gradlew assembleRelease`, mô-đun WebUI được đóng gói bằng `webui/package.sh`. Tệp nhị phân gốc duy nhất là `sqlite3`, lấy từ kho Termux cùng với bao đóng thư viện của nó và được ghi lại bằng SHA-256. Xem [Đóng góp](CONTRIBUTING.md), [Tệp nhị phân đi kèm](https://github.com/VD171/VD-Google/wiki/BINARIES) và [wiki](https://github.com/VD171/VD-Google/wiki).
 
@@ -116,9 +116,9 @@ Luôn release, không bao giờ debug. Ứng dụng Android được build từ 
 
 VD Google đi kèm engine **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** (nhúng trong `webui/vdlu/`): mô-đun WebUI tự cập nhật bằng cách chỉ tải các tệp đã thay đổi (blob định địa chỉ theo nội dung và một `manifest.json` đã ký), thay vì tải lại toàn bộ `.zip`. Hồ sơ **hardened** bắt buộc chữ ký ed25519 và chặn hạ cấp, còn `.zip` đầy đủ vẫn hợp lệ như phương án dự phòng. Ứng dụng `.apk` không bị ảnh hưởng và vẫn đọc trên thiết bị mà không cần bất kỳ quyền nào.
 
-- **Chỉ LIVE** (không khởi động lại): bản cập nhật áp dụng ở lần khởi động kế tiếp qua `service.sh`, chạy nền, và không làm gì khi không có feed nào truy cập được.
+- **Trực tiếp, không cần nạp lại**: bản cập nhật được áp dụng tại chỗ khi bạn mở WebUI hoặc từ tab Cập nhật, và `service.sh` cũng kiểm tra trong nền khi khởi động. Khi không có feed nào truy cập được, nó không làm gì cả.
 - **Trạng thái** nằm ở `/data/adb/vdgoogle/vdlu/`, ngoài mô-đun, nên sống sót qua một lần nạp lại.
-- **WebUI**: một tab **Updates** với thông báo tiến trình và hủy, tự động cập nhật được bật theo mặc định và có thể tắt ở đó.
+- **WebUI**: một tab **Cập nhật** với thông báo tiến trình và nút hủy, tự động cập nhật được bật theo mặc định và có thể tắt ở đó.
 
 ## Tài liệu
 
@@ -126,7 +126,7 @@ VD Google đi kèm engine **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate
 - **[Hướng dẫn sử dụng](https://github.com/VD171/VD-Google/wiki/vi-USER-GUIDE)**: mỗi màn hình đọc những gì và mỗi kết quả có ý nghĩa gì.
 - **[Kiến trúc](https://github.com/VD171/VD-Google/wiki/vi-ARCHITECTURE)** và **[Cấu trúc tệp](https://github.com/VD171/VD-Google/wiki/vi-FILE-STRUCTURE)**: cách hoạt động và mọi thứ nằm ở đâu.
 - **[Quyền riêng tư](https://github.com/VD171/VD-Google/wiki/vi-PRIVACY)**: mọi lần đọc đều qua root, không thu thập dữ liệu sử dụng, không gì bạn thấy rời khỏi thiết bị.
-- **[Các tệp nhị phân đi kèm](https://github.com/VD171/VD-Google/wiki/vi-BINARIES)**: nguồn gốc và SHA-256 của mọi tệp nhị phân dựng sẵn, để kiểm tra đầy đủ.
+- **[Các tệp nhị phân đi kèm](https://github.com/VD171/VD-Google/wiki/vi-BINARIES)**: nguồn gốc và SHA-256 của mọi tệp nhị phân đi kèm, để kiểm tra đầy đủ.
 - **[Đóng góp](https://github.com/VD171/VD-Google/wiki/vi-CONTRIBUTING)** và **[Bảo mật](https://github.com/VD171/VD-Google/wiki/vi-SECURITY)**.
 - **[Nhật ký thay đổi](CHANGELOG.md)** và **[Quy tắc ứng xử](https://github.com/VD171/VD-Google/wiki/vi-CODE_OF_CONDUCT)**.
 
@@ -134,7 +134,7 @@ VD Google đi kèm engine **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate
 
 ## Xem thêm
 
-- **[COPG-VD](https://github.com/VD171/COPG-VD)**: giả mạo dấu vân tay thiết bị toàn cục và Play Integrity, trên toàn thiết bị với phạm vi theo từng ứng dụng và một WebUI.
+- **[COPG-VD](https://github.com/VD171/COPG-VD)**: giả mạo dấu vân tay thiết bị toàn cục, trên toàn thiết bị với phạm vi theo từng ứng dụng và một WebUI.
 - **[VDBackup](https://github.com/VD171/VD-Backup)**: sao lưu và khôi phục toàn bộ ứng dụng và dữ liệu bằng quyền root, điều khiển hoàn toàn từ một WebUI.
 - **[VDdropbear](https://github.com/VD171/VD-dropbear)**: một daemon SSH chạy bằng quyền root độc lập (Dropbear).
 - **[VDInstaller](https://github.com/VD171/VD-Installer)**: một trình cài đặt sideload bằng quyền root mượt mà cho APK đơn, hàng loạt và tách, kèm nút bật/tắt trình xác minh Play Protect và giả mạo nguồn cài đặt.
@@ -163,11 +163,11 @@ VD Google đi kèm engine **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate
 
 ## Thương hiệu
 
-VD Google là một dự án độc lập, không chính thức. Dự án không liên kết, không được chứng thực hay tài trợ bởi Google LLC. "Google", "Google Wallet", "Google Play", "Play Integrity", "Android" và các tên cùng logo liên quan là thương hiệu của Google LLC. VD Google chỉ đọc những gì đã có sẵn trên thiết bị của bạn và không gửi bất cứ thứ gì đi đâu.
+VD Google là một dự án độc lập, không chính thức. Dự án không liên kết, không được chứng thực hay tài trợ bởi Google LLC. "Google", "Google Wallet", "Google Pay", "Google Play", "Play Integrity", "Android" và các tên cùng logo liên quan là thương hiệu của Google LLC. VD Google chỉ đọc những gì đã có sẵn trên thiết bị của bạn và không gửi bất cứ thứ gì đi đâu.
 
 ## Thẻ
 
-`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-telemetry` `root` `kernelsu` `magisk` `lsposed` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
+`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-telemetry` `root` `kernelsu` `apatch` `magisk` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
 
 ---
 

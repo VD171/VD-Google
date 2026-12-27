@@ -106,7 +106,7 @@ Alla tider visas i enhetens aktuella tidszon, och tidszonen anges alltid.
 
 ## AI-agenter
 
-VD Google skriver en enda JSON-**export**: en strukturerad, maskinläsbar ögonblicksbild av vad Google registrerar på din enhet om RCS, Wallet och Play Integrity, utan några personuppgifter i den. En agent som granskar en enhet läser den enda filen i stället för att manuellt skrapa flera Google-appar och databaser. Appen och WebUI producerar exakt samma schema, och att skapa exporten rör aldrig nätverket. Se [docs/AI-AGENTS.md](docs/AI-AGENTS.md).
+VD Google skriver en enda JSON-**export**: en strukturerad, maskinläsbar ögonblicksbild av vad Google registrerar på din enhet om RCS och Google Wallet / Google Pay, utan några personuppgifter i den. En agent som granskar en enhet läser den enda filen i stället för att manuellt skrapa flera Google-appar och databaser. Appen och WebUI producerar exakt samma schema, och att skapa exporten rör aldrig nätverket. Se [docs/sv/AI-AGENTS.md](docs/sv/AI-AGENTS.md).
 
 ## Bygga
 
@@ -116,9 +116,9 @@ Alltid release, aldrig debug. Android-appen byggs från `VDGoogle/` med `./gradl
 
 VD Google levererar motorn **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** (vendorerad i `webui/vdlu/`): WebUI-modulen uppdaterar sig själv genom att bara hämta de filer som ändrats (innehållsadresserade blobbar plus en signerad `manifest.json`), i stället för att ladda ner hela `.zip` igen. Den **härdade** profilen gör ed25519-signaturen obligatorisk och blockerar nedgraderingar, och den fullständiga `.zip` förblir giltig som reserv. Appen `.apk` påverkas inte och behåller sina läsningar på enheten utan någon behörighet.
 
-- **Endast LIVE** (ingen omstart): uppdateringar tillämpas vid nästa start via `service.sh`, i bakgrunden, utan effekt när inget flöde kan nås.
+- **Live, utan omflashning**: en uppdatering tillämpas på plats när du öppnar WebUI eller från fliken Uppdateringar, och `service.sh` kontrollerar dessutom i bakgrunden vid uppstart. När inget flöde kan nås gör den ingenting.
 - **Tillståndet** bor i `/data/adb/vdgoogle/vdlu/`, utanför modulen, så det överlever en omflashning.
-- **WebUI**: en **Updates**-flik med förloppsavisering och avbryt, automatisk uppdatering är på som standard och kan stängas av där.
+- **WebUI**: en flik **Uppdateringar** med förloppsavisering och möjlighet att avbryta, automatisk uppdatering är på som standard och kan stängas av där.
 
 ## Dokumentation
 
@@ -126,7 +126,7 @@ VD Google levererar motorn **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdat
 - **[Användarguide](https://github.com/VD171/VD-Google/wiki/sv-USER-GUIDE)**: vad varje skärm läser och vad varje resultat betyder.
 - **[Arkitektur](https://github.com/VD171/VD-Google/wiki/sv-ARCHITECTURE)** och **[Filstruktur](https://github.com/VD171/VD-Google/wiki/sv-FILE-STRUCTURE)**: hur det fungerar och var allt finns.
 - **[Integritet](https://github.com/VD171/VD-Google/wiki/sv-PRIVACY)**: varje läsning går via root, ingen telemetri, inget av det du ser lämnar någonsin enheten.
-- **[Medföljande binärer](https://github.com/VD171/VD-Google/wiki/sv-BINARIES)**: ursprung och SHA-256 för varje förbyggd binär, för fullständig granskning.
+- **[Medföljande binärer](https://github.com/VD171/VD-Google/wiki/sv-BINARIES)**: ursprung och SHA-256 för varje medföljande binär, för fullständig granskning.
 - **[Bidra](https://github.com/VD171/VD-Google/wiki/sv-CONTRIBUTING)** och **[Säkerhet](https://github.com/VD171/VD-Google/wiki/sv-SECURITY)**.
 - **[Ändringslogg](CHANGELOG.md)** och **[Uppförandekod](https://github.com/VD171/VD-Google/wiki/sv-CODE_OF_CONDUCT)**.
 
@@ -134,7 +134,7 @@ VD Google levererar motorn **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdat
 
 ## Se även
 
-- **[COPG-VD](https://github.com/VD171/COPG-VD)**: global spoofing av enhetens fingeravtryck och Play Integrity, för hela enheten med omfattning per app och ett WebUI.
+- **[COPG-VD](https://github.com/VD171/COPG-VD)**: global spoofing av enhetens fingeravtryck, för hela enheten med omfattning per app och ett WebUI.
 - **[VDBackup](https://github.com/VD171/VD-Backup)**: fullständig säkerhetskopiering och återställning av appar och data som root, helt styrd från ett WebUI.
 - **[VDdropbear](https://github.com/VD171/VD-dropbear)**: en fristående SSH-daemon med root (Dropbear).
 - **[VDInstaller](https://github.com/VD171/VD-Installer)**: en friktionsfri root-sideload-installerare för enstaka, batch- och delade APK:er, med en växel för Play Protect-verifieraren och spoofing av installationskällan.
@@ -144,7 +144,7 @@ VD Google levererar motorn **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdat
 - **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: en datauppsättning med Pixel-`build.prop`-fingeravtryck (fork av [@T3SL4](https://github.com/0x11DFE)).
 - **[@VictorGabriel7Dev/mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: använd Telegram som ett objektlager från ett litet Go-CLI.
 
-## Contacts
+## Kontakter
 
 - https://vd171.ru
 - https://vd.priv8.ru
@@ -163,11 +163,11 @@ VD Google levererar motorn **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdat
 
 ## Varumärken
 
-VD Google är ett oberoende, inofficiellt projekt. Det är inte anslutet till, godkänt av eller sponsrat av Google LLC. "Google", "Google Wallet", "Google Play", "Play Integrity", "Android" och relaterade namn och logotyper är varumärken som tillhör Google LLC. VD Google läser endast det som redan finns på din enhet och skickar ingenting någonstans.
+VD Google är ett oberoende, inofficiellt projekt. Det är inte anslutet till, godkänt av eller sponsrat av Google LLC. "Google", "Google Wallet", "Google Pay", "Google Play", "Play Integrity", "Android" och relaterade namn och logotyper är varumärken som tillhör Google LLC. VD Google läser endast det som redan finns på din enhet och skickar ingenting någonstans.
 
-## Tags
+## Taggar
 
-`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-telemetry` `root` `kernelsu` `magisk` `lsposed` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
+`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-telemetry` `root` `kernelsu` `apatch` `magisk` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
 
 ---
 

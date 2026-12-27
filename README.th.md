@@ -77,7 +77,7 @@
 ## แสดงอะไรบ้าง
 
 ### RCS
-ว่า RCS พร้อมใช้งานสำหรับเลขหมายของคุณหรือไม่ เลขหมาย RCS ของคุณ สถานะ RCS เวอร์ชันการกำหนดค่า จำนวนรายชื่อที่รองรับ RCS สิทธิ์จากผู้ให้บริการ การแสดงตน (UCE) และการประทับเวลาที่เกี่ยวข้อง (การจัดเตรียม การซิงค์ ข้อความล่าสุด การหมดอายุของโทเค็น และอื่น ๆ) นอกจากนี้ยังแสดงว่า Gemini ใน Google Messages พร้อมใช้งานหรือไม่: Magic Compose (ตัวช่วยเขียนของ Gemini), เอนจิน AI บนอุปกรณ์ (AICore ที่รัน Gemini Nano) และแชท Gemini ซึ่งส่งผ่าน RCS
+ว่า RCS พร้อมใช้งานสำหรับเลขหมายของคุณหรือไม่ เลขหมาย RCS ของคุณ สถานะ RCS เวอร์ชันการกำหนดค่า จำนวนรายชื่อที่รองรับ RCS สิทธิ์จากผู้ให้บริการ การแสดงตน (UCE) และการประทับเวลาที่เกี่ยวข้อง (การจัดเตรียม การซิงค์ ข้อความล่าสุด การหมดอายุของโทเค็น และอื่น ๆ) นอกจากนี้ยังแสดงว่า Gemini ใน Google Messages พร้อมใช้งานหรือไม่: Magic Compose (ตัวช่วยเขียนของ Gemini), เอนจิน AI บนอุปกรณ์ (AICore ที่รัน Gemini Nano) และแชต Gemini ซึ่งส่งผ่าน RCS
 
 ### Google Wallet และ Google Pay
 แอปชำระเงินใดที่ติดตั้งไว้ Google Wallet หรือ Google Pay (Google แบ่งการชำระเงินระหว่างสองแอปนี้ตามแต่ละประเทศ) อุปกรณ์ของคุณได้รับการรับรองและอยู่ในรายการที่อนุญาตสำหรับการชำระเงินหรือไม่ มีฮาร์ดแวร์ NFC หรือไม่ สถานะของบริการชำระเงินและการแตะเพื่อจ่าย การล็อกหน้าจอของคุณได้รับการยอมรับหรือไม่ และเคยเพิ่มบัตรหรือไม่
@@ -106,7 +106,7 @@ Google Play รับรองอุปกรณ์นี้ว่าผ่า�
 
 ## เอเจนต์ AI
 
-VD Google เขียน **ไฟล์ส่งออก** JSON เพียงไฟล์เดียว: ภาพรวมแบบมีโครงสร้างที่เครื่องอ่านได้ของสิ่งที่ Google บันทึกบนอุปกรณ์ของคุณเกี่ยวกับ RCS, Wallet และ Play Integrity โดยไม่มีข้อมูลส่วนบุคคลอยู่ในนั้น เอเจนต์ที่ตรวจสอบอุปกรณ์จะอ่านไฟล์เดียวนั้นแทนที่จะไล่เก็บข้อมูลจากแอปและฐานข้อมูลของ Google หลายรายการด้วยมือ แอปและ WebUI สร้างสคีมาที่เหมือนกันทุกประการ และการสร้างไฟล์ส่งออกไม่แตะเครือข่ายเลย ดู [docs/AI-AGENTS.md](docs/AI-AGENTS.md)
+VD Google เขียน **ไฟล์ส่งออก** JSON เพียงไฟล์เดียว: ภาพรวมแบบมีโครงสร้างที่เครื่องอ่านได้ของสิ่งที่ Google บันทึกบนอุปกรณ์ของคุณเกี่ยวกับ RCS และ Google Wallet / Google Pay โดยไม่มีข้อมูลส่วนบุคคลอยู่ในนั้น เอเจนต์ที่ตรวจสอบอุปกรณ์จะอ่านไฟล์เดียวนั้นแทนที่จะไล่เก็บข้อมูลจากแอปและฐานข้อมูลของ Google หลายรายการด้วยมือ แอปและ WebUI สร้างสคีมาที่เหมือนกันทุกประการ และการสร้างไฟล์ส่งออกไม่แตะเครือข่ายเลย ดู [docs/th/AI-AGENTS.md](docs/th/AI-AGENTS.md)
 
 ## การสร้าง
 
@@ -116,9 +116,9 @@ VD Google เขียน **ไฟล์ส่งออก** JSON เพีย�
 
 VD Google มาพร้อมเอนจิน **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** (ฝังไว้ใน `webui/vdlu/`): โมดูล WebUI อัปเดตตัวเองโดยดึงเฉพาะไฟล์ที่เปลี่ยนแปลง (บล็อบแบบอ้างอิงเนื้อหาและ `manifest.json` ที่ลงนาม) แทนการดาวน์โหลด `.zip` ทั้งก้อนใหม่ โปรไฟล์ **hardened** บังคับให้ต้องมีลายเซ็น ed25519 และบล็อกการดาวน์เกรด และ `.zip` เต็มยังใช้ได้เป็นทางสำรอง แอป `.apk` ไม่ได้รับผลกระทบและยังคงอ่านบนอุปกรณ์โดยไม่มีสิทธิ์ใด ๆ
 
-- **LIVE เท่านั้น** (ไม่ต้องรีบูต): อัปเดตจะถูกใช้ในการบูตครั้งถัดไปผ่าน `service.sh` แบบเบื้องหลัง และไม่ทำอะไรเมื่อไม่มีฟีดที่เข้าถึงได้
+- **Live ไม่ต้องรีแฟลช**: อัปเดตจะถูกนำมาใช้ในที่เดิมเมื่อคุณเปิด WebUI หรือจากแท็บอัปเดต และ `service.sh` ยังตรวจหาแบบเบื้องหลังตอนบูตด้วย เมื่อไม่มีฟีดที่เข้าถึงได้ มันจะไม่ทำอะไร
 - **สถานะ** อยู่ใน `/data/adb/vdgoogle/vdlu/` นอกโมดูล จึงอยู่รอดหลังการรีแฟลช
-- **WebUI**: แท็บ **Updates** พร้อมการแจ้งความคืบหน้าและยกเลิก การอัปเดตอัตโนมัติเปิดอยู่เป็นค่าเริ่มต้นและปิดได้ที่นั่น
+- **WebUI**: แท็บ **อัปเดต** พร้อมการแจ้งความคืบหน้าและยกเลิก การอัปเดตอัตโนมัติเปิดอยู่เป็นค่าเริ่มต้นและปิดได้ที่นั่น
 
 ## เอกสาร
 
@@ -126,7 +126,7 @@ VD Google มาพร้อมเอนจิน **[VDLiveUpdate](https://githu
 - **[คู่มือผู้ใช้](https://github.com/VD171/VD-Google/wiki/th-USER-GUIDE)**: แต่ละหน้าจออ่านอะไร และผลลัพธ์แต่ละอย่างหมายถึงอะไร
 - **[สถาปัตยกรรม](https://github.com/VD171/VD-Google/wiki/th-ARCHITECTURE)** และ **[โครงสร้างไฟล์](https://github.com/VD171/VD-Google/wiki/th-FILE-STRUCTURE)**: ทำงานอย่างไร และทุกอย่างอยู่ที่ไหน
 - **[ความเป็นส่วนตัว](https://github.com/VD171/VD-Google/wiki/th-PRIVACY)**: ทุกการอ่านผ่าน root ไม่มีการเก็บข้อมูลการใช้งาน ไม่มีสิ่งใดที่คุณเห็นออกจากอุปกรณ์เลย
-- **[ไบนารีที่มาพร้อม](https://github.com/VD171/VD-Google/wiki/th-BINARIES)**: ที่มาและ SHA-256 ของไบนารีสำเร็จรูปทุกตัว สำหรับการตรวจสอบอย่างครบถ้วน
+- **[ไบนารีที่มาพร้อม](https://github.com/VD171/VD-Google/wiki/th-BINARIES)**: ที่มาและ SHA-256 ของไบนารีที่มาพร้อมทุกตัว สำหรับการตรวจสอบอย่างครบถ้วน
 - **[การมีส่วนร่วม](https://github.com/VD171/VD-Google/wiki/th-CONTRIBUTING)** และ **[ความปลอดภัย](https://github.com/VD171/VD-Google/wiki/th-SECURITY)**
 - **[บันทึกการเปลี่ยนแปลง](CHANGELOG.md)** และ **[จรรยาบรรณ](https://github.com/VD171/VD-Google/wiki/th-CODE_OF_CONDUCT)**
 
@@ -134,17 +134,17 @@ VD Google มาพร้อมเอนจิน **[VDLiveUpdate](https://githu
 
 ## ดูเพิ่มเติม
 
-- **[COPG-VD](https://github.com/VD171/COPG-VD)**: ปลอมลายนิ้วมืออุปกรณ์ระดับสากลและ Play Integrity ทั้งอุปกรณ์พร้อมขอบเขตแยกตามแอปและ WebUI
+- **[COPG-VD](https://github.com/VD171/COPG-VD)**: ปลอมลายนิ้วมืออุปกรณ์ทั้งระบบ ทั้งอุปกรณ์พร้อมขอบเขตแยกตามแอปและ WebUI
 - **[VDBackup](https://github.com/VD171/VD-Backup)**: สำรองและกู้คืนแอปและข้อมูลทั้งหมดด้วย root ควบคุมทั้งหมดผ่าน WebUI
 - **[VDdropbear](https://github.com/VD171/VD-dropbear)**: เดมอน SSH แบบสแตนด์อโลนที่ทำงานด้วย root (Dropbear)
 - **[VDInstaller](https://github.com/VD171/VD-Installer)**: ตัวติดตั้งแบบไซด์โหลดด้วย root ที่ราบรื่น สำหรับ APK แบบเดี่ยว แบบชุด และแบบแยก พร้อมสวิตช์ตัวตรวจสอบ Play Protect และการปลอมแหล่งที่มาของการติดตั้ง
 - **[VDInfos](https://github.com/VD171/VD-Infos)**: ดีบักเกอร์เมธอดของอุปกรณ์ที่อ่านแต่ละรายการผ่านทุกเมธอดที่อ่านมันได้ แล้วนำมาเปรียบเทียบเคียงข้างกัน
 - **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)**: เอนจินอัปเดตตัวเองแบบเพิ่มทีละส่วนโดยไม่ต้องแฟลช ฝังอยู่ในโมดูล KernelSU, APatch และ Magisk
-- **[VDModules](https://github.com/VD171/VD-Modules)**: บ้านและแคตตาล็อกของระบบนิเวศ Android ของ VD171.
+- **[VDModules](https://github.com/VD171/VD-Modules)**: บ้านและแคตตาล็อกของระบบนิเวศ Android ของ VD171
 - **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: ชุดข้อมูลลายนิ้วมือ `build.prop` ของ Pixel (fork ของ [@T3SL4](https://github.com/0x11DFE))
 - **[@VictorGabriel7Dev/mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: ใช้ Telegram เป็นที่เก็บอ็อบเจกต์จาก Go CLI ขนาดเล็ก
 
-## Contacts
+## การติดต่อ
 
 - https://vd171.ru
 - https://vd.priv8.ru
@@ -163,11 +163,11 @@ VD Google มาพร้อมเอนจิน **[VDLiveUpdate](https://githu
 
 ## เครื่องหมายการค้า
 
-VD Google เป็นโครงการอิสระที่ไม่เป็นทางการ ไม่ได้มีส่วนเกี่ยวข้อง ได้รับการรับรอง หรือได้รับการสนับสนุนจาก Google LLC "Google", "Google Wallet", "Google Play", "Play Integrity", "Android" และชื่อและโลโก้ที่เกี่ยวข้องเป็นเครื่องหมายการค้าของ Google LLC VD Google อ่านเฉพาะสิ่งที่มีอยู่แล้วในอุปกรณ์ของคุณและไม่ส่งสิ่งใดไปที่ใดเลย
+VD Google เป็นโครงการอิสระที่ไม่เป็นทางการ ไม่ได้มีส่วนเกี่ยวข้อง ได้รับการรับรอง หรือได้รับการสนับสนุนจาก Google LLC "Google", "Google Wallet", "Google Pay", "Google Play", "Play Integrity", "Android" และชื่อและโลโก้ที่เกี่ยวข้องเป็นเครื่องหมายการค้าของ Google LLC VD Google อ่านเฉพาะสิ่งที่มีอยู่แล้วในอุปกรณ์ของคุณและไม่ส่งสิ่งใดไปที่ใดเลย
 
-## Tags
+## แท็ก
 
-`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-telemetry` `root` `kernelsu` `magisk` `lsposed` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
+`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-telemetry` `root` `kernelsu` `apatch` `magisk` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
 
 ---
 

@@ -92,7 +92,7 @@ Google Play가 이 기기를 인증된 기기로 인식하는지 여부입니다
 
 ## 개인정보: 텔레메트리 없음
 
-VD Google 앱은 **어떤 권한도 선언하지 않습니다**. 인터넷 접근조차 없으며, 읽는 어떤 것도 기기를 떠나지 않습니다. 텔레메트리도 분석도 없습니다. 매니페스트와 소스 코드에서 확인할 수 있습니다. WebUI 모듈은 네트워크를 통해 자체 서명된 업데이트를 가져올 수 있지만, 내보내는 것은 자신의 새 버전을 요청하는 것뿐입니다.
+VD Google 앱은 **어떤 권한도 선언하지 않습니다**. 인터넷 접근조차 없으며, 읽는 어떤 것도 기기를 떠나지 않습니다. 텔레메트리도 분석도 없습니다. 매니페스트와 소스 코드에서 확인할 수 있습니다. WebUI 모듈은 네트워크를 통해 서명된 자체 업데이트를 가져올 수 있지만, 내보내는 것은 자신의 새 버전을 요청하는 것뿐입니다.
 
 ## 요구 사항
 
@@ -106,7 +106,7 @@ VD Google 앱은 **어떤 권한도 선언하지 않습니다**. 인터넷 접�
 
 ## AI 에이전트
 
-VD Google은 단일 JSON **내보내기**를 작성합니다. 이는 Google이 기기에 RCS, Wallet, Play Integrity에 대해 기록하는 내용을 구조화된 기계 판독 가능 스냅샷으로 담은 것이며, 개인 데이터는 전혀 포함하지 않습니다. 기기를 감사하는 에이전트는 여러 Google 앱과 데이터베이스를 손으로 긁어모으는 대신 그 하나의 파일을 읽습니다. 앱과 WebUI는 정확히 같은 스키마를 생성하며, 내보내기 생성은 네트워크에 접근하지 않습니다. [docs/AI-AGENTS.md](docs/AI-AGENTS.md)를 참조하세요.
+VD Google은 단일 JSON **내보내기**를 작성합니다. 이는 Google이 기기에 RCS와 Google Wallet / Google Pay에 대해 기록하는 내용을 구조화된 기계 판독 가능 스냅샷으로 담은 것이며, 개인 데이터는 전혀 포함하지 않습니다. 기기를 감사하는 에이전트는 여러 Google 앱과 데이터베이스를 손으로 긁어모으는 대신 그 하나의 파일을 읽습니다. 앱과 WebUI는 정확히 같은 스키마를 생성하며, 내보내기 생성은 네트워크에 접근하지 않습니다. [docs/ko/AI-AGENTS.md](docs/ko/AI-AGENTS.md)를 참조하세요.
 
 ## 빌드
 
@@ -116,9 +116,9 @@ VD Google은 단일 JSON **내보내기**를 작성합니다. 이는 Google이 �
 
 VD Google 에는 **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** 엔진이 포함됩니다 (`webui/vdlu/` 에 벤더링). WebUI 모듈은 전체 `.zip` 을 다시 받는 대신 변경된 파일만 가져와 스스로 업데이트합니다 (콘텐츠 주소 지정 블롭과 서명된 `manifest.json`). **hardened** 프로필은 ed25519 서명을 필수로 하고 다운그레이드를 막으며, 전체 `.zip` 은 폴백으로 유효하게 남습니다. 앱 `.apk` 는 영향을 받지 않고 권한 없이 기기에서만 읽는 동작을 유지합니다.
 
-- **LIVE 전용** (재부팅 없음): 업데이트는 다음 부팅 때 `service.sh` 를 통해 백그라운드로 적용되며, 도달 가능한 피드가 없으면 아무것도 하지 않습니다.
+- **라이브 적용, 리플래시 없음**: 업데이트는 WebUI를 열 때 또는 업데이트 탭에서 제자리에서 적용되며, `service.sh`도 부팅 시 백그라운드에서 확인합니다. 도달 가능한 피드가 없으면 아무것도 하지 않습니다.
 - **상태**는 모듈 밖 `/data/adb/vdgoogle/vdlu/` 에 있어 리플래시에도 살아남습니다.
-- **WebUI**: 진행 토스트와 취소가 있는 **Updates** 탭, 자동 업데이트는 기본적으로 켜져 있으며 거기서 끌 수 있습니다.
+- **WebUI**: 진행 상황 토스트와 취소 버튼이 있는 **업데이트** 탭, 자동 업데이트는 기본적으로 켜져 있으며 거기서 끌 수 있습니다.
 
 ## 문서
 
@@ -126,7 +126,7 @@ VD Google 에는 **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)*
 - **[사용자 가이드](https://github.com/VD171/VD-Google/wiki/ko-USER-GUIDE)**: 각 화면이 무엇을 읽고 각 결과가 무엇을 의미하는지.
 - **[아키텍처](https://github.com/VD171/VD-Google/wiki/ko-ARCHITECTURE)** 및 **[파일 구조](https://github.com/VD171/VD-Google/wiki/ko-FILE-STRUCTURE)**: 어떻게 작동하고 모든 것이 어디에 있는지.
 - **[프라이버시](https://github.com/VD171/VD-Google/wiki/ko-PRIVACY)**: 모든 읽기는 root를 거치며, 텔레메트리 없음, 보이는 어떤 것도 기기를 떠나지 않습니다.
-- **[내장 바이너리](https://github.com/VD171/VD-Google/wiki/ko-BINARIES)**: 모든 사전 빌드된 바이너리의 출처와 SHA-256으로, 완전한 감사가 가능합니다.
+- **[내장 바이너리](https://github.com/VD171/VD-Google/wiki/ko-BINARIES)**: 모든 내장 바이너리의 출처와 SHA-256으로, 완전한 감사가 가능합니다.
 - **[기여하기](https://github.com/VD171/VD-Google/wiki/ko-CONTRIBUTING)** 및 **[보안](https://github.com/VD171/VD-Google/wiki/ko-SECURITY)**.
 - **[Changelog](CHANGELOG.md)** 및 **[행동 강령](https://github.com/VD171/VD-Google/wiki/ko-CODE_OF_CONDUCT)**.
 
@@ -134,7 +134,7 @@ VD Google 에는 **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)*
 
 ## 함께 보기
 
-- **[COPG-VD](https://github.com/VD171/COPG-VD)**: 앱별 범위와 WebUI를 갖춘, 기기 전체의 전역 기기 지문 및 Play Integrity 스푸핑.
+- **[COPG-VD](https://github.com/VD171/COPG-VD)**: 앱별 범위와 WebUI를 갖춘, 기기 전체의 전역 기기 지문 스푸핑.
 - **[VDBackup](https://github.com/VD171/VD-Backup)**: WebUI에서 전부 제어하는, root 권한의 전체 앱 및 데이터 백업과 복원.
 - **[VDdropbear](https://github.com/VD171/VD-dropbear)**: 독립 실행형 root SSH 데몬(Dropbear).
 - **[VDInstaller](https://github.com/VD171/VD-Installer)**: Play Protect 검사기 토글과 설치 출처 스푸핑을 갖춘, 단일·일괄·분할 APK용 매끄러운 root 사이드로드 설치 프로그램.
@@ -163,11 +163,11 @@ VD Google 에는 **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)*
 
 ## 상표
 
-VD Google은 독립적인 비공식 프로젝트입니다. Google LLC와 제휴, 보증 또는 후원 관계가 없습니다. "Google", "Google Wallet", "Google Play", "Play Integrity", "Android" 및 관련 이름과 로고는 Google LLC의 상표입니다. VD Google은 이미 기기에 있는 것만 읽으며 어디로도 아무것도 보내지 않습니다.
+VD Google은 독립적인 비공식 프로젝트입니다. Google LLC와 제휴, 보증 또는 후원 관계가 없습니다. "Google", "Google Wallet", "Google Pay", "Google Play", "Play Integrity", "Android" 및 관련 이름과 로고는 Google LLC의 상표입니다. VD Google은 이미 기기에 있는 것만 읽으며 어디로도 아무것도 보내지 않습니다.
 
 ## 태그
 
-`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-telemetry` `root` `kernelsu` `magisk` `lsposed` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
+`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-telemetry` `root` `kernelsu` `apatch` `magisk` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
 
 ---
 

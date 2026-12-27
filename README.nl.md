@@ -106,7 +106,7 @@ Alle tijden worden getoond in de huidige tijdzone van je toestel, en de tijdzone
 
 ## AI-agents
 
-VD Google schrijft één JSON-**export**: een gestructureerde, machineleesbare momentopname van wat Google op je apparaat vastlegt over RCS, Wallet en Play Integrity, zonder persoonsgegevens erin. Een agent die een apparaat controleert leest dat ene bestand in plaats van meerdere Google-apps en databases met de hand te doorzoeken. De app en de WebUI produceren exact hetzelfde schema, en het genereren van de export raakt nooit het netwerk aan. Zie [docs/AI-AGENTS.md](docs/AI-AGENTS.md).
+VD Google schrijft één JSON-**export**: een gestructureerde, machineleesbare momentopname van wat Google op je apparaat vastlegt over RCS en Google Wallet / Google Pay, zonder persoonsgegevens erin. Een agent die een apparaat controleert leest dat ene bestand in plaats van meerdere Google-apps en databases met de hand te doorzoeken. De app en de WebUI produceren exact hetzelfde schema, en het genereren van de export raakt nooit het netwerk aan. Zie [docs/nl/AI-AGENTS.md](docs/nl/AI-AGENTS.md).
 
 ## Bouwen
 
@@ -116,7 +116,7 @@ Altijd release, nooit debug. De Android-app bouwt vanuit `VDGoogle/` met `./grad
 
 VD Google bevat de **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)**-engine (gevendord in `webui/vdlu/`): de WebUI-module werkt zichzelf bij door alleen de gewijzigde bestanden op te halen (inhoud-geadresseerde blobs plus een ondertekende `manifest.json`), in plaats van de hele `.zip` opnieuw te downloaden. Het **gehard** profiel maakt de ed25519-handtekening verplicht en blokkeert downgrades, en de volledige `.zip` blijft geldig als terugval. De `.apk`-app blijft onaangeroerd en houdt haar lezen op het toestel zonder enige toestemming.
 
-- **Alleen LIVE** (zonder herstart): updates worden bij de volgende boot toegepast via `service.sh`, op de achtergrond, zonder effect als geen feed bereikbaar is.
+- **Live, zonder opnieuw te flashen**: een update wordt ter plekke toegepast wanneer je de WebUI opent of vanuit het tabblad Updates, en `service.sh` controleert ook op de achtergrond bij het opstarten. Als er geen feed bereikbaar is, doet het niets.
 - **De staat** leeft in `/data/adb/vdgoogle/vdlu/`, buiten de module, dus overleeft een reflash.
 - **WebUI**: een **Updates**-tabblad met voortgangsmelding en annuleren, automatisch bijwerken staat standaard aan en kan daar worden uitgezet.
 
@@ -126,7 +126,7 @@ VD Google bevat de **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU
 - **[Gebruikershandleiding](https://github.com/VD171/VD-Google/wiki/nl-USER-GUIDE)**: wat elk scherm leest en wat elk resultaat betekent.
 - **[Architectuur](https://github.com/VD171/VD-Google/wiki/nl-ARCHITECTURE)** en **[Bestandsstructuur](https://github.com/VD171/VD-Google/wiki/nl-FILE-STRUCTURE)**: hoe het werkt en waar alles zich bevindt.
 - **[Privacy](https://github.com/VD171/VD-Google/wiki/nl-PRIVACY)**: elke leesbewerking gaat via root, geen telemetrie, niets van wat je ziet verlaat ooit het apparaat.
-- **[Meegeleverde binaries](https://github.com/VD171/VD-Google/wiki/nl-BINARIES)**: herkomst en SHA-256 van elke vooraf gebouwde binary, voor volledige controle.
+- **[Meegeleverde binaries](https://github.com/VD171/VD-Google/wiki/nl-BINARIES)**: herkomst en SHA-256 van elke meegeleverde binary, voor volledige controle.
 - **[Bijdragen](https://github.com/VD171/VD-Google/wiki/nl-CONTRIBUTING)** en **[Beveiliging](https://github.com/VD171/VD-Google/wiki/nl-SECURITY)**.
 - **[Changelog](CHANGELOG.md)** en **[Gedragscode](https://github.com/VD171/VD-Google/wiki/nl-CODE_OF_CONDUCT)**.
 
@@ -134,7 +134,7 @@ VD Google bevat de **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU
 
 ## Zie ook
 
-- **[COPG-VD](https://github.com/VD171/COPG-VD)**: globale spoofing van apparaatvingerafdruk en Play Integrity, voor het hele apparaat met bereik per app en een WebUI.
+- **[COPG-VD](https://github.com/VD171/COPG-VD)**: globale spoofing van de apparaatvingerafdruk, voor het hele apparaat met bereik per app en een WebUI.
 - **[VDBackup](https://github.com/VD171/VD-Backup)**: volledige back-up en herstel van apps en gegevens als root, volledig aangestuurd vanuit een WebUI.
 - **[VDdropbear](https://github.com/VD171/VD-dropbear)**: een zelfstandige SSH-daemon met root (Dropbear).
 - **[VDInstaller](https://github.com/VD171/VD-Installer)**: een moeiteloze root-sideload-installer voor losse, batch- en split-APK's, met een schakelaar voor de Play Protect-verifier en spoofing van de installatiebron.
@@ -163,11 +163,11 @@ VD Google bevat de **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU
 
 ## Handelsmerken
 
-VD Google is een onafhankelijk, niet-officieel project. Het is niet verbonden met, onderschreven door of gesponsord door Google LLC. "Google", "Google Wallet", "Google Play", "Play Integrity", "Android" en verwante namen en logo's zijn handelsmerken van Google LLC. VD Google leest alleen wat al op je toestel staat en stuurt niets ergens naartoe.
+VD Google is een onafhankelijk, niet-officieel project. Het is niet verbonden met, onderschreven door of gesponsord door Google LLC. "Google", "Google Wallet", "Google Pay", "Google Play", "Play Integrity", "Android" en verwante namen en logo's zijn handelsmerken van Google LLC. VD Google leest alleen wat al op je toestel staat en stuurt niets ergens naartoe.
 
-## Tags
+## Labels
 
-`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-telemetry` `root` `kernelsu` `magisk` `lsposed` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
+`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-telemetry` `root` `kernelsu` `apatch` `magisk` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
 
 ---
 

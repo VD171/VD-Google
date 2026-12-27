@@ -106,7 +106,7 @@ Toutes les heures sont affichées dans le fuseau horaire actuel de votre apparei
 
 ## Agents d'IA
 
-VD Google écrit un unique **export** JSON : un instantané structuré et lisible par machine de ce que Google enregistre sur votre appareil au sujet du RCS, de Wallet et de Play Integrity, sans aucune donnée personnelle. Un agent qui audite un appareil lit ce seul fichier au lieu de fouiller plusieurs applis et bases de données Google à la main. L'application et la WebUI produisent exactement le même schéma, et la génération de l'export ne touche jamais au réseau. Voir [docs/AI-AGENTS.md](docs/AI-AGENTS.md).
+VD Google écrit un unique **export** JSON : un instantané structuré et lisible par machine de ce que Google enregistre sur votre appareil au sujet du RCS et de Google Wallet / Google Pay, sans aucune donnée personnelle. Un agent qui audite un appareil lit ce seul fichier au lieu de fouiller plusieurs applis et bases de données Google à la main. L'application et la WebUI produisent exactement le même schéma, et la génération de l'export ne touche jamais au réseau. Voir [docs/fr/AI-AGENTS.md](docs/fr/AI-AGENTS.md).
 
 ## Compilation
 
@@ -116,9 +116,9 @@ Toujours en release, jamais en debug. L'application Android se compile depuis `V
 
 VD Google embarque le moteur **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** (intégré dans `webui/vdlu/`) : le module WebUI se met à jour en ne récupérant que les fichiers modifiés (blobs adressés par contenu et un `manifest.json` signé), au lieu de retélécharger tout le `.zip`. Le profil **durci** rend la signature ed25519 obligatoire et bloque les rétrogradations, et le `.zip` complet reste valable comme repli. L'app `.apk` n'est pas touchée et conserve ses lectures sur l'appareil, sans aucune permission.
 
-- **LIVE uniquement** (sans redémarrage) : les mises à jour s'appliquent au prochain démarrage via `service.sh`, en arrière-plan, sans effet quand aucun flux n'est joignable.
+- **En direct, sans reflasher**: une mise à jour s'applique sur place quand vous ouvrez la WebUI ou depuis l'onglet Mises à jour, et `service.sh` vérifie aussi en arrière-plan au démarrage. Si aucun flux n'est joignable, il ne fait rien.
 - **L'état** vit dans `/data/adb/vdgoogle/vdlu/`, hors du module, et survit donc à un reflash.
-- **WebUI** : un onglet **Updates** avec notification de progression et annulation, la mise à jour automatique est activée par défaut et peut y être désactivée.
+- **WebUI**: un onglet **Mises à jour** avec notification de progression et annulation, la mise à jour automatique est activée par défaut et peut y être désactivée.
 
 ## Documentation
 
@@ -126,7 +126,7 @@ VD Google embarque le moteur **[VDLiveUpdate](https://github.com/VD171/VDLiveUpd
 - **[Guide d'utilisation](https://github.com/VD171/VD-Google/wiki/fr-USER-GUIDE)**: ce que chaque écran affiche et ce que signifie chaque résultat.
 - **[Architecture](https://github.com/VD171/VD-Google/wiki/fr-ARCHITECTURE)** et **[Structure des fichiers](https://github.com/VD171/VD-Google/wiki/fr-FILE-STRUCTURE)**: comment ça fonctionne et où se trouve chaque chose.
 - **[Confidentialité](https://github.com/VD171/VD-Google/wiki/fr-PRIVACY)**: chaque lecture passe par le root, aucune télémétrie, rien de ce que vous voyez ne quitte jamais l'appareil.
-- **[Binaires inclus](https://github.com/VD171/VD-Google/wiki/fr-BINARIES)**: provenance et SHA-256 de chaque binaire précompilé, pour un audit complet.
+- **[Binaires inclus](https://github.com/VD171/VD-Google/wiki/fr-BINARIES)**: provenance et SHA-256 de chaque binaire inclus, pour un audit complet.
 - **[Contribuer](https://github.com/VD171/VD-Google/wiki/fr-CONTRIBUTING)** et **[Sécurité](https://github.com/VD171/VD-Google/wiki/fr-SECURITY)**.
 - **[Changelog](CHANGELOG.md)** et **[Code de conduite](https://github.com/VD171/VD-Google/wiki/fr-CODE_OF_CONDUCT)**.
 
@@ -134,7 +134,7 @@ VD Google embarque le moteur **[VDLiveUpdate](https://github.com/VD171/VDLiveUpd
 
 ## Voir aussi
 
-- **[COPG-VD](https://github.com/VD171/COPG-VD)**: usurpation globale de l'empreinte de l'appareil et de Play Integrity, pour tout l'appareil avec une portée par application et une WebUI.
+- **[COPG-VD](https://github.com/VD171/COPG-VD)**: usurpation globale de l'empreinte de l'appareil, pour tout l'appareil avec une portée par application et une WebUI.
 - **[VDBackup](https://github.com/VD171/VD-Backup)**: sauvegarde et restauration complètes des applications et des données en root, entièrement pilotées depuis une WebUI.
 - **[VDdropbear](https://github.com/VD171/VD-dropbear)**: un démon SSH autonome en root (Dropbear).
 - **[VDInstaller](https://github.com/VD171/VD-Installer)**: un installateur root par sideload sans friction pour les APK uniques, par lots et scindés, avec un commutateur pour le vérificateur Play Protect et l'usurpation de la source d'installation.
@@ -163,11 +163,11 @@ VD Google embarque le moteur **[VDLiveUpdate](https://github.com/VD171/VDLiveUpd
 
 ## Marques
 
-VD Google est un projet indépendant et non officiel. Il n'est ni affilié à Google LLC, ni approuvé ou sponsorisé par elle. « Google », « Google Wallet », « Google Play », « Play Integrity », « Android » ainsi que les noms et logos associés sont des marques de Google LLC. VD Google lit uniquement ce qui se trouve déjà sur votre appareil et n'envoie rien nulle part.
+VD Google est un projet indépendant et non officiel. Il n'est ni affilié à Google LLC, ni approuvé ou sponsorisé par elle. « Google », « Google Wallet », « Google Pay », « Google Play », « Play Integrity », « Android » ainsi que les noms et logos associés sont des marques de Google LLC. VD Google lit uniquement ce qui se trouve déjà sur votre appareil et n'envoie rien nulle part.
 
-## Tags
+## Étiquettes
 
-`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-telemetry` `root` `kernelsu` `magisk` `lsposed` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
+`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-telemetry` `root` `kernelsu` `apatch` `magisk` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
 
 ---
 

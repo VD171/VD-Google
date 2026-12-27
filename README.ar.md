@@ -70,7 +70,7 @@
 يأتي كل إصدار بطريقتين، وكلاهما يقرأ المعلومات نفسها على جهازك:
 
 - **App**: ملف `.apk`، تطبيق أندرويد عادي.
-- **WebUI**: ملف `.zip`، وحدة تثبّتها في مدير الروت لديك (KernelSU أو APatch أو Magisk) وتفتحها من هناك.
+- **WebUI**: ملف `.zip`، موديول تثبّته في مدير الروت لديك (KernelSU أو APatch أو Magisk) وتفتحه من هناك.
 
 في كلتا الحالتين، الروت مطلوب.
 
@@ -83,7 +83,7 @@
 أيُّ تطبيق دفع مثبَّت، Google Wallet أو Google Pay (توزِّع Google المدفوعات بين الاثنين حسب البلد)، وما إذا كان جهازك مُثبَتًا ومُدرَجًا في قائمة السماح للمدفوعات، وما إذا كان يملك عتاد NFC، وحالة خدمة الدفع والدفع باللمس، وما إذا كان قفل شاشتك مقبولًا، وما إذا سبق أن أُضيفت بطاقة.
 
 ### DroidGuard
-ما إذا كان Google Play يعترف بهذا الجهاز كجهاز معتمد. هذه هي شهادة Play Protect الظاهرة في متجر Play. التصديقات التي خزّنها هذا الجهاز مؤقتًا لـ Play Integrity و DroidGuard. الوقت المعروض هو موعد انتهاء صلاحية كل منها.
+ما إذا كان Google Play يعترف بهذا الجهاز كجهاز معتمد. هذه هي شهادة Play Protect الظاهرة في متجر Play. الإثباتات التي خزّنها هذا الجهاز مؤقتًا لـ Play Integrity و DroidGuard. الوقت المعروض هو موعد انتهاء صلاحية كل منها.
 
 ### الإثباتات (Play Integrity)
 التطبيقات التي طلبت مؤخرًا من Google Play Integrity أن يضمن جهازك، كل منها مع أيقونته واسمه والوقت الكامل لآخر طلب وعدد الطلبات التي أجراها في النافذة الحالية.
@@ -92,7 +92,7 @@
 
 ## الخصوصية: بلا قياس عن بُعد
 
-لا يعلن تطبيق VD Google عن **أي أذونات على الإطلاق**، ولا حتى الوصول إلى الإنترنت، ولا شيء مما يقرأه يغادر جهازك أبدًا: لا قياس عن بُعد ولا تحليلات. يمكنك التأكد من ذلك في ملف البيان وفي الكود المصدري. أما وحدة WebUI فيمكنها جلب تحديثاتها الموقّعة عبر الشبكة، والشيء الوحيد الذي ترسله هو طلب نسختها الجديدة.
+لا يعلن تطبيق VD Google عن **أي أذونات على الإطلاق**، ولا حتى الوصول إلى الإنترنت، ولا شيء مما يقرأه يغادر جهازك أبدًا: لا قياس عن بُعد ولا تحليلات. يمكنك التأكد من ذلك في ملف البيان وفي الكود المصدري. أما موديول WebUI فيمكنه جلب تحديثاته الموقّعة عبر الشبكة، والشيء الوحيد الذي يرسله هو طلب نسخته الجديدة.
 
 ## المتطلبات
 
@@ -106,7 +106,7 @@
 
 ## وكلاء الذكاء الاصطناعي
 
-يكتب VD Google **تصديرًا** واحدًا بصيغة JSON: لقطة منظمة وقابلة للقراءة آليًا لما يسجّله Google على جهازك بخصوص RCS وWallet وPlay Integrity، دون أي بيانات شخصية فيها. يقرأ الوكيل الذي يدقّق جهازًا هذا الملف الواحد بدلاً من تتبع عدة تطبيقات وقواعد بيانات من Google يدويًا. ينتج التطبيق وWebUI المخطط نفسه تمامًا، وتوليد التصدير لا يمسّ الشبكة أبدًا. راجع [docs/AI-AGENTS.md](docs/AI-AGENTS.md).
+يكتب VD Google **تصديرًا** واحدًا بصيغة JSON: لقطة منظمة وقابلة للقراءة آليًا لما يسجّله Google على جهازك بخصوص RCS وGoogle Wallet / Google Pay، دون أي بيانات شخصية فيها. يقرأ الوكيل الذي يدقّق جهازًا هذا الملف الواحد بدلاً من تتبع عدة تطبيقات وقواعد بيانات من Google يدويًا. ينتج التطبيق وWebUI المخطط نفسه تمامًا، ولا يستخدم توليد التصدير الشبكة أبدًا. راجع [docs/ar/AI-AGENTS.md](docs/ar/AI-AGENTS.md).
 
 ## البناء
 
@@ -114,11 +114,11 @@
 
 ## التحديثات التزايدية (VDLU)
 
-يتضمّن VD Google محرّك **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** (مضمّن في `webui/vdlu/`): تحدّث وحدة الـ WebUI نفسها بجلب الملفات التي تغيّرت فقط (كتل معنونة بالمحتوى مع `manifest.json` موقّع)، بدل إعادة تنزيل الـ `.zip` كاملًا. الوضع **المتشدّد** يجعل توقيع ed25519 إلزاميًا ويمنع التخفيض، ويبقى الـ `.zip` الكامل صالحًا كبديل احتياطي. تطبيق الـ `.apk` غير متأثّر ويحتفظ بقراءاته على الجهاز بلا أي إذن.
+يتضمّن VD Google محرّك **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** (مضمّن في `webui/vdlu/`): يحدّث موديول الـ WebUI نفسه بجلب الملفات التي تغيّرت فقط (كتل معنونة بالمحتوى مع `manifest.json` موقّع)، بدل إعادة تنزيل الـ `.zip` كاملًا. الوضع **المتشدّد** يجعل توقيع ed25519 إلزاميًا ويمنع التخفيض، ويبقى الـ `.zip` الكامل صالحًا كبديل احتياطي. تطبيق الـ `.apk` غير متأثّر ويحتفظ بقراءاته على الجهاز بلا أي إذن.
 
-- **حيّ فقط** (دون إعادة تشغيل): تُطبَّق التحديثات عند الإقلاع التالي عبر `service.sh`، في الخلفية، وتكون بلا أثر عند تعذّر الوصول إلى خلاصة.
-- **الحالة** تعيش في `/data/adb/vdgoogle/vdlu/`، خارج الوحدة، فتنجو من إعادة الفلاش.
-- **WebUI**: تبويب **Updates** مع إشعار تقدّم وإلغاء، والتحديث التلقائي مفعّل افتراضيًا ويمكن إيقافه من هناك.
+- **حيّ، دون إعادة فلاش**: يُطبَّق التحديث في مكانه عند فتح WebUI أو من تبويب التحديثات، ويتحقّق `service.sh` أيضًا في الخلفية عند الإقلاع. وإذا تعذّر الوصول إلى أي خلاصة فلا يفعل شيئًا.
+- **الحالة** توجد في `/data/adb/vdgoogle/vdlu/`، خارج الموديول، فتنجو من إعادة الفلاش.
+- **WebUI**: تبويب **التحديثات** مع إشعار تقدّم وإلغاء، والتحديث التلقائي مفعّل افتراضيًا ويمكن إيقافه من هناك.
 
 ## التوثيق
 
@@ -126,7 +126,7 @@
 - **[دليل المستخدم](https://github.com/VD171/VD-Google/wiki/ar-USER-GUIDE)**: ما تعرضه كل شاشة وما يعنيه كل نتيجة.
 - **[البنية](https://github.com/VD171/VD-Google/wiki/ar-ARCHITECTURE)** و**[بنية الملفات](https://github.com/VD171/VD-Google/wiki/ar-FILE-STRUCTURE)**: كيف يعمل وأين يوجد كل شيء.
 - **[الخصوصية](https://github.com/VD171/VD-Google/wiki/ar-PRIVACY)**: كل قراءة تمر عبر الجذر، بلا قياس عن بُعد، ولا شيء مما تراه يغادر الجهاز أبدًا.
-- **[الملفات الثنائية المضمَّنة](https://github.com/VD171/VD-Google/wiki/ar-BINARIES)**: المصدر وSHA-256 لكل ملف ثنائي مُسبق البناء، لتدقيق كامل.
+- **[الملفات الثنائية المضمَّنة](https://github.com/VD171/VD-Google/wiki/ar-BINARIES)**: المصدر وSHA-256 لكل ملف ثنائي مضمَّن، لتدقيق كامل.
 - **[المساهمة](https://github.com/VD171/VD-Google/wiki/ar-CONTRIBUTING)** و**[الأمان](https://github.com/VD171/VD-Google/wiki/ar-SECURITY)**.
 - **[Changelog](CHANGELOG.md)** و**[مدونة قواعد السلوك](https://github.com/VD171/VD-Google/wiki/ar-CODE_OF_CONDUCT)**.
 
@@ -134,12 +134,12 @@
 
 ## انظر أيضًا
 
-- **[COPG-VD](https://github.com/VD171/COPG-VD)**: انتحال شامل لبصمة الجهاز و Play Integrity، للجهاز بأكمله مع نطاق لكل تطبيق و WebUI.
+- **[COPG-VD](https://github.com/VD171/COPG-VD)**: انتحال شامل لبصمة الجهاز، للجهاز بأكمله مع نطاق لكل تطبيق و WebUI.
 - **[VDBackup](https://github.com/VD171/VD-Backup)**: نسخ احتياطي واستعادة كاملان للتطبيقات والبيانات بصلاحية root، يُدار بالكامل من WebUI.
 - **[VDdropbear](https://github.com/VD171/VD-dropbear)**: خادم SSH مستقل يعمل بصلاحية root (Dropbear).
 - **[VDInstaller](https://github.com/VD171/VD-Installer)**: مثبّت تثبيت جانبي سلس بصلاحية root لملفات APK المفردة والمجمّعة والمقسّمة، مع مفتاح لمدقّق Play Protect وانتحال مصدر التثبيت.
 - **[VDInfos](https://github.com/VD171/VD-Infos)**: مُنقّح لطرق الجهاز يقرأ كل عنصر من خلال كل طريقة قادرة على قراءته ويقارن بينها جنبًا إلى جنب.
-- **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)**: محرّك تحديث ذاتي تدريجي بلا فلاش، مدمج في وحدات KernelSU و APatch و Magisk.
+- **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)**: محرّك تحديث ذاتي تزايدي بلا فلاش، مدمج في وحدات KernelSU و APatch و Magisk.
 - **[VDModules](https://github.com/VD171/VD-Modules)**: موطن وفهرس نظام VD171 البيئي لأندرويد.
 - **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: مجموعة بيانات من بصمات `build.prop` لأجهزة Pixel (مشتق من [@T3SL4](https://github.com/0x11DFE)).
 - **[@VictorGabriel7Dev/mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: استخدم Telegram كمخزن كائنات من خلال أداة Go CLI صغيرة.
@@ -163,11 +163,11 @@
 
 ## العلامات التجارية
 
-VD Google مشروع مستقل غير رسمي. وهو غير تابع لـ Google LLC ولا معتمد منها ولا مموّل منها. إنّ "Google" و"Google Wallet" و"Google Play" و"Play Integrity" و"Android" والأسماء والشعارات ذات الصلة هي علامات تجارية لشركة Google LLC. لا يقرأ VD Google سوى ما هو موجود بالفعل على جهازك ولا يرسل أي شيء إلى أي مكان.
+VD Google مشروع مستقل غير رسمي. وهو غير تابع لـ Google LLC ولا معتمد منها ولا مموّل منها. إنّ "Google" و"Google Wallet" و"Google Pay" و"Google Play" و"Play Integrity" و"Android" والأسماء والشعارات ذات الصلة هي علامات تجارية لشركة Google LLC. لا يقرأ VD Google سوى ما هو موجود بالفعل على جهازك ولا يرسل أي شيء إلى أي مكان.
 
-## Tags
+## الوسوم
 
-`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-telemetry` `root` `kernelsu` `magisk` `lsposed` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
+`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-telemetry` `root` `kernelsu` `apatch` `magisk` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
 
 ---
 

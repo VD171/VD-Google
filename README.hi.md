@@ -83,7 +83,7 @@
 कौन सा भुगतान ऐप इंस्टॉल है, Google Wallet या Google Pay (Google देश के अनुसार भुगतान को दोनों के बीच बाँटता है), क्या आपका डिवाइस भुगतान के लिए प्रमाणित और अनुमति-सूची में है, क्या इसमें NFC हार्डवेयर है, भुगतान सेवा और टैप करके भुगतान की स्थिति, क्या आपका स्क्रीन लॉक स्वीकृत है, और क्या कभी कोई कार्ड जोड़ा गया है।
 
 ### DroidGuard
-क्या Google Play इस डिवाइस को प्रमाणित मानता है। यह Play Store में दिखाई जाने वाली Play Protect प्रमाणन है। इस डिवाइस ने Play Integrity और DroidGuard के लिए कैश की हुई प्रमाणन। दिखाया गया समय वह है जब हर एक समाप्त होती है।
+क्या Google Play इस डिवाइस को सर्टिफ़ाइड मानता है। यह Play Store में दिखाया जाने वाला Play Protect सर्टिफ़िकेशन है। वे प्रमाणन जो इस डिवाइस ने Play Integrity और DroidGuard के लिए कैश किए हैं। दिखाया गया समय वह है जब हर एक समाप्त होता है।
 
 ### प्रमाणन (Play Integrity)
 वे ऐप जिन्होंने हाल ही में Google Play Integrity से आपके डिवाइस की पुष्टि करने को कहा, प्रत्येक अपने आइकन, नाम, अपने अंतिम अनुरोध के पूरे समय और वर्तमान अवधि में किए गए अनुरोधों की संख्या के साथ।
@@ -106,7 +106,7 @@ VD Google ऐप **कोई भी अनुमति** घोषित नह�
 
 ## AI एजेंट
 
-VD Google एक अकेला JSON **निर्यात** लिखता है: इस बात का एक संरचित, मशीन-पठनीय स्नैपशॉट कि Google आपके डिवाइस पर RCS, Wallet और Play Integrity के बारे में क्या दर्ज करता है, जिसमें कोई व्यक्तिगत डेटा नहीं होता। किसी डिवाइस का ऑडिट करने वाला एजेंट कई Google ऐप और डेटाबेस को हाथ से खंगालने के बजाय वही एक फ़ाइल पढ़ता है। ऐप और WebUI बिल्कुल एक ही स्कीमा बनाते हैं, और निर्यात बनाना कभी नेटवर्क को नहीं छूता। देखें [docs/AI-AGENTS.md](docs/AI-AGENTS.md)।
+VD Google एक अकेला JSON **निर्यात** लिखता है: इस बात का एक संरचित, मशीन-पठनीय स्नैपशॉट कि Google आपके डिवाइस पर RCS और Google Wallet / Google Pay के बारे में क्या दर्ज करता है, जिसमें कोई व्यक्तिगत डेटा नहीं होता। किसी डिवाइस का ऑडिट करने वाला एजेंट कई Google ऐप और डेटाबेस को हाथ से खंगालने के बजाय वही एक फ़ाइल पढ़ता है। ऐप और WebUI बिल्कुल एक ही स्कीमा बनाते हैं, और निर्यात बनाते समय नेटवर्क का कभी उपयोग नहीं होता। देखें [docs/hi/AI-AGENTS.md](docs/hi/AI-AGENTS.md)।
 
 ## बिल्ड
 
@@ -116,9 +116,9 @@ VD Google एक अकेला JSON **निर्यात** लिखता 
 
 VD Google में **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** इंजन शामिल है (`webui/vdlu/` में वेंडर किया हुआ): WebUI मॉड्यूल पूरा `.zip` दोबारा डाउनलोड करने के बजाय केवल बदली हुई फ़ाइलें लाकर खुद को अपडेट करता है (कंटेंट-एड्रेस्ड ब्लॉब्स और एक हस्ताक्षरित `manifest.json`)। **हार्डेन्ड** प्रोफ़ाइल ed25519 हस्ताक्षर को अनिवार्य बनाती है और डाउनग्रेड रोकती है, और पूरा `.zip` फ़ॉलबैक के रूप में मान्य रहता है। `.apk` ऐप अप्रभावित रहता है और बिना किसी अनुमति के डिवाइस पर ही पढ़ता रहता है।
 
-- **केवल LIVE** (बिना रिबूट): अपडेट अगले बूट पर `service.sh` के ज़रिए लागू होते हैं, बैकग्राउंड में, और कोई फ़ीड उपलब्ध न हो तो निष्क्रिय रहते हैं।
+- **लाइव, बिना रीफ़्लैश**: जब आप WebUI खोलते हैं तब या अपडेट टैब से, अपडेट यथास्थान लागू हो जाता है, और `service.sh` बूट पर बैकग्राउंड में भी जाँच करता है। कोई फ़ीड उपलब्ध न हो तो यह कुछ नहीं करता।
 - **स्टेट** `/data/adb/vdgoogle/vdlu/` में रहता है, मॉड्यूल के बाहर, इसलिए रीफ़्लैश में बचा रहता है।
-- **WebUI**: प्रगति टोस्ट और रद्द के साथ एक **Updates** टैब, ऑटो-अपडेट डिफ़ॉल्ट रूप से चालू है और वहीं बंद किया जा सकता है।
+- **WebUI**: प्रगति टोस्ट और रद्द के साथ एक **अपडेट** टैब, ऑटो-अपडेट डिफ़ॉल्ट रूप से चालू है और वहीं बंद किया जा सकता है।
 
 ## दस्तावेज़ीकरण
 
@@ -126,7 +126,7 @@ VD Google में **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDL
 - **[उपयोगकर्ता मार्गदर्शिका](https://github.com/VD171/VD-Google/wiki/hi-USER-GUIDE)**: हर स्क्रीन क्या दिखाती है और हर परिणाम का क्या मतलब है।
 - **[आर्किटेक्चर](https://github.com/VD171/VD-Google/wiki/hi-ARCHITECTURE)** और **[फ़ाइल संरचना](https://github.com/VD171/VD-Google/wiki/hi-FILE-STRUCTURE)**: यह कैसे काम करता है और सब कुछ कहाँ है।
 - **[गोपनीयता](https://github.com/VD171/VD-Google/wiki/hi-PRIVACY)**: हर पठन root के ज़रिए होता है, कोई टेलीमेट्री नहीं, आप जो देखते हैं वह कभी डिवाइस से बाहर नहीं जाता।
-- **[शामिल बाइनरी](https://github.com/VD171/VD-Google/wiki/hi-BINARIES)**: हर पूर्व-संकलित बाइनरी की उत्पत्ति और SHA-256, पूर्ण ऑडिट के लिए।
+- **[शामिल बाइनरी](https://github.com/VD171/VD-Google/wiki/hi-BINARIES)**: हर शामिल बाइनरी की उत्पत्ति और SHA-256, पूर्ण ऑडिट के लिए।
 - **[योगदान](https://github.com/VD171/VD-Google/wiki/hi-CONTRIBUTING)** और **[सुरक्षा](https://github.com/VD171/VD-Google/wiki/hi-SECURITY)**।
 - **[Changelog](CHANGELOG.md)** और **[आचार संहिता](https://github.com/VD171/VD-Google/wiki/hi-CODE_OF_CONDUCT)**।
 
@@ -134,13 +134,13 @@ VD Google में **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDL
 
 ## यह भी देखें
 
-- **[COPG-VD](https://github.com/VD171/COPG-VD)**: वैश्विक डिवाइस फ़िंगरप्रिंट और Play Integrity स्पूफिंग, प्रति-ऐप स्कोप और एक WebUI के साथ पूरे डिवाइस पर।
+- **[COPG-VD](https://github.com/VD171/COPG-VD)**: वैश्विक डिवाइस फ़िंगरप्रिंट स्पूफिंग, प्रति-ऐप स्कोप और एक WebUI के साथ पूरे डिवाइस पर।
 - **[VDBackup](https://github.com/VD171/VD-Backup)**: root के रूप में पूरा ऐप और डेटा बैकअप और रिस्टोर, पूरी तरह एक WebUI से संचालित।
 - **[VDdropbear](https://github.com/VD171/VD-dropbear)**: एक स्वतंत्र, root युक्त SSH डीमन (Dropbear)।
 - **[VDInstaller](https://github.com/VD171/VD-Installer)**: सिंगल, बैच और स्प्लिट APKs के लिए एक सहज root साइडलोड इंस्टॉलर, जिसमें Play Protect वेरिफायर टॉगल और इंस्टॉल-सोर्स स्पूफिंग है।
 - **[VDInfos](https://github.com/VD171/VD-Infos)**: एक डिवाइस मेथड डिबगर जो हर आइटम को उसे पढ़ सकने वाले हर मेथड से पढ़ता है और उन्हें आमने-सामने रखकर तुलना करता है।
-- **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)**: KernelSU, APatch और Magisk मॉड्यूल में एम्बेडेड एक फ्लैशलेस, इंक्रीमेंटल सेल्फ-अपडेट इंजन।
-- **[VDModules](https://github.com/VD171/VD-Modules)**: VD171 के Android पारिस्थितिकी तंत्र का घर और कैटलॉग.
+- **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)**: KernelSU, APatch और Magisk मॉड्यूल में एम्बेडेड एक फ्लैशलेस, वृद्धिशील सेल्फ-अपडेट इंजन।
+- **[VDModules](https://github.com/VD171/VD-Modules)**: VD171 के Android इकोसिस्टम का घर और कैटलॉग।
 - **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: Pixel `build.prop` फ़िंगरप्रिंट का एक डेटासेट ([@T3SL4](https://github.com/0x11DFE) का फ़ोर्क)।
 - **[@VictorGabriel7Dev/mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: एक छोटे Go CLI से Telegram को ऑब्जेक्ट स्टोर के रूप में उपयोग करें।
 
@@ -163,11 +163,11 @@ VD Google में **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDL
 
 ## ट्रेडमार्क
 
-VD Google एक स्वतंत्र, अनौपचारिक परियोजना है। यह Google LLC से संबद्ध, समर्थित या प्रायोजित नहीं है। "Google", "Google Wallet", "Google Play", "Play Integrity", "Android" और संबंधित नाम तथा लोगो Google LLC के ट्रेडमार्क हैं। VD Google केवल वही पढ़ता है जो पहले से आपके डिवाइस पर है और कहीं कुछ नहीं भेजता।
+VD Google एक स्वतंत्र, अनौपचारिक परियोजना है। यह Google LLC से संबद्ध, समर्थित या प्रायोजित नहीं है। "Google", "Google Wallet", "Google Pay", "Google Play", "Play Integrity", "Android" और संबंधित नाम तथा लोगो Google LLC के ट्रेडमार्क हैं। VD Google केवल वही पढ़ता है जो पहले से आपके डिवाइस पर है और कहीं कुछ नहीं भेजता।
 
-## Tags
+## टैग
 
-`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-telemetry` `root` `kernelsu` `magisk` `lsposed` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
+`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-telemetry` `root` `kernelsu` `apatch` `magisk` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
 
 ---
 

@@ -106,9 +106,9 @@ Všechny časy se zobrazují v aktuálním časovém pásmu vašeho zařízení 
 
 ## AI agenti
 
-VD Google zapisuje jediný **export** JSON: strukturovaný, strojově čitelný snímek toho, co Google ve vašem zařízení zaznamenává o RCS, Wallet a Play Integrity, bez jakýchkoli osobních údajů. Agent provádějící audit zařízení přečte tento jediný soubor místo ručního procházení několika aplikací a databází Googlu. Aplikace a WebUI vytvářejí přesně stejné schéma a vytvoření exportu se nikdy nedotkne sítě. Viz [docs/AI-AGENTS.md](docs/AI-AGENTS.md).
+VD Google zapisuje jediný **export** JSON: strukturovaný, strojově čitelný snímek toho, co Google ve vašem zařízení zaznamenává o RCS a Google Wallet / Google Pay, bez jakýchkoli osobních údajů. Agent provádějící audit zařízení přečte tento jediný soubor místo ručního procházení několika aplikací a databází Googlu. Aplikace a WebUI vytvářejí přesně stejné schéma a při vytváření exportu se síť nikdy nepoužije. Viz [docs/cs/AI-AGENTS.md](docs/cs/AI-AGENTS.md).
 
-## Build
+## Sestavení
 
 Vždy release, nikdy debug. Aplikace pro Android se sestavuje z `VDGoogle/` příkazem `./gradlew assembleRelease`, modul WebUI se balí pomocí `webui/package.sh`. Jediným nativním binárním souborem je `sqlite3`, stažený z repozitáře Termux i s uzávěrem knihoven a zaznamenaný se svým SHA-256. Viz [Přispívání](CONTRIBUTING.md), [Přibalené binární soubory](https://github.com/VD171/VD-Google/wiki/BINARIES) a [wiki](https://github.com/VD171/VD-Google/wiki).
 
@@ -116,9 +116,9 @@ Vždy release, nikdy debug. Aplikace pro Android se sestavuje z `VDGoogle/` př�
 
 VD Google obsahuje engine **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** (vendorovaný v `webui/vdlu/`): modul WebUI se aktualizuje stažením pouze změněných souborů (obsahově adresované bloby plus podepsaný `manifest.json`) místo stažení celého `.zip`. **Zpevněný** profil činí podpis ed25519 povinným a blokuje downgrady, a celý `.zip` zůstává platný jako záloha. Aplikace `.apk` tím není dotčena a zachovává čtení na zařízení bez jakéhokoli oprávnění.
 
-- **Pouze LIVE** (bez restartu): aktualizace se použijí při příštím startu přes `service.sh`, na pozadí, bez efektu, pokud není dostupný feed.
+- **Živě, bez přeflashování**: aktualizace se použije na místě, když otevřete WebUI, nebo ze záložky Aktualizace, a `service.sh` navíc při startu kontroluje aktualizace na pozadí. Není-li dostupný žádný feed, nedělá nic.
 - **Stav** žije v `/data/adb/vdgoogle/vdlu/`, mimo modul, takže přežije přeflashnutí.
-- **WebUI**: karta **Updates** s ukazatelem průběhu a zrušením, automatická aktualizace je ve výchozím stavu zapnutá a lze ji tam vypnout.
+- **WebUI**: záložka **Aktualizace** s ukazatelem průběhu a zrušením, automatická aktualizace je ve výchozím stavu zapnutá a lze ji tam vypnout.
 
 ## Dokumentace
 
@@ -126,7 +126,7 @@ VD Google obsahuje engine **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate
 - **[Uživatelská příručka](https://github.com/VD171/VD-Google/wiki/cs-USER-GUIDE)**: co každá obrazovka zobrazuje a co každý výsledek znamená.
 - **[Architektura](https://github.com/VD171/VD-Google/wiki/cs-ARCHITECTURE)** a **[Struktura souborů](https://github.com/VD171/VD-Google/wiki/cs-FILE-STRUCTURE)**: jak to funguje a kde se co nachází.
 - **[Soukromí](https://github.com/VD171/VD-Google/wiki/cs-PRIVACY)**: každé čtení probíhá přes root, žádná telemetrie, nic z toho, co vidíte, nikdy neopustí zařízení.
-- **[Přibalené binární soubory](https://github.com/VD171/VD-Google/wiki/cs-BINARIES)**: původ a SHA-256 každého předkompilovaného binárního souboru, pro úplný audit.
+- **[Přibalené binární soubory](https://github.com/VD171/VD-Google/wiki/cs-BINARIES)**: původ a SHA-256 každého přibaleného binárního souboru, pro úplný audit.
 - **[Přispívání](https://github.com/VD171/VD-Google/wiki/cs-CONTRIBUTING)** a **[Zabezpečení](https://github.com/VD171/VD-Google/wiki/cs-SECURITY)**.
 - **[Changelog](CHANGELOG.md)** a **[Kodex chování](https://github.com/VD171/VD-Google/wiki/cs-CODE_OF_CONDUCT)**.
 
@@ -134,7 +134,7 @@ VD Google obsahuje engine **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate
 
 ## Viz také
 
-- **[COPG-VD](https://github.com/VD171/COPG-VD)**: globální falšování otisku zařízení a Play Integrity, pro celé zařízení s rozsahem pro jednotlivé aplikace a s WebUI.
+- **[COPG-VD](https://github.com/VD171/COPG-VD)**: globální falšování otisku zařízení, pro celé zařízení s rozsahem pro jednotlivé aplikace a s WebUI.
 - **[VDBackup](https://github.com/VD171/VD-Backup)**: úplné zálohování a obnovení aplikací a dat pomocí root, ovládané výhradně z WebUI.
 - **[VDdropbear](https://github.com/VD171/VD-dropbear)**: samostatný rootovaný SSH démon (Dropbear).
 - **[VDInstaller](https://github.com/VD171/VD-Installer)**: bezproblémový rootový instalátor pro sideload jednotlivých, dávkových a rozdělených APK, s přepínačem ověřování Play Protect a falšováním zdroje instalace.
@@ -163,11 +163,11 @@ VD Google obsahuje engine **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate
 
 ## Ochranné známky
 
-VD Google je nezávislý, neoficiální projekt. Není spojen se společností Google LLC, není jí podporován ani sponzorován. „Google", „Google Wallet", „Google Play", „Play Integrity", „Android" a související názvy a loga jsou ochranné známky společnosti Google LLC. VD Google čte pouze to, co již ve vašem zařízení je, a nikam nic neposílá.
+VD Google je nezávislý, neoficiální projekt. Není spojen se společností Google LLC, není jí podporován ani sponzorován. „Google", „Google Wallet", „Google Pay", „Google Play", „Play Integrity", „Android" a související názvy a loga jsou ochranné známky společnosti Google LLC. VD Google čte pouze to, co již ve vašem zařízení je, a nikam nic neposílá.
 
-## Tags
+## Štítky
 
-`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-telemetry` `root` `kernelsu` `magisk` `lsposed` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
+`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-telemetry` `root` `kernelsu` `apatch` `magisk` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
 
 ---
 

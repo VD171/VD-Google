@@ -38,7 +38,7 @@
 
 <p align="center">
   <b>Deine Google-Dienste, direkt auf dem Gerät gelesen. Nichts, was du siehst, verlässt es jemals.</b><br>
-  VD Google zeigt dir, was Google selbst auf deinem Telefon zu drei Dingen festhält, und erklärt, was jeder Punkt bedeutet, ohne irgendetwas irgendwohin zu senden.
+  VD Google zeigt dir, was Google selbst auf deinem Telefon über RCS, Wallet und Play Integrity festhält, und erklärt, was jeder Punkt bedeutet, ohne irgendetwas irgendwohin zu senden.
 </p>
 
 <p align="center">
@@ -106,7 +106,7 @@ Alle Zeiten werden in der aktuellen Zeitzone deines Geräts angezeigt, und die Z
 
 ## KI-Agenten
 
-VD Google schreibt einen einzigen JSON-**Export**: eine strukturierte, maschinenlesbare Momentaufnahme dessen, was Google auf deinem Gerät über RCS, Wallet und Play Integrity festhält, ohne personenbezogene Daten darin. Ein Agent, der ein Gerät prüft, liest diese eine Datei, statt mehrere Google-Apps und Datenbanken von Hand zu durchsuchen. Die App und die WebUI erzeugen genau dasselbe Schema, und das Erzeugen des Exports berührt niemals das Netzwerk. Siehe [docs/AI-AGENTS.md](docs/AI-AGENTS.md).
+VD Google schreibt einen einzigen JSON-**Export**: eine strukturierte, maschinenlesbare Momentaufnahme dessen, was Google auf deinem Gerät über RCS und Google Wallet / Google Pay festhält, ohne personenbezogene Daten darin. Ein Agent, der ein Gerät prüft, liest diese eine Datei, statt mehrere Google-Apps und Datenbanken von Hand zu durchsuchen. Die App und die WebUI erzeugen genau dasselbe Schema, und das Erzeugen des Exports berührt niemals das Netzwerk. Siehe [docs/de/AI-AGENTS.md](docs/de/AI-AGENTS.md).
 
 ## Build
 
@@ -116,17 +116,17 @@ Immer Release, nie Debug. Die Android-App wird aus `VDGoogle/` mit `./gradlew as
 
 VD Google enthält die **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)**-Engine (eingebettet in `webui/vdlu/`): Das WebUI-Modul aktualisiert sich selbst, indem es nur die geänderten Dateien lädt (inhaltsadressierte Blobs plus eine signierte `manifest.json`), statt das ganze `.zip` erneut herunterzuladen. Das **gehärtete** Profil macht die ed25519-Signatur verpflichtend und blockiert Downgrades, und das vollständige `.zip` bleibt als Fallback gültig. Die `.apk`-App ist davon unberührt und behält ihre berechtigungsfreien Lesevorgänge auf dem Gerät.
 
-- **Nur LIVE** (ohne Neustart): Updates werden beim nächsten Start über `service.sh` angewendet, im Hintergrund, ein No-op, wenn kein Feed erreichbar ist.
+- **Live, ohne erneutes Flashen**: Ein Update wird an Ort und Stelle angewendet, wenn du die WebUI öffnest oder es im Tab Aktualisierungen anstößt, und `service.sh` prüft außerdem beim Gerätestart im Hintergrund. Ist kein Feed erreichbar, passiert nichts.
 - **Zustand** liegt in `/data/adb/vdgoogle/vdlu/`, außerhalb des Moduls, und übersteht so ein erneutes Flashen.
-- **WebUI**: ein **Updates**-Tab mit Fortschritts-Toast und Abbrechen, automatische Updates sind standardmäßig aktiviert und lassen sich dort ausschalten.
+- **WebUI**: ein Tab **Aktualisierungen** mit Fortschritts-Toast und Abbrechen, automatische Updates sind standardmäßig aktiviert und lassen sich dort ausschalten.
 
 ## Dokumentation
 
 - **[Wiki](https://github.com/VD171/VD-Google/wiki/de-Home)**: die gesamte Dokumentation, online durchsuchbar.
 - **[Benutzerhandbuch](https://github.com/VD171/VD-Google/wiki/de-USER-GUIDE)**: was jeder Bildschirm anzeigt und was jedes Ergebnis bedeutet.
 - **[Architektur](https://github.com/VD171/VD-Google/wiki/de-ARCHITECTURE)** und **[Dateistruktur](https://github.com/VD171/VD-Google/wiki/de-FILE-STRUCTURE)**: wie es funktioniert und wo alles liegt.
-- **[Datenschutz](https://github.com/VD171/VD-Google/wiki/de-PRIVACY)**: jede Lesung läuft über Root, keine Telemetrie, nichts, was du siehst, verlässt jemals das Gerät.
-- **[Mitgelieferte Binärdateien](https://github.com/VD171/VD-Google/wiki/de-BINARIES)**: Herkunft und SHA-256 jeder vorkompilierten Binärdatei, für eine vollständige Prüfung.
+- **[Datenschutz](https://github.com/VD171/VD-Google/wiki/de-PRIVACY)**: jeder Lesevorgang läuft über Root, keine Telemetrie, nichts, was du siehst, verlässt jemals das Gerät.
+- **[Mitgelieferte Binärdateien](https://github.com/VD171/VD-Google/wiki/de-BINARIES)**: Herkunft und SHA-256 jeder mitgelieferten Binärdatei, für eine vollständige Prüfung.
 - **[Mitwirken](https://github.com/VD171/VD-Google/wiki/de-CONTRIBUTING)** und **[Sicherheit](https://github.com/VD171/VD-Google/wiki/de-SECURITY)**.
 - **[Changelog](CHANGELOG.md)** und **[Verhaltenskodex](https://github.com/VD171/VD-Google/wiki/de-CODE_OF_CONDUCT)**.
 
@@ -134,7 +134,7 @@ VD Google enthält die **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (
 
 ## Siehe auch
 
-- **[COPG-VD](https://github.com/VD171/COPG-VD)**: globales Spoofing von Geräte-Fingerprint und Play Integrity, geräteweit mit App-spezifischem Bereich und einer WebUI.
+- **[COPG-VD](https://github.com/VD171/COPG-VD)**: globales Spoofing des Geräte-Fingerprints, geräteweit mit App-spezifischem Bereich und einer WebUI.
 - **[VDBackup](https://github.com/VD171/VD-Backup)**: vollständige Sicherung und Wiederherstellung von Apps und Daten als root, komplett über eine WebUI gesteuert.
 - **[VDdropbear](https://github.com/VD171/VD-dropbear)**: ein eigenständiger SSH-Daemon mit Root-Rechten (Dropbear).
 - **[VDInstaller](https://github.com/VD171/VD-Installer)**: ein reibungsloser Root-Sideload-Installer für einzelne, Batch- und Split-APKs, mit einem Schalter für den Play Protect-Prüfer und Spoofing der Installationsquelle.
@@ -163,11 +163,11 @@ VD Google enthält die **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (
 
 ## Markenzeichen
 
-VD Google ist ein unabhängiges, inoffizielles Projekt. Es steht in keiner Verbindung zu Google LLC und wird von Google LLC weder unterstützt noch gefördert. „Google", „Google Wallet", „Google Play", „Play Integrity", „Android" und zugehörige Namen und Logos sind Marken von Google LLC. VD Google liest nur das, was bereits auf deinem Gerät vorhanden ist, und sendet nichts irgendwohin.
+VD Google ist ein unabhängiges, inoffizielles Projekt. Es steht in keiner Verbindung zu Google LLC und wird von Google LLC weder unterstützt noch gefördert. „Google", „Google Wallet", „Google Pay", „Google Play", „Play Integrity", „Android" und zugehörige Namen und Logos sind Marken von Google LLC. VD Google liest nur das, was bereits auf deinem Gerät vorhanden ist, und sendet nichts irgendwohin.
 
-## Tags
+## Schlagwörter
 
-`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-telemetry` `root` `kernelsu` `magisk` `lsposed` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
+`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-telemetry` `root` `kernelsu` `apatch` `magisk` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
 
 ---
 

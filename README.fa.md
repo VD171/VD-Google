@@ -92,7 +92,7 @@
 
 ## حریم خصوصی: بدون تله‌متری
 
-اپ VD Google **هیچ مجوزی** اعلام نمی‌کند، حتی دسترسی به اینترنت، و هیچ‌چیزی از آنچه می‌خواند هرگز از دستگاه شما خارج نمی‌شود: بدون تله‌متری، بدون تحلیل. می‌توانید این را در مانیفست و در کد منبع بررسی کنید. ماژول WebUI می‌تواند به‌روزرسانی‌های امضاشده خود را از طریق شبکه دریافت کند؛ تنها چیزی که ارسال می‌کند درخواست نسخه جدید خودش است.
+اپ VD Google **هیچ مجوزی** اعلام نمی‌کند، حتی دسترسی به اینترنت، و هیچ‌چیزی از آنچه می‌خواند هرگز از دستگاه شما خارج نمی‌شود: بدون تله‌متری، بدون تحلیل. می‌توانید این را در مانیفست و در کد منبع بررسی کنید. ماژول WebUI می‌تواند به‌روزرسانی‌های امضاشده خود را از طریق شبکه دریافت کند، و تنها چیزی که ارسال می‌کند درخواست نسخه جدید خودش است.
 
 ## پیش‌نیازها
 
@@ -106,7 +106,7 @@
 
 ## عامل‌های هوش مصنوعی
 
-VD Google یک **خروجی** JSON واحد می‌نویسد: یک نمای فوری ساختارمند و قابل‌خواندن توسط ماشین از آنچه Google روی دستگاه شما درباره RCS، Wallet و Play Integrity ثبت می‌کند، بدون هیچ داده شخصی در آن. عاملی که یک دستگاه را بازرسی می‌کند همان یک فایل را می‌خواند، به‌جای جست‌وجوی دستی در چند برنامه و پایگاه‌داده Google. برنامه و WebUI دقیقاً همان طرح‌واره را تولید می‌کنند و تولید خروجی هرگز به شبکه دست نمی‌زند. به [docs/AI-AGENTS.md](docs/AI-AGENTS.md) مراجعه کنید.
+VD Google یک **خروجی** JSON واحد می‌نویسد: یک نمای فوری ساختارمند و قابل‌خواندن توسط ماشین از آنچه Google روی دستگاه شما درباره RCS و Google Wallet / Google Pay ثبت می‌کند، بدون هیچ داده شخصی در آن. عاملی که یک دستگاه را بازرسی می‌کند همان یک فایل را می‌خواند، به‌جای جست‌وجوی دستی در چند برنامه و پایگاه‌داده Google. برنامه و WebUI دقیقاً همان طرح‌واره را تولید می‌کنند و تولید خروجی هرگز از شبکه استفاده نمی‌کند. به [docs/fa/AI-AGENTS.md](docs/fa/AI-AGENTS.md) مراجعه کنید.
 
 ## ساخت
 
@@ -116,9 +116,9 @@ VD Google یک **خروجی** JSON واحد می‌نویسد: یک نمای ف�
 
 VD Google موتور **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** را به همراه دارد (جاسازی‌شده در `webui/vdlu/`): ماژول WebUI با گرفتن فقط فایل‌های تغییریافته خود را به‌روز می‌کند (بلوک‌های محتوا-نشانی به‌همراه یک `manifest.json` امضاشده)، به‌جای دانلود دوبارهٔ کل `.zip`. نمایهٔ **سخت‌شده** امضای ed25519 را الزامی می‌کند و جلوی downgrade را می‌گیرد، و `.zip` کامل به‌عنوان جایگزین معتبر می‌ماند. اپ `.apk` تحت تأثیر نیست و خواندن روی دستگاه را بدون هیچ مجوزی نگه می‌دارد.
 
-- **فقط زنده** (بدون راه‌اندازی مجدد): به‌روزرسانی‌ها در بوت بعدی از طریق `service.sh` اعمال می‌شوند، در پس‌زمینه، و وقتی هیچ فیدی در دسترس نباشد بی‌اثرند.
-- **وضعیت** در `/data/adb/vdgoogle/vdlu/` خارج از ماژول زندگی می‌کند، پس از ری‌فلش جان سالم به در می‌برد.
-- **WebUI**: یک برگهٔ **Updates** با اعلان پیشرفت و لغو، به‌روزرسانی خودکار به‌طور پیش‌فرض روشن است و از همان‌جا خاموش می‌شود.
+- **زنده، بدون ری‌فلش**: به‌روزرسانی وقتی WebUI را باز می‌کنید یا از برگهٔ به‌روزرسانی‌ها در جای خود اعمال می‌شود، و `service.sh` هم هنگام بوت در پس‌زمینه بررسی می‌کند. اگر هیچ فیدی در دسترس نباشد کاری نمی‌کند.
+- **وضعیت** در `/data/adb/vdgoogle/vdlu/` خارج از ماژول قرار دارد، پس از ری‌فلش جان سالم به در می‌برد.
+- **WebUI**: یک برگهٔ **به‌روزرسانی‌ها** با اعلان پیشرفت و لغو، به‌روزرسانی خودکار به‌طور پیش‌فرض روشن است و از همان‌جا خاموش می‌شود.
 
 ## مستندات
 
@@ -126,7 +126,7 @@ VD Google موتور **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VD
 - **[راهنمای کاربر](https://github.com/VD171/VD-Google/wiki/fa-USER-GUIDE)**: اینکه هر صفحه چه چیزی را نشان می‌دهد و هر نتیجه چه معنایی دارد.
 - **[معماری](https://github.com/VD171/VD-Google/wiki/fa-ARCHITECTURE)** و **[ساختار فایل‌ها](https://github.com/VD171/VD-Google/wiki/fa-FILE-STRUCTURE)**: اینکه چگونه کار می‌کند و هر چیز کجاست.
 - **[حریم خصوصی](https://github.com/VD171/VD-Google/wiki/fa-PRIVACY)**: هر خواندن از طریق روت انجام می‌شود، بدون تله‌متری، و هیچ‌چیزی از آنچه می‌بینید هرگز از دستگاه خارج نمی‌شود.
-- **[باینری‌های همراه](https://github.com/VD171/VD-Google/wiki/fa-BINARIES)**: منشأ و SHA-256 هر باینری از پیش‌کامپایل‌شده، برای بررسی کامل.
+- **[باینری‌های همراه](https://github.com/VD171/VD-Google/wiki/fa-BINARIES)**: منشأ و SHA-256 هر باینریِ همراه، برای بررسی کامل.
 - **[مشارکت](https://github.com/VD171/VD-Google/wiki/fa-CONTRIBUTING)** و **[امنیت](https://github.com/VD171/VD-Google/wiki/fa-SECURITY)**.
 - **[Changelog](CHANGELOG.md)** و **[آیین‌نامه رفتار](https://github.com/VD171/VD-Google/wiki/fa-CODE_OF_CONDUCT)**.
 
@@ -134,12 +134,12 @@ VD Google موتور **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VD
 
 ## همچنین ببینید
 
-- **[COPG-VD](https://github.com/VD171/COPG-VD)**: جعل سراسری اثرانگشت دستگاه و Play Integrity، برای کل دستگاه با دامنهٔ هر اپ و یک WebUI.
+- **[COPG-VD](https://github.com/VD171/COPG-VD)**: جعل سراسری اثرانگشت دستگاه، برای کل دستگاه با دامنهٔ هر اپ و یک WebUI.
 - **[VDBackup](https://github.com/VD171/VD-Backup)**: پشتیبان‌گیری و بازیابی کامل اپ و داده با root، که به‌طور کامل از یک WebUI اداره می‌شود.
 - **[VDdropbear](https://github.com/VD171/VD-dropbear)**: یک دیمون SSH مستقل با root (Dropbear).
 - **[VDInstaller](https://github.com/VD171/VD-Installer)**: نصب‌کنندهٔ نصب جانبی روان با root برای APKهای تکی، دسته‌ای و تکه‌تکه، با کلید فعال‌سازی بررسی‌کنندهٔ Play Protect و جعل منبع نصب.
 - **[VDInfos](https://github.com/VD171/VD-Infos)**: دیباگر روش‌های دستگاه که هر مورد را از طریق هر روشی که می‌تواند آن را بخواند می‌خواند و آن‌ها را کنار هم مقایسه می‌کند.
-- **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)**: موتور به‌روزرسانی خودکار تدریجی و بدون فلش، تعبیه‌شده در ماژول‌های KernelSU، APatch و Magisk.
+- **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)**: موتور به‌روزرسانی خودکار افزایشی و بدون فلش، تعبیه‌شده در ماژول‌های KernelSU، APatch و Magisk.
 - **[VDModules](https://github.com/VD171/VD-Modules)**: خانه و فهرست اکوسیستم اندروید VD171.
 - **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: مجموعه‌داده‌ای از اثرانگشت‌های `build.prop` دستگاه‌های Pixel (فورک از [@T3SL4](https://github.com/0x11DFE)).
 - **[@VictorGabriel7Dev/mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: از Telegram به‌عنوان یک انباره اشیا از طریق یک Go CLI کوچک استفاده کنید.
@@ -163,11 +163,11 @@ VD Google موتور **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VD
 
 ## علائم تجاری
 
-VD Google یک پروژه مستقل و غیررسمی است. وابسته به Google LLC نیست و توسط آن تأیید یا حمایت مالی نمی‌شود. «Google»، «Google Wallet»، «Google Play»، «Play Integrity»، «Android» و نام‌ها و نشان‌های مرتبط، علائم تجاری Google LLC هستند. VD Google فقط آنچه را که از پیش روی دستگاه شماست می‌خواند و هیچ‌چیزی به هیچ‌کجا ارسال نمی‌کند.
+VD Google یک پروژه مستقل و غیررسمی است. وابسته به Google LLC نیست و توسط آن تأیید یا حمایت مالی نمی‌شود. «Google»، «Google Wallet»، «Google Pay»، «Google Play»، «Play Integrity»، «Android» و نام‌ها و نشان‌های مرتبط، علائم تجاری Google LLC هستند. VD Google فقط آنچه را که از پیش روی دستگاه شماست می‌خواند و هیچ‌چیزی به هیچ‌کجا ارسال نمی‌کند.
 
-## Tags
+## برچسب‌ها
 
-`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-telemetry` `root` `kernelsu` `magisk` `lsposed` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
+`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-telemetry` `root` `kernelsu` `apatch` `magisk` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
 
 ---
 

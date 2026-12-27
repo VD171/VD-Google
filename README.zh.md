@@ -69,21 +69,21 @@
 
 每个版本都有两种形式，两者都在你的设备上读取相同的信息：
 
-- **App**: `.apk`，一个普通的 Android 应用。
-- **WebUI**: `.zip`，一个在你的 root 管理器（KernelSU、APatch 或 Magisk）中刷入并从那里打开的模块。
+- **App**：`.apk`，一个普通的 Android 应用。
+- **WebUI**：`.zip`，一个在你的 root 管理器（KernelSU、APatch 或 Magisk）中刷入并从那里打开的模块。
 
 两种方式都需要 root。
 
 ## 它显示什么
 
 ### RCS
-你的号码是否可用 RCS、你的 RCS 号码、RCS 状态、配置版本、有多少联系人支持 RCS、运营商授权、在线状态（UCE），以及相关时间戳（开通、同步、上一条消息、令牌到期等）。 还会显示 Google Messages 中的 Gemini 是否就绪：Magic Compose（Gemini 的写作帮助）、设备端 AI 引擎（运行 Gemini Nano 的 AICore），以及通过 RCS 提供的 Gemini 聊天。
+你的号码是否可用 RCS、你的 RCS 号码、RCS 状态、配置版本、有多少联系人支持 RCS、运营商授权、在线状态（UCE），以及相关时间戳（开通、同步、上一条消息、令牌到期等）。还会显示 Google Messages 中的 Gemini 是否就绪：Magic Compose（Gemini 的写作帮助）、设备端 AI 引擎（运行 Gemini Nano 的 AICore），以及通过 RCS 提供的 Gemini 聊天。
 
 ### Google Wallet 和 Google Pay
-安装的是哪个支付应用，Google Wallet 还是 Google Pay（Google 按国家/地区在两者之间分配支付）、你的设备是否已通过支付认证并被列入支付许可名单、是否具备 NFC 硬件、支付服务与刷卡支付状态、你的屏幕锁是否被接受，以及是否曾添加过卡片。
+安装的是哪个支付应用，Google Wallet 还是 Google Pay（Google 按国家/地区在两者之间分配支付）、你的设备是否已通过支付认证并被列入支付许可名单、是否具备 NFC 硬件、支付服务与感应式支付状态、你的屏幕锁是否被接受，以及是否曾添加过卡片。
 
 ### DroidGuard
-Google Play 是否将此设备识别为已认证。这就是 Play 商店中显示的 Play 保护机制认证。 此设备为 Play Integrity 和 DroidGuard 缓存的认证。显示的时间是每项认证的过期时间。
+Google Play 是否将此设备识别为已认证。这就是 Play 商店中显示的 Play 保护机制认证。此设备为 Play Integrity 和 DroidGuard 缓存的认证。显示的时间是每项认证的过期时间。
 
 ### 认证（Play Integrity）
 最近请求 Google Play Integrity 为你的设备背书的应用，每个都附带其图标、名称、上次请求的完整时间，以及在当前时间窗内发出的请求数。
@@ -92,7 +92,7 @@ Google Play 是否将此设备识别为已认证。这就是 Play 商店中显�
 
 ## 隐私：无遥测
 
-VD Google 应用**不声明任何权限**，连联网权限都没有，它读取的任何内容都绝不会离开你的设备：没有遥测，没有分析。你可以在清单文件和源代码中确认这一点。WebUI 模块可以通过网络获取自己的已签名更新；它唯一发出的就是请求自己的新版本。
+VD Google 应用**不声明任何权限**，连联网权限都没有，它读取的任何内容都绝不会离开你的设备：没有遥测，没有分析。你可以在清单文件和源代码中确认这一点。WebUI 模块可以通过网络获取自己的已签名更新，它唯一发出的就是请求自己的新版本。
 
 ## 要求
 
@@ -106,7 +106,7 @@ VD Google 应用**不声明任何权限**，连联网权限都没有，它读取
 
 ## AI 代理
 
-VD Google 写出单个 JSON **导出**：一份结构化、机器可读的快照，记录 Google 在你设备上关于 RCS、Wallet 和 Play Integrity 所保存的内容，其中不含任何个人数据。审计设备的代理读取这一个文件，而无需手动翻查多个 Google 应用和数据库。应用和 WebUI 生成完全相同的结构，生成导出从不接触网络。参见 [docs/AI-AGENTS.md](docs/AI-AGENTS.md)。
+VD Google 写出单个 JSON **导出**：一份结构化、机器可读的快照，记录 Google 在你设备上关于 RCS 和 Google Wallet / Google Pay 所保存的内容，其中不含任何个人数据。审计设备的代理读取这一个文件，而无需手动翻查多个 Google 应用和数据库。应用和 WebUI 生成完全相同的结构，生成导出从不接触网络。参见 [docs/zh/AI-AGENTS.md](docs/zh/AI-AGENTS.md)。
 
 ## 构建
 
@@ -116,9 +116,9 @@ VD Google 写出单个 JSON **导出**：一份结构化、机器可读的快照
 
 VD Google 内置 **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** 引擎（随附于 `webui/vdlu/`）：WebUI 模块只拉取发生变化的文件来自我更新（内容寻址的 blob 加上签名的 `manifest.json`），而不是重新下载整个 `.zip`。**加固**配置使 ed25519 签名成为必需并阻止降级，完整的 `.zip` 仍可作为后备。`.apk` 应用不受影响，保持在设备上零权限读取。
 
-- **仅 LIVE**（无需重启）：更新在下次启动时通过 `service.sh` 在后台应用，当没有可达的 feed 时不做任何操作。
+- **实时生效，无需重新刷入**：更新会在你打开 WebUI 时或从"更新"标签页就地应用，`service.sh` 也会在开机时于后台检查。没有可达的 feed 时，它什么也不做。
 - **状态**位于模块之外的 `/data/adb/vdgoogle/vdlu/`，因此能在重新刷入后保留。
-- **WebUI**：带进度提示和取消的 **Updates** 标签页，自动更新默认开启，可在那里关闭。
+- **WebUI**：带进度提示和取消的**更新**标签页，自动更新默认开启，可在那里关闭。
 
 ## 文档
 
@@ -126,7 +126,7 @@ VD Google 内置 **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)*
 - **[用户指南](https://github.com/VD171/VD-Google/wiki/zh-USER-GUIDE)**：每个界面读取什么，以及每个结果意味着什么。
 - **[架构](https://github.com/VD171/VD-Google/wiki/zh-ARCHITECTURE)** 和 **[文件结构](https://github.com/VD171/VD-Google/wiki/zh-FILE-STRUCTURE)**：它如何工作，以及一切都在哪里。
 - **[隐私](https://github.com/VD171/VD-Google/wiki/zh-PRIVACY)**：每一次读取都经过 root，无遥测，你所看到的一切都绝不离开设备。
-- **[随附二进制文件](https://github.com/VD171/VD-Google/wiki/zh-BINARIES)**：每个预构建二进制文件的来源和 SHA-256，供完整审计。
+- **[随附二进制文件](https://github.com/VD171/VD-Google/wiki/zh-BINARIES)**：每个随附二进制文件的来源和 SHA-256，供完整审计。
 - **[贡献](https://github.com/VD171/VD-Google/wiki/zh-CONTRIBUTING)** 和 **[安全](https://github.com/VD171/VD-Google/wiki/zh-SECURITY)**。
 - **[更新日志](CHANGELOG.md)** 和 **[行为准则](https://github.com/VD171/VD-Google/wiki/zh-CODE_OF_CONDUCT)**。
 
@@ -134,7 +134,7 @@ VD Google 内置 **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)*
 
 ## 另请参阅
 
-- **[COPG-VD](https://github.com/VD171/COPG-VD)**: 对整个设备进行全局设备指纹和 Play Integrity 伪装，支持按应用范围和 WebUI。
+- **[COPG-VD](https://github.com/VD171/COPG-VD)**: 对整个设备进行全局设备指纹伪装，支持按应用范围和 WebUI。
 - **[VDBackup](https://github.com/VD171/VD-Backup)**: 以 root 权限完整备份和恢复应用与数据，全部通过 WebUI 操作。
 - **[VDdropbear](https://github.com/VD171/VD-dropbear)**: 一个独立的 root SSH 守护进程（Dropbear）。
 - **[VDInstaller](https://github.com/VD171/VD-Installer)**: 一款顺畅的 root 侧载安装器，支持单个、批量和分割 APK，带 Play Protect 验证器开关和安装来源伪装。
@@ -159,15 +159,15 @@ VD Google 内置 **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)*
 
 ## 许可证
 
-**GNU AGPL-3.0-or-later**: 参见 [LICENSE](LICENSE)。Copyleft，包含网络条款：任何运行修改版（即使作为服务）的人都必须提供其源代码。特意选择它以保持各分支开放。
+**GNU AGPL-3.0-or-later**：参见 [LICENSE](LICENSE)。Copyleft，包含网络条款：任何运行修改版（即使作为服务）的人都必须提供其源代码。特意选择它以保持各分支开放。
 
 ## 商标
 
-VD Google 是一个独立的非官方项目。它与 Google LLC 无关，未获其认可或赞助。"Google"、"Google Wallet"、"Google Play"、"Play Integrity"、"Android" 以及相关名称和标志均为 Google LLC 的商标。VD Google 仅读取你设备上已有的内容，不会向任何地方发送任何东西。
+VD Google 是一个独立的非官方项目。它与 Google LLC 无关，未获其认可或赞助。"Google"、"Google Wallet"、"Google Pay"、"Google Play"、"Play Integrity"、"Android" 以及相关名称和标志均为 Google LLC 的商标。VD Google 仅读取你设备上已有的内容，不会向任何地方发送任何东西。
 
 ## 标签
 
-`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-telemetry` `root` `kernelsu` `magisk` `lsposed` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
+`android` `privacy` `security` `rcs` `google-wallet` `play-integrity` `attestation` `nfc` `tap-to-pay` `no-telemetry` `root` `kernelsu` `apatch` `magisk` `on-device` `kotlin` `jetpack-compose` `material3` `vdgoogle`
 
 ---
 
