@@ -40,6 +40,7 @@ on:
       - 'README.md'
       - '.github/workflows/wiki-sync.yml'
       - '.github/scripts/gen_wiki.sh'
+      - '.github/scripts/wiki-taglines.tsv'
   workflow_dispatch: {}
 
 permissions:
