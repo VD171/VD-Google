@@ -88,9 +88,9 @@ private fun carrierLabel(name: String?, mcc: String?, mnc: String?): String? {
     val mc = mcc?.trim()?.takeIf { it.isNotBlank() }
     val mn = mnc?.trim()?.takeIf { it.isNotBlank() }
     return when {
-        nm != null && mc != null -> "$nm ($mc/$mn)"
+        nm != null && mc != null -> "$nm ($mc/${mn.orEmpty()})"
         nm != null -> nm
-        mc != null -> "$mc/$mn"
+        mc != null -> "$mc/${mn.orEmpty()}"
         else -> null
     }
 }
@@ -110,16 +110,18 @@ private fun domainCarrier(domain: String?): String? {
 object Root {
     @Volatile private var pkgList: List<String>? = null
 
+    fun invalidatePkgCache() { pkgList = null }
+
     suspend fun text(path: String): String? = RootRepo.readText(path)
 
     suspend fun glob(pattern: String): String? =
         RootRepo.exec("ls -1 $pattern 2>/dev/null")?.lineSequence()?.map { it.trim() }?.firstOrNull { it.isNotEmpty() }
 
-    suspend fun present(pkg: String): Boolean {
+    suspend fun present(pkg: String): Boolean? {
         val list = pkgList ?: RootRepo.exec("pm list packages")
             ?.lineSequence()?.mapNotNull { it.removePrefix("package:").trim().ifEmpty { null } }?.toList()
             ?.takeIf { it.isNotEmpty() }?.also { pkgList = it }
-            ?: return false
+            ?: return null
         return pkg in list
     }
 
@@ -244,7 +246,7 @@ object WalletReader {
             val field = (tag ushr 3).toInt()
             when ((tag and 7).toInt()) {
                 0 -> { var v = 0L; var sh = 0; while (i < b.size) { val x = b[i].toInt() and 0xff; i++; v = v or ((x.toLong() and 0x7f) shl sh); sh += 7; if (x and 0x80 == 0) break }; if (field !in out) out[field] = v }
-                2 -> { var ln = 0; var sh = 0; while (i < b.size) { val x = b[i].toInt() and 0xff; i++; ln = ln or ((x and 0x7f) shl sh); sh += 7; if (x and 0x80 == 0) break }; i += ln }
+                2 -> { var ln = 0; var sh = 0; while (i < b.size) { val x = b[i].toInt() and 0xff; i++; ln = ln or ((x and 0x7f) shl sh); sh += 7; if (x and 0x80 == 0) break }; if (ln < 0 || ln > b.size - i) return out; i += ln }
                 5 -> i += 4
                 1 -> i += 8
                 else -> return out
@@ -255,12 +257,22 @@ object WalletReader {
 
     suspend fun resetAttestation(): Boolean =
         RootRepo.exec(
-            "am force-stop com.google.android.gms; sleep 1; " +
-                "[ -f '$TAP' ] || { echo VDFAIL; exit 0; }; " +
-                "tmp=\"$TAP.vdtmp.\$\$\"; " +
-                "grep -v 'name=\"last_attestation_result' '$TAP' > \"\$tmp\" 2>/dev/null; " +
-                "if [ -s \"\$tmp\" ]; then cat \"\$tmp\" > '$TAP' && echo VDOK || echo VDFAIL; " +
-                "else echo VDFAIL; fi; rm -f \"\$tmp\"",
+            """
+            umask 077; f='$TAP'; tmp="${'$'}f.vdtmp.${'$'}${'$'}"
+            [ -f "${'$'}f" ] || { echo VDFAIL; exit 0; }
+            old=${'$'}(grep -o 'last_attestation_result_time" value="[^"]*"' "${'$'}f")
+            for n in 1 2 3; do
+              am force-stop com.google.android.gms >/dev/null 2>&1 || { echo VDFAIL; exit 0; }
+              grep -v 'name="last_attestation_result' "${'$'}f" > "${'$'}tmp" 2>/dev/null
+              [ -s "${'$'}tmp" ] && cat "${'$'}tmp" > "${'$'}f" && rm -f "${'$'}f.bak"
+              rm -f "${'$'}tmp"
+              am force-stop com.google.android.gms >/dev/null 2>&1 || { echo VDFAIL; exit 0; }
+              sleep 2
+              if [ -n "${'$'}old" ]; then grep -qF "${'$'}old" "${'$'}f"; else grep -q 'name="last_attestation_result' "${'$'}f"; fi || { echo VDOK; exit 0; }
+            done
+            echo VDFAIL
+            """.trimIndent(),
+            timeoutSeconds = 40,
         )?.contains("VDOK") == true
 }
 

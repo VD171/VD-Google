@@ -21,6 +21,10 @@
 #  E-mail         : vd.priv8@pm.me
 # ======================================================================
 
+# Fast sanity check on every push/PR: shell lint + JSON validation + the self-contained guards
+# (i18n accents, WebUI a11y, provenance, self-tests) + a build smoke test. The real signed build
+# and the tag + release live in release.yml.
+
 name: CI
 
 on:
@@ -35,7 +39,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Shell lint
         run: |
@@ -47,8 +51,11 @@ jobs:
 
       - name: Validate JSON
         run: |
+          # filename passed as argv, never interpolated into the python source (a PR-controlled
+          # lang/<name>.json with a quote cannot break out and run code on the runner).
           for f in VDGoogle/webui/update.json VDGoogle/webui/webroot/config.json VDGoogle/webui/webroot/lang/*.json; do
-            python3 -c "import json,sys; json.load(open('$f'))" && echo "ok $f"
+            [ -e "$f" ] || continue
+            python3 -c 'import json,sys; json.load(open(sys.argv[1]))' "$f" || { echo "invalid JSON: $f"; exit 1; }
           done
 
       - name: update.json matches module.prop (regen drift guard)
@@ -59,14 +66,35 @@ jobs:
           bash tools/gen-update-json.sh
           git diff --exit-code VDGoogle/webui/update.json
 
-      - name: Kit guards (release-workflow-lint + binary provenance)
+      - name: App and module carry the same version
         run: |
-          # Self-contained guards (check only this repo) - gate HERE. vendor-parity (vs the private
-          # kit) compares against a separate canonical repo not fetched in CI, so it is enforced in
-          # the local pre-push ritual (no CI secret, by design).
-          sh .github/scripts/release-workflow-lint.sh .
-          sh .github/scripts/provenance-check.sh .
-          echo "vendor-parity: enforced in the local pre-push ritual"
+          mod=$(sed -n 's/^version=v//p; s/^versionCode=//p' VDGoogle/webui/module.prop | tr '\n' ' ')
+          app=$(sed -n 's/^ *versionName = "\(.*\)"/\1/p; s/^ *versionCode = \([0-9]*\)$/\1/p' VDGoogle/app/build.gradle.kts | sort -V | tr '\n' ' ')
+          echo "module: $mod app: $app"
+          [ "$mod" = "$app" ] || { echo "version mismatch between module.prop and build.gradle.kts"; exit 1; }
+
+      # i18n accent-fold guard: a translated file whose diacritics were ASCII-folded by a
+      # sync/processing pipeline is a silent regression. Self-contained vendored guard over the repo
+      # (READMEs + docs/<lang> + webroot/lang); needs no kit canonical, so it ACTUALLY GATES in CI.
+      - name: i18n accent-fold guard
+        run: |
+          acc=""
+          for c in .github/scripts/i18n-accents.sh tooling/i18n-accents.sh; do
+            [ -f "$c" ] && { acc="$c"; break; }
+          done
+          if [ -n "$acc" ]; then sh "$acc" .; else echo "i18n-accents: not vendored here; enforced in the local pre-push checks"; fi
+
+      # a11y guard: the WebUI's own custom controls must keep complete WAI-ARIA
+      # (role=dialog+aria-modal+label, role=tab+aria-selected, role=button+tabindex) and carry no bare
+      # inline onclick. GATING since the fleet converged (2026-12-24). Self-contained vendored guard
+      # over webroot; skips clean if not vendored (deferred to the local pre-push checks).
+      - name: a11y guard (WebUI WAI-ARIA)
+        run: |
+          a11y=""
+          for c in .github/scripts/a11y-lint.sh tooling/a11y-lint.sh; do
+            [ -f "$c" ] && { a11y="$c"; break; }
+          done
+          if [ -n "$a11y" ]; then sh "$a11y" .; else echo "a11y-lint: not vendored here; enforced in the local pre-push checks"; fi
 
       - name: Export schema parity (app <-> WebUI)
         run: |
@@ -74,14 +102,56 @@ jobs:
           python3 .github/scripts/export-parity.py --self-test
           python3 .github/scripts/export-parity.py .
 
-      - name: i18n accent-fold guard (docs translations)
+      # Kit guards. The self-contained ones gate HERE; vendor-parity compares against
+      # the private kit canonical (unreachable in CI, no CI secret by design) so it is enforced in the
+      # local pre-push checks. Each branch says HONESTLY whether it ran or is deferred, never a silent pass.
+      - name: Kit guards (release-workflow-lint + binary provenance)
         run: |
-          # Catch ASCII-folded accented-Latin translations (docs/, README.<code>.md, webroot/lang).
-          # Guards the docs on every push/PR that touches them; this is NOT a release gate.
-          sh .github/scripts/i18n-accents.sh .
+          sh .github/scripts/release-workflow-lint.sh .
+          sh .github/scripts/provenance-check.sh .
+          echo "vendor-parity: compares against the private canonical, unreachable in CI; enforced in the local pre-push checks (intentionally not a CI gate)"
 
+      # Engine parity: the VDLU engine + widget (webui/webroot/vdlu.js|css, webui/vdlu/) is
+      # vendored from a SEPARATE canonical repo (VDLiveUpdate), outside vendor-parity's scope. Needs the
+      # canonical checked out beside this repo (../VDLiveUpdate); skips clean in CI, enforced in the local pre-push checks.
+      - name: Engine parity (vendored VDLU engine vs canonical)
+        run: |
+          ep=""
+          for c in .github/scripts/engine-parity.sh tooling/engine-parity.sh; do
+            [ -f "$c" ] && { ep="$c"; break; }
+          done
+          if [ -n "$ep" ]; then sh "$ep" .; else echo "engine-parity: canonical (VDLiveUpdate) not checked out; enforced in the local pre-push checks"; fi
+
+      # SELinux pm-install staging lint: a module that installs an APK by session MUST stage
+      # it in /data/local/tmp first (system_server cannot read /data/adb under SELinux). VD Google does not
+      # pm-install an APK, so this is structural, it skips clean when the guard is not vendored.
+      - name: SELinux pm-install staging lint
+        run: |
+          ps=""
+          for c in .github/scripts/selinux-pm-stage-lint.sh tooling/selinux-pm-stage-lint.sh; do
+            [ -f "$c" ] && { ps="$c"; break; }
+          done
+          if [ -n "$ps" ]; then sh "$ps" .; else echo "selinux-pm-stage-lint: not vendored here (VD Google does not pm-install); enforced in the local pre-push checks"; fi
+
+      # Vendored-guard self-tests (a checker that cannot fail proves nothing): the kit is unreachable in
+      # CI, so a vendored guard's "OK" is only trustworthy if the guard can still FAIL. Every vendored guard
+      # that supports --self-test injects a known violation into a throwaway fixture and asserts it is
+      # caught. Covers the flash-time sha256-gate (webui/.vd/) and the CI guards (.github/scripts/).
+      - name: Vendored guard self-tests
+        run: |
+          rc=0; ran=0
+          for g in .github/scripts/*.sh VDGoogle/webui/.vd/*.sh; do
+            [ -f "$g" ] || continue
+            grep -q -- '--self-test' "$g" || continue
+            ran=$((ran+1))
+            if sh "$g" --self-test; then echo "self-test ok: $g"; else echo "SELF-TEST FAILED: $g"; rc=1; fi
+          done
+          [ "$ran" = 0 ] && echo "no vendored guard exposes --self-test here (nothing to prove)"
+          exit $rc
+
+      # --- module-specific sanity build: VD Google ships an Android app (APK), built here unsigned ---
       - name: Set up JDK 17
-        uses: actions/setup-java@v6
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
         with:
           distribution: temurin
           java-version: '17'
@@ -103,11 +173,12 @@ jobs:
 
       - name: Assemble WebUI module zip (sanity)
         run: |
-          cd VDGoogle/webui && zip -r9 "$GITHUB_WORKSPACE/VD-Google-webui-ci.zip" .
+          bash VDGoogle/webui/package.sh
+          sh .github/scripts/zip-orphan-check.sh dist/*.zip
 
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: VD-Google-ci
           path: |
             VDGoogle/app/build/outputs/apk/debug/*.apk
-            VD-Google-webui-ci.zip
+            dist/*.zip

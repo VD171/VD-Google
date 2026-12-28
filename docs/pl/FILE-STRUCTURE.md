@@ -33,33 +33,44 @@ Jak rozłożone jest repozytorium VD Google, abyś mógł się odnaleźć w kodz
 
 ```
 VD-Google/
-├── README.md, README.<lang>.md       # the readme, in 21 languages
+├── README.md, README.<lang>.md       # readme, w 22 językach
 ├── LICENSE                           # GNU AGPL-3.0-or-later
-├── CHANGELOG.md                      # user-facing release notes
-├── images/                           # screenshots used by the readme
-├── docs/                             # this documentation (source of the wiki)
-│   ├── USER-GUIDE.md, ARCHITECTURE.md, PRIVACY.md, BINARIES.md, FILE-STRUCTURE.md
-│   └── <lang>/                       # the same docs in each language
-├── tools/                            # maintenance scripts (wiki, docs nav)
-├── .github/                          # CI and the wiki-sync workflow
+├── CHANGELOG.md                      # informacje o wydaniu dla użytkownika
+├── CONTRIBUTING.md, CODE_OF_CONDUCT.md, SECURITY.md   # zarządzanie (kanoniczny angielski)
+├── images/                           # logo i grafiki promocyjne
+├── docs/                             # ta dokumentacja (źródło wiki)
+│   ├── USER-GUIDE.md, ARCHITECTURE.md, PRIVACY.md, BINARIES.md, FILE-STRUCTURE.md, AI-AGENTS.md
+│   ├── screenshots/<lang>/           # zrzuty ekranu aplikacji, według języka
+│   └── <lang>/                       # te same dokumenty w każdym języku
+├── tools/                            # gen-update-json.sh, który zapisuje update.json
+├── .github/                          # workflow CI, wydań i wiki-sync
 │   ├── workflows/
-│   └── scripts/gen_wiki.sh
-└── VDGoogle/                         # the Gradle project
-    ├── app/                          # the Android app
+│   └── scripts/                      # gen_wiki.sh, build_bin.sh, kontrole proweniencji
+└── VDGoogle/                         # projekt Gradle
+    ├── app/                          # aplikacja Android
     │   └── src/main/
     │       ├── java/ru/vd171/vdgoogle/
-    │       │   ├── data/             # the readers and their data models
-    │       │   ├── ui/               # Compose screens and view model
-    │       │   ├── root/             # the libsu RootService bridge
-    │       │   └── util/             # export, formatting, action log
-    │       ├── res/                  # layouts and the 21-language strings
-    │       └── assets/bin/           # the bundled sqlite3 (see BINARIES.md)
-    └── webui/                        # the WebUI module
-        ├── module.prop, customize.sh, update.json
-        ├── bin/                      # the bundled sqlite3, per ABI
-        └── webroot/                  # the HTML/JS/CSS WebUI
-            ├── index.html, scripts.js
-            └── lang/                 # the 21-language strings for the WebUI
+    │       │   ├── MainActivity.kt, VDGoogleApp.kt
+    │       │   ├── data/             # czytniki i ich modele danych
+    │       │   ├── ui/               # ekrany Compose i view model
+    │       │   ├── root/             # most libsu RootService
+    │       │   └── util/             # eksport, formatowanie, dziennik akcji
+    │       ├── cpp/                  # ksusu.c, pomocnik root-exec (kompilowany do .so)
+    │       ├── aidl/                 # interfejs IPC RootService
+    │       ├── res/                  # ikony, motywy i ciągi w 22 językach
+    │       └── assets/bin/           # dołączony sqlite3 (zobacz BINARIES.md)
+    ├── dex/                          # źródła pomocniczego dex dla WebUI
+    └── webui/                        # moduł WebUI
+        ├── module.prop, customize.sh, service.sh, uninstall.sh, update.json, package.sh
+        ├── bin/                      # dołączony sqlite3, na ABI
+        ├── etc/                      # vdgoogle_helper.dex, pomocnik na urządzeniu (budowany z dex/)
+        ├── vdlu/                     # podpisany podsystem samoaktualizacji
+        │   ├── update.sh, vdlu-verify, config.default
+        │   ├── keyring/              # klucz publiczny projektu
+        │   └── verify/<abi>/         # weryfikator ed25519-mini (zobacz BINARIES.md)
+        └── webroot/                  # WebUI w HTML/JS/CSS
+            ├── index.html, scripts.js, shell.js, boot.js, ns.js, i18n.js, cs-dropdown.js, vdlu.js
+            └── lang/                 # ciągi w 22 językach dla WebUI
 ```
 
 ## Gdzie co żyje
@@ -67,11 +78,10 @@ VD-Google/
 - **Czytniki**: co VD Google czyta i jak to czyta, żyją wyłącznie w
   `VDGoogle/app/src/main/java/ru/vd171/vdgoogle/data/` (aplikacja) i
   `VDGoogle/webui/webroot/scripts.js` (WebUI). Oba odzwierciedlają się nawzajem dokładnie.
-- **Teksty** są jedynym źródłem każdej etykiety, w 21 językach: aplikacja pod
-  `res/values*/strings.xml`, WebUI pod `webroot/lang/`. Etykieta nigdy nie jest pisana
-  dwa razy.
+- **Teksty** zawierają każdą etykietę w 22 językach, w dwóch lustrzanych zestawach: aplikacja w
+  `res/values*/strings.xml`, WebUI w `webroot/lang/`. Etykietę zmienioną w jednym zmienia się też w drugim.
 - **Dokumentacja** żyje w `docs/`. Jest źródłem prawdy dla wiki projektu, wiki jest z niej
-  generowane (zobacz `tools/` i `.github/scripts/gen_wiki.sh`).
+  generowane (zobacz `.github/scripts/gen_wiki.sh`).
 - **Wbudowane narzędzie** (`sqlite3`) żyje w `assets/bin/` dla aplikacji i `bin/` dla
   modułu, i jest udokumentowane w [Wbudowane pliki binarne](BINARIES.md).
 
@@ -84,13 +94,11 @@ Zobacz readme, aby dowiedzieć się, jak budować.
 
 Na urządzeniu moduł WebUI przechowuje swój stan pod `/data/adb/vdgoogle/`:
 
-- `scratch/`: krótkotrwałe kopie bazy danych, brane na bok, aby zapytanie nigdy nie
-  dotykało żywego pliku. Każdy odczyt usuwa swoje własne kopie, a wszelkie pozostałości po
-  przerwanym uruchomieniu są czyszczone przy następnym otwarciu WebUI. Nic tutaj nie jest
-  przechowywane.
-- `actions.jsonl`: lokalny log działań zmieniających stan (wyczyszczenie pamięci
-  podręcznej Google Wallet), po jednej linii JSON każde, ograniczony do ostatnich 200
+- `.job-*`: krótkotrwały obszar roboczy jednego odczytu w tle: jego wynik oraz kopie bazy danych odkładane na bok, aby zapytanie nigdy nie dotykało żywego pliku. Każdy odczyt usuwa swój własny, a wszelkie pozostałości po przerwanym uruchomieniu są czyszczone przez późniejszy odczyt. Nic tutaj nie jest przechowywane.
+- `actions.jsonl`: lokalny log działań (wyczyszczenie pamięci
+  podręcznej Google Wallet / Google Pay i każdy eksport), po jednej linii JSON każde, ograniczony do ostatnich 200
   wpisów. Nigdy nie opuszcza urządzenia.
+- `vdlu/`: ustawienia i stan samoaktualizacji. Znajdują się poza modułem, więc jego ponowna instalacja ich nie resetuje.
 
 Aplikacja przechowuje te same krótkotrwałe kopie scratch we własnej prywatnej pamięci
 podręcznej, a swój log działań zapisuje wewnątrz własnego prywatnego katalogu plików.

@@ -110,11 +110,11 @@ VD Google tek bir JSON **dışa aktarım** yazar: Google'ın cihazınızda RCS v
 
 ## Derleme
 
-Her zaman release, asla debug. Android uygulaması `VDGoogle/` dizininden `./gradlew assembleRelease` ile derlenir, WebUI modülü `webui/package.sh` ile paketlenir. Tek yerel ikili dosya `sqlite3`'tür, Termux deposundan kitaplık kapanışıyla birlikte alınır ve SHA-256'sı ile kaydedilir. Bkz. [Katkıda bulunma](CONTRIBUTING.md), [Birlikte gelen ikili dosyalar](https://github.com/VD171/VD-Google/wiki/BINARIES) ve [wiki](https://github.com/VD171/VD-Google/wiki).
+Her zaman release, asla debug. Android uygulaması `VDGoogle/` dizininden `./gradlew assembleRelease` ile derlenir, WebUI modülü `webui/package.sh` ile paketlenir. Yerel ikili dosya `sqlite3`, kamu malı SQLite amalgamation'ından Android NDK ile derlenir ve SHA-256'sı ile kaydedilir. Bkz. [Katkıda bulunma](docs/tr/CONTRIBUTING.md), [Birlikte gelen ikili dosyalar](https://github.com/VD171/VD-Google/wiki/tr-BINARIES) ve [wiki](https://github.com/VD171/VD-Google/wiki/tr-Home).
 
 ## Artımlı güncellemeler (VDLU)
 
-VD Google, **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** motorunu içerir (`webui/vdlu/` içine gömülü): WebUI modülü tüm `.zip` dosyasını yeniden indirmek yerine yalnızca değişen dosyaları çekerek kendini günceller (içerik adresli bloblar ve imzalı bir `manifest.json`). **Sertleştirilmiş** profil ed25519 imzasını zorunlu kılar ve sürüm düşürmeyi engeller, tam `.zip` ise yedek olarak geçerli kalır. `.apk` uygulaması bundan etkilenmez ve cihaz üzerindeki okumalarını hiçbir izin olmadan sürdürür.
+VD Google, **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** motorunu içerir (`webui/vdlu/` içine gömülü): WebUI modülü tüm `.zip` dosyasını yeniden indirmek yerine yalnızca değişen dosyaları çekerek kendini günceller (içerik adresli bloblar ve imzalı bir `manifest.json`). **hardened** profili ed25519 imzasını zorunlu kılar ve sürüm düşürmeyi engeller, tam `.zip` ise yedek olarak geçerli kalır. `.apk` uygulaması bundan etkilenmez ve cihaz üzerindeki okumalarını hiçbir izin olmadan sürdürür.
 
 - **Canlı, yeniden flaşlama yok**: bir güncelleme, WebUI'yi açtığınızda veya Güncellemeler sekmesinden yerinde uygulanır, `service.sh` de açılışta arka planda denetler. Erişilebilir bir feed yoksa hiçbir şey yapmaz.
 - **Durum** modülün dışında `/data/adb/vdgoogle/vdlu/` içinde yaşar, böylece yeniden flaşlamadan sağ çıkar.

@@ -34,33 +34,44 @@ bulabilirsiniz.
 
 ```
 VD-Google/
-├── README.md, README.<lang>.md       # the readme, in 21 languages
+├── README.md, README.<lang>.md       # readme, 22 dilde
 ├── LICENSE                           # GNU AGPL-3.0-or-later
-├── CHANGELOG.md                      # user-facing release notes
-├── images/                           # screenshots used by the readme
-├── docs/                             # this documentation (source of the wiki)
-│   ├── USER-GUIDE.md, ARCHITECTURE.md, PRIVACY.md, BINARIES.md, FILE-STRUCTURE.md
-│   └── <lang>/                       # the same docs in each language
-├── tools/                            # maintenance scripts (wiki, docs nav)
-├── .github/                          # CI and the wiki-sync workflow
+├── CHANGELOG.md                      # kullanıcıya yönelik sürüm notları
+├── CONTRIBUTING.md, CODE_OF_CONDUCT.md, SECURITY.md   # yönetişim (İngilizce kanonik)
+├── images/                           # logo ve tanıtım görselleri
+├── docs/                             # bu belgeler (wiki'nin kaynağı)
+│   ├── USER-GUIDE.md, ARCHITECTURE.md, PRIVACY.md, BINARIES.md, FILE-STRUCTURE.md, AI-AGENTS.md
+│   ├── screenshots/<lang>/           # uygulama ekran görüntüleri, dile göre
+│   └── <lang>/                       # her dilde aynı belgeler
+├── tools/                            # gen-update-json.sh, update.json dosyasını yazar
+├── .github/                          # CI, sürüm ve wiki-sync iş akışları
 │   ├── workflows/
-│   └── scripts/gen_wiki.sh
-└── VDGoogle/                         # the Gradle project
-    ├── app/                          # the Android app
+│   └── scripts/                      # gen_wiki.sh, build_bin.sh, köken denetimleri
+└── VDGoogle/                         # Gradle projesi
+    ├── app/                          # Android uygulaması
     │   └── src/main/
     │       ├── java/ru/vd171/vdgoogle/
-    │       │   ├── data/             # the readers and their data models
-    │       │   ├── ui/               # Compose screens and view model
-    │       │   ├── root/             # the libsu RootService bridge
-    │       │   └── util/             # export, formatting, action log
-    │       ├── res/                  # layouts and the 21-language strings
-    │       └── assets/bin/           # the bundled sqlite3 (see BINARIES.md)
-    └── webui/                        # the WebUI module
-        ├── module.prop, customize.sh, update.json
-        ├── bin/                      # the bundled sqlite3, per ABI
-        └── webroot/                  # the HTML/JS/CSS WebUI
-            ├── index.html, scripts.js
-            └── lang/                 # the 21-language strings for the WebUI
+    │       │   ├── MainActivity.kt, VDGoogleApp.kt
+    │       │   ├── data/             # okuyucular ve veri modelleri
+    │       │   ├── ui/               # Compose ekranları ve view model
+    │       │   ├── root/             # libsu RootService köprüsü
+    │       │   └── util/             # dışa aktarma, biçimlendirme, işlem günlüğü
+    │       ├── cpp/                  # ksusu.c, root-exec yardımcısı (bir .so olarak derlenir)
+    │       ├── aidl/                 # RootService IPC arayüzü
+    │       ├── res/                  # simgeler, temalar ve 22 dillik dizeler
+    │       └── assets/bin/           # paketlenmiş sqlite3 (bkz. BINARIES.md)
+    ├── dex/                          # WebUI yardımcı dex dosyasının kaynağı
+    └── webui/                        # WebUI modülü
+        ├── module.prop, customize.sh, service.sh, uninstall.sh, update.json, package.sh
+        ├── bin/                      # paketlenmiş sqlite3, ABI başına
+        ├── etc/                      # vdgoogle_helper.dex, cihaz üzerindeki yardımcı (dex/ dizininden derlenir)
+        ├── vdlu/                     # imzalı öz güncelleme alt sistemi
+        │   ├── update.sh, vdlu-verify, config.default
+        │   ├── keyring/              # proje açık anahtarı
+        │   └── verify/<abi>/         # ed25519-mini doğrulayıcı (bkz. BINARIES.md)
+        └── webroot/                  # HTML/JS/CSS WebUI
+            ├── index.html, scripts.js, shell.js, boot.js, ns.js, i18n.js, cs-dropdown.js, vdlu.js
+            └── lang/                 # WebUI için 22 dillik dizeler
 ```
 
 ## Her şeyin yeri
@@ -69,10 +80,9 @@ VD-Google/
   `VDGoogle/app/src/main/java/ru/vd171/vdgoogle/data/` (uygulama) ve
   `VDGoogle/webui/webroot/scripts.js` (WebUI) içinde yaşar. İkisi birbirini tam olarak
   yansıtır.
-- **Dizeler**, 21 dilde her etiketin tek kaynağıdır: uygulama `res/values*/strings.xml`
-  altında, WebUI `webroot/lang/` altında. Bir etiket asla iki kez yazılmaz.
+- **Dizeler**, her etiketi 22 dilde, birbirini yansıtan iki küme halinde tutar: uygulama `res/values*/strings.xml` altında, WebUI `webroot/lang/` altında. Birinde değiştirilen bir etiket diğerinde de değiştirilir.
 - **Belgeler**, `docs/` içinde yaşar. Proje wiki'sinin doğruluk kaynağıdır, wiki ondan
-  üretilir (bkz. `tools/` ve `.github/scripts/gen_wiki.sh`).
+  üretilir (bkz. `.github/scripts/gen_wiki.sh`).
 - **Paket içindeki araç** (`sqlite3`), uygulama için `assets/bin/` ve modül için `bin/`
   içinde yaşar ve [Paket içindeki ikililer](BINARIES.md) belgesinde belgelenmiştir.
 
@@ -85,12 +95,9 @@ edilmez). Nasıl derleneceği için benioku dosyasına bakın.
 
 Cihazda, WebUI modülü durumunu `/data/adb/vdgoogle/` altında tutar:
 
-- `scratch/`: bir veritabanının kısa ömürlü kopyaları, bir sorgunun canlı dosyaya asla
-  dokunmaması için kenara alınır. Her okuma kendi kopyalarını siler ve kesintiye uğramış
-  bir çalıştırmadan kalan her şey, WebUI bir sonraki açılışında temizlenir. Burada hiçbir
-  şey saklanmaz.
-- `actions.jsonl`: durumu değiştiren eylemlerin (Google Wallet önbellek temizleme) yerel
-  günlüğü, her biri bir JSON satırı, son 200 girdiyle sınırlı. Cihazdan asla çıkmaz.
+- `.job-*`: tek bir arka plan okumasının kısa ömürlü geçici çalışma alanı: çıktısı ve bir sorgunun canlı dosyaya asla dokunmaması için kenara alınan veritabanı kopyaları. Her okuma kendininkini siler ve kesintiye uğramış bir çalıştırmadan kalan her şey sonraki bir okumada temizlenir. Burada hiçbir şey saklanmaz.
+- `actions.jsonl`: eylemlerin (Google Wallet / Google Pay önbellek temizleme ve her dışa aktarma) yerel günlüğü, her biri bir JSON satırı, son 200 girdiyle sınırlı. Cihazdan asla çıkmaz.
+- `vdlu/`: kendi kendini güncelleme ayarları ve durumu. Modülün dışında dururlar, bu yüzden modülü yeniden kurmak onları sıfırlamaz.
 
 Uygulama ise aynı kısa ömürlü scratch kopyalarını kendi özel önbelleğinde tutar ve eylem
 günlüğünü kendi özel dosyalar dizininin içine yazar.

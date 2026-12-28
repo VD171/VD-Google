@@ -33,33 +33,44 @@ Hur VD Google-arkivet är upplagt, så att du kan hitta runt i källkoden.
 
 ```
 VD-Google/
-├── README.md, README.<lang>.md       # the readme, in 21 languages
+├── README.md, README.<lang>.md       # readme-filen, på 22 språk
 ├── LICENSE                           # GNU AGPL-3.0-or-later
-├── CHANGELOG.md                      # user-facing release notes
-├── images/                           # screenshots used by the readme
-├── docs/                             # this documentation (source of the wiki)
-│   ├── USER-GUIDE.md, ARCHITECTURE.md, PRIVACY.md, BINARIES.md, FILE-STRUCTURE.md
-│   └── <lang>/                       # the same docs in each language
-├── tools/                            # maintenance scripts (wiki, docs nav)
-├── .github/                          # CI and the wiki-sync workflow
+├── CHANGELOG.md                      # versionsinformation för användaren
+├── CONTRIBUTING.md, CODE_OF_CONDUCT.md, SECURITY.md   # styrning (engelska är kanonisk)
+├── images/                           # logotyp och reklambilder
+├── docs/                             # denna dokumentation (källa till wikin)
+│   ├── USER-GUIDE.md, ARCHITECTURE.md, PRIVACY.md, BINARIES.md, FILE-STRUCTURE.md, AI-AGENTS.md
+│   ├── screenshots/<lang>/           # appens skärmbilder, per språk
+│   └── <lang>/                       # samma dokument på varje språk
+├── tools/                            # gen-update-json.sh, som skriver update.json
+├── .github/                          # arbetsflöden för CI, release och wiki-sync
 │   ├── workflows/
-│   └── scripts/gen_wiki.sh
-└── VDGoogle/                         # the Gradle project
-    ├── app/                          # the Android app
+│   └── scripts/                      # gen_wiki.sh, build_bin.sh, härkomstkontroller
+└── VDGoogle/                         # Gradle-projektet
+    ├── app/                          # Android-appen
     │   └── src/main/
     │       ├── java/ru/vd171/vdgoogle/
-    │       │   ├── data/             # the readers and their data models
-    │       │   ├── ui/               # Compose screens and view model
-    │       │   ├── root/             # the libsu RootService bridge
-    │       │   └── util/             # export, formatting, action log
-    │       ├── res/                  # layouts and the 21-language strings
-    │       └── assets/bin/           # the bundled sqlite3 (see BINARIES.md)
-    └── webui/                        # the WebUI module
-        ├── module.prop, customize.sh, update.json
-        ├── bin/                      # the bundled sqlite3, per ABI
-        └── webroot/                  # the HTML/JS/CSS WebUI
-            ├── index.html, scripts.js
-            └── lang/                 # the 21-language strings for the WebUI
+    │       │   ├── MainActivity.kt, VDGoogleApp.kt
+    │       │   ├── data/             # läsarna och deras datamodeller
+    │       │   ├── ui/               # Compose-skärmar och view model
+    │       │   ├── root/             # libsu RootService-bryggan
+    │       │   └── util/             # export, formatering, åtgärdslogg
+    │       ├── cpp/                  # ksusu.c, root-exec-hjälparen (byggd till en .so)
+    │       ├── aidl/                 # RootService IPC-gränssnittet
+    │       ├── res/                  # ikoner, teman och strängarna på 22 språk
+    │       └── assets/bin/           # den medföljande sqlite3 (se BINARIES.md)
+    ├── dex/                          # källkod till WebUI:s hjälpar-dex
+    └── webui/                        # WebUI-modulen
+        ├── module.prop, customize.sh, service.sh, uninstall.sh, update.json, package.sh
+        ├── bin/                      # den medföljande sqlite3, per ABI
+        ├── etc/                      # vdgoogle_helper.dex, hjälparen på enheten (byggd från dex/)
+        ├── vdlu/                     # det signerade självuppdateringssystemet
+        │   ├── update.sh, vdlu-verify, config.default
+        │   ├── keyring/              # projektets publika nyckel
+        │   └── verify/<abi>/         # ed25519-mini-verifieraren (se BINARIES.md)
+        └── webroot/                  # WebUI i HTML/JS/CSS
+            ├── index.html, scripts.js, shell.js, boot.js, ns.js, i18n.js, cs-dropdown.js, vdlu.js
+            └── lang/                 # strängarna på 22 språk för WebUI
 ```
 
 ## Var saker lever
@@ -67,11 +78,10 @@ VD-Google/
 - **Läsarna**: vad VD Google läser och hur det läser det. De lever endast i
   `VDGoogle/app/src/main/java/ru/vd171/vdgoogle/data/` (appen) och
   `VDGoogle/webui/webroot/scripts.js` (WebUI). De två speglar varandra exakt.
-- **Strängarna** är den enda källan till varje etikett, på 21 språk: appen under
-  `res/values*/strings.xml`, WebUI under `webroot/lang/`. En etikett skrivs aldrig två
-  gånger.
+- **Strängarna** rymmer varje etikett på 22 språk, i två speglade uppsättningar: appen under
+  `res/values*/strings.xml`, WebUI under `webroot/lang/`. En etikett som ändras i den ena ändras i den andra.
 - **Dokumentationen** lever i `docs/`. Den är sanningskällan för projektets wiki, wikin
-  genereras från den (se `tools/` och `.github/scripts/gen_wiki.sh`).
+  genereras från den (se `.github/scripts/gen_wiki.sh`).
 - **Det medföljande verktyget** (`sqlite3`) lever i `assets/bin/` för appen och `bin/` för
   modulen, och är dokumenterat i [Medföljande binärer](BINARIES.md).
 
@@ -84,12 +94,11 @@ readme för hur man bygger.
 
 På enheten håller WebUI-modulen sitt tillstånd under `/data/adb/vdgoogle/`:
 
-- `scratch/`: kortlivade kopior av en databas, tagna åt sidan så att en fråga aldrig rör
-  den levande filen. Varje läsning raderar sina egna kopior, och eventuella rester från en
-  avbruten körning rensas nästa gång WebUI öppnas. Ingenting här behålls.
-- `actions.jsonl`: den lokala loggen över tillståndsändrande åtgärder (rensningen av
-  Google Wallet-cachen), en JSON-rad var, begränsad till de senaste 200 posterna. Den
+- `.job-*`: den kortlivade arbetsytan för en enda bakgrundsläsning: dess utdata och de kopior av en databas som tagits åt sidan så att en fråga aldrig rör den levande filen. Varje läsning raderar sin egen, och eventuella rester från en avbruten körning rensas av en senare läsning. Ingenting här behålls.
+- `actions.jsonl`: den lokala loggen över åtgärder (rensningen av
+  cachen för Google Wallet / Google Pay och varje export), en JSON-rad var, begränsad till de senaste 200 posterna. Den
   lämnar aldrig enheten.
+- `vdlu/`: självuppdateringens inställningar och tillstånd. De ligger utanför modulen, så en ominstallation av den återställer dem inte.
 
 Appen håller i stället samma kortlivade scratch-kopior i sin egen privata cache och skriver
 sin åtgärdslogg inuti sin egen privata filkatalog.

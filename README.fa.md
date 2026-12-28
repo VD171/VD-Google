@@ -110,11 +110,11 @@ VD Google یک **خروجی** JSON واحد می‌نویسد: یک نمای ف�
 
 ## ساخت
 
-همیشه release، هرگز debug. برنامه Android از `VDGoogle/` با `./gradlew assembleRelease` ساخته می‌شود؛ ماژول WebUI با `webui/package.sh` بسته‌بندی می‌شود. تنها فایل باینری بومی `sqlite3` است که از مخزن Termux همراه با بستار کتابخانه‌هایش گرفته می‌شود و با SHA-256 آن ثبت می‌شود. به [مشارکت](CONTRIBUTING.md)، [باینری‌های همراه](https://github.com/VD171/VD-Google/wiki/BINARIES) و [ویکی](https://github.com/VD171/VD-Google/wiki) مراجعه کنید.
+همیشه release، هرگز debug. برنامه Android از `VDGoogle/` با `./gradlew assembleRelease` ساخته می‌شود، و ماژول WebUI با `webui/package.sh` بسته‌بندی می‌شود. فایل باینری بومی `sqlite3` از amalgamation مالکیت‌عمومیِ SQLite با Android NDK کامپایل می‌شود و با SHA-256 آن ثبت می‌شود. به [مشارکت](docs/fa/CONTRIBUTING.md)، [باینری‌های همراه](https://github.com/VD171/VD-Google/wiki/fa-BINARIES) و [ویکی](https://github.com/VD171/VD-Google/wiki/fa-Home) مراجعه کنید.
 
 ## به‌روزرسانی‌های افزایشی (VDLU)
 
-VD Google موتور **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** را به همراه دارد (جاسازی‌شده در `webui/vdlu/`): ماژول WebUI با گرفتن فقط فایل‌های تغییریافته خود را به‌روز می‌کند (بلوک‌های محتوا-نشانی به‌همراه یک `manifest.json` امضاشده)، به‌جای دانلود دوبارهٔ کل `.zip`. نمایهٔ **سخت‌شده** امضای ed25519 را الزامی می‌کند و جلوی downgrade را می‌گیرد، و `.zip` کامل به‌عنوان جایگزین معتبر می‌ماند. اپ `.apk` تحت تأثیر نیست و خواندن روی دستگاه را بدون هیچ مجوزی نگه می‌دارد.
+VD Google موتور **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** را به همراه دارد (جاسازی‌شده در `webui/vdlu/`): ماژول WebUI با گرفتن فقط فایل‌های تغییریافته خود را به‌روز می‌کند (بلوک‌های محتوا-نشانی به‌همراه یک `manifest.json` امضاشده)، به‌جای دانلود دوبارهٔ کل `.zip`. نمایهٔ **hardened** امضای ed25519 را الزامی می‌کند و جلوی downgrade را می‌گیرد، و `.zip` کامل به‌عنوان جایگزین معتبر می‌ماند. اپ `.apk` تحت تأثیر نیست و خواندن روی دستگاه را بدون هیچ مجوزی نگه می‌دارد.
 
 - **زنده، بدون ری‌فلش**: به‌روزرسانی وقتی WebUI را باز می‌کنید یا از برگهٔ به‌روزرسانی‌ها در جای خود اعمال می‌شود، و `service.sh` هم هنگام بوت در پس‌زمینه بررسی می‌کند. اگر هیچ فیدی در دسترس نباشد کاری نمی‌کند.
 - **وضعیت** در `/data/adb/vdgoogle/vdlu/` خارج از ماژول قرار دارد، پس از ری‌فلش جان سالم به در می‌برد.

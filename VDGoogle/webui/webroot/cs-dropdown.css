@@ -22,10 +22,34 @@
  *  E-mail         : vd.priv8@pm.me
  * ======================================================================
  */
+/* VDLU fleet :: custom themed dropdown (cs-dropdown) - CANONICAL REFERENCE
+ *
+ * The native <select> popup list is OS-rendered with dated chrome (Win95/98 look) and breaks the
+ * module theme. This overlays a themed trigger + a body-appended panel (not clipped by the popup's
+ * overflow); the <select> stays the data model (value, options, change events), so the existing
+ * logic is unchanged.
+ *
+ * VENDORED SHARED ($SHARED): each module carries its own copy, vendored BYTE-IDENTICAL
+ * in the body from this canonical (only the per-module banner may differ); webui-parity dim_P enforces
+ * it. Do not diverge the rules in a module; change the canonical and re-vendor. Pair with cs-dropdown.js.
+ *
+ * Depends on theme tokens (theme.css): --accent --accent-weak --surface --surface-2 --ink --line
+ * --r-ctrl --shadow-pop. The `pop-in` keyframe is defined at the end of this file. The trigger reuses
+ * the module base control class (e.g. .version-select, .vdlu-sel); set its width/layout there, not here.
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
 /* default base control box for a bare `select[data-cs]` (baseClass = version-select); a module may still
    override width/layout in its own styles.css. Without this, a bare trigger rendered as a raw native button. */
 .version-select { padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-ctrl); background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
 .cs-trigger { text-align: start; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* the arrow a native select would show; two gradients because a data-URI cannot follow the theme tokens */
+button.cs-trigger {
+    background-image: linear-gradient(45deg, transparent 50%, var(--muted, currentColor) 50%), linear-gradient(-45deg, transparent 50%, var(--muted, currentColor) 50%);
+    background-size: 5px 5px; background-repeat: no-repeat;
+    background-position: right 15px center, right 10px center; padding-inline-end: 28px;
+}
+[dir="rtl"] button.cs-trigger { background-position: left 10px center, left 15px center; }
 .cs-trigger.cs-open { border-color: var(--accent); }
 .cs-panel {
     position: fixed; z-index: 200;
@@ -35,15 +59,18 @@
     border-radius: var(--r-ctrl);
     box-shadow: var(--shadow-pop);
     padding: 4px;
-    overflow-y: auto; max-height: 260px;
+    overflow-y: auto; overscroll-behavior: contain; max-height: 260px;  /* a drag past the end must not scroll the page, which closes the panel */
     animation: pop-in .14s cubic-bezier(.2, .9, .3, 1);
 }
+.cs-panel:focus-visible { outline: 2px solid var(--accent); outline-offset: -1px; }
 .cs-opt {
     padding: 9px 11px; border-radius: 7px;
     font-size: 13.5px; color: var(--ink); cursor: pointer;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
+.cs-trigger:disabled, .cs-opt[aria-disabled="true"] { opacity: .5; cursor: default; }
 .cs-opt:hover { background: var(--surface-2); }
+.cs-opt.cs-active { background: var(--surface-2); box-shadow: inset 2px 0 0 var(--accent); }  /* keyboard focus (aria-activedescendant) */
 .cs-opt.cs-sel { background: var(--accent-weak); color: var(--accent); font-weight: 600; }
 
 /* panel entrance (consumed by .cs-panel above); self-contained so a bare module does not need to define it */

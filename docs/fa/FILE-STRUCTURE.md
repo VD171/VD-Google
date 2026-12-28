@@ -33,41 +33,52 @@
 
 ```
 VD-Google/
-├── README.md, README.<lang>.md       # the readme, in 21 languages
+├── README.md, README.<lang>.md       # فایل readme، به 22 زبان
 ├── LICENSE                           # GNU AGPL-3.0-or-later
-├── CHANGELOG.md                      # user-facing release notes
-├── images/                           # screenshots used by the readme
-├── docs/                             # this documentation (source of the wiki)
-│   ├── USER-GUIDE.md, ARCHITECTURE.md, PRIVACY.md, BINARIES.md, FILE-STRUCTURE.md
-│   └── <lang>/                       # the same docs in each language
-├── tools/                            # maintenance scripts (wiki, docs nav)
-├── .github/                          # CI and the wiki-sync workflow
+├── CHANGELOG.md                      # یادداشت‌های انتشار برای کاربر
+├── CONTRIBUTING.md, CODE_OF_CONDUCT.md, SECURITY.md   # حاکمیت (نسخه انگلیسی مرجع)
+├── images/                           # لوگو و تصاویر تبلیغاتی
+├── docs/                             # این مستندات (منبع ویکی)
+│   ├── USER-GUIDE.md, ARCHITECTURE.md, PRIVACY.md, BINARIES.md, FILE-STRUCTURE.md, AI-AGENTS.md
+│   ├── screenshots/<lang>/           # تصاویر صفحهٔ برنامه، به تفکیک زبان
+│   └── <lang>/                       # همان مستندات در هر زبان
+├── tools/                            # gen-update-json.sh، که update.json را می‌نویسد
+├── .github/                          # گردش‌کارهای CI، انتشار و wiki-sync
 │   ├── workflows/
-│   └── scripts/gen_wiki.sh
-└── VDGoogle/                         # the Gradle project
-    ├── app/                          # the Android app
+│   └── scripts/                      # gen_wiki.sh، build_bin.sh، بررسی‌های provenance
+└── VDGoogle/                         # پروژه Gradle
+    ├── app/                          # اپ Android
     │   └── src/main/
     │       ├── java/ru/vd171/vdgoogle/
-    │       │   ├── data/             # the readers and their data models
-    │       │   ├── ui/               # Compose screens and view model
-    │       │   ├── root/             # the libsu RootService bridge
-    │       │   └── util/             # export, formatting, action log
-    │       ├── res/                  # layouts and the 21-language strings
-    │       └── assets/bin/           # the bundled sqlite3 (see BINARIES.md)
-    └── webui/                        # the WebUI module
-        ├── module.prop, customize.sh, update.json
-        ├── bin/                      # the bundled sqlite3, per ABI
-        └── webroot/                  # the HTML/JS/CSS WebUI
-            ├── index.html, scripts.js
-            └── lang/                 # the 21-language strings for the WebUI
+    │       │   ├── MainActivity.kt, VDGoogleApp.kt
+    │       │   ├── data/             # خواننده‌ها و مدل‌های داده آن‌ها
+    │       │   ├── ui/               # صفحه‌های Compose و ویومدل
+    │       │   ├── root/             # پل libsu RootService
+    │       │   └── util/             # خروجی‌گرفتن، قالب‌بندی، گزارش کنش‌ها
+    │       ├── cpp/                  # ksusu.c، یاور root-exec اجرای ریشه (ساخته‌شده به .so)
+    │       ├── aidl/                 # رابط RootService IPC
+    │       ├── res/                  # آیکون‌ها، پوسته‌ها و رشته‌های 22 زبان
+    │       └── assets/bin/           # sqlite3 همراه‌شده (نگاه کنید به BINARIES.md)
+    ├── dex/                          # کد منبع dex یاور WebUI
+    └── webui/                        # ماژول WebUI
+        ├── module.prop, customize.sh, service.sh, uninstall.sh, update.json, package.sh
+        ├── bin/                      # sqlite3 همراه‌شده، به ازای هر ABI
+        ├── etc/                      # vdgoogle_helper.dex، یاور روی دستگاه (ساخته‌شده از dex/)
+        ├── vdlu/                     # زیرسیستم خودبه‌روزرسانی امضاشده
+        │   ├── update.sh, vdlu-verify, config.default
+        │   ├── keyring/              # کلید عمومی پروژه
+        │   └── verify/<abi>/         # تأییدگر ed25519-mini (نگاه کنید به BINARIES.md)
+        └── webroot/                  # رابط WebUI با HTML/JS/CSS
+            ├── index.html, scripts.js, shell.js, boot.js, ns.js, i18n.js, cs-dropdown.js, vdlu.js
+            └── lang/                 # رشته‌های 22 زبان برای WebUI
 ```
 
-## هر چیز کجا زندگی می‌کند
+## هر چیز کجا قرار دارد
 
-- **خواننده‌ها**: آنچه VD Google می‌خواند و شیوهٔ خواندن آن، تنها در `VDGoogle/app/src/main/java/ru/vd171/vdgoogle/data/` (اپلیکیشن) و `VDGoogle/webui/webroot/scripts.js` (WebUI) زندگی می‌کنند. این دو دقیقاً آینهٔ یکدیگرند.
-- **رشته‌ها** منبع یگانهٔ هر برچسب‌اند، در ۲۱ زبان: اپلیکیشن زیر `res/values*/strings.xml`، و WebUI زیر `webroot/lang/`. یک برچسب هرگز دو بار نوشته نمی‌شود.
-- **مستندات** در `docs/` زندگی می‌کنند. این‌ها منبع حقیقتِ ویکی پروژه‌اند؛ ویکی از روی آن‌ها تولید می‌شود (به `tools/` و `.github/scripts/gen_wiki.sh` مراجعه کنید).
-- **ابزار همراه** (`sqlite3`) برای اپلیکیشن در `assets/bin/` و برای ماژول در `bin/` زندگی می‌کند، و در [باینری‌های همراه](BINARIES.md) مستند شده است.
+- **خواننده‌ها**: آنچه VD Google می‌خواند و شیوهٔ خواندن آن، تنها در `VDGoogle/app/src/main/java/ru/vd171/vdgoogle/data/` (اپلیکیشن) و `VDGoogle/webui/webroot/scripts.js` (WebUI) قرار دارند. این دو دقیقاً آینهٔ یکدیگرند.
+- **رشته‌ها** هر برچسب را در ۲۲ زبان نگه می‌دارند، در دو مجموعهٔ آینهٔ هم: اپلیکیشن در `res/values*/strings.xml`، و WebUI در `webroot/lang/`. برچسبی که در یکی تغییر کند در دیگری هم تغییر می‌کند.
+- **مستندات** در `docs/` قرار دارند. این‌ها منبع حقیقتِ ویکی پروژه‌اند، و ویکی از روی آن‌ها تولید می‌شود (به `.github/scripts/gen_wiki.sh` مراجعه کنید).
+- **ابزار همراه** (`sqlite3`) برای اپلیکیشن در `assets/bin/` و برای ماژول در `bin/` قرار دارد، و در [باینری‌های همراه](BINARIES.md) مستند شده است.
 
 ## خروجی ساخت
 
@@ -77,8 +88,9 @@ VD-Google/
 
 روی دستگاه، ماژول WebUI وضعیت خود را زیر `/data/adb/vdgoogle/` نگه می‌دارد:
 
-- `scratch/`: نسخه‌های زودگذری از یک پایگاه داده، که کنار گذاشته می‌شوند تا یک پرس‌وجو هرگز به فایل زنده دست نزند. هر خواندن نسخه‌های خودش را حذف می‌کند، و هر باقی‌مانده از یک اجرای قطع‌شده دفعهٔ بعد که WebUI باز می‌شود پاک می‌شود. هیچ‌چیز در اینجا نگه داشته نمی‌شود.
-- `actions.jsonl`: گزارش محلیِ کنش‌های تغییردهندهٔ وضعیت (پاک کردن حافظهٔ نهانِ Google Wallet)، هر کدام یک خط JSON، محدود به ۲۰۰ ورودیِ آخر. هرگز دستگاه را ترک نمی‌کند.
+- `.job-*`: فضای کارِ زودگذرِ یک خواندنِ پس‌زمینه: خروجی آن و نسخه‌هایی از یک پایگاه داده که کنار گذاشته می‌شوند تا یک پرس‌وجو هرگز به فایل زنده دست نزند. هر خواندن مالِ خودش را حذف می‌کند، و هر باقی‌مانده از یک اجرای قطع‌شده را خواندنی بعدی پاک می‌کند. هیچ‌چیز در اینجا نگه داشته نمی‌شود.
+- `actions.jsonl`: گزارش محلیِ کنش‌ها (پاک کردن حافظهٔ نهانِ Google Wallet / Google Pay و هر خروجی)، هر کدام یک خط JSON، محدود به ۲۰۰ ورودیِ آخر. هرگز از دستگاه خارج نمی‌شود.
+- `vdlu/`: تنظیمات و وضعیتِ به‌روزرسانیِ خودِ ماژول. این‌ها بیرون از ماژول قرار دارند، پس نصب دوبارهٔ آن بازنشانی‌شان نمی‌کند.
 
 اپلیکیشن همان نسخه‌های زودگذرِ scratch را در عوض در حافظهٔ نهانِ خصوصیِ خودش نگه می‌دارد، و گزارش کنش خود را درون پوشهٔ فایل‌های خصوصیِ خودش می‌نویسد.
 
@@ -86,4 +98,4 @@ VD-Google/
 
 ---
 
-> _این مستندات با Claude (Anthropic) تولید شده و توسط VD171 نگهداری می‌شود. اصلاحات و بهبودها خوش‌آمد است؛ به [CONTRIBUTING.md](CONTRIBUTING.md) مراجعه کنید._
+> _این مستندات با Claude (Anthropic) تولید شده و توسط VD171 نگهداری می‌شود. اصلاحات و بهبودها خوش‌آمد است، به [CONTRIBUTING.md](CONTRIBUTING.md) مراجعه کنید._

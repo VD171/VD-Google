@@ -177,7 +177,7 @@ funcionando.
   vez de um "Não" enganoso.
 - **Última verificação**: quando essa verificação de segurança foi concluída pela última
   vez.
-- **Google Carteira instalada**, **Google Pay instalado**: qual aplicativo de pagamento você
+- **Carteira do Google instalada**, **Google Pay instalado**: qual aplicativo de pagamento você
   tem. O Google divide os pagamentos entre a Carteira do Google (Google Wallet) e o Google Pay conforme o país,
   então você pode ter um, o outro ou ambos.
 - **Carteira de acesso rápido**: se o atalho de carteira do próprio Android, aquele da tela de bloqueio e do menu de energia, está presente. Ele é separado dos dois aplicativos acima.

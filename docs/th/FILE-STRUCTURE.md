@@ -33,65 +33,66 @@
 
 ```
 VD-Google/
-├── README.md, README.<lang>.md       # the readme, in 21 languages
+├── README.md, README.<lang>.md       # ไฟล์ readme ใน 22 ภาษา
 ├── LICENSE                           # GNU AGPL-3.0-or-later
-├── CHANGELOG.md                      # user-facing release notes
-├── images/                           # screenshots used by the readme
-├── docs/                             # this documentation (source of the wiki)
-│   ├── USER-GUIDE.md, ARCHITECTURE.md, PRIVACY.md, BINARIES.md, FILE-STRUCTURE.md
-│   └── <lang>/                       # the same docs in each language
-├── tools/                            # maintenance scripts (wiki, docs nav)
-├── .github/                          # CI and the wiki-sync workflow
+├── CHANGELOG.md                      # บันทึกรีลีสสำหรับผู้ใช้
+├── CONTRIBUTING.md, CODE_OF_CONDUCT.md, SECURITY.md   # ธรรมาภิบาล (ภาษาอังกฤษเป็นฉบับหลัก)
+├── images/                           # โลโก้และภาพโปรโมต
+├── docs/                             # เอกสารนี้ (แหล่งที่มาของ wiki)
+│   ├── USER-GUIDE.md, ARCHITECTURE.md, PRIVACY.md, BINARIES.md, FILE-STRUCTURE.md, AI-AGENTS.md
+│   ├── screenshots/<lang>/           # ภาพหน้าจอของแอป แยกตามภาษา
+│   └── <lang>/                       # เอกสารเดียวกันในแต่ละภาษา
+├── tools/                            # gen-update-json.sh ซึ่งเขียน update.json
+├── .github/                          # เวิร์กโฟลว์ CI, รีลีส และ wiki-sync
 │   ├── workflows/
-│   └── scripts/gen_wiki.sh
-└── VDGoogle/                         # the Gradle project
-    ├── app/                          # the Android app
+│   └── scripts/                      # gen_wiki.sh, build_bin.sh, การตรวจ provenance
+└── VDGoogle/                         # โปรเจกต์ Gradle
+    ├── app/                          # แอป Android
     │   └── src/main/
     │       ├── java/ru/vd171/vdgoogle/
-    │       │   ├── data/             # the readers and their data models
-    │       │   ├── ui/               # Compose screens and view model
-    │       │   ├── root/             # the libsu RootService bridge
-    │       │   └── util/             # export, formatting, action log
-    │       ├── res/                  # layouts and the 21-language strings
-    │       └── assets/bin/           # the bundled sqlite3 (see BINARIES.md)
-    └── webui/                        # the WebUI module
-        ├── module.prop, customize.sh, update.json
-        ├── bin/                      # the bundled sqlite3, per ABI
-        └── webroot/                  # the HTML/JS/CSS WebUI
-            ├── index.html, scripts.js
-            └── lang/                 # the 21-language strings for the WebUI
+    │       │   ├── MainActivity.kt, VDGoogleApp.kt
+    │       │   ├── data/             # ตัวอ่านและโมเดลข้อมูลของพวกมัน
+    │       │   ├── ui/               # หน้าจอ Compose และวิวโมเดล
+    │       │   ├── root/             # บริดจ์ libsu RootService
+    │       │   └── util/             # ส่งออก จัดรูปแบบ บันทึกการกระทำ
+    │       ├── cpp/                  # ksusu.c ตัวช่วย root-exec (สร้างเป็น .so)
+    │       ├── aidl/                 # อินเทอร์เฟซ RootService IPC
+    │       ├── res/                  # ไอคอน ธีม และสตริง 22 ภาษา
+    │       └── assets/bin/           # sqlite3 ที่มาพร้อมกัน (ดู BINARIES.md)
+    ├── dex/                          # ซอร์สของ dex ตัวช่วยสำหรับ WebUI
+    └── webui/                        # โมดูล WebUI
+        ├── module.prop, customize.sh, service.sh, uninstall.sh, update.json, package.sh
+        ├── bin/                      # sqlite3 ที่มาพร้อมกัน ต่อ ABI
+        ├── etc/                      # vdgoogle_helper.dex ตัวช่วยบนอุปกรณ์ (สร้างจาก dex/)
+        ├── vdlu/                     # ระบบย่อยการอัปเดตตัวเองที่เซ็นแล้ว
+        │   ├── update.sh, vdlu-verify, config.default
+        │   ├── keyring/              # พับลิกคีย์ของโปรเจกต์
+        │   └── verify/<abi>/         # ตัวตรวจสอบ ed25519-mini (ดู BINARIES.md)
+        └── webroot/                  # WebUI แบบ HTML/JS/CSS
+            ├── index.html, scripts.js, shell.js, boot.js, ns.js, i18n.js, cs-dropdown.js, vdlu.js
+            └── lang/                 # สตริง 22 ภาษาสำหรับ WebUI
 ```
 
 ## อะไรอยู่ที่ไหน
 
-- **ตัวอ่าน (readers)**: สิ่งที่ VD Google อ่านและวิธีที่มันอ่าน อยู่เพียงใน
-  `VDGoogle/app/src/main/java/ru/vd171/vdgoogle/data/` (แอป) และ
-  `VDGoogle/webui/webroot/scripts.js` (WebUI) ทั้งสองสะท้อนซึ่งกันและกันอย่างเป๊ะ
-- **สตริง** คือแหล่งเดียวของป้ายกำกับทุกตัว ใน 21 ภาษา: แอปอยู่ภายใต้
-  `res/values*/strings.xml` ส่วน WebUI อยู่ภายใต้ `webroot/lang/` ป้ายกำกับไม่เคยถูกเขียน
-  สองครั้ง
-- **เอกสาร** อยู่ใน `docs/` มันเป็นแหล่งความจริงของวิกิโครงการ วิกิถูกสร้างขึ้นจากมัน (ดู
-  `tools/` และ `.github/scripts/gen_wiki.sh`)
-- **เครื่องมือที่มาพร้อมในตัว** (`sqlite3`) อยู่ใน `assets/bin/` สำหรับแอป และ `bin/` สำหรับ
-  โมดูล และมีบันทึกไว้ใน [ไบนารีที่มาพร้อมในตัว](BINARIES.md)
+- **ตัวอ่าน (readers)**: สิ่งที่ VD Google อ่านและวิธีที่มันอ่าน อยู่เพียงใน `VDGoogle/app/src/main/java/ru/vd171/vdgoogle/data/` (แอป) และ `VDGoogle/webui/webroot/scripts.js` (WebUI) ทั้งสองสะท้อนซึ่งกันและกันอย่างเป๊ะ
+- **สตริง** เก็บป้ายกำกับทุกตัวใน 22 ภาษา เป็นสองชุดที่ตรงกัน: แอปอยู่ภายใต้ `res/values*/strings.xml` ส่วน WebUI อยู่ภายใต้ `webroot/lang/` ป้ายกำกับที่เปลี่ยนในชุดหนึ่งจะถูกเปลี่ยนในอีกชุดหนึ่งด้วย
+- **เอกสาร** อยู่ใน `docs/` มันเป็นแหล่งความจริงของวิกิโครงการ วิกิถูกสร้างขึ้นจากมัน (ดู `.github/scripts/gen_wiki.sh`)
+- **เครื่องมือที่มาพร้อมในตัว** (`sqlite3`) อยู่ใน `assets/bin/` สำหรับแอป และ `bin/` สำหรับโมดูล และมีบันทึกไว้ใน [ไบนารีที่มาพร้อมในตัว](BINARIES.md)
 
 ## ผลลัพธ์ของการบิลด์
 
-การบิลด์แบบ release สร้าง APK และ WebUI ZIP อาร์ติแฟกต์ของการบิลด์จะไม่ถูกคอมมิต ดู readme
-สำหรับวิธีการบิลด์
+การบิลด์แบบ release สร้าง APK และ WebUI ZIP อาร์ติแฟกต์ของการบิลด์จะไม่ถูกคอมมิต ดู readme สำหรับวิธีการบิลด์
 
 ## สถานะขณะรันไทม์
 
 บนอุปกรณ์ โมดูล WebUI เก็บสถานะของมันไว้ภายใต้ `/data/adb/vdgoogle/`:
 
-- `scratch/`: สำเนาของฐานข้อมูลที่มีอายุสั้น คัดลอกออกมาแยกไว้เพื่อให้คิวรีไม่แตะต้องไฟล์ที่กำลัง
-  ใช้งานจริง การอ่านแต่ละครั้งจะลบสำเนาของตัวเอง และสิ่งตกค้างใด ๆ จากการรันที่ถูกขัดจังหวะจะถูก
-  ล้างในครั้งถัดไปที่ WebUI เปิด ไม่มีอะไรที่นี่ถูกเก็บไว้
-- `actions.jsonl`: ล็อกในเครื่องของการกระทำที่เปลี่ยนสถานะ (การล้างแคชของ Google Wallet)
-  บรรทัดละหนึ่ง JSON จำกัดไว้ที่ 200 รายการล่าสุด มันไม่เคยออกจากอุปกรณ์
+- `.job-*`: พื้นที่ทำงานชั่วคราวที่มีอายุสั้นของการอ่านเบื้องหลังหนึ่งครั้ง: เอาต์พุตของมันและสำเนาของฐานข้อมูลที่คัดลอกออกมาแยกไว้เพื่อให้คิวรีไม่แตะต้องไฟล์ที่กำลังใช้งานจริง การอ่านแต่ละครั้งจะลบของตัวเอง และสิ่งตกค้างใด ๆ จากการรันที่ถูกขัดจังหวะจะถูกล้างโดยการอ่านครั้งหลัง ไม่มีอะไรที่นี่ถูกเก็บไว้
+- `actions.jsonl`: ล็อกในเครื่องของการกระทำ (การล้างแคชของ Google Wallet / Google Pay และการส่งออกแต่ละครั้ง) บรรทัดละหนึ่ง JSON จำกัดไว้ที่ 200 รายการล่าสุด มันไม่เคยออกจากอุปกรณ์
+- `vdlu/`: การตั้งค่าและสถานะของการอัปเดตตัวเอง ทั้งสองอย่างอยู่นอกโมดูล ดังนั้นการติดตั้งโมดูลใหม่จึงไม่รีเซ็ตมัน
 
-ส่วนแอปจะเก็บสำเนา scratch ที่มีอายุสั้นแบบเดียวกันไว้ในแคชส่วนตัวของตัวเองแทน และเขียนล็อก
-การกระทำของมันไว้ภายในไดเรกทอรีไฟล์ส่วนตัวของตัวเอง
+ส่วนแอปจะเก็บสำเนา scratch ที่มีอายุสั้นแบบเดียวกันไว้ในแคชส่วนตัวของตัวเองแทน และเขียนล็อกการกระทำของมันไว้ภายในไดเรกทอรีไฟล์ส่วนตัวของตัวเอง
 
 <!-- doc-footer -->
 

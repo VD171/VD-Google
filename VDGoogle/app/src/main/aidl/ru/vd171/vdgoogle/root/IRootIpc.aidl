@@ -27,6 +27,7 @@ import android.os.ParcelFileDescriptor;
 interface IRootIpc {
     ParcelFileDescriptor openRead(String path);
     boolean exists(String path);
-    String exec(String cmd);
+    String exec(String cmd, int timeoutSeconds);
     List<String> queryDb(String dbPath, String sql);
+    void dropCopies();
 }

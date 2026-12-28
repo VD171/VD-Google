@@ -47,7 +47,7 @@ data class RcsData(
     val lastSyncMs: Long? = null,
     val entitlement: String? = null,
     val uce: String? = null,
-    val imsPkgPresent: Boolean = false,
+    val imsPkgPresent: Boolean? = null,
     val carrier: String? = null,
     val invalidConfigReason: String? = null,
     val configState: String? = null,
@@ -56,7 +56,7 @@ data class RcsData(
     val provStatusPev2: String? = null,
     val tachyonRegistered: Boolean = false,
     val magicCompose: String? = null,
-    val aicorePresent: Boolean = false,
+    val aicorePresent: Boolean? = null,
     val provConfig: Map<String, String> = emptyMap(),
 ) {
     val health: RcsHealth
@@ -75,15 +75,15 @@ data class RcsData(
 
 data class WalletData(
     val hasNfc: Boolean = false,
-    val walletPkgPresent: Boolean = false,
+    val walletPkgPresent: Boolean? = null,
     val attested: String? = null,
     val attestedTimeMs: Long? = null,
     val serviceEnabled: String? = null,
     val tapAndPayEnabled: String? = null,
     val hadToken: String? = null,
     val passwordSufficient: String? = null,
-    val payPkgPresent: Boolean = false,
-    val quickWalletPresent: Boolean = false,
+    val payPkgPresent: Boolean? = null,
+    val quickWalletPresent: Boolean? = null,
     val paymentApps: List<PayVerdict> = emptyList(),
 )
 

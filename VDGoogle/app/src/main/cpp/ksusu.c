@@ -23,8 +23,12 @@
  * ======================================================================
  */
 #define _GNU_SOURCE
+#include <linux/ioctl.h>
+#include <sys/ioctl.h>
 #include <sys/prctl.h>
+#include <sys/syscall.h>
 #include <sched.h>
+#include <signal.h>
 #include <fcntl.h>
 #include <unistd.h>
 
@@ -32,28 +36,47 @@
 #define CLONE_NEWNS 0x00020000
 #endif
 
-#define KERNEL_SU_OPTION 0xDEADBEEF
-#define CMD_GRANT_ROOT 0
+#define KSU_PRCTL_OPTION 0xDEADBEEF
+#define KSU_PRCTL_GRANT_ROOT 0
+#define KSU_INSTALL_MAGIC1 0xDEADBEEF
+#define KSU_INSTALL_MAGIC2 0xCAFEBABE
+#define KSU_IOCTL_GRANT_ROOT _IOC(_IOC_NONE, 'K', 1, 0)
+
+static void exec_root_shell(void) {
+    int fd = open("/proc/1/ns/mnt", O_RDONLY | O_CLOEXEC);
+    if (fd >= 0) {
+        (void) setns(fd, CLONE_NEWNS);
+        close(fd);
+    }
+    char *const sh[] = {"sh", 0};
+    execv("/system/bin/sh", sh);
+    execvp("sh", sh);
+    _exit(127);
+}
+
+static void exit_denied(int sig) {
+    (void) sig;
+    _exit(127);
+}
 
 int main(void) {
     long reply = 0;
-    prctl(KERNEL_SU_OPTION, CMD_GRANT_ROOT, 0, 0, (unsigned long) &reply);
-
-    if (getuid() == 0) {
-        int fd = open("/proc/1/ns/mnt", O_RDONLY | O_CLOEXEC);
-        if (fd >= 0) {
-            (void) setns(fd, CLONE_NEWNS);
-            close(fd);
-        }
-        char *const sh[] = {"sh", 0};
-        execv("/system/bin/sh", sh);
-        execvp("sh", sh);
-        _exit(127);
-    }
+    prctl(KSU_PRCTL_OPTION, KSU_PRCTL_GRANT_ROOT, 0, 0, (unsigned long) &reply);
+    if (getuid() == 0) exec_root_shell();
 
     char *const su[] = {"su", "--mount-master", 0};
     execv("/system/bin/su", su);
     execv("/system/xbin/su", su);
     execvp("su", su);
+
+    int driver = -1;
+    signal(SIGSYS, exit_denied);
+    syscall(SYS_reboot, KSU_INSTALL_MAGIC1, KSU_INSTALL_MAGIC2, 0, &driver);
+    signal(SIGSYS, SIG_DFL);
+    if (driver >= 0) {
+        ioctl(driver, KSU_IOCTL_GRANT_ROOT, 0);
+        close(driver);
+        if (getuid() == 0) exec_root_shell();
+    }
     _exit(127);
 }

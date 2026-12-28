@@ -43,13 +43,13 @@
     <string name="root_retry">Försök igen</string>
 
     <string name="rcs_chip_active">RCS</string>
-    <string name="rcs_chip_backend">Tjänst</string>
+    <string name="rcs_chip_backend">Backend</string>
     <string name="rcs_chip_gemini">Gemini</string>
     <string name="rcs_chip_magic">Magic Compose</string>
     <string name="rcs_callout_mversion_zero">Konfigurationsversionen är 0, vilket oftast betyder att din operatör eller Google ännu inte har levererat en giltig RCS-konfiguration till den här linjen. Så länge den är 0 kan RCS normalt inte slås på, inte ens på en orörd telefon.</string>
 
     <string name="rcs_sec_status">Status</string>
-    <string name="rcs_available">Tillgänglighetsflagga (cachelagrad)</string>
+    <string name="rcs_available">Tillgänglighetsflagga (cachad)</string>
     <string name="rcs_available_m">En cachad flagga som meddelandeappen håller för ditt eget nummer. Den kan förbli inaktuell även när RCS redan fungerar, så lita på raden Anslutning ovan.</string>
     <string name="rcs_connected">Anslutning</string>
     <string name="rcs_connected_m">Om RCS verkligen är konfigurerat och fungerar på den här linjen, utifrån chattkonfigurationen och etableringsmotorn. Det här är den tillförlitliga signalen. Tillgänglighetsflaggan nedan är en cache per kontakt och kan ligga efter.</string>
@@ -58,22 +58,22 @@
     <string name="rcs_st_off">Avstängd</string>
     <string name="rcs_self_number">Ditt RCS-nummer</string>
     <string name="rcs_self_number_m">Telefonnumret som är registrerat för RCS på den här enheten.</string>
-    <string name="rcs_state">Provisioneringstillstånd (cachelagrat)</string>
+    <string name="rcs_state">Provisioneringstillstånd (cachat)</string>
     <string name="rcs_state_m">Ett internt provisioneringsvärde som meddelandeappen håller för din linje. Det kan stå kvar på 0 även när RCS redan fungerar, så lita på raden Anslutning ovan.</string>
     <string name="rcs_cfg_version">Konfigurationsversion</string>
-    <string name="rcs_cfg_version_m">Version av RCS-konfigurationen som levererats till den här linjen. Värdet 0 betyder att ingen giltig konfiguration har kommit ännu. En 0 här är normalt när din RCS går via Googles eget backend i stället för via din operatör.</string>
+    <string name="rcs_cfg_version_m">Version av RCS-konfigurationen som levererats till den här linjen. Värdet 0 betyder att ingen giltig konfiguration har kommit ännu. Det är normalt när din RCS går via Googles eget backend i stället för via din operatör.</string>
     <string name="rcs_capable">RCS-kapabla kontakter</string>
     <string name="rcs_capable_m">Hur många av dina kontakter som för närvarande är kända för att stödja RCS-chatt.</string>
-    <string name="rcs_flag_enabled">Funktionsflagga (cachelagrad)</string>
+    <string name="rcs_flag_enabled">Funktionsflagga (cachad)</string>
     <string name="rcs_flag_enabled_m">En cachad flagga för om meddelandeappen har slagit på RCS-funktionen. Den kan förbli avslagen även när RCS redan fungerar, så lita på raden Anslutning ovan.</string>
     <string name="rcs_flag_unavailable">Markerad som otillgänglig</string>
-    <string name="rcs_flag_unavailable_m">Om tjänsten har markerat RCS som otillgängligt för den här linjen.</string>
+    <string name="rcs_flag_unavailable_m">Om backendet har markerat RCS som otillgängligt för den här linjen.</string>
     <string name="rcs_entitlement">Operatörsbehörighet</string>
-    <string name="rcs_entitlement_m">Om operatörens behörighetstjänst som godkänner RCS är aktiverad. En 0 här är normalt när din RCS går via Googles eget backend i stället för via din operatör.</string>
+    <string name="rcs_entitlement_m">Om operatörens behörighetstjänst som godkänner RCS är aktiverad. Värdet 0 är normalt här när din RCS går via Googles eget backend i stället för via din operatör.</string>
     <string name="rcs_uce">Närvaro (UCE)</string>
-    <string name="rcs_uce_m">User Capability Exchange, som låter din linje annonsera och upptäcka RCS-förmågor. Ett Nej här är normalt när din RCS går via Googles eget backend i stället för via din operatör.</string>
+    <string name="rcs_uce_m">User Capability Exchange, som låter din linje annonsera och upptäcka RCS-förmågor. Värdet Nej är normalt här när din RCS går via Googles eget backend i stället för via din operatör.</string>
     <string name="rcs_ims_pkg">IMS-tjänst finns</string>
-    <string name="rcs_ims_pkg_m">Om operatörens IMS-tjänst, som RCS förlitar sig på, är installerad på enheten. Ett Nej här är normalt när din RCS går via Googles eget backend i stället för via din operatör.</string>
+    <string name="rcs_ims_pkg_m">Om operatörens IMS-tjänst, som RCS förlitar sig på, är installerad på enheten. Värdet Nej är normalt här när din RCS går via Googles eget backend i stället för via din operatör.</string>
 
     <string name="rcs_sec_times">Tidsstämplar</string>
     <string name="rcs_cfg_updated">Konfiguration uppdaterad</string>
@@ -133,11 +133,13 @@
     <string name="wallet_password_m">Om ditt skärmlås bedömdes vara tillräckligt starkt för betalningar. Wallet kräver ett säkert skärmlås.</string>
     <string name="wallet_token">Kort någonsin tillagt</string>
     <string name="wallet_token_m">Om ett betalkort någonsin har registrerats på den här enheten.</string>
-    <string name="wallet_reset_btn">Återställ Wallets säkerhetskontroll</string>
-    <string name="wallet_reset_msg">Rensa tiden för Google Wallets senaste säkerhetskontroll nu, så att det kontrollerar igen vid nästa attestering? Google Play-tjänster startar om en kort stund.</string>
+    <string name="wallet_reset_btn">Rensa Wallets säkerhetskontroll</string>
+    <string name="wallet_reset_msg">Rensa Google Wallets sparade resultat från säkerhetskontrollen nu, så att det kontrollerar igen vid nästa attestering? Google Play-tjänster startar om en kort stund.</string>
     <string name="wallet_reset_confirm">Rensa</string>
     <string name="wallet_reset_cancel">Avbryt</string>
-    <string name="wallet_reset_info">Tar bort det sparade attesteringsresultatet och dess tidsstämpel (last_attestation_result*) från GMS tapandpay och startar om Play-tjänsterna. Wallet behandlar då kontrollen som förfallen och attesterar om vid nästa bakgrunds- eller betalningskontroll; fram till dess visar statusen Okänt. Loggas lokalt.</string>
+    <string name="wallet_reset_done">Wallets säkerhetskontroll har rensats.</string>
+    <string name="wallet_reset_failed">Det gick inte att rensa Wallets säkerhetskontroll.</string>
+    <string name="wallet_reset_info">Tar bort det sparade attesteringsresultatet och dess tidsstämpel (last_attestation_result*) från GMS tapandpay och startar om Play-tjänsterna. Wallet behandlar då kontrollen som förfallen och attesterar om vid nästa kontroll, oftast när Wallet öppnas. Fram till dess visar statusen Okänt. Loggas lokalt.</string>
 
     <string name="att_sec_apps">Appar som begärde attestering</string>
     <string name="att_intro">Dessa appar bad nyligen Google Play Integrity att gå i god för den här enheten. Så avgör bankappar och andra känsliga appar om de litar på enheten de körs på.</string>
@@ -156,7 +158,7 @@
     <string name="about_see_also">Se även</string>
     <string name="about_seealso_vdinfos_desc">En metoddebugger för enheten som läser varje post genom varje metod som kan läsa den och jämför dem sida vid sida.</string>
     <string name="about_seealso_vdbackup_desc">Fullständig säkerhetskopiering och återställning av appar och data som root, helt styrd från ett WebUI.</string>
-    <string name="about_seealso_copgvd_desc">Global spoofing av enhetens fingeravtryck och Play Integrity, för hela enheten med omfattning per app och ett WebUI.</string>
+    <string name="about_seealso_copgvd_desc">Global spoofing av enhetens fingeravtryck, för hela enheten med omfattning per app och ett WebUI.</string>
     <string name="about_seealso_vddropbear_desc">En fristående SSH-daemon med root (Dropbear).</string>
     <string name="about_seealso_vdinstaller_desc">En friktionsfri root-sideload-installerare för enstaka, batch- och delade APK:er, med en växel för Play Protect-verifieraren och spoofing av installationskällan.</string>
     <string name="about_seealso_vdliveupdate_desc">En flashlös, inkrementell självuppdateringsmotor inbäddad i KernelSU-, APatch- och Magisk-moduler.</string>
@@ -180,10 +182,10 @@
     <string name="action_theme">Tema</string>
     <string name="action_info">Info</string>
     <string name="action_export">Exportera</string>
-    <string name="export_warning">Rapporten sparas i mappen Downloads och innehåller uppgifter om din enhet (operatör, modell, RCS, Wallet och attesteringsstatus). Den lämnar aldrig din enhet, men vilken app som helst med lagringsåtkomst kan läsa den där, så radera den när du är klar.</string>
+    <string name="export_warning">Rapporten innehåller uppgifter om din enhet (operatör, modell, RCS, Wallet och attesteringsstatus). Den hamnar bara där du sparar eller delar den. Vilken app som helst med lagringsåtkomst kan läsa en sparad kopia, så radera den när du är klar.</string>
     <string name="action_save">Spara</string>
     <string name="rcs_carrier">Operatör</string>
     <string name="rcs_carrier_m">Mobiloperatören för din linje (namn och MCC/MNC).</string>
     <string name="rcs_invalid_reason">Orsak till ogiltig konfiguration</string>
-    <string name="rcs_invalid_reason_m">Om RCS-konfigurationen är ogiltig, orsaken som tjänsten rapporterar.</string>
+    <string name="rcs_invalid_reason_m">Om RCS-konfigurationen är ogiltig, orsaken som backendet rapporterar.</string>
 </resources>

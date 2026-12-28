@@ -22,6 +22,21 @@
  *  E-mail         : vd.priv8@pm.me
  * ======================================================================
  */
+// ======================================================================
+//  webui/shell.js :: canonical WebUI shell behaviors (SSOT).
+//
+//  Theme (auto|dark|light + follow-system), interface scale
+//  (0.85-1.20), optional accent override, and localized language labels. The
+//  module's scripts.js builds its Settings UI on top of window.Shell; it keeps
+//  its own app logic. Logic byte-identical across modules (webui-parity.sh
+//  compares banner-stripped). Namespace = window.__WEBUI_NS.
+//
+//  SPDX-License-Identifier: Apache-2.0
+//  Licensed under the Apache License, Version 2.0; a copy is at
+//  http://www.apache.org/licenses/LICENSE-2.0
+//
+//  Identity-neutral: this shared script carries no account name.
+// ======================================================================
 (function (w) {
   "use strict";
   var NS = w.__WEBUI_NS || "webui";
@@ -48,9 +63,11 @@
     if (v === "compact") return 0.85; if (v === "default") return 1; if (v === "large") return 1.15;
     return clampScale(v);
   }
-  function applyScale(scale) {
+  function applyScale(scale, persist) {
     scale = clampScale(scale);
-    document.documentElement.style.setProperty("--ui-scale", String(scale)); lsSet(NS + "_density", String(scale)); return scale;
+    document.documentElement.style.setProperty("--ui-scale", String(scale));
+    if (persist !== false) lsSet(NS + "_density", String(scale));   // a continuous `input` drag applies live but defers the localStorage write to the `change` commit (no per-pixel write / private-mode throw)
+    return scale;
   }
 
   function getAccent() { return lsGet(NS + "_accent") || ""; }
@@ -60,18 +77,19 @@
     else { el.style.removeProperty("--accent"); lsSet(NS + "_accent", ""); }
   }
 
-  // Language label "localized / native" via Intl.DisplayNames, with a static endonym fallback.
+  // Language label: the curated endonym. Intl.DisplayNames only covers a code outside the table.
   var ENDONYM = { en: "English", ar: "العربية", cs: "Čeština", de: "Deutsch", es: "Español",
-    fa: "فارسی", fr: "Français", hi: "हिन्दी", id: "Indonesia", it: "Italiano", ja: "日本語",
+    fa: "فارسی", fr: "Français", hi: "हिन्दी", id: "Bahasa Indonesia", it: "Italiano", ja: "日本語",
     ko: "한국어", nl: "Nederlands", pl: "Polski", pt: "Português", ru: "Русский", sv: "Svenska",
     th: "ไทย", tr: "Türkçe", uk: "Українська", vi: "Tiếng Việt", zh: "中文" };
   function langLabel(code, inLocale) {
+    if (ENDONYM[code]) return ENDONYM[code];
     try {
       var loc = new Intl.DisplayNames([inLocale || code], { type: "language" }).of(code);
       var nat = new Intl.DisplayNames([code], { type: "language" }).of(code);
       if (loc && nat && loc.toLowerCase() !== nat.toLowerCase()) return loc + " / " + nat;
-      return nat || loc || ENDONYM[code] || code;
-    } catch (e) { return ENDONYM[code] || code; }
+      return nat || loc || code;
+    } catch (e) { return code; }
   }
 
   w.Shell = {
@@ -80,7 +98,7 @@
     getAccent: getAccent, applyAccent: applyAccent, langLabel: langLabel, ENDONYM: ENDONYM
   };
 
-  // Canonical UI-scale control auto-wire (STANDARDS 20): apply the persisted scale on load, and delegate
+  // Canonical UI-scale control auto-wire: apply the persisted scale on load, and delegate
   // the range control's change to applyScale -- so a module only drops <input type="range" data-scale ...>
   // in its settings, with zero per-module handler. Mirrors the cs-dropdown auto-enhance (declarative
   // data-attribute, shell owns the behavior). The delegated listener also covers controls added later.
@@ -94,17 +112,17 @@
   }
   function scaleInit() {
     var s = getScale();
-    applyScale(s);   // the persisted density takes effect on load, not only after a change
+    applyScale(s, false);   // the persisted density takes effect on load, not only after a change
     var els = document.querySelectorAll("input[data-scale]");
     for (var i = 0; i < els.length; i++) els[i].value = String(s);   // reflect the current scale
     scaleReadout(s);
   }
-  // live on `input` (a pointer drag fires it continuously) AND `change` (keyboard/commit) so the slider
-  // and the % readout track the drag, not only on release. applyScale is idempotent, so the double-fire
-  // on commit is harmless.
+  // live on `input` (a pointer drag fires it continuously) AND `change` (keyboard/commit): both track the
+  // slider + % readout, but only `change` persists to localStorage, so a drag applies live without a write
+  // per pixel. applyScale is idempotent, so the double-fire on commit is harmless.
   function onScaleEvent(e) {
     var t = e.target;
-    if (t && t.matches && t.matches("input[data-scale]")) scaleReadout(applyScale(t.value));
+    if (t && t.matches && t.matches("input[data-scale]")) scaleReadout(applyScale(t.value, e.type === "change"));
   }
   document.addEventListener("input", onScaleEvent);
   document.addEventListener("change", onScaleEvent);

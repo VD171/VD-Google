@@ -26,20 +26,29 @@ package ru.vd171.vdgoogle.ui
 
 import android.app.Application
 import android.content.pm.PackageManager
+import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import ru.vd171.vdgoogle.data.AttData
 import ru.vd171.vdgoogle.data.AttReader
 import ru.vd171.vdgoogle.data.DiagReader
 import ru.vd171.vdgoogle.data.RcsData
 import ru.vd171.vdgoogle.data.RcsReader
+import ru.vd171.vdgoogle.data.Root
 import ru.vd171.vdgoogle.data.WalletData
 import ru.vd171.vdgoogle.data.WalletReader
 import ru.vd171.vdgoogle.root.RootRepo
+import ru.vd171.vdgoogle.util.ActionLog
+import ru.vd171.vdgoogle.util.Export
 
 enum class RootGate { CHECKING, GRANTED, DENIED }
 
@@ -50,12 +59,18 @@ data class UiState(
     val wallet: WalletData? = null,
     val att: AttData? = null,
     val diag: Map<String, Any?>? = null,
+    val rcsFailed: Boolean = false,
+    val walletFailed: Boolean = false,
+    val attFailed: Boolean = false,
 )
 
 class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     private val _state = MutableStateFlow(UiState())
     val state: StateFlow<UiState> = _state.asStateFlow()
+
+    private var refreshJob: Job? = null
+    private var resetJob: Job? = null
 
     private val hasNfc: Boolean =
         app.packageManager.hasSystemFeature(PackageManager.FEATURE_NFC)
@@ -78,29 +93,83 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun refresh() {
-        viewModelScope.launch {
+        refreshJob?.cancel()
+        refreshJob = viewModelScope.launch {
+            if (!rootReady()) return@launch
             _state.value = _state.value.copy(loading = true)
-            val rcs = RcsReader.load()
-            val wallet = WalletReader.load(hasNfc)
-            val att = AttReader.load()
-            val diag = DiagReader.load()
-            _state.value = _state.value.copy(loading = false, rcs = rcs, wallet = wallet, att = att, diag = diag)
+            Root.invalidatePkgCache()
+            val rcs = attempt { RcsReader.load() }
+            val wallet = attempt { WalletReader.load(hasNfc) }
+            val att = attempt { AttReader.load() }
+            val diag = attempt { DiagReader.load() }
+            RootRepo.dropCopies()
+            _state.value = _state.value.copy(
+                loading = false,
+                rcs = rcs, wallet = wallet, att = att, diag = diag,
+                rcsFailed = rcs == null, walletFailed = wallet == null, attFailed = att == null,
+            )
         }
     }
 
     fun reloadAtt() {
         viewModelScope.launch {
-            _state.value = _state.value.copy(att = null)
-            _state.value = _state.value.copy(att = AttReader.load())
+            if (!rootReady()) return@launch
+            _state.value = _state.value.copy(att = null, attFailed = false)
+            val att = attempt { AttReader.load() }
+            RootRepo.dropCopies()
+            _state.value = _state.value.copy(att = att, attFailed = att == null)
         }
     }
 
-    fun resetWalletCheck() {
-        viewModelScope.launch {
+    fun resetWalletCheck(onDone: (Boolean) -> Unit) {
+        if (resetJob?.isActive == true) return
+        resetJob = viewModelScope.launch {
+            if (!rootReady()) return@launch
             _state.value = _state.value.copy(loading = true)
-            val ok = WalletReader.resetAttestation()
-            ru.vd171.vdgoogle.util.ActionLog.record(getApplication(), "clear_wallet_last_checked", ok)
-            _state.value = _state.value.copy(loading = false, wallet = WalletReader.load(hasNfc))
+            val ok = attempt { WalletReader.resetAttestation() } ?: false
+            ActionLog.record(getApplication(), "clear_wallet_last_checked", ok)
+            onDone(ok)
+            val wallet = attempt { WalletReader.load(hasNfc) }
+            RootRepo.dropCopies()
+            _state.value = _state.value.copy(loading = false, wallet = wallet, walletFailed = wallet == null)
         }
+    }
+
+    fun saveReport(uri: Uri) {
+        viewModelScope.launch {
+            val text = report()
+            val ok = text != null && withContext(Dispatchers.IO) { Export.writeTo(getApplication(), uri, text) }
+            ActionLog.record(getApplication(), "export_json", ok)
+        }
+    }
+
+    fun withReport(use: (String) -> Boolean) {
+        viewModelScope.launch {
+            val ok = report()?.let(use) ?: false
+            ActionLog.record(getApplication(), "export_json", ok)
+        }
+    }
+
+    private suspend fun report(): String? {
+        if (state.first { it.gate != RootGate.CHECKING }.gate == RootGate.DENIED) return null
+        refresh()
+        refreshJob?.join()
+        val s = state.first { !it.loading }
+        if (s.gate != RootGate.GRANTED) return null
+        return Export.buildReport(s.rcs, s.wallet, s.diag)
+    }
+
+    private suspend fun rootReady(): Boolean {
+        if (RootRepo.connected || RootRepo.bind(getApplication())) return true
+        _state.value = UiState(gate = RootGate.DENIED)
+        return false
+    }
+
+    private suspend fun <T> attempt(block: suspend () -> T): T? = try {
+        block()
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        null
     }
 }

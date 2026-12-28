@@ -110,7 +110,7 @@ VD Google は単一の JSON **エクスポート**を書き出します。これ
 
 ## ビルド
 
-常にリリース、デバッグは不可。Android アプリは `VDGoogle/` から `./gradlew assembleRelease` でビルドします。WebUI モジュールは `webui/package.sh` でパッケージ化します。唯一のネイティブバイナリは `sqlite3` で、Termux リポジトリからライブラリのクロージャとともに取得し、その SHA-256 とともに記録します。[コントリビュート](CONTRIBUTING.md)、[同梱バイナリ](https://github.com/VD171/VD-Google/wiki/BINARIES)、[wiki](https://github.com/VD171/VD-Google/wiki) を参照してください。
+常にリリース、デバッグは不可。Android アプリは `VDGoogle/` から `./gradlew assembleRelease` でビルドします。WebUI モジュールは `webui/package.sh` でパッケージ化します。ネイティブバイナリの `sqlite3` は、パブリックドメインの SQLite アマルガメーションから Android NDK でコンパイルし、その SHA-256 とともに記録します。[コントリビュート](docs/ja/CONTRIBUTING.md)、[同梱バイナリ](https://github.com/VD171/VD-Google/wiki/ja-BINARIES)、[wiki](https://github.com/VD171/VD-Google/wiki/ja-Home) を参照してください。
 
 ## 差分アップデート (VDLU)
 

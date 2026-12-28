@@ -33,33 +33,44 @@ Jak je rozvržené úložiště VD Google, abyste se ve zdrojovém kódu vyznali
 
 ```
 VD-Google/
-├── README.md, README.<lang>.md       # the readme, in 21 languages
+├── README.md, README.<lang>.md       # readme, ve 22 jazycích
 ├── LICENSE                           # GNU AGPL-3.0-or-later
-├── CHANGELOG.md                      # user-facing release notes
-├── images/                           # screenshots used by the readme
-├── docs/                             # this documentation (source of the wiki)
-│   ├── USER-GUIDE.md, ARCHITECTURE.md, PRIVACY.md, BINARIES.md, FILE-STRUCTURE.md
-│   └── <lang>/                       # the same docs in each language
-├── tools/                            # maintenance scripts (wiki, docs nav)
-├── .github/                          # CI and the wiki-sync workflow
+├── CHANGELOG.md                      # poznámky k vydání pro uživatele
+├── CONTRIBUTING.md, CODE_OF_CONDUCT.md, SECURITY.md   # správa (kanonická angličtina)
+├── images/                           # logo a propagační obrázky
+├── docs/                             # tato dokumentace (zdroj wiki)
+│   ├── USER-GUIDE.md, ARCHITECTURE.md, PRIVACY.md, BINARIES.md, FILE-STRUCTURE.md, AI-AGENTS.md
+│   ├── screenshots/<lang>/           # snímky obrazovky aplikace, podle jazyka
+│   └── <lang>/                       # stejné dokumenty v každém jazyce
+├── tools/                            # gen-update-json.sh, který zapisuje update.json
+├── .github/                          # CI a workflow pro release a wiki-sync
 │   ├── workflows/
-│   └── scripts/gen_wiki.sh
-└── VDGoogle/                         # the Gradle project
-    ├── app/                          # the Android app
+│   └── scripts/                      # gen_wiki.sh, build_bin.sh, kontroly původu
+└── VDGoogle/                         # projekt Gradle
+    ├── app/                          # aplikace pro Android
     │   └── src/main/
     │       ├── java/ru/vd171/vdgoogle/
-    │       │   ├── data/             # the readers and their data models
-    │       │   ├── ui/               # Compose screens and view model
-    │       │   ├── root/             # the libsu RootService bridge
-    │       │   └── util/             # export, formatting, action log
-    │       ├── res/                  # layouts and the 21-language strings
-    │       └── assets/bin/           # the bundled sqlite3 (see BINARIES.md)
-    └── webui/                        # the WebUI module
-        ├── module.prop, customize.sh, update.json
-        ├── bin/                      # the bundled sqlite3, per ABI
-        └── webroot/                  # the HTML/JS/CSS WebUI
-            ├── index.html, scripts.js
-            └── lang/                 # the 21-language strings for the WebUI
+    │       │   ├── MainActivity.kt, VDGoogleApp.kt
+    │       │   ├── data/             # čtečky a jejich datové modely
+    │       │   ├── ui/               # obrazovky Compose a view model
+    │       │   ├── root/             # most libsu RootService
+    │       │   └── util/             # export, formátování, protokol akcí
+    │       ├── cpp/                  # ksusu.c, pomocník root-exec (sestavený do .so)
+    │       ├── aidl/                 # rozhraní IPC RootService
+    │       ├── res/                  # ikony, motivy a řetězce ve 22 jazycích
+    │       └── assets/bin/           # přibalený sqlite3 (viz BINARIES.md)
+    ├── dex/                          # zdrojový kód pomocného dex pro WebUI
+    └── webui/                        # modul WebUI
+        ├── module.prop, customize.sh, service.sh, uninstall.sh, update.json, package.sh
+        ├── bin/                      # přibalený sqlite3, podle ABI
+        ├── etc/                      # vdgoogle_helper.dex, pomocník v zařízení (sestavený z dex/)
+        ├── vdlu/                     # podepsaný subsystém samoaktualizace
+        │   ├── update.sh, vdlu-verify, config.default
+        │   ├── keyring/              # veřejný klíč projektu
+        │   └── verify/<abi>/         # ověřovač ed25519-mini (viz BINARIES.md)
+        └── webroot/                  # WebUI v HTML/JS/CSS
+            ├── index.html, scripts.js, shell.js, boot.js, ns.js, i18n.js, cs-dropdown.js, vdlu.js
+            └── lang/                 # řetězce ve 22 jazycích pro WebUI
 ```
 
 ## Kde co žije
@@ -67,10 +78,10 @@ VD-Google/
 - **Čtečky**: co VD Google čte a jak to čte, žijí jen v
   `VDGoogle/app/src/main/java/ru/vd171/vdgoogle/data/` (aplikace) a
   `VDGoogle/webui/webroot/scripts.js` (WebUI). Obě se navzájem přesně zrcadlí.
-- **Řetězce** jsou jediným zdrojem každého popisku, ve 21 jazycích: aplikace pod
-  `res/values*/strings.xml`, WebUI pod `webroot/lang/`. Popisek se nikdy nepíše dvakrát.
+- **Řetězce** drží každý popisek ve 22 jazycích, ve dvou zrcadlených sadách: aplikace v
+  `res/values*/strings.xml`, WebUI ve `webroot/lang/`. Popisek změněný v jedné se změní i ve druhé.
 - **Dokumentace** žije v `docs/`. Je zdrojem pravdy pro projektovou wiki, wiki se z ní
-  generuje (viz `tools/` a `.github/scripts/gen_wiki.sh`).
+  generuje (viz `.github/scripts/gen_wiki.sh`).
 - **Přibalený nástroj** (`sqlite3`) žije v `assets/bin/` pro aplikaci a v `bin/` pro
   modul a je zdokumentován v [Přibalené binárky](BINARIES.md).
 
@@ -83,11 +94,10 @@ sestavovat, viz readme.
 
 Na zařízení si modul WebUI drží svůj stav pod `/data/adb/vdgoogle/`:
 
-- `scratch/`: krátkodobé kopie databáze, vzaté stranou, aby se dotaz nikdy nedotkl živého
-  souboru. Každé čtení své vlastní kopie smaže a jakýkoli zbytek z přerušeného běhu se
-  vyčistí při příštím otevření WebUI. Nic se zde neuchovává.
-- `actions.jsonl`: lokální log akcí měnících stav (vymazání mezipaměti Google Wallet),
+- `.job-*`: krátkodobý pracovní prostor jednoho čtení na pozadí: jeho výstup a kopie databáze odložené stranou, aby se dotaz nikdy nedotkl živého souboru. Každé čtení ten svůj smaže a jakýkoli zbytek z přerušeného běhu vyčistí některé pozdější čtení. Nic se zde neuchovává.
+- `actions.jsonl`: lokální log akcí (vymazání mezipaměti Google Wallet / Google Pay a každý export),
   každá na jednom řádku JSON, omezeno na posledních 200 záznamů. Nikdy neopouští zařízení.
+- `vdlu/`: nastavení a stav vlastní aktualizace. Leží mimo modul, takže je jeho přeinstalování neresetuje.
 
 Aplikace si drží stejné krátkodobé scratch kopie místo toho ve své vlastní soukromé
 mezipaměti a svůj log akcí zapisuje do svého vlastního soukromého adresáře souborů.

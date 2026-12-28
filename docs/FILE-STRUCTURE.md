@@ -33,33 +33,44 @@ How the VD Google repository is laid out, so you can find your way around the so
 
 ```
 VD-Google/
-├── README.md, README.<lang>.md       # the readme, in 21 languages
+├── README.md, README.<lang>.md       # the readme, in 22 languages
 ├── LICENSE                           # GNU AGPL-3.0-or-later
 ├── CHANGELOG.md                      # user-facing release notes
-├── images/                           # screenshots used by the readme
+├── CONTRIBUTING.md, CODE_OF_CONDUCT.md, SECURITY.md   # governance (English canonical)
+├── images/                           # logo and promo images
 ├── docs/                             # this documentation (source of the wiki)
-│   ├── USER-GUIDE.md, ARCHITECTURE.md, PRIVACY.md, BINARIES.md, FILE-STRUCTURE.md
+│   ├── USER-GUIDE.md, ARCHITECTURE.md, PRIVACY.md, BINARIES.md, FILE-STRUCTURE.md, AI-AGENTS.md
+│   ├── screenshots/<lang>/           # the app screenshots, per language
 │   └── <lang>/                       # the same docs in each language
-├── tools/                            # maintenance scripts (wiki, docs nav)
-├── .github/                          # CI and the wiki-sync workflow
+├── tools/                            # gen-update-json.sh, which writes update.json
+├── .github/                          # CI, release and wiki-sync workflows
 │   ├── workflows/
-│   └── scripts/gen_wiki.sh
+│   └── scripts/                      # gen_wiki.sh, build_bin.sh, provenance checks
 └── VDGoogle/                         # the Gradle project
     ├── app/                          # the Android app
     │   └── src/main/
     │       ├── java/ru/vd171/vdgoogle/
+    │       │   ├── MainActivity.kt, VDGoogleApp.kt
     │       │   ├── data/             # the readers and their data models
     │       │   ├── ui/               # Compose screens and view model
     │       │   ├── root/             # the libsu RootService bridge
     │       │   └── util/             # export, formatting, action log
-    │       ├── res/                  # layouts and the 21-language strings
+    │       ├── cpp/                  # ksusu.c, the root-exec helper (built to a .so)
+    │       ├── aidl/                 # the RootService IPC interface
+    │       ├── res/                  # icons, themes and the 22-language strings
     │       └── assets/bin/           # the bundled sqlite3 (see BINARIES.md)
+    ├── dex/                          # source of the WebUI helper dex
     └── webui/                        # the WebUI module
-        ├── module.prop, customize.sh, update.json
+        ├── module.prop, customize.sh, service.sh, uninstall.sh, update.json, package.sh
         ├── bin/                      # the bundled sqlite3, per ABI
+        ├── etc/                      # vdgoogle_helper.dex, the on-device helper (built from dex/)
+        ├── vdlu/                     # the signed self-update subsystem
+        │   ├── update.sh, vdlu-verify, config.default
+        │   ├── keyring/              # the project public key
+        │   └── verify/<abi>/         # the ed25519-mini verifier (see BINARIES.md)
         └── webroot/                  # the HTML/JS/CSS WebUI
-            ├── index.html, scripts.js
-            └── lang/                 # the 21-language strings for the WebUI
+            ├── index.html, scripts.js, shell.js, boot.js, ns.js, i18n.js, cs-dropdown.js, vdlu.js
+            └── lang/                 # the 22-language strings for the WebUI
 ```
 
 ## Where things live
@@ -67,11 +78,11 @@ VD-Google/
 - **The readers**, what VD Google reads and how it reads it, live only in
   `VDGoogle/app/src/main/java/ru/vd171/vdgoogle/data/` (the app) and
   `VDGoogle/webui/webroot/scripts.js` (the WebUI). The two mirror each other exactly.
-- **The strings** are the single source of every label, in 21 languages: the app under
-  `res/values*/strings.xml`, the WebUI under `webroot/lang/`. A label is never written
-  twice.
+- **The strings** hold every label in 22 languages, in two mirrored sets: the app under
+  `res/values*/strings.xml`, the WebUI under `webroot/lang/`. A label changed in one is
+  changed in the other.
 - **The documentation** lives in `docs/`. It is the source of truth for the project
-  wiki, the wiki is generated from it (see `tools/` and `.github/scripts/gen_wiki.sh`).
+  wiki, the wiki is generated from it (see `.github/scripts/gen_wiki.sh`).
 - **The bundled tool** (`sqlite3`) lives in `assets/bin/` for the app and `bin/` for the
   module, and is documented in [Bundled binaries](BINARIES.md).
 
@@ -84,11 +95,14 @@ See the readme for how to build.
 
 On the device, the WebUI module keeps its state under `/data/adb/vdgoogle/`:
 
-- `scratch/`: short-lived copies of a database, taken aside so a query never touches the
-  live file. Each read deletes its own copies, and any leftover from an interrupted run is
-  cleared the next time the WebUI opens. Nothing here is kept.
-- `actions.jsonl`: the local log of state-changing actions (the Google Wallet cache
-  clear), one JSON line each, capped to the last 200 entries. It never leaves the device.
+- `.job-*`: the short-lived scratch of one background read: its output and the copies of
+  a database taken aside so a query never touches the live file. Each read deletes its
+  own, and any leftover from an interrupted run is cleared by a later read. Nothing here
+  is kept.
+- `actions.jsonl`: the local log of actions (the Google Wallet / Google Pay cache clear and each
+  export), one JSON line each, capped to the last 200 entries. It never leaves the device.
+- `vdlu/`: the self-update settings and state. They sit outside the module, so
+  reinstalling it does not reset them.
 
 The app keeps the same short-lived scratch copies in its own private cache instead, and
 writes its action log inside its own private files directory.

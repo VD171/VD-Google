@@ -110,7 +110,7 @@ VD Google writes a single JSON **export**: a structured, machine-readable snapsh
 
 ## Build
 
-Always release, never debug. The Android app builds from `VDGoogle/` with `./gradlew assembleRelease`, the WebUI module is packaged with `webui/package.sh`. The only native binary is `sqlite3`, fetched from the Termux repository with its library closure and recorded with its SHA-256. See [Contributing](CONTRIBUTING.md), [Bundled binaries](https://github.com/VD171/VD-Google/wiki/BINARIES) and the [wiki](https://github.com/VD171/VD-Google/wiki).
+Always release, never debug. The Android app builds from `VDGoogle/` with `./gradlew assembleRelease`, the WebUI module is packaged with `webui/package.sh`. The native binary `sqlite3` is compiled from the public-domain SQLite amalgamation with the Android NDK and recorded with its SHA-256. See [Contributing](CONTRIBUTING.md), [Bundled binaries](https://github.com/VD171/VD-Google/wiki/BINARIES) and the [wiki](https://github.com/VD171/VD-Google/wiki).
 
 ## Incremental updates (VDLU)
 

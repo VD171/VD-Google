@@ -43,16 +43,16 @@
     <string name="root_retry">Tekrar dene</string>
 
     <string name="rcs_chip_active">RCS</string>
-    <string name="rcs_chip_backend">Hizmet</string>
+    <string name="rcs_chip_backend">Arka uç</string>
     <string name="rcs_chip_gemini">Gemini</string>
     <string name="rcs_chip_magic">Magic Compose</string>
-    <string name="rcs_callout_mversion_zero">Yapılandırma sürümü 0; bu genellikle operatörünüzün ya da Google\'ın bu hat için henüz geçerli bir RCS yapılandırması göndermediği anlamına gelir. 0 kaldığı sürece, el değmemiş bir telefonda bile RCS normalde açılamaz.</string>
+    <string name="rcs_callout_mversion_zero">Yapılandırma sürümü 0. Bu genellikle operatörünüzün ya da Google\'ın bu hat için henüz geçerli bir RCS yapılandırması göndermediği anlamına gelir. 0 kaldığı sürece, el değmemiş bir telefonda bile RCS normalde açılamaz.</string>
 
     <string name="rcs_sec_status">Durum</string>
     <string name="rcs_available">Uygunluk bayrağı (önbellekte)</string>
-    <string name="rcs_available_m">Mesajlaşma uygulamasının kendi numaranız için tuttuğu önbelleğe alınmış bir gösterge. RCS zaten çalışıyor olsa bile güncelliğini yitirmiş kalabilir, bu yüzden yukarıdaki Bağlantı satırına güvenin.</string>
+    <string name="rcs_available_m">Mesajlaşma uygulamasının kendi numaranız için tuttuğu önbelleğe alınmış bir bayrak. RCS zaten çalışıyor olsa bile güncelliğini yitirmiş kalabilir, bu yüzden yukarıdaki Bağlantı satırına güvenin.</string>
     <string name="rcs_connected">Bağlantı</string>
-    <string name="rcs_connected_m">Sohbet yapılandırması ve temel hazırlık motoruna göre, RCS\'nin bu hatta gerçekten kurulu ve çalışıyor olup olmadığı. Güvenilir sinyal budur. Aşağıdaki kullanılabilirlik göstergesi kişi başına bir önbellektir ve geride kalabilir.</string>
+    <string name="rcs_connected_m">Sohbet yapılandırması ve sağlama motoruna göre, RCS\'nin bu hatta gerçekten kurulu ve çalışıyor olup olmadığı. Güvenilir sinyal budur. Aşağıdaki uygunluk bayrağı kişi başına bir önbellektir ve geride kalabilir.</string>
     <string name="rcs_st_connected">Bağlı</string>
     <string name="rcs_st_setup">Bağlı değil</string>
     <string name="rcs_st_off">Kapalı</string>
@@ -61,19 +61,19 @@
     <string name="rcs_state">Sağlama durumu (önbellekte)</string>
     <string name="rcs_state_m">Mesajlaşma uygulamasının hattınız için tuttuğu dahili bir sağlama değeri. RCS zaten çalışıyor olsa bile 0 olarak kalabilir, bu yüzden yukarıdaki Bağlantı satırına güvenin.</string>
     <string name="rcs_cfg_version">Yapılandırma sürümü</string>
-    <string name="rcs_cfg_version_m">Bu hatta gönderilen RCS yapılandırmasının sürümü. 0 değeri, henüz geçerli bir yapılandırmanın gelmediği anlamına gelir. RCS\'niz operatörünüz yerine Google\'ın kendi arka ucu üzerinden çalışıyorsa buradaki 0 normaldir.</string>
+    <string name="rcs_cfg_version_m">Bu hatta gönderilen RCS yapılandırmasının sürümü. 0 değeri, henüz geçerli bir yapılandırmanın gelmediği anlamına gelir. RCS\'niz operatörünüz yerine Google\'ın kendi arka ucu üzerinden çalışıyorsa bu normaldir.</string>
     <string name="rcs_capable">RCS destekleyen kişiler</string>
     <string name="rcs_capable_m">Kişilerinizden kaçının şu anda RCS sohbetini desteklediği biliniyor.</string>
     <string name="rcs_flag_enabled">Özellik bayrağı (önbellekte)</string>
     <string name="rcs_flag_enabled_m">Mesajlaşma uygulamasının RCS özelliğini açıp açmadığını gösteren önbelleğe alınmış bir bayrak. RCS zaten çalışıyor olsa bile kapalı kalabilir, bu yüzden yukarıdaki Bağlantı satırına güvenin.</string>
     <string name="rcs_flag_unavailable">Kullanılamaz olarak işaretli</string>
-    <string name="rcs_flag_unavailable_m">Hizmetin bu hat için RCS\'yi kullanılamaz olarak işaretleyip işaretlemediği.</string>
+    <string name="rcs_flag_unavailable_m">Arka ucun bu hat için RCS\'yi kullanılamaz olarak işaretleyip işaretlemediği.</string>
     <string name="rcs_entitlement">Operatör yetkisi</string>
-    <string name="rcs_entitlement_m">RCS\'yi yetkilendiren operatör yetkilendirme hizmetinin etkin olup olmadığı. RCS\'niz operatörünüz yerine Google\'ın kendi arka ucu üzerinden çalışıyorsa buradaki 0 normaldir.</string>
+    <string name="rcs_entitlement_m">RCS\'yi yetkilendiren operatör yetkilendirme hizmetinin etkin olup olmadığı. RCS\'niz operatörünüz yerine Google\'ın kendi arka ucu üzerinden çalışıyorsa buradaki 0 değeri normaldir.</string>
     <string name="rcs_uce">Mevcudiyet (UCE)</string>
-    <string name="rcs_uce_m">Hattınızın RCS yeteneklerini duyurmasını ve keşfetmesini sağlayan User Capability Exchange. RCS\'niz operatörünüz yerine Google\'ın kendi arka ucu üzerinden çalışıyorsa buradaki Hayır normaldir.</string>
+    <string name="rcs_uce_m">Hattınızın RCS yeteneklerini duyurmasını ve keşfetmesini sağlayan User Capability Exchange. RCS\'niz operatörünüz yerine Google\'ın kendi arka ucu üzerinden çalışıyorsa buradaki Hayır değeri normaldir.</string>
     <string name="rcs_ims_pkg">IMS hizmeti mevcut</string>
-    <string name="rcs_ims_pkg_m">RCS\'nin dayandığı operatör IMS hizmetinin cihazda yüklü olup olmadığı. RCS\'niz operatörünüz yerine Google\'ın kendi arka ucu üzerinden çalışıyorsa buradaki Hayır normaldir.</string>
+    <string name="rcs_ims_pkg_m">RCS\'nin dayandığı operatör IMS hizmetinin cihazda yüklü olup olmadığı. RCS\'niz operatörünüz yerine Google\'ın kendi arka ucu üzerinden çalışıyorsa buradaki Hayır değeri normaldir.</string>
 
     <string name="rcs_sec_times">Zaman damgaları</string>
     <string name="rcs_cfg_updated">Yapılandırma güncellendi</string>
@@ -112,17 +112,17 @@
     <string name="wallet_pkg">Google Cüzdan yüklü</string>
     <string name="wallet_pkg_m">Bu cihazda Google Cüzdan uygulamasının yüklü olup olmadığı.</string>
     <string name="wallet_pay_pkg">Google Pay yüklü</string>
-    <string name="wallet_pay_pkg_m">Bu cihazda Google Pay uygulamasının yüklü olup olmadığı. Google, ödemeleri ülkeye göre Google Cüzdan ve Google Pay arasında bölüştürür; bu nedenle birine, diğerine veya her ikisine sahip olabilirsiniz.</string>
+    <string name="wallet_pay_pkg_m">Bu cihazda Google Pay uygulamasının yüklü olup olmadığı. Google, ödemeleri ülkeye göre Google Cüzdan ve Google Pay arasında bölüştürür, bu nedenle birine, diğerine veya her ikisine sahip olabilirsiniz.</string>
     <string name="wallet_quick_pkg">Hızlı Erişim Cüzdanı</string>
-    <string name="wallet_quick_pkg_m">Bu cihazda yerleşik Hızlı Erişim Cüzdanı\'nın olup olmadığı; bu, Android\'in sistem arayüzünün parçası olan, kilit ekranındaki ve güç menüsündeki cüzdandır. Çoğu cihazda bulunur ve Google Cüzdan ile Google Pay uygulamalarından ayrıdır.</string>
+    <string name="wallet_quick_pkg_m">Bu cihazda yerleşik Hızlı Erişim Cüzdanı\'nın olup olmadığı. Bu, Android\'in sistem arayüzünün parçası olan, kilit ekranındaki ve güç menüsündeki cüzdandır. Çoğu cihazda bulunur ve Google Cüzdan ile Google Pay uygulamalarından ayrıdır.</string>
     <string name="wallet_allowlist">Ödemeler için izin listesinde</string>
-    <string name="wallet_allowlist_m">Google\'ın şu anda bu cihaza ödeme kartı ekleme veya kullanma izni verip vermediği. Google\'ın bu cihazda sakladığı uygulama başına ödeme kararlarından türetilir; bu nedenle bir uygulama isteyene kadar Bilinmiyor olarak kalır.</string>
+    <string name="wallet_allowlist_m">Google\'ın şu anda bu cihaza ödeme kartı ekleme veya kullanma izni verip vermediği. Google\'ın bu cihazda sakladığı uygulama başına ödeme kararlarından türetilir, bu nedenle bir uygulama isteyene kadar Bilinmiyor olarak kalır.</string>
     <string name="wallet_allowlist_count">İzin verilen ödeme uygulamaları</string>
     <string name="wallet_allowlist_count_m">Bu cihazda Google\'dan ödeme kararı isteyen uygulamalardan kaçına izin verildiği (isteyen toplam uygulama içinden).</string>
 
     <string name="wallet_sec_att">Tasdik</string>
     <string name="wallet_attested">Cihaz tasdikli</string>
-    <string name="wallet_attested_m">Google\'ın bu cihazı ödeme kartı tutacak kadar gerçek ve güvenli bulup bulmadığı. Hayır ise dokunarak ödeme normalde çalışmaz. Bu, Google\'ın bu cihazda kaydettiği son sonuçtur; bu nedenle Google yeniden denetleyene kadar Wallet uygulamasının gerisinde kalabilir.</string>
+    <string name="wallet_attested_m">Google\'ın bu cihazı ödeme kartı tutacak kadar gerçek ve güvenli bulup bulmadığı. Hayır ise dokunarak ödeme normalde çalışmaz. Bu, Google\'ın bu cihazda kaydettiği son sonuçtur, bu nedenle Google yeniden denetleyene kadar Cüzdan uygulamasının gerisinde kalabilir.</string>
     <string name="wallet_attested_time">Son kontrol</string>
     <string name="wallet_attested_time_m">Cihazın bu güvenlik kontrolünü en son ne zaman tamamladığı.</string>
     <string name="wallet_service">Cüzdan hizmeti</string>
@@ -133,11 +133,13 @@
     <string name="wallet_password_m">Ekran kilidinizin ödemeler için yeterince güçlü bulunup bulunmadığı. Cüzdan güvenli bir ekran kilidi gerektirir.</string>
     <string name="wallet_token">Hiç kart eklendi mi</string>
     <string name="wallet_token_m">Bu cihazda daha önce hiç ödeme kartı tanımlanıp tanımlanmadığı.</string>
-    <string name="wallet_reset_btn">Wallet güvenlik kontrolünü sıfırla</string>
-    <string name="wallet_reset_msg">Google Wallet\'ın son güvenlik kontrolü zamanı şimdi silinsin mi, böylece bir sonraki doğrulamada yeniden kontrol etsin? Google Play Hizmetleri kısaca yeniden başlar.</string>
+    <string name="wallet_reset_btn">Cüzdan güvenlik kontrolünü sil</string>
+    <string name="wallet_reset_msg">Google Cüzdan\'ın kaydedilmiş güvenlik kontrolü sonucu şimdi silinsin mi, böylece bir sonraki tasdikte yeniden kontrol etsin? Google Play Hizmetleri kısa süreliğine yeniden başlatılır.</string>
     <string name="wallet_reset_confirm">Sil</string>
     <string name="wallet_reset_cancel">İptal</string>
-    <string name="wallet_reset_info">Kaydedilen doğrulama sonucunu ve zaman damgasını (last_attestation_result*) GMS tapandpay\'den siler ve Play hizmetlerini yeniden başlatır. Wallet ardından denetimi gereken olarak değerlendirir ve sonraki arka plan veya ödeme denetiminde yeniden doğrular; o zamana kadar durum Bilinmiyor gösterir. Yerel olarak günlüğe kaydedilir.</string>
+    <string name="wallet_reset_done">Cüzdan güvenlik kontrolü silindi.</string>
+    <string name="wallet_reset_failed">Cüzdan güvenlik kontrolü silinemedi.</string>
+    <string name="wallet_reset_info">Kaydedilen tasdik sonucunu ve zaman damgasını (last_attestation_result*) GMS tapandpay\'den siler ve Play hizmetlerini yeniden başlatır. Cüzdan ardından kontrolün zamanının geldiğini kabul eder ve bir sonraki kontrolde, genellikle Cüzdan açıldığında, yeniden tasdik eder. O zamana kadar durum Bilinmiyor olarak görünür. Yerel olarak günlüğe kaydedilir.</string>
 
     <string name="att_sec_apps">Tasdik isteyen uygulamalar</string>
     <string name="att_intro">Bu uygulamalar kısa süre önce Google Play Integrity\'den bu cihaza kefil olmasını istedi. Bankacılık ve diğer hassas uygulamalar, üzerinde çalıştıkları cihaza güvenip güvenmeyeceklerine böyle karar verir.</string>
@@ -147,8 +149,8 @@
     <string name="att_sec_cert">Play Protect</string>
     <string name="att_cert">Sertifikalı</string>
     <string name="att_cert_m">Google Play\'in bu cihazı sertifikalı olarak tanıyıp tanımadığı. Play Store\'da gösterilen Play Protect sertifikasıdır.</string>
-    <string name="att_sec_dg">Doğrulama önbelleği (DroidGuard)</string>
-    <string name="att_dg_intro">Bu cihazın Play Integrity ve DroidGuard için önbelleğe aldığı doğrulamalar. Gösterilen saat, her birinin sona erdiği zamandır.</string>
+    <string name="att_sec_dg">Tasdik önbelleği (DroidGuard)</string>
+    <string name="att_dg_intro">Bu cihazın Play Integrity ve DroidGuard için önbelleğe aldığı tasdikler. Gösterilen saat, her birinin sona erdiği zamandır.</string>
     <string name="att_dg_valid">%1$s geçerli</string>
 
     <string name="about_no_internet">Bu uygulama her şeyi yalnızca cihazda okur, hiçbir telemetri yoktur. Burada gördüğünüz hiçbir şey cihazınızdan asla çıkmaz.</string>
@@ -156,9 +158,9 @@
     <string name="about_see_also">Ayrıca bakınız</string>
     <string name="about_seealso_vdinfos_desc">Her öğeyi onu okuyabilen her yöntemle okuyup yan yana karşılaştıran bir cihaz yöntemi hata ayıklayıcısı.</string>
     <string name="about_seealso_vdbackup_desc">root ile tam uygulama ve veri yedekleme ve geri yükleme, tamamen bir WebUI üzerinden yönetilir.</string>
-    <string name="about_seealso_copgvd_desc">Tüm cihaz çapında, uygulama başına kapsam ve WebUI ile genel cihaz parmak izi ve Play Integrity sahteleme.</string>
+    <string name="about_seealso_copgvd_desc">Tüm cihaz çapında, uygulama başına kapsam ve WebUI ile genel cihaz parmak izi sahteleme.</string>
     <string name="about_seealso_vddropbear_desc">Bağımsız, root ile çalışan bir SSH arka plan hizmeti (Dropbear).</string>
-    <string name="about_seealso_vdinstaller_desc">Tekli, toplu ve bölünmüş APK\'lar için sorunsuz bir root yandan yükleme kurucusu; Play Protect doğrulayıcı anahtarı ve yükleme kaynağı sahteleme ile.</string>
+    <string name="about_seealso_vdinstaller_desc">Tekli, toplu ve bölünmüş APK\'lar için, Play Protect doğrulayıcı anahtarı ve yükleme kaynağı sahteleme içeren sorunsuz bir root yandan yükleme kurucusu.</string>
     <string name="about_seealso_vdliveupdate_desc">KernelSU, APatch ve Magisk modüllerine gömülü, flash\'sız, artımlı bir kendi kendini güncelleme motoru.</string>
     <string name="about_seealso_vdmodules_desc">VD171\'in Android ekosisteminin evi ve kataloğu.</string>
     <string name="about_seealso_buildprop_desc">Pixel build.prop parmak izlerinden oluşan bir veri kümesi.</string>
@@ -180,10 +182,10 @@
     <string name="action_theme">Tema</string>
     <string name="action_info">Bilgi</string>
     <string name="action_export">Dışa aktar</string>
-    <string name="export_warning">Rapor Downloads klasörüne kaydedilir ve cihazınızın bilgilerini (operatör, model, RCS, Wallet ve tasdik durumu) içerir. Cihazınızdan asla çıkmaz, ancak depolama erişimi olan herhangi bir uygulama onu orada okuyabilir, bu yüzden işiniz bittiğinde silin.</string>
+    <string name="export_warning">Rapor, cihazınızın bilgilerini (operatör, model, RCS, Cüzdan ve tasdik durumu) içerir. Yalnızca sizin kaydettiğiniz veya paylaştığınız yere gider. Depolama erişimi olan herhangi bir uygulama kaydedilen kopyayı okuyabilir, bu yüzden işiniz bittiğinde silin.</string>
     <string name="action_save">Kaydet</string>
     <string name="rcs_carrier">Operatör</string>
     <string name="rcs_carrier_m">Hattınızın mobil operatörü (ad ve MCC/MNC).</string>
     <string name="rcs_invalid_reason">Geçersiz yapılandırma nedeni</string>
-    <string name="rcs_invalid_reason_m">RCS yapılandırması geçersizse, hizmetin bildirdiği neden.</string>
+    <string name="rcs_invalid_reason_m">RCS yapılandırması geçersizse, arka ucun bildirdiği neden.</string>
 </resources>

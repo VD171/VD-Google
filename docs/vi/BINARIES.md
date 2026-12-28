@@ -31,126 +31,125 @@
 
 VD Google cam kết rằng không có gì mờ ám đi kèm bên trong nó. Nó chạy với quyền root và đọc
 trạng thái riêng tư nhất của bạn, nên bạn phải có thể thấy chính xác nó mang theo những gì.
-Trang này liệt kê một công cụ gốc duy nhất mà ứng dụng và module đi kèm, nó đến từ đâu, và
+Trang này liệt kê mọi công cụ gốc mà ứng dụng và module đi kèm, mỗi công cụ đến từ đâu, và
 cách xác minh nó.
 
 ## Nguyên tắc
 
-VD Google đi kèm đúng một công cụ gốc: một lệnh `sqlite3`, cùng với bộ nhỏ các thư viện chia
-sẻ mà nó cần. Nó cần thiết vì SQLite của chính framework Android thất bại khi mở cơ sở dữ
-liệu của ứng dụng khác trên một số ROM của nhà sản xuất, điều này sẽ khiến VD Google không
-đọc được gì trên những thiết bị đó. Xem [Kiến trúc](ARCHITECTURE.md) để biết vì sao.
+VD Google đi kèm hai công cụ gốc, cả hai đều được biên dịch từ mã nguồn. Cả ứng dụng lẫn
+module WebUI đều mang theo một lệnh `sqlite3`, điều này cần thiết vì SQLite của chính
+framework Android thất bại khi mở cơ sở dữ liệu của ứng dụng khác trên một số ROM của nhà
+sản xuất, điều này sẽ khiến VD Google không đọc được gì trên những thiết bị đó (xem
+[Kiến trúc](ARCHITECTURE.md) để biết vì sao). Module WebUI còn mang theo `ed25519-mini`, một
+trình xác minh chữ ký nhỏ xíu mà hệ thống con tự cập nhật chạy để kiểm tra rằng mọi bản cập
+nhật nó lấy về đều được ký bằng khóa dự án trước khi được áp dụng.
 
-- **Được lấy từ thượng nguồn, không bao giờ từ một thiết bị.** `sqlite3` và các thư viện của
-  nó đến từ kho gói **Termux** chính thức (`packages.termux.dev/apt`), từ các gói `.deb` đã
-  được ký, không bao giờ được sao chép ra từ một Termux cài trên điện thoại nào đó.
-- **Cùng những byte ở mọi nơi.** Những tệp giống hệt nhau đi kèm trong ứng dụng (dưới
+- **Được biên dịch từ mã nguồn, không bao giờ từ một thiết bị.** Cả hai công cụ đều được
+  dựng từ mã nguồn chính thức (phạm vi công cộng) của chúng bằng Android NDK, không bao giờ
+  được sao chép ra từ một điện thoại và không bao giờ được đi kèm dưới dạng một gói dựng
+  sẵn. `sqlite3` chỉ được liên kết với thư viện C của chính Android, nên nó không mang theo
+  thư viện đi kèm nào của riêng mình.
+- **Cùng những byte ở mọi nơi.** `sqlite3` giống hệt nhau đi kèm trong ứng dụng (dưới
   `assets/bin/`) và trong module WebUI (dưới `bin/`), nên cả hai đều đọc qua một engine và
   nhất trí.
 - **Tổng kiểm chính là danh tính.** Dù một bản sao nằm ở đường dẫn nào, nó chỉ là công cụ
   thật nếu SHA-256 của nó khớp với giá trị được ghi lại.
 - **Một dấu vết kiểm toán được ghi lại.** Mỗi thư mục ABI mang theo một `PROVENANCE.json`
-  liệt kê từng gói nguồn (tên, phiên bản, URL, SHA-256 của `.deb`) và SHA-256 của mọi tệp
-  được đi kèm. Không có gì được đi kèm mà không có một mục bạn có thể kiểm tra.
+  ghi lại nguồn (phiên bản, URL, SHA-256), các cờ biên dịch, chuỗi công cụ, và SHA-256 của
+  tệp nhị phân được đi kèm. Không có gì được đi kèm mà không có một mục bạn có thể kiểm tra.
 
 ## Nguồn gốc
 
-`.github/scripts/build_bin.sh` lắp ráp phần tải (payload) tại thời điểm dựng, không có trình
-biên dịch và không có NDK. Với mỗi ABI, nó:
+`.github/scripts/build_bin.sh` dựng `sqlite3` qua ba bước:
 
-1. đọc chỉ mục Termux Packages và phân giải gói `sqlite` cùng các phụ thuộc bắc cầu của nó
-   (`readline`, `ncurses`, `zlib`, `libandroid-support`);
-2. tải về và giải nén các tệp `.deb` chính thức đã được ký;
-3. sao chép `sqlite3`, rồi chỉ sao chép bao đóng (closure) thư viện chia sẻ mà tệp nhị phân
-   thực sự cần (được phân giải bằng `readelf`), bỏ qua những thư viện mà Android luôn tự cung
-   cấp;
-4. ghi `PROVENANCE.json`.
+1. Nó tải về **bản amalgamation SQLite** chính thức từ `sqlite.org`, một tệp `sqlite3.c` duy nhất thuộc phạm vi công cộng, được ghim và xác minh với một SHA-256 đã ghi lại.
+2. Nó biên dịch tệp đó cho từng ABI bằng Android NDK (`clang`, API 26) thành shell dòng lệnh `sqlite3`, bỏ ra ngoài các tính năng shell tương tác (`readline`, `ncurses`), vì VD Google luôn chỉ chạy nó theo kiểu không tương tác.
+3. Nó strip từng tệp nhị phân và ghi `PROVENANCE.json` của tệp đó.
 
-Các tệp nhị phân Termux được liên kết động với các thư viện của chính Termux, nên VD Google
-đi kèm bao đóng đó bên cạnh `sqlite3` và chạy nó với `LD_LIBRARY_PATH` trỏ tới thư mục `lib/`
-đi kèm. Termux dùng các soname có đánh phiên bản (`libz.so.1`, `libreadline.so.8`,
-`libncursesw.so.6`), nên chúng không bao giờ xung đột với các thư viện của chính framework
-Android. `LD_LIBRARY_PATH` chỉ được đặt cho tiến trình `sqlite3`, không bao giờ trên phạm vi
-toàn cục.
+Vì nó được dựng với thư viện C của chính Android (`bionic`) và không gì khác, tệp nhị phân là
+tự chứa: không có bao đóng thư viện chia sẻ nào để đi kèm và không có `LD_LIBRARY_PATH` nào
+để đặt. Các tính năng duy nhất được biên dịch vào là engine truy vấn tiêu chuẩn, cùng FTS5,
+R*Tree, các hàm toán học và bảng `dbstat`. Việc nạp phần mở rộng bên ngoài bị vô hiệu hóa.
 
 ## Các tệp
 
-Shell dòng lệnh **SQLite** từ thượng nguồn, gói Termux **sqlite 3.54.1-1**. Một phần tải
-(payload) cho mỗi ABI: tệp nhị phân `sqlite3` cùng bao đóng bốn-thư-viện của nó
-(`libreadline.so.8`, `libncursesw.so.6`, `libz.so.1`, `libandroid-support.so`). Mọi tệp được
-đi kèm, cùng SHA-256 và kích thước của nó:
+Shell dòng lệnh **SQLite** từ thượng nguồn, được dựng từ **bản amalgamation SQLite 3.55.0**.
+Một tệp nhị phân tự chứa cho mỗi ABI, không có thư viện đi kèm. Mỗi tệp nhị phân, cùng
+SHA-256 và kích thước của nó:
 
 `arm64-v8a`:
 
 ```
-7aa726994d3b6316941eebd5a19e8155492281cd10d86dd9e04c9f11a400dad3  sqlite3  (1584288 bytes)
-739cf829511d71dafd6c67fdbb70f3f0c6048642ea2e1967790ee961fde14430  lib/libandroid-support.so  (20736 bytes)
-795f855f5a988d9e89116847b2c9aa03720cedbc02026259ca735be25398c4c5  lib/libncursesw.so.6  (384496 bytes)
-7437d5e30e2a326f3000286295cb9ba30a2e45f9ca5a91feba9ec12d0f1a161d  lib/libreadline.so.8  (321912 bytes)
-df5e95e3ea1ffb8f2e0dcebfc43a6c0824b6aebec11752ad8f8764123e24f8a6  lib/libz.so.1  (74056 bytes)
+d6b3c6b3078bb272ea669a7392830c014ea70292428a5ecda0fe92e51e19f851  sqlite3  (1817320 bytes)
 ```
 
 `armeabi-v7a`:
 
 ```
-ca1f5837b178a4b08b10baba585e80565b83ebe269d60770795cb8aa3bd3e053  sqlite3  (1079112 bytes)
-2d569da2ffc5515fd4d634f22ab5d13c2686d38e8869ceed847ad3319c6bf999  lib/libandroid-support.so  (17384 bytes)
-e7c301bc235e39984ab71f1906b00cc8cdfaea3451207597bc96132c8e247ca9  lib/libncursesw.so.6  (255700 bytes)
-9151947397181668cc3cf5bdb9560f0e1b299d7b43bf2b5b65fc236de081c5b8  lib/libreadline.so.8  (206236 bytes)
-fcf98d0343a3bc6326e08f92ca30f7a456eca87aa3834c05c1042a1c2daedeac  lib/libz.so.1  (56048 bytes)
+9f0b72b528f4da92a25dd4a8509b061837fdc6f6813b528ac5eaf00fdb639e60  sqlite3  (1852416 bytes)
 ```
 
 `x86`:
 
 ```
-9b936d8539634249836b7bfb1b51b68f108f94b5cf3b9e02bab8cbb4a222250c  sqlite3  (1637296 bytes)
-b1004239a469cb492b683f28f1b59d525cb40715be6bcb51bf86c3351c0b59d8  lib/libandroid-support.so  (19656 bytes)
-e3a0c521443635effaf29bbd3387b080e960b86fea2a50c2c49cd74ead637079  lib/libncursesw.so.6  (357980 bytes)
-026876da62e303293d2ea3e33f14231964a02a12a93b076938d9589392323b73  lib/libreadline.so.8  (268876 bytes)
-1b5e10b598b40dedac5c51636067c1f94f8b83b643912bc5ad2b8d0b15d7552f  lib/libz.so.1  (77892 bytes)
+b743ecf324a24a2c5efc1cdcbf1ffbbde880a585f108b50009efb0ef15e2c43a  sqlite3  (1843144 bytes)
 ```
 
 `x86_64`:
 
 ```
-70ef3fff45e735859d139fb893300cdf7d4cf371030c7d2e6fc3dc737de0642c  sqlite3  (1612376 bytes)
-f0f44e60090b07b3536729993fad94bb6127ff1c6f70188f5c6dab6a33b85dda  lib/libandroid-support.so  (20640 bytes)
-79789fd21d13b82fa87d6373382c815b3d97838962351ab3ec2f7f77edf79c09  lib/libncursesw.so.6  (384896 bytes)
-f8b0eb7ef121241c400824c0cc59e1eb2c02ca8901d526d428d41ee20fc40a13  lib/libreadline.so.8  (308584 bytes)
-9ac487f65c341194dd285b5cdb5464190552813800d78379953a45023d5b2a34  lib/libz.so.1  (82824 bytes)
+42681d444695222dbcac4ae66b067ae82fd3c83392e4c066b3cf167a3ea63186  sqlite3  (1863496 bytes)
 ```
 
 Cùng những tổng kiểm đó được ghi lại trong mỗi `bin/<abi>/PROVENANCE.json`, được đi kèm ngay
 cạnh tệp nhị phân.
+
+## Trình xác minh cập nhật
+
+Module WebUI cũng đi kèm `ed25519-mini`, một tệp nhị phân nhỏ cho mỗi ABI, dưới
+`webui/vdlu/verify/<abi>/`. Đây là trình xác minh mà hệ thống con tự cập nhật chạy để kiểm
+tra chữ ký Ed25519 trên mọi bản cập nhật trước khi áp dụng nó. Không có gì được cài đặt mà
+khóa dự án không ký. Giống như `sqlite3`, nó được dựng từ mã nguồn (TweetNaCl 20140427,
+phạm vi công cộng) bằng Android NDK, và mỗi thư mục ABI mang theo `PROVENANCE.json` riêng
+của nó (URL nguồn, phiên bản, cờ dựng, chuỗi công cụ, SHA-256). Mã nguồn và tập lệnh dựng của nó nằm trong kho [VDLiveUpdate](https://github.com/VD171/VDLiveUpdate).
+
+Mọi trình xác minh được đi kèm, cùng SHA-256 và kích thước của nó:
+
+```
+e1162dab26b6cfb6dfe5dd144ef7d03c767c22b9ed97bbaedcf502bdb9e0cf30  arm64-v8a/ed25519-mini  (18120 bytes)
+0ad2c891553f9e340544a4a16dd44af8b67dde02c030a29c457708c75d44a608  armeabi-v7a/ed25519-mini  (25304 bytes)
+4d7a1455c8b3380283dd19e627c3480dca195a5be94b3899b50bf1d4fb9f47bb  x86/ed25519-mini  (25832 bytes)
+b6e0cc5cdc3ba1b696721715470a3a7b49fcc9af897a679df891a288d745a42d  x86_64/ed25519-mini  (25232 bytes)
+```
 
 ## Tự xác minh
 
 Từ một bản checkout của mã nguồn, hãy xác nhận mọi tệp được đi kèm:
 
 ```sh
-sha256sum VDGoogle/app/src/main/assets/bin/*/sqlite3 VDGoogle/app/src/main/assets/bin/*/lib/* \
-          VDGoogle/webui/bin/*/sqlite3 VDGoogle/webui/bin/*/lib/*
+sha256sum VDGoogle/app/src/main/assets/bin/*/sqlite3 VDGoogle/webui/bin/*/sqlite3 \
+          VDGoogle/webui/vdlu/verify/*/ed25519-mini
 ```
 
-Mỗi mã băm phải khớp với danh sách ở trên, và các bản sao của ứng dụng và WebUI phải khớp với
-nhau. Để kiểm toán toàn bộ phần tải từ đầu đến cuối, hãy lấy lại các URL `.deb` đã được ghim
-được liệt kê trong mỗi `PROVENANCE.json`, giải nén chúng, và so sánh các giá trị SHA-256 của
-tệp.
+Mỗi mã băm phải khớp với danh sách ở trên, và các bản sao `sqlite3` của ứng dụng và WebUI
+phải khớp với nhau. Để kiểm toán một công cụ từ đầu đến cuối, hãy lấy lại nguồn đã được ghim
+được liệt kê trong `PROVENANCE.json` của nó, xác minh SHA-256 của nó, biên dịch lại nó với
+các cờ và chuỗi công cụ đã ghi lại, và so sánh kết quả với tệp nhị phân được đi kèm. Bản dựng `sqlite3` có thể tái tạo: cùng mã nguồn, cùng cờ và cùng bản sửa đổi NDK cho ra cùng các byte, dù dựng trong thư mục nào.
 
 ## Tính toàn vẹn khi nạp (flash)
 
-Mô-đun WebUI tự kiểm tra chính nó trong khi cài đặt. Mỗi tệp đi kèm đều có một tệp `.sha256`
-đồng hành bên cạnh, và `customize.sh` xác minh từng tệp trước khi chạm vào hệ thống, nếu một
-tệp bị hỏng hoặc `.zip` bị cắt cụt trong khi truyền, việc nạp sẽ bị hủy kèm một thông báo rõ
+Module WebUI tự kiểm tra chính nó trong khi cài đặt. Mỗi tệp đi kèm đều có một tệp `.sha256`
+đồng hành bên cạnh, và `customize.sh` xác minh từng tệp trước khi chạm vào hệ thống. Nếu một tệp bị hỏng hoặc `.zip` bị cắt cụt trong khi truyền, việc nạp sẽ bị hủy kèm một thông báo rõ
 ràng thay vì cài đặt một phần tải bị hỏng. Việc kiểm tra được bỏ qua một cách an toàn trên
-những thiết bị hiếm hoi mà recovery thiếu một `sha256sum` hiểu được `-c`.
+những thiết bị hiếm hoi mà shell thiếu một `sha256sum` hiểu được `-c`.
 
 ## Nó được dùng để làm gì
 
 `sqlite3` được chạy với quyền root, trên một bản sao của cơ sở dữ liệu được tách riêng, hoàn
 toàn chỉ để **đọc**. Nó không bao giờ được dùng để ghi vào bất kỳ cơ sở dữ liệu nào của
 Google. Công việc duy nhất của nó là để VD Google đọc cùng những giá trị trên mọi thiết bị.
-Không có tệp nhị phân gốc nào khác được đi kèm.
+Tệp nhị phân đi kèm duy nhất còn lại là trình xác minh `ed25519-mini` được mô tả ở trên.
+Module WebUI còn mang theo `etc/vdgoogle_helper.dex`, một trình trợ giúp nhỏ được biên dịch từ `VDGoogle/dex/` trong kho này khi bản phát hành được dựng, chỉ dùng để hiển thị tên và biểu tượng ứng dụng trong danh sách Chứng thực. Ứng dụng còn mang theo hai thư viện nhỏ được thêm vào khi dựng APK: `libksusu.so`, biên dịch từ `ksusu.c` trong kho này, và `libandroidx.graphics.path.so`, một phần của AndroidX của Google.
 
 <!-- doc-footer -->
 

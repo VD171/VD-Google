@@ -110,11 +110,11 @@ VD Google schreibt einen einzigen JSON-**Export**: eine strukturierte, maschinen
 
 ## Build
 
-Immer Release, nie Debug. Die Android-App wird aus `VDGoogle/` mit `./gradlew assembleRelease` gebaut, das WebUI-Modul wird mit `webui/package.sh` paketiert. Das einzige native Binary ist `sqlite3`, aus dem Termux-Repository samt Bibliotheks-Closure geholt und mit seinem SHA-256 festgehalten. Siehe [Mitwirken](CONTRIBUTING.md), [Mitgelieferte Binaries](https://github.com/VD171/VD-Google/wiki/BINARIES) und die [Wiki](https://github.com/VD171/VD-Google/wiki).
+Immer Release, nie Debug. Die Android-App wird aus `VDGoogle/` mit `./gradlew assembleRelease` gebaut, das WebUI-Modul wird mit `webui/package.sh` paketiert. Das native Binary `sqlite3` wird aus der gemeinfreien SQLite-Amalgamation mit dem Android NDK kompiliert und mit seinem SHA-256 festgehalten. Siehe [Mitwirken](docs/de/CONTRIBUTING.md), [Mitgelieferte Binärdateien](https://github.com/VD171/VD-Google/wiki/de-BINARIES) und das [Wiki](https://github.com/VD171/VD-Google/wiki/de-Home).
 
 ## Inkrementelle Updates (VDLU)
 
-VD Google enthält die **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)**-Engine (eingebettet in `webui/vdlu/`): Das WebUI-Modul aktualisiert sich selbst, indem es nur die geänderten Dateien lädt (inhaltsadressierte Blobs plus eine signierte `manifest.json`), statt das ganze `.zip` erneut herunterzuladen. Das **gehärtete** Profil macht die ed25519-Signatur verpflichtend und blockiert Downgrades, und das vollständige `.zip` bleibt als Fallback gültig. Die `.apk`-App ist davon unberührt und behält ihre berechtigungsfreien Lesevorgänge auf dem Gerät.
+VD Google enthält die **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)**-Engine (eingebettet in `webui/vdlu/`): Das WebUI-Modul aktualisiert sich selbst, indem es nur die geänderten Dateien lädt (inhaltsadressierte Blobs plus eine signierte `manifest.json`), statt das ganze `.zip` erneut herunterzuladen. Das **hardened**-Profil macht die ed25519-Signatur verpflichtend und blockiert Downgrades, und das vollständige `.zip` bleibt als Fallback gültig. Die `.apk`-App ist davon unberührt und behält ihre berechtigungsfreien Lesevorgänge auf dem Gerät.
 
 - **Live, ohne erneutes Flashen**: Ein Update wird an Ort und Stelle angewendet, wenn du die WebUI öffnest oder es im Tab Aktualisierungen anstößt, und `service.sh` prüft außerdem beim Gerätestart im Hintergrund. Ist kein Feed erreichbar, passiert nichts.
 - **Zustand** liegt in `/data/adb/vdgoogle/vdlu/`, außerhalb des Moduls, und übersteht so ein erneutes Flashen.

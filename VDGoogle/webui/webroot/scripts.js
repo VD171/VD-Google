@@ -33,13 +33,65 @@
   var cache = {};
   var curTab = "about";
 
+  function afterPaint(fn) {
+    var ran = false;
+    function go() { if (!ran) { ran = true; fn(); } }
+    requestAnimationFrame(function () { setTimeout(go, 0); });
+    setTimeout(go, 100);
+  }
+
   function ex(c) {
     return new Promise(function (ok, no) {
       var n = "c" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
-      window[n] = function (e, o, r) { delete window[n]; e === 0 ? ok(o || "") : no(r || "err " + e); };
-      if (typeof ksu !== "undefined" && ksu.exec) ksu.exec(c, "{}", n);
-      else { delete window[n]; no("KSU API unavailable"); }
+      var done = false;
+      function finish(fn, arg) { if (done) return; done = true; clearTimeout(timer); try { delete window[n]; } catch (e) {} fn(arg); }
+      var timer = setTimeout(function () { finish(no, "timeout"); }, 120000);
+      window[n] = function (e, o, r) { finish(e === 0 ? ok : no, e === 0 ? (o || "") : (r || "err " + e)); };
+      if (typeof ksu !== "undefined" && ksu.exec) {
+        afterPaint(function () {
+          try { ksu.exec(c, "{}", n); } catch (err) { finish(no, "exec: " + err); }
+        });
+      } else { finish(no, NO_ROOT); }
     });
+  }
+
+  var NO_ROOT = "no-root";
+  function errText(e) { return e === NO_ROOT ? t("root_needed_title") : e === t("v_unknown") ? e : t("err_failed"); }
+
+  var JOB_LIMIT_MS = 120000;
+  var JOB_START_MS = 15000;
+  var jobSeq = 0;
+  function shq(v) { return "'" + String(v).replace(/'/g, "'\\''") + "'"; }
+  function pause(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
+
+  async function exJob(command) {
+    var head = "J=" + STATE + "/.job-" + Date.now().toString(36) + "-" + (jobSeq++) + "; alive() { P=; S=; s=; read -r P S 2>/dev/null < \"$J.pid\"; [ -n \"$S\" ] || return 1; " +
+      "read -r s 2>/dev/null < \"/proc/$P/stat\"; set -- ${s##*) }; [ \"${20}\" = \"$S\" ]; }; ";
+    var run = "read -r s < /proc/$$/stat; set -- ${s##*) }; echo \"$$ ${20}\" > \"$0.pid\"; ( " + command + "\n) > \"$0.out\" 2> \"$0.err\"; echo $? > \"$0.tmp\"; mv -f \"$0.tmp\" \"$0.rc\"; sleep 300; rm -rf \"${0:?}\".*";
+    var drop = "if alive; then kill -9 -\"$P\" 2>/dev/null; fi; rm -rf \"${J:?}\".*";
+    await ex(head + "umask 077; mkdir -p " + STATE + "; find " + STATE + " -maxdepth 1 \\( -name '.job-*' -o -name '.export-*' -o -name 'scratch.*' \\) -mmin +10 -exec rm -rf {} + 2>/dev/null; " +
+      "setsid sh -c " + shq(run) + " \"$J\" < /dev/null > /dev/null 2>&1 &");
+    var start = Date.now();
+    for (var wait = 100, misses = 0; ; wait = Math.min(wait + 50, 500)) {
+      await pause(wait);
+      var state = "";
+      try {
+        state = (await ex(head + "if [ -e \"$J.rc\" ]; then echo done; elif [ ! -s \"$J.pid\" ]; then echo starting; elif alive; then echo running; " +
+          "elif [ -e \"$J.rc\" ]; then echo done; else " + drop + "; echo lost; fi")).trim();
+        misses = 0;
+        if (state === "starting" && Date.now() - start < JOB_START_MS) continue;
+      } catch (e) {
+        if (++misses >= 3) throw e;
+        state = "running";
+      }
+      if (state === "done") break;
+      if (state !== "running") throw t("v_unknown");
+      if (Date.now() - start > JOB_LIMIT_MS) {
+        await ex(head + drop + "; true");
+        throw "timeout";
+      }
+    }
+    return ex(head + "cat \"$J.out\"; cat \"$J.err\" >&2; r=$(cat \"$J.rc\"); " + drop + "; ( exit \"$r\" )");
   }
 
   function hasRoot() { return typeof ksu !== "undefined" && !!ksu.exec; }
@@ -52,7 +104,7 @@
   function pad(n) { return n < 10 ? "0" + n : "" + n; }
   function stamp() {
     var d = new Date();
-    return "" + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + "-" + pad(d.getHours()) + pad(d.getMinutes());
+    return "" + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + "-" + pad(d.getHours()) + pad(d.getMinutes()) + pad(d.getSeconds());
   }
   function kv(out) {
     var m = {};
@@ -61,6 +113,11 @@
       if (i > 0) m[l.slice(0, i)] = l.slice(i + 1).trim();
     });
     return m;
+  }
+  async function readMarked(cmd, mark) {
+    var out = await exJob(cmd);
+    if ((out || "").indexOf(mark) < 0) throw t("v_unknown");
+    return out;
   }
   function blank(v) { return v == null || v === "" || v === "null"; }
   function val(v) { return blank(v) ? null : String(v).trim(); }
@@ -161,9 +218,9 @@
     "MOD=" + MOD + "\n" +
     "ABI=$(getprop ro.product.cpu.abi)\n" +
     "case \"$ABI\" in arm64*) A=arm64-v8a;; x86_64) A=x86_64;; x86) A=x86;; arm*) A=armeabi-v7a;; *) A=;; esac\n" +
-    "sq() { LD_LIBRARY_PATH=$MOD/bin/$A/lib $MOD/bin/$A/sqlite3 \"$@\"; }\n" +
-    "Q=" + STATE + "/scratch.$$\n" +
-    "mkdir -p $Q\n" +
+    "sq() { $MOD/bin/$A/sqlite3 \"$@\"; }\n" +
+    "Q=\"$0.copies\"\n" +
+    "mkdir -p \"$Q\"\n" +
     "trap 'rm -rf $Q' EXIT\n";
 
   function cleanQ() { return "find $Q -name '*.db' -delete -o -name '*.db-wal' -delete -o -name '*.db-shm' -delete 2>/dev/null\n"; }
@@ -204,14 +261,14 @@
       line("invalid", "grep -oE \"invalidConfigReason&quot;:&quot;[^&]*\" \"$PV\" 2>/dev/null | sed \"s/.*&quot;//\" | head -1") +
       line("engine", "grep -oE \"provisioning_engine_state_key\\\">[^<]*\" \"$PV\" 2>/dev/null | sed \"s/.*>//\" | head -1") +
       line("mdomain", "grep -oE \"mDomain&quot;:&quot;[^&]*\" \"$PV\" 2>/dev/null | sed \"s/.*&quot;//\" | head -1") +
-      line("provlast", "grep -oE \"last_provisioning_attempt_time_seconds_key\\\" value=\\\"-?[0-9]+\" \"$PV\" 2>/dev/null | sed \"s/.*\\\"//\" | head -1") +
-      line("provnext", "grep -oE \"next_provisioning_attempt_time_seconds_key\\\" value=\\\"-?[0-9]+\" \"$PV\" 2>/dev/null | sed \"s/.*\\\"//\" | head -1") +
-      line("fullsync", "grep -oE \"last_full_sync_time_millis\\\" value=\\\"-?[0-9]+\" \"$BUG\" 2>/dev/null | sed \"s/.*\\\"//\" | head -1") +
-      line("lastsync", "grep -oE \"last_sync_time_millis\\\" value=\\\"-?[0-9]+\" \"$BUG\" 2>/dev/null | sed \"s/.*\\\"//\" | head -1") +
-      line("rcsenabled", "grep -oE \"enable_rcs\\\" value=\\\"(true|false)\" \"$BUG\" 2>/dev/null | sed \"s/.*\\\"//\" | head -1") +
-      line("pev2", "grep -oE \"rcs_provisioning_status_pev2\\\" value=\\\"-?[0-9]+\" \"$BUG\" 2>/dev/null | sed \"s/.*\\\"//\" | head -1") +
+      line("provlast", "grep -oE \"name=\\\"last_provisioning_attempt_time_seconds_key\\\" value=\\\"-?[0-9]+\" \"$PV\" 2>/dev/null | sed \"s/.*\\\"//\" | head -1") +
+      line("provnext", "grep -oE \"name=\\\"next_provisioning_attempt_time_seconds_key\\\" value=\\\"-?[0-9]+\" \"$PV\" 2>/dev/null | sed \"s/.*\\\"//\" | head -1") +
+      line("fullsync", "grep -oE \"name=\\\"last_full_sync_time_millis\\\" value=\\\"-?[0-9]+\" \"$BUG\" 2>/dev/null | sed \"s/.*\\\"//\" | head -1") +
+      line("lastsync", "grep -oE \"name=\\\"last_sync_time_millis\\\" value=\\\"-?[0-9]+\" \"$BUG\" 2>/dev/null | sed \"s/.*\\\"//\" | head -1") +
+      line("rcsenabled", "grep -oE \"name=\\\"enable_rcs\\\" value=\\\"(true|false)\" \"$BUG\" 2>/dev/null | sed \"s/.*\\\"//\" | head -1") +
+      line("pev2", "grep -oE \"name=\\\"rcs_provisioning_status_pev2\\\" value=\\\"-?[0-9]+\" \"$BUG\" 2>/dev/null | sed \"s/.*\\\"//\" | head -1") +
       line("configstate", "grep -oE \"mConfigState&quot;:-?[0-9]+\" \"$PV\" 2>/dev/null | sed \"s/.*://\" | head -1") +
-      line("tachyon", "[ -n \"$(grep -o tachyon_registration_id \"$BUG\" 2>/dev/null)\" ] && echo true || echo false") +
+      line("tachyon", "[ -n \"$(grep -o 'name=\"tachyon_registration_id\"' \"$BUG\" 2>/dev/null)\" ] && echo true || echo false") +
       line("provraw", "base64 \"$PV\" 2>/dev/null | tr -d '\\n'") +
       line("flagen", "grep -oE \"RcsFlags__rcs_enabled\\\" value=\\\"(true|false)\" \"$PH\" 2>/dev/null | sed \"s/.*\\\"//\" | head -1") +
       line("flagun", "grep -oE \"notify_backend_rcs_is_unavailable\\\" value=\\\"(true|false)\" \"$PH\" 2>/dev/null | sed \"s/.*\\\"//\" | head -1") +
@@ -222,7 +279,7 @@
       line("gsmalpha", "getprop gsm.sim.operator.alpha") +
       line("gsmnum", "getprop gsm.sim.operator.numeric") +
       cleanQ();
-    return kv(await ex(cmd));
+    return kv(await readMarked(cmd, "gsmnum="));
   }
 
   async function readWallet() {
@@ -235,18 +292,18 @@
       line("wpkg", "grep -c \"^com.google.android.apps.walletnfcrel \" \"$PKGS\" 2>/dev/null") +
       line("paypkg", "grep -c \"^com.google.android.apps.nbu.paisa.user \" \"$PKGS\" 2>/dev/null") +
       line("qwpkg", "grep -c \"^com.android.systemui.plugin.globalactions.wallet \" \"$PKGS\" 2>/dev/null") +
-      line("watt","grep -oE \"last_attestation_result\\\" value=\\\"(true|false)\" \"$TAP\" 2>/dev/null | sed \"s/.*\\\"//\" | head -1") +
-      line("wattt", "grep -oE \"last_attestation_result_time\\\" value=\\\"-?[0-9]+\" \"$TAP\" 2>/dev/null | sed \"s/.*\\\"//\" | head -1") +
-      line("wsvc", "grep -oE \"wallet_service_enabled\\\" value=\\\"(true|false)\" \"$TAP\" 2>/dev/null | sed \"s/.*\\\"//\" | head -1") +
-      line("wtap", "grep -oE \"tap_and_pay_enabled\\\" value=\\\"(true|false)\" \"$TAP\" 2>/dev/null | sed \"s/.*\\\"//\" | head -1") +
-      line("wpwd", "grep -oE \"was_password_sufficient\\\" value=\\\"(true|false)\" \"$TAP\" 2>/dev/null | sed \"s/.*\\\"//\" | head -1") +
-      line("wtok", "grep -oE \"device_had_token\\\" value=\\\"(true|false)\" \"$TAPSET\" 2>/dev/null | sed \"s/.*\\\"//\" | head -1") +
+      line("watt","grep -oE \"name=\\\"last_attestation_result\\\" value=\\\"(true|false)\" \"$TAP\" 2>/dev/null | sed \"s/.*\\\"//\" | head -1") +
+      line("wattt", "grep -oE \"name=\\\"last_attestation_result_time\\\" value=\\\"-?[0-9]+\" \"$TAP\" 2>/dev/null | sed \"s/.*\\\"//\" | head -1") +
+      line("wsvc", "grep -oE \"name=\\\"wallet_service_enabled\\\" value=\\\"(true|false)\" \"$TAP\" 2>/dev/null | sed \"s/.*\\\"//\" | head -1") +
+      line("wtap", "grep -oE \"name=\\\"tap_and_pay_enabled\\\" value=\\\"(true|false)\" \"$TAP\" 2>/dev/null | sed \"s/.*\\\"//\" | head -1") +
+      line("wpwd", "grep -oE \"name=\\\"was_password_sufficient\\\" value=\\\"(true|false)\" \"$TAP\" 2>/dev/null | sed \"s/.*\\\"//\" | head -1") +
+      line("wtok", "grep -oE \"name=\\\"device_had_token\\\" value=\\\"(true|false)\" \"$TAPSET\" 2>/dev/null | sed \"s/.*\\\"//\" | head -1") +
       "AP=$GMS/databases/android_pay\n" +
       "cp $AP $Q/ap.db 2>/dev/null; [ -f $AP-wal ] && cp $AP-wal $Q/ap.db-wal 2>/dev/null\n" +
       "echo '---PAYV---'\n" +
       "sq $Q/ap.db \"SELECT package_name||'|'||hex(package_allowlist_verdict)||'|'||hex(response_proto) FROM WhitelistVerdicts\" 2>/dev/null\n" +
       cleanQ();
-    var out = await ex(cmd);
+    var out = await readMarked(cmd, "---PAYV---");
     var d = kv(out.split("---PAYV---")[0]);
     d.payv = parsePayVerdicts(out.split("---PAYV---")[1] || "");
     return d;
@@ -267,7 +324,7 @@
       "echo '---DG---'\n" +
       "sq $Q/dg.db \"SELECT a, b, h FROM main ORDER BY b DESC\" 2>/dev/null\n" +
       cleanQ();
-    var out = await ex(cmd);
+    var out = await readMarked(cmd, "---DG---");
     var dgPart = out.split("---DG---")[1] || "";
     var beforeDg = out.split("---DG---")[0] || "";
     var certPart = beforeDg.split("---CERT---")[1] || "";
@@ -345,7 +402,7 @@
       "cat $PH 2>/dev/null\n" +
       "echo '---END---'\n" +
       cleanQ();
-    var out = await ex(cmd);
+    var out = await readMarked(cmd, "---END---");
     var d = kv(out.split("---TABLES---")[0] || "");
     function blk(from, to) {
       var a = out.split(from)[1] || "";
@@ -388,14 +445,13 @@
       self_participants: cSelf
     };
 
-    return {
-      sqliteVersion: js(d.sqlver),
-      messagesDb: md,
-      phenotypeRcsFlags: flags,
+    var diag = { sqliteVersion: js(d.sqlver), messagesDb: md };
+    if (phBlk.trim()) diag.phenotypeRcsFlags = flags;
+    return Object.assign(diag, {
       telephonyDb: { siminfoRows: jlong(d.simrows), dataSub: jlong(d.datasub), columns: { siminfo: cSim } },
       droidguardDb: { tables: dgTables, mainColumns: dgCols, mainCount: jlong(d.dgcount) },
       packages: { messages: js(d.pkgmsg), gms: js(d.pkggms), vending: js(d.pkgvending) }
-    };
+    });
   }
 
   function rcsHealth(d) {
@@ -437,16 +493,17 @@
     if (raw == null) return null;
     var s = String(raw).trim();
     if (s === "") return null;
-    return /^-?\d+$/.test(s) ? parseInt(s, 10) : s;
+    return /^[+-]?\d+$/.test(s) ? parseInt(s, 10) : s;
   }
   function js(raw) {
     if (raw == null) return null;
     var s = String(raw);
     return s.trim() === "" ? null : s;
   }
+  function jauto(v) { return v === "true" ? true : v === "false" ? false : /^[+-]?\d+$/.test(v) ? parseInt(v, 10) : v; }
   function jlong(raw) {
     var s = val(raw);
-    return (s != null && /^-?\d+$/.test(s)) ? parseInt(s, 10) : null;
+    return (s != null && /^[+-]?\d+$/.test(s)) ? parseInt(s, 10) : null;
   }
 
   function toneCls(t) { return t ? " " + t : ""; }
@@ -523,12 +580,12 @@
     if (health !== "connected") h += boolRow(t("rcs_flag_unavailable"), d.flagun, t("rcs_flag_unavailable_m"), false);
     h += row(t("rcs_entitlement"), val(d.ent), "", t("rcs_entitlement_m"));
     h += imsRow(t("rcs_uce"), d.uce, t("rcs_uce_m"), conn);
-    h += imsRow(t("rcs_ims_pkg"), Number(d.ims) > 0 ? "true" : "false", t("rcs_ims_pkg_m"), conn);
+    h += imsRow(t("rcs_ims_pkg"), d.ims, t("rcs_ims_pkg_m"), conn);
     h += "</div>";
 
     h += "<div class=\"seclabel\">" + esc(t("rcs_gemini_sec")) + "</div><div class=\"card\">";
     h += boolRow(t("rcs_magic_compose"), d.magic, t("rcs_magic_compose_m"));
-    h += boolRow(t("rcs_aicore"), Number(d.aicore) > 0 ? "true" : "false", t("rcs_aicore_m"));
+    h += boolRow(t("rcs_aicore"), d.aicore, t("rcs_aicore_m"));
     h += row(t("rcs_gemini_chat"), conn ? t("v_yes") : t("v_no"), conn ? "good" : "warn", t("rcs_gemini_chat_m"));
     h += "</div>";
 
@@ -555,15 +612,15 @@
 
     var h = "<div class=\"toprow\">" +
       strip([[t("wallet_chip_attested"), attTone], [t("wallet_chip_nfc"), nfc ? "good" : "warn"]]) +
-      "<button class=\"btn\" data-act=\"reset\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M23 4v6h-6\"></path><path d=\"M20.49 15a9 9 0 1 1-2.12-9.36L23 10\"></path></svg>" + esc(t("wallet_reset_confirm")) + "</button>" +
+      "<div class=\"acts\"><button class=\"btn\" data-act=\"reset\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M23 4v6h-6\"></path><path d=\"M20.49 15a9 9 0 1 1-2.12-9.36L23 10\"></path></svg>" + esc(t("wallet_reset_confirm")) + "</button>" +
       "<button class=\"iconbtn\" data-act=\"wallet-info\" title=\"" + esc(t("action_info")) + "\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 16v-4M12 8h.01\"></path></svg></button>" +
-      "</div>";
+      "</div></div>";
 
     h += "<div class=\"seclabel\">" + esc(t("wallet_sec_device")) + "</div><div class=\"card\">";
     h += boolRow(t("wallet_nfc"), nfc ? "true" : "false", t("wallet_nfc_m"));
-    h += boolRow(t("wallet_pkg"), Number(d.wpkg) > 0 ? "true" : "false", t("wallet_pkg_m"), true, true);
-    h += boolRow(t("wallet_pay_pkg"), Number(d.paypkg) > 0 ? "true" : "false", t("wallet_pay_pkg_m"), true, true);
-    h += boolRow(t("wallet_quick_pkg"), Number(d.qwpkg) > 0 ? "true" : "false", t("wallet_quick_pkg_m"), true, true);
+    h += boolRow(t("wallet_pkg"), d.wpkg, t("wallet_pkg_m"), true, true);
+    h += boolRow(t("wallet_pay_pkg"), d.paypkg, t("wallet_pay_pkg_m"), true, true);
+    h += boolRow(t("wallet_quick_pkg"), d.qwpkg, t("wallet_quick_pkg_m"), true, true);
     h += "</div>";
 
     h += "<div class=\"seclabel\">" + esc(t("wallet_sec_att")) + "</div><div class=\"card\">";
@@ -604,8 +661,8 @@
     if (!apps.length) { return h + "<div class=\"note\">" + esc(t("att_empty")) + "</div>"; }
     h += "<div class=\"note\">" + esc(t("att_intro")) + "</div>";
     h += "<div class=\"search\"><span class=\"lead\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"11\" cy=\"11\" r=\"8\"></circle><path d=\"M21 21l-4.35-4.35\"></path></svg></span>" +
-      "<input id=\"attq\" type=\"text\" placeholder=\"" + esc(t("att_search")) + "\" value=\"" + esc(attQuery) + "\">" +
-      "<button class=\"clear\" data-act=\"att-clear\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6L6 18M6 6l12 12\"></path></svg></button></div>";
+      "<input id=\"attq\" type=\"text\" aria-label=\"" + esc(t("att_search")) + "\" placeholder=\"" + esc(t("att_search")) + "\" value=\"" + esc(attQuery) + "\">" +
+      "<button class=\"clear\" data-act=\"att-clear\" aria-label=\"" + esc(t("att_clear")) + "\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6L6 18M6 6l12 12\"></path></svg></button></div>";
     h += "<div id=\"attlist\">" + attList(apps) + "</div>" + tzFoot();
     return h;
   }
@@ -624,10 +681,10 @@
     var cmd = "CLASSPATH=" + MOD + "/etc/vdgoogle_helper.dex app_process /system/bin ru.vd171.vdgoogle.Helper appinfo 0";
     pkgs.forEach(function (p) { cmd += " '" + p + "'"; });
     try {
-      var r = JSON.parse(await ex(cmd));
+      var r = JSON.parse(await exJob(cmd));
       if (r && r.ok && r.apps) {
         r.apps.forEach(function (ai) {
-          if (ai && ai.package) appInfoCache[ai.package] = { label: ai.label || "", icon: ai.icon || "" };
+          if (ai && ai.package) appInfoCache[ai.package] = { label: ai.label || "", icon: (ai.icon && /^[A-Za-z0-9+/=]+$/.test(ai.icon)) ? ai.icon : "" };
         });
       }
     } catch (e) {}
@@ -660,7 +717,7 @@
       "<div class=\"val\">" + esc(value) + "</div>" +
       (desc ? "<div class=\"desc\">" + esc(desc) + "</div>" : "") + "</div>";
     return url
-      ? "<div class=\"" + cls + "\" data-open=\"" + esc(url) + "\">" + inner + "</div>"
+      ? "<div class=\"" + cls + "\" data-open=\"" + esc(url) + "\" role=\"link\" tabindex=\"0\">" + inner + "</div>"
       : "<div class=\"" + cls + "\">" + inner + "</div>";
   }
 
@@ -687,9 +744,9 @@
 
     var h = "<div class=\"callout\" style=\"background:var(--secondary-container); color:var(--on-secondary-container); border-left-color:var(--primary)\"><span class=\"ic\" style=\"flex:0 0 auto\">" + IC.lock + "</span><span>" + esc(t("about_no_internet")) + "</span></div>";
 
-    h += "<div class=\"seclabel\">" + esc(t("action_language")) + "</div><div class=\"card\"><div class=\"row\"><div class=\"k\"><div class=\"label\">" + esc(t("lang_title")) + "</div></div><div class=\"v\"><select id=\"langsel\" data-cs style=\"font-family:inherit; font-size:14px; background:var(--surface-variant); color:var(--on-surface); border:none; border-radius:8px; padding:6px 8px\">" + opts + "</select></div></div></div>";
+    h += "<div class=\"seclabel\">" + esc(t("action_language")) + "</div><div class=\"card\"><div class=\"row\"><div class=\"k\"><div class=\"label\" id=\"langlbl\">" + esc(t("lang_title")) + "</div></div><div class=\"v\"><select id=\"langsel\" aria-labelledby=\"langlbl\" data-cs style=\"font-family:inherit; font-size:14px; background:var(--surface-variant); color:var(--on-surface); border:none; border-radius:8px; padding:6px 8px\">" + opts + "</select></div></div></div>";
 
-    h += "<div class=\"seclabel\">" + esc(t("ui_scale")) + "</div><div class=\"card\"><div class=\"row\"><div class=\"k\"><div class=\"label\">" + esc(t("ui_scale")) + "</div></div><div class=\"v\"><input type=\"range\" data-scale min=\"0.85\" max=\"1.2\" step=\"0.05\" style=\"width:150px; accent-color:var(--primary)\"> <span data-scale-readout style=\"margin-left:8px; font-size:13px; color:var(--on-surface-variant)\"></span></div></div></div>";
+    h += "<div class=\"seclabel\">" + esc(t("ui_scale")) + "</div><div class=\"card\"><div class=\"row\"><div class=\"k\"><div class=\"label\">" + esc(t("ui_scale")) + "</div></div><div class=\"v\"><input type=\"range\" aria-label=\"" + esc(t("ui_scale")) + "\" data-scale min=\"0.85\" max=\"1.2\" step=\"0.05\" value=\"" + Shell.getScale() + "\" style=\"width:150px; accent-color:var(--primary)\"> <span data-scale-readout style=\"margin-left:8px; font-size:13px; color:var(--on-surface-variant)\">" + Math.round(Shell.getScale() * 100) + "%</span></div></div></div>";
 
     h += "<div class=\"seclabel\">" + esc(t("about_project")) + "</div><div class=\"card\">";
     h += aboutRow(IC.person, t("about_developer"), "VD171", "https://github.com/VD171");
@@ -737,7 +794,7 @@
   function spinner() { view.innerHTML = "<div class=\"spin\"><div></div></div>"; }
 
   var VDLU_STATE_DIR = STATE + "/vdlu";
-  var _vdluReady = false;
+  var _vdluInit = null;
   function activeLang() { return document.documentElement.getAttribute("lang") || "en"; }
   function loadVdluI18n(lang) {
     return new Promise(function (resolve) {
@@ -753,47 +810,74 @@
     });
   }
   function initVdlu() {
-    if (_vdluReady || !window.VDLU) return;
-    _vdluReady = true;
-    loadVdluI18n(activeLang()).then(function (dict) {
+    if (!window.VDLU) return Promise.reject(new Error("VDLU unavailable"));
+    if (_vdluInit) return _vdluInit;
+    _vdluInit = loadVdluI18n(activeLang()).then(function (dict) {
       var opts = { exec: ex, moduleDir: MOD, vdluDir: VDLU_STATE_DIR, modid: "vdgoogle", module: "VDGoogle" };
       if (dict) opts.i18n = dict;
       VDLU.init(opts);
       VDLU.onWebUIOpen().catch(function () {});
     });
+    _vdluInit.catch(function () { _vdluInit = null; });
+    return _vdluInit;
   }
   function openUpdatesPanel() {
-    if (!window.VDLU) return;
-    initVdlu();
-    VDLU.mountUpdatesPanel("vdlu-updates");
+    initVdlu().then(function () {
+      if (curTab === "updates") VDLU.mountUpdatesPanel("vdlu-updates");
+    }).catch(function (e) {
+      if (curTab === "updates") view.innerHTML = "<div class=\"note\">" + esc(errText(e)) + "</div>";
+    });
   }
   document.addEventListener("webui:i18n-applied", function () {
-    if (!window.VDLU || !_vdluReady) return;
-    loadVdluI18n(activeLang()).then(function (dict) { VDLU.applyI18n(dict || {}); });
+    if (!_vdluInit) return;
+    _vdluInit.then(function () { return loadVdluI18n(activeLang()); })
+      .then(function (dict) { VDLU.applyI18n(dict || VDLU.i18n); }).catch(function () {});
   });
 
+  var inflight = {}, readGen = {};
+  function fetchTab(key) {
+    if (inflight[key]) return inflight[key];
+    var gen = readGen[key] = (readGen[key] || 0) + 1;
+    var p = (async function () {
+      var d = key === "rcs" ? await readRcs() : key === "wallet" ? await readWallet() : await readAtt();
+      if (key === "att") await resolveAppInfo(d.apps);
+      return d;
+    })();
+    inflight[key] = p;
+    p.then(function (d) { if (readGen[key] === gen) { cache[key] = d; delete inflight[key]; } },
+      function () { if (readGen[key] === gen) { cache[key] = null; delete inflight[key]; } });
+    return p;
+  }
+  function dropRead(key) { readGen[key] = (readGen[key] || 0) + 1; delete inflight[key]; cache[key] = null; }
+
+  var loadSeq = 0;
   async function loadTab(tab, force) {
+    var seq = ++loadSeq;
     curTab = tab;
     revealed = false;
     document.querySelectorAll(".tab").forEach(function (b) {
-      b.classList.toggle("active", b.getAttribute("data-tab") === tab);
+      var on = b.getAttribute("data-tab") === tab;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+      b.tabIndex = on ? 0 : -1;
     });
+    view.setAttribute("aria-labelledby", "tab-" + tab);
     if (tab === "about") { view.innerHTML = renderAbout(); if (typeof csEnhance === "function") csEnhance(document.getElementById("langsel"), "cs-langtrig"); return; }
     if (!hasRoot()) { renderNoRoot(); return; }
     if (tab === "updates") { view.innerHTML = "<div id=\"vdlu-updates\"></div>"; openUpdatesPanel(); return; }
     var cacheKey = tab === "droidguard" ? "att" : tab;
-    if (!force && cache[cacheKey]) { paint(tab); return; }
+    if (tab === "wallet" && resetting) { spinner(); return; }
+    if (!force && cache[cacheKey] && !inflight[cacheKey]) { paint(tab); return; }
     spinner();
     try {
-      if (tab === "rcs") cache.rcs = await readRcs();
-      else if (tab === "wallet") cache.wallet = await readWallet();
-      else if (tab === "att" || tab === "droidguard") { cache.att = await readAtt(); await resolveAppInfo(cache.att && cache.att.apps); }
+      await fetchTab(cacheKey);
+      if (seq !== loadSeq) return;
+      if (!cache[cacheKey]) { loadTab(tab, true); return; }
     } catch (e) {
-      if (tab !== curTab) return;
-      view.innerHTML = "<div class=\"note\">" + esc(String(e)) + "</div>";
+      if (seq !== loadSeq) return;
+      view.innerHTML = "<div class=\"note\">" + esc(errText(e)) + "</div><button class=\"btn\" data-act=\"retry\">" + esc(t("action_reload")) + "</button>";
       return;
     }
-    if (tab !== curTab) return;
     paint(tab);
   }
 
@@ -812,53 +896,98 @@
       "<div style=\"margin:14px 4px\"><button class=\"btn\" data-act=\"retry\">" + esc(t("root_retry")) + "</button></div>";
   }
 
+  var toastTimer = 0;
   function toast(msg) {
     var el = document.getElementById("toast");
     el.textContent = msg; el.classList.add("show");
-    setTimeout(function () { el.classList.remove("show"); }, 2600);
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2600);
+  }
+
+  function openDialog(ov, first, buttons) {
+    var prev = document.activeElement;
+    var focusables = Array.prototype.slice.call(ov.querySelectorAll("button"));
+    function onKey(e) {
+      if (e.key === "Escape") { e.preventDefault(); close(); return; }
+      if (e.key !== "Tab") return;
+      e.preventDefault();
+      var i = focusables.indexOf(document.activeElement), n = focusables.length;
+      focusables[e.shiftKey ? (i <= 0 ? n - 1 : i - 1) : (i + 1) % n].focus();
+    }
+    var behind = document.querySelectorAll("body > :not(.overlay):not(.toast):not(script)");
+    function setInert(on) { Array.prototype.forEach.call(behind, function (el) { el.inert = on; }); }
+    function onBack() { close(true); }
+    function close(viaBack) {
+      ov.classList.remove("show");
+      setInert(false);
+      ov.onclick = null;
+      buttons.forEach(function (b) { b.el.onclick = null; });
+      document.removeEventListener("keydown", onKey);
+      window.removeEventListener("popstate", onBack);
+      if (viaBack !== true) { try { history.back(); } catch (e) {} }
+      if (prev && prev.isConnected) prev.focus();
+    }
+    buttons.forEach(function (b) { b.el.onclick = function () { close(); if (b.run) b.run(); }; });
+    ov.onclick = function (e) { if (e.target === ov) close(); };
+    document.addEventListener("keydown", onKey);
+    try { history.pushState({ dialog: 1 }, ""); window.addEventListener("popstate", onBack); } catch (e) {}
+    ov.classList.add("show");
+    setInert(true);
+    first.focus();
   }
 
   function confirmDialog(title, msg, yes, no, onYes) {
-    var ov = document.getElementById("confirm-ov");
     document.getElementById("confirm-title").textContent = title;
     document.getElementById("confirm-msg").textContent = msg;
     var y = document.getElementById("confirm-yes"), n = document.getElementById("confirm-no");
     y.textContent = yes; n.textContent = no;
-    function close() { ov.classList.remove("show"); y.onclick = null; n.onclick = null; }
-    y.onclick = function () { close(); onYes(); };
-    n.onclick = close;
-    ov.classList.add("show");
+    openDialog(document.getElementById("confirm-ov"), n, [{ el: y, run: onYes }, { el: n }]);
   }
 
   function infoDialog(title, msg) {
-    var ov = document.getElementById("info-ov");
     document.getElementById("info-title").textContent = title;
     document.getElementById("info-msg").textContent = msg;
     var c = document.getElementById("info-close");
     c.textContent = t("action_close");
-    c.onclick = function () { ov.classList.remove("show"); };
-    ov.classList.add("show");
+    openDialog(document.getElementById("info-ov"), c, [{ el: c }]);
   }
 
   async function logAction(action, ok) {
     var entry = JSON.stringify({ time: tsMs(Date.now()), action: action, ok: ok, appVersion: APPVER });
     var entry64 = btoa(unescape(encodeURIComponent(entry)));
     try {
-      await ex("mkdir -p " + STATE + " && { printf '%s' '" + entry64 + "' | base64 -d; printf '\\n'; } >> " + STATE + "/actions.jsonl" +
+      await ex("umask 077; mkdir -p " + STATE + " && { printf '%s' '" + entry64 + "' | base64 -d; printf '\\n'; } >> " + STATE + "/actions.jsonl" +
         " && tail -n 200 " + STATE + "/actions.jsonl > " + STATE + "/actions.jsonl.tmp && mv -f " + STATE + "/actions.jsonl.tmp " + STATE + "/actions.jsonl");
     } catch (e) {}
   }
 
-  async function doExport() {
+  async function writeFile(dir, name, text) {
+    var bytes = unescape(encodeURIComponent(text)), b64 = btoa(bytes);
+    var tmp = STATE + "/.export-" + Date.now().toString(36), out = shq(dir + "/" + name);
     try {
-      if (!cache.rcs) cache.rcs = await readRcs();
-      if (!cache.wallet) cache.wallet = await readWallet();
+      await ex("umask 077; mkdir -p " + STATE + " && : > " + tmp);
+      for (var i = 0; i < b64.length; i += 48000) await ex("printf '%s' '" + b64.slice(i, i + 48000) + "' >> " + tmp);
+      var size = (await ex("umask 022; mkdir -p " + shq(dir) + " && base64 -d " + tmp + " > " + out + ".part && wc -c < " + out + ".part")).trim();
+      if (Number(size) !== bytes.length) throw "short";
+      await ex("mv -f " + out + ".part " + out);
+    } finally {
+      ex("rm -f " + tmp + " " + out + ".part").catch(function () {});
+    }
+  }
+
+  var exporting = false;
+  async function doExport() {
+    if (exporting) return;
+    exporting = true;
+    var btn = document.getElementById("export");
+    btn.setAttribute("aria-busy", "true");
+    try {
+      var r = await readRcs(), w = await readWallet();
       var dev = kv(await ex(
         "v=$(getprop ro.product.model); echo \"model=$v\"\n" +
         "v=$(getprop ro.product.manufacturer); echo \"man=$v\"\n" +
         "v=$(getprop ro.build.version.release); echo \"android=$v\"\n" +
         "v=$(getprop ro.build.version.sdk); echo \"sdk=$v\"\n"));
-      var r = cache.rcs, w = cache.wallet;
       var carrier = carrierLabel(r.simname, r.simmcc, r.simmnc) || propCarrier(r.gsmalpha, r.gsmnum) || domainCarrier(r.mdomain);
       var rh = rcsHealth(r);
       var rcsConn = rh === "connected" ? true : (rh === "off" || rh === "setup") ? false : null;
@@ -890,7 +1019,7 @@
           markedUnavailable: jb(r.flagun),
           carrierEntitlement: jb(r.ent),
           presenceUce: jb(r.uce),
-          imsServicePresent: Number(r.ims) > 0,
+          imsServicePresent: truthy(r.ims),
           configUpdated: js(tsSecs(r.cfgupd)),
           configValidity: js(durationSecs(r.cfgval)),
           tokenExpiration: js(tsMs(r.tokenexp)),
@@ -905,9 +1034,9 @@
           deviceAttested: jb(w.watt),
           lastChecked: js(tsMs(w.wattt)),
           nfcHardware: Number(w.nfc) > 0,
-          walletInstalled: Number(w.wpkg) > 0,
-          payInstalled: Number(w.paypkg) > 0,
-          quickAccessWallet: Number(w.qwpkg) > 0,
+          walletInstalled: truthy(w.wpkg),
+          payInstalled: truthy(w.paypkg),
+          quickAccessWallet: truthy(w.qwpkg),
           paymentAppsAllowlisted: (w.payv || []).filter(function (x) { return x.allow; }).length,
           paymentAppsChecked: (w.payv || []).length,
           walletService: jb(w.wsvc),
@@ -917,31 +1046,54 @@
         }
       };
       var prov = provConfig(r.provraw);
-      if (Object.keys(prov).length) obj.rcs.provisioning = prov;
+      if (Object.keys(prov).length) {
+        obj.rcs.provisioning = {};
+        Object.keys(prov).forEach(function (k) { obj.rcs.provisioning[k] = jauto(prov[k]); });
+      }
       obj.diagnostics = await readDiag();
       var name = "vdgoogle-" + stamp() + ".json";
-      var b64 = btoa(unescape(encodeURIComponent(JSON.stringify(obj, null, 2))));
-      await ex("mkdir -p /sdcard/Download/VDGoogle && printf '%s' '" + b64 + "' | base64 -d > '/sdcard/Download/VDGoogle/" + name + "'");
+      await writeFile("/sdcard/Download/VDGoogle", name, JSON.stringify(obj, null, 2));
       await logAction("export_json", true);
       toast("/sdcard/Download/VDGoogle/" + name);
-    } catch (e) { toast(String(e)); }
+    } catch (e) {
+      await logAction("export_json", false);
+      toast(errText(e));
+    } finally {
+      exporting = false;
+      btn.removeAttribute("aria-busy");
+    }
   }
 
+  var resetting = false;
   async function resetWallet() {
-    var ok = false;
+    if (resetting) return;
+    resetting = true;
+    var ok = false, late = false;
     var tap = "/data/data/com.google.android.gms/shared_prefs/com.google.android.gms.tapandpay.service.TapAndPayServiceStorage.xml";
+    if (curTab === "wallet") spinner();
     try {
-      var out = await ex("am force-stop com.google.android.gms; sleep 1; " +
-        "[ -f '" + tap + "' ] || { echo VDFAIL; exit 0; }; " +
-        "tmp=\"" + tap + ".vdtmp.$$\"; " +
-        "grep -v 'name=\"last_attestation_result' '" + tap + "' > \"$tmp\" 2>/dev/null; " +
-        "if [ -s \"$tmp\" ]; then cat \"$tmp\" > '" + tap + "' && echo VDOK || echo VDFAIL; " +
-        "else echo VDFAIL; fi; rm -f \"$tmp\"");
+      var out = await exJob([
+        "umask 077; f='" + tap + "'; tmp=\"$f.vdtmp.$$\"",
+        "[ -f \"$f\" ] || { echo VDFAIL; exit 0; }",
+        "old=$(grep -o 'last_attestation_result_time\" value=\"[^\"]*\"' \"$f\")",
+        "for n in 1 2 3; do",
+        "am force-stop com.google.android.gms >/dev/null 2>&1 || { echo VDFAIL; exit 0; }",
+        "grep -v 'name=\"last_attestation_result' \"$f\" > \"$tmp\" 2>/dev/null",
+        "[ -s \"$tmp\" ] && cat \"$tmp\" > \"$f\" && rm -f \"$f.bak\"",
+        "rm -f \"$tmp\"",
+        "am force-stop com.google.android.gms >/dev/null 2>&1 || { echo VDFAIL; exit 0; }",
+        "sleep 2",
+        "if [ -n \"$old\" ]; then grep -qF \"$old\" \"$f\"; else grep -q 'name=\"last_attestation_result' \"$f\"; fi || { echo VDOK; exit 0; }",
+        "done",
+        "echo VDFAIL"
+      ].join("\n"));
       ok = (out || "").indexOf("VDOK") >= 0;
-    } catch (e) {}
-    await logAction("clear_wallet_last_checked", ok);
-    cache.wallet = null;
-    await loadTab("wallet", true);
+    } catch (e) { late = e === "timeout"; }
+    await logAction("clear_wallet_last_checked", late ? null : ok);
+    toast(late ? t("wallet_reset_btn") + ": " + t("v_unknown") : t(ok ? "wallet_reset_done" : "wallet_reset_failed"));
+    resetting = false;
+    dropRead("wallet");
+    if (curTab === "wallet") await loadTab("wallet", true);
   }
 
   function applyChrome() {
@@ -955,16 +1107,28 @@
     var b = e.target.closest(".tab");
     if (b) loadTab(b.getAttribute("data-tab"), false);
   });
+  document.getElementById("tabs").addEventListener("keydown", function (e) {
+    if (["ArrowLeft", "ArrowRight", "Home", "End"].indexOf(e.key) < 0) return;
+    var tabs = Array.prototype.slice.call(this.querySelectorAll(".tab"));
+    var i = tabs.indexOf(document.activeElement);
+    if (i < 0) return;
+    e.preventDefault();
+    var fwd = (e.key === "ArrowRight") !== (getComputedStyle(this).direction === "rtl");
+    var j = e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : (i + (fwd ? 1 : -1) + tabs.length) % tabs.length;
+    tabs[j].focus(); loadTab(tabs[j].getAttribute("data-tab"), false);
+  });
 
   var SWIPE_TABS = ["about", "droidguard", "rcs", "wallet", "att", "updates"];
   (function () {
-    var x0 = 0, y0 = 0, t0 = 0;
+    var x0 = 0, y0 = 0, t0 = 0, skip = false;
     view.addEventListener("touchstart", function (e) {
+      skip = !!e.target.closest("input, select, .cs-trigger");
       var p = e.changedTouches[0]; x0 = p.clientX; y0 = p.clientY; t0 = Date.now();
     }, { passive: true });
     view.addEventListener("touchend", function (e) {
       var p = e.changedTouches[0], dx = p.clientX - x0, dy = p.clientY - y0;
-      if (Date.now() - t0 > 600 || Math.abs(dx) < 50 || Math.abs(dx) <= Math.abs(dy)) return;
+      if (getComputedStyle(view).direction === "rtl") dx = -dx;
+      if (skip || Date.now() - t0 > 600 || Math.abs(dx) < 50 || Math.abs(dx) <= Math.abs(dy)) return;
       var i = SWIPE_TABS.indexOf(curTab);
       if (i < 0) return;
       if (dx < 0 && i < SWIPE_TABS.length - 1) loadTab(SWIPE_TABS[i + 1], false);
@@ -976,21 +1140,31 @@
     this.classList.remove("spinning"); void this.offsetWidth; this.classList.add("spinning");
     var b = this; setTimeout(function () { b.classList.remove("spinning"); }, 1000);
     if (curTab === "about") return;
-    cache[curTab] = null;
     loadTab(curTab, true);
   });
 
   document.getElementById("export").addEventListener("click", function () {
-    if (hasRoot()) confirmDialog(t("action_export"), t("export_warning"), t("action_export"), t("wallet_reset_cancel"), doExport);
+    if (hasRoot() && !exporting) confirmDialog(t("action_export"), t("export_warning"), t("action_export"), t("wallet_reset_cancel"), doExport);
   });
 
   document.getElementById("theme").addEventListener("click", function () {
     Shell.cycleTheme();
   });
 
+  function openExt(el) {
+    ex("am start -a android.intent.action.VIEW -d '" + el.getAttribute("data-open").replace(/'/g, "") + "'").catch(function () {});
+  }
+
+  view.addEventListener("keydown", function (e) {
+    if (!e.isTrusted) return;
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var open = e.target.closest("[data-open]");
+    if (open) { e.preventDefault(); openExt(open); }
+  });
+
   view.addEventListener("click", function (e) {
     var open = e.target.closest("[data-open]");
-    if (open) { if (!e.isTrusted) return; ex("am start -a android.intent.action.VIEW -d '" + open.getAttribute("data-open").replace(/'/g, "") + "'").catch(function () {}); return; }
+    if (open) { if (!e.isTrusted) return; openExt(open); return; }
     var act = e.target.closest("[data-act]");
     if (!act) return;
     var a = act.getAttribute("data-act");
@@ -1015,7 +1189,7 @@
     if (e.target.id === "langsel") {
       var v = e.target.value;
       try { if (v) localStorage.setItem("vdgoogle_lang", v); else localStorage.removeItem("vdgoogle_lang"); } catch (ex) {}
-      I18N.set(v || browserLang()).then(function () { applyChrome(); loadTab("about", false); });
+      I18N.set(v || browserLang()).then(function () { applyChrome(); loadTab(curTab, false); });
     }
   });
 
@@ -1029,14 +1203,14 @@
 
   (async function init() {
     I18N.primeFromCache();
-    await I18N.init(localStorageLang() || undefined);
+    await I18N.init(localStorageLang() || browserLang());
     applyChrome();
     if (hasRoot()) {
       ex("grep '^version=' " + MOD + "/module.prop 2>/dev/null | cut -d= -f2")
         .then(function (v) { v = (v || "").trim(); if (v) { document.getElementById("ver").textContent = v; APPVER = v.replace(/^v/, ""); } })
         .catch(function () {});
     }
-    loadTab("about", false);
-    initVdlu();
+    loadTab(curTab, false);
+    if (hasRoot()) initVdlu().catch(function () {});
   })();
 })();

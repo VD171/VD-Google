@@ -110,11 +110,11 @@ VD Google schrijft één JSON-**export**: een gestructureerde, machineleesbare m
 
 ## Bouwen
 
-Altijd release, nooit debug. De Android-app bouwt vanuit `VDGoogle/` met `./gradlew assembleRelease`, de WebUI-module wordt verpakt met `webui/package.sh`. Het enige native binary is `sqlite3`, opgehaald uit de Termux-repository met zijn bibliotheek-closure en vastgelegd met zijn SHA-256. Zie [Bijdragen](CONTRIBUTING.md), [Meegeleverde binaries](https://github.com/VD171/VD-Google/wiki/BINARIES) en de [wiki](https://github.com/VD171/VD-Google/wiki).
+Altijd release, nooit debug. De Android-app wordt gebouwd vanuit `VDGoogle/` met `./gradlew assembleRelease`, de WebUI-module wordt verpakt met `webui/package.sh`. De native binary `sqlite3` wordt gecompileerd vanuit de SQLite-amalgamation in het publiek domein met de Android NDK en vastgelegd met de bijbehorende SHA-256. Zie [Bijdragen](docs/nl/CONTRIBUTING.md), [Meegeleverde binaries](https://github.com/VD171/VD-Google/wiki/nl-BINARIES) en de [wiki](https://github.com/VD171/VD-Google/wiki/nl-Home).
 
 ## Incrementele updates (VDLU)
 
-VD Google bevat de **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)**-engine (gevendord in `webui/vdlu/`): de WebUI-module werkt zichzelf bij door alleen de gewijzigde bestanden op te halen (inhoud-geadresseerde blobs plus een ondertekende `manifest.json`), in plaats van de hele `.zip` opnieuw te downloaden. Het **gehard** profiel maakt de ed25519-handtekening verplicht en blokkeert downgrades, en de volledige `.zip` blijft geldig als terugval. De `.apk`-app blijft onaangeroerd en houdt haar lezen op het toestel zonder enige toestemming.
+VD Google bevat de **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)**-engine (gevendord in `webui/vdlu/`): de WebUI-module werkt zichzelf bij door alleen de gewijzigde bestanden op te halen (inhoud-geadresseerde blobs plus een ondertekende `manifest.json`), in plaats van de hele `.zip` opnieuw te downloaden. Het **hardened**-profiel maakt de ed25519-handtekening verplicht en blokkeert downgrades, en de volledige `.zip` blijft geldig als terugval. De `.apk`-app blijft onaangeroerd en houdt haar lezen op het toestel zonder enige toestemming.
 
 - **Live, zonder opnieuw te flashen**: een update wordt ter plekke toegepast wanneer je de WebUI opent of vanuit het tabblad Updates, en `service.sh` controleert ook op de achtergrond bij het opstarten. Als er geen feed bereikbaar is, doet het niets.
 - **De staat** leeft in `/data/adb/vdgoogle/vdlu/`, buiten de module, dus overleeft een reflash.

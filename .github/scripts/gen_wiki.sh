@@ -21,6 +21,18 @@
 #  Discord        : @VD.Priv8 https://discord.com/users/1296831918989639721
 #  E-mail         : vd.priv8@pm.me
 # ======================================================================
+#
+#  Generate the project Wiki from docs/. Single source of generation, used by
+#  both the GitHub wiki-sync workflow and the manual mirror wiki push, so both
+#  wikis are byte-identical. docs/ stays the source of truth; this renders a
+#  Home, a _Sidebar and a Languages index around the mirrored pages.
+#
+#  Fleet-canonical logic (vendor-parity guarded). Per-module identity lives in
+#  the banner above and in wiki.conf beside this script; the knobs are a strict
+#  zero-churn refactor, each defaulting so an absent wiki.conf is harmless.
+#
+#  Usage: gen_wiki.sh <docs_dir> <wiki_dir>
+
 set -euo pipefail
 
 # --- per-module config (see CONFIG.md) -----------------------------------
@@ -80,10 +92,15 @@ en_src() {   # print the English source path for a doc base (empty if none)
   done
   return 0
 }
+# a docs/ subdir that is NOT a language: media galleries and tooling-source dirs. The "_" prefix is
+# reserved for non-language doc subdirs (e.g. _tree-comments) so they never become a bogus wiki language.
+_nonlang() { case "$1" in _*|screenshots|assets|images) return 0 ;; *) return 1 ;; esac; }
+
 # full doc-name set = what a reference language dir carries (plus any docs/*.md EN-only)
 DOCS=""
 for _d in "$SRC"/*/; do
   [ -d "$_d" ] || continue
+  _nonlang "$(basename "$_d")" && continue   # else the reference would be a dir with no docs and the EN pages vanish
   for _f in "$_d"*.md; do
     [ -f "$_f" ] || continue
     _b="$(basename "$_f" .md)"; case " $DOCS " in *" $_b "*) ;; *) DOCS="$DOCS $_b" ;; esac
@@ -108,6 +125,7 @@ done
 for d in "$SRC"/*/; do
   [ -d "$d" ] || continue
   lang="$(basename "$d")"
+  _nonlang "$lang" && continue
   for f in "$d"*.md; do
     [ -f "$f" ] || continue
     cp "$f" "$WIKI/${lang}-$(basename "$f")"
@@ -323,6 +341,7 @@ fi
       for d in "$SRC"/*/; do
         [ -d "$d" ] || continue
         lang="$(basename "$d")"
+        _nonlang "$lang" && continue
         echo "### ${lang}"
         echo
         for f in "$d"*.md; do
@@ -339,6 +358,7 @@ fi
       for d in "$SRC"/*/; do
         [ -d "$d" ] || continue
         lang="$(basename "$d")"
+        _nonlang "$lang" && continue
         if [ "$WIKI_LANGUAGES_INDEX_STYLE" = endonym ]; then
           echo "## $(endonym "$lang") (${lang})"
         else
@@ -365,8 +385,9 @@ doc_body() {   # <file>
   if [ "$WIKI_SWITCHER_STRIP" = anywhere ]; then
     awk '
       !seen && $0 ~ /^> \*\*Languages:\*\*/ { seen=1; drop=1; next }
-      drop && $0 ~ /^---[[:space:]]*$/ { drop=0; next }
-      drop { next }
+      drop==1 && $0 ~ /^[[:space:]]*$/ { next }              # skip blank lines right after the switcher
+      drop==1 && $0 ~ /^---[[:space:]]*$/ { drop=0; next }    # eat a single --- rule and stop
+      drop==1 { drop=0; print; next }                        # first real content: STOP (never eat the body if --- is missing)
       { print }
     ' "$1"
   else
@@ -404,11 +425,11 @@ for _b in $DOCS; do
 done
 
 # Guard (recurrence): every generated page must carry EXACTLY ONE language switcher. A source
-# switcher the strip missed would double up with the fresh one (the owner's 26/12 duplicate report).
+# switcher the strip missed would double up with the fresh one.
 for _pg in "$WIKI"/*.md; do
   [ -f "$_pg" ] || continue
   case "$(basename "$_pg" .md)" in Home|_Sidebar|Languages) continue ;; esac
-  _nsw=$(grep -c '\*\*Languages:\*\*' "$_pg" 2>/dev/null || true)
+  _nsw=$(grep -cE '^(> )?\*\*Languages:\*\*' "$_pg" 2>/dev/null || true)   # line-start switcher only (a body mention of the label is not a switcher)
   if [ "${_nsw:-0}" -gt 1 ]; then
     echo "gen_wiki ERROR: $(basename "$_pg") has ${_nsw} language switchers (a source switcher was not stripped; set WIKI_SWITCHER_STRIP=anywhere)" >&2
     exit 1
@@ -459,6 +480,12 @@ for fn in os.listdir(wiki):
     if DOTPATHS:
         nt = re.sub(r"\]\((\.[^):#]+)\)", _repo, nt)
     nt = re.sub(r"\]\(LICENSE\)", "](" + REPO + "/blob/" + BRANCH + "/LICENSE)", nt)
+    # A bare ](CHANGELOG.md) when CHANGELOG is NOT published as a wiki page (WIKI_EXTRA_DOCS unset): send it
+    # to the GitHub blob, mirroring LICENSE. Else it dies in the flat wiki namespace on the EN page, while
+    # the translations (which climb out via ](../../CHANGELOG.md)) were already redirected to GitHub -> the
+    # EN page diverged with a dead link. If CHANGELOG IS published, it is in `docs` and rx made it a wiki link.
+    if "CHANGELOG" not in docs:
+        nt = re.sub(r"\]\(CHANGELOG\.md\)", "](" + REPO + "/blob/" + BRANCH + "/CHANGELOG.md)", nt)
     if nt != t:
         open(p, "w", encoding="utf-8").write(nt)
 PY

@@ -38,12 +38,12 @@
     <string name="action_hide">숨기기</string>
     <string name="tz_footer">시간은 기기의 표준 시간대로 표시됩니다: %1$s</string>
 
-    <string name="root_needed_title">루트 액세스가 필요합니다</string>
-    <string name="root_needed_body">VD Google은 Google이 시스템만 접근할 수 있는 보호된 영역에 저장하는 정보를 읽습니다. 이를 읽으려면 슈퍼유저(root) 액세스가 필요합니다. 요청이 거부되거나 무시되었습니다. 루트 관리자에서 액세스를 허용한 후 다시 시도하세요.</string>
+    <string name="root_needed_title">root 액세스가 필요합니다</string>
+    <string name="root_needed_body">VD Google은 Google이 시스템만 접근할 수 있는 보호된 영역에 저장하는 정보를 읽습니다. 이를 읽으려면 슈퍼유저(root) 액세스가 필요합니다. 요청이 거부되거나 무시되었습니다. root 관리자에서 액세스를 허용한 후 다시 시도하세요.</string>
     <string name="root_retry">다시 시도</string>
 
     <string name="rcs_chip_active">RCS</string>
-    <string name="rcs_chip_backend">서비스</string>
+    <string name="rcs_chip_backend">백엔드</string>
     <string name="rcs_chip_gemini">Gemini</string>
     <string name="rcs_chip_magic">Magic Compose</string>
     <string name="rcs_callout_mversion_zero">구성 버전이 0입니다. 이는 보통 통신사나 Google이 이 회선에 아직 유효한 RCS 구성을 전달하지 않았음을 뜻합니다. 0으로 남아 있는 동안에는 손대지 않은 휴대폰에서도 RCS가 일반적으로 켜지지 않습니다.</string>
@@ -52,7 +52,7 @@
     <string name="rcs_available">가용성 플래그(캐시됨)</string>
     <string name="rcs_available_m">메시지 앱이 내 번호에 대해 보관하는 캐시된 표시입니다. RCS가 이미 작동한 뒤에도 오래된 값으로 남을 수 있으므로 위의 연결 줄을 신뢰하세요.</string>
     <string name="rcs_connected">연결</string>
-    <string name="rcs_connected_m">채팅 구성과 프로비저닝 엔진을 기준으로 이 회선에서 RCS가 실제로 설정되어 작동하는지 여부입니다. 이것이 신뢰할 수 있는 신호입니다. 아래의 사용 가능 표시는 연락처별 캐시여서 지연될 수 있습니다.</string>
+    <string name="rcs_connected_m">채팅 구성과 프로비저닝 엔진을 기준으로 이 회선에서 RCS가 실제로 설정되어 작동하는지 여부입니다. 이것이 신뢰할 수 있는 신호입니다. 아래의 가용성 플래그는 연락처별 캐시여서 지연될 수 있습니다.</string>
     <string name="rcs_st_connected">연결됨</string>
     <string name="rcs_st_setup">연결 안 됨</string>
     <string name="rcs_st_off">꺼짐</string>
@@ -61,19 +61,19 @@
     <string name="rcs_state">프로비저닝 상태(캐시됨)</string>
     <string name="rcs_state_m">메시지 앱이 회선에 대해 보관하는 내부 프로비저닝 값입니다. RCS가 이미 작동한 뒤에도 0으로 남을 수 있으므로 위의 연결 줄을 신뢰하세요.</string>
     <string name="rcs_cfg_version">구성 버전</string>
-    <string name="rcs_cfg_version_m">이 회선에 전달된 RCS 구성의 버전. 값이 0이면 유효한 구성이 아직 도착하지 않았음을 의미합니다. RCS가 통신사가 아니라 Google 자체 백엔드를 통해 작동하는 경우 여기가 0인 것은 정상입니다.</string>
+    <string name="rcs_cfg_version_m">이 회선에 전달된 RCS 구성의 버전. 값이 0이면 유효한 구성이 아직 도착하지 않았음을 의미합니다. RCS가 통신사가 아니라 Google 자체 백엔드를 통해 작동하는 경우 이는 정상입니다.</string>
     <string name="rcs_capable">RCS 지원 연락처</string>
     <string name="rcs_capable_m">현재 RCS 채팅을 지원하는 것으로 확인된 연락처 수.</string>
     <string name="rcs_flag_enabled">기능 플래그(캐시됨)</string>
     <string name="rcs_flag_enabled_m">메시지 앱이 RCS 기능을 켰는지에 대한 캐시된 표시입니다. RCS가 이미 작동한 뒤에도 꺼진 상태로 남을 수 있으므로 위의 연결 줄을 신뢰하세요.</string>
     <string name="rcs_flag_unavailable">사용 불가로 표시됨</string>
-    <string name="rcs_flag_unavailable_m">서비스가 이 회선의 RCS를 사용 불가로 표시했는지 여부.</string>
+    <string name="rcs_flag_unavailable_m">백엔드가 이 회선의 RCS를 사용 불가로 표시했는지 여부.</string>
     <string name="rcs_entitlement">통신사 권한</string>
-    <string name="rcs_entitlement_m">RCS를 승인하는 통신사 권한 서비스가 사용 설정되어 있는지 여부. RCS가 통신사가 아니라 Google 자체 백엔드를 통해 작동하는 경우 여기가 0인 것은 정상입니다.</string>
+    <string name="rcs_entitlement_m">RCS를 승인하는 통신사 권한 서비스가 사용 설정되어 있는지 여부. RCS가 통신사가 아니라 Google 자체 백엔드를 통해 작동하는 경우 여기 값이 0인 것은 정상입니다.</string>
     <string name="rcs_uce">프레즌스 (UCE)</string>
-    <string name="rcs_uce_m">회선이 RCS 기능을 알리고 검색할 수 있게 하는 User Capability Exchange. RCS가 통신사가 아니라 Google 자체 백엔드를 통해 작동하는 경우 여기가 아니요인 것은 정상입니다.</string>
+    <string name="rcs_uce_m">회선이 RCS 기능을 알리고 검색할 수 있게 하는 User Capability Exchange. RCS가 통신사가 아니라 Google 자체 백엔드를 통해 작동하는 경우 여기 값이 아니요인 것은 정상입니다.</string>
     <string name="rcs_ims_pkg">IMS 서비스 존재</string>
-    <string name="rcs_ims_pkg_m">RCS가 의존하는 통신사 IMS 서비스가 기기에 설치되어 있는지 여부. RCS가 통신사가 아니라 Google 자체 백엔드를 통해 작동하는 경우 여기가 아니요인 것은 정상입니다.</string>
+    <string name="rcs_ims_pkg_m">RCS가 의존하는 통신사 IMS 서비스가 기기에 설치되어 있는지 여부. RCS가 통신사가 아니라 Google 자체 백엔드를 통해 작동하는 경우 여기 값이 아니요인 것은 정상입니다.</string>
 
     <string name="rcs_sec_times">타임스탬프</string>
     <string name="rcs_cfg_updated">구성 업데이트됨</string>
@@ -97,7 +97,7 @@
 
     <string name="rcs_gemini_sec">Gemini</string>
     <string name="rcs_magic_compose">Magic Compose</string>
-    <string name="rcs_magic_compose_m">Google Messages에서 기기 내 글쓰기 도움(다시 쓰기 및 답장 제안).</string>
+    <string name="rcs_magic_compose_m">Google Messages에서 Gemini가 제공하는 기기 내 글쓰기 도움(다시 쓰기 및 답장 제안).</string>
     <string name="rcs_aicore">AICore</string>
     <string name="rcs_aicore_m">Magic Compose를 구동하는 기기 내 모델(AICore를 통한 Gemini Nano). 일부 기기는 다른 엔진이나 클라우드를 사용합니다.</string>
     <string name="rcs_gemini_chat">Gemini 채팅</string>
@@ -122,7 +122,7 @@
 
     <string name="wallet_sec_att">증명</string>
     <string name="wallet_attested">기기 증명됨</string>
-    <string name="wallet_attested_m">Google이 이 기기를 정품이며 결제 카드를 보관할 만큼 안전하다고 판단했는지 여부. 아니요이면 터치 결제가 보통 작동하지 않습니다. Google가 이 기기에 저장한 마지막 결과이므로, Google가 다시 확인하기 전까지는 Wallet 앱보다 뒤처질 수 있습니다.</string>
+    <string name="wallet_attested_m">Google이 이 기기를 정품이며 결제 카드를 보관할 만큼 안전하다고 판단했는지 여부. 아니요이면 터치 결제가 보통 작동하지 않습니다. Google이 이 기기에 저장한 마지막 결과이므로, Google이 다시 확인하기 전까지는 월렛 앱보다 뒤처질 수 있습니다.</string>
     <string name="wallet_attested_time">마지막 확인</string>
     <string name="wallet_attested_time_m">기기가 이 보안 확인을 마지막으로 완료한 시점.</string>
     <string name="wallet_service">월렛 서비스</string>
@@ -133,11 +133,13 @@
     <string name="wallet_password_m">화면 잠금이 결제에 충분히 강력하다고 판단되었는지 여부. 월렛은 안전한 화면 잠금을 요구합니다.</string>
     <string name="wallet_token">카드 추가 이력</string>
     <string name="wallet_token_m">이 기기에 결제 카드가 설정된 적이 있는지 여부.</string>
-    <string name="wallet_reset_btn">Wallet 보안 확인 재설정</string>
-    <string name="wallet_reset_msg">Google Wallet의 마지막 보안 확인 시각을 지금 지워 다음 증명 때 다시 확인하도록 할까요? Google Play 서비스가 잠시 다시 시작됩니다.</string>
+    <string name="wallet_reset_btn">월렛 보안 확인 지우기</string>
+    <string name="wallet_reset_msg">Google 월렛에 저장된 보안 확인 결과를 지금 지워 다음 증명 때 다시 확인하도록 할까요? Google Play 서비스가 잠시 다시 시작됩니다.</string>
     <string name="wallet_reset_confirm">지우기</string>
     <string name="wallet_reset_cancel">취소</string>
-    <string name="wallet_reset_info">저장된 증명 결과와 타임스탬프(last_attestation_result*)를 GMS tapandpay에서 삭제하고 Play 서비스를 다시 시작합니다. 그러면 Wallet은 검사를 대기 중으로 처리하고 다음 백그라운드 또는 결제 검사에서 다시 증명합니다. 그때까지 상태는 알 수 없음으로 표시됩니다. 로컬에 기록.</string>
+    <string name="wallet_reset_done">월렛 보안 확인을 지웠습니다.</string>
+    <string name="wallet_reset_failed">월렛 보안 확인을 지우지 못했습니다.</string>
+    <string name="wallet_reset_info">저장된 증명 결과와 타임스탬프(last_attestation_result*)를 GMS tapandpay에서 삭제하고 Play 서비스를 다시 시작합니다. 그러면 월렛은 검사를 대기 중으로 처리하고 다음 검사 때, 보통 월렛을 열 때 다시 증명합니다. 그때까지 상태는 알 수 없음으로 표시됩니다. 로컬에 기록.</string>
 
     <string name="att_sec_apps">증명을 요청한 앱</string>
     <string name="att_intro">이 앱들은 최근 Google Play Integrity에 이 기기를 보증해 달라고 요청했습니다. 은행 등 민감한 앱은 이렇게 실행 중인 기기를 신뢰할지 결정합니다.</string>
@@ -156,7 +158,7 @@
     <string name="about_see_also">관련 앱</string>
     <string name="about_seealso_vdinfos_desc">각 항목을 그것을 읽을 수 있는 모든 방법으로 읽어 나란히 비교하는 기기 메서드 디버거.</string>
     <string name="about_seealso_vdbackup_desc">WebUI에서 전부 제어하는, root 권한의 전체 앱 및 데이터 백업과 복원.</string>
-    <string name="about_seealso_copgvd_desc">앱별 범위와 WebUI를 갖춘, 기기 전체의 전역 기기 지문 및 Play Integrity 스푸핑.</string>
+    <string name="about_seealso_copgvd_desc">앱별 범위와 WebUI를 갖춘, 기기 전체의 전역 기기 지문 스푸핑.</string>
     <string name="about_seealso_vddropbear_desc">독립 실행형 root SSH 데몬(Dropbear).</string>
     <string name="about_seealso_vdinstaller_desc">Play Protect 검사기 토글과 설치 출처 스푸핑을 갖춘, 단일·일괄·분할 APK용 매끄러운 root 사이드로드 설치 프로그램.</string>
     <string name="about_seealso_vdliveupdate_desc">KernelSU, APatch, Magisk 모듈에 내장된 플래시가 필요 없는 증분 자체 업데이트 엔진.</string>
@@ -180,10 +182,10 @@
     <string name="action_theme">테마</string>
     <string name="action_info">정보</string>
     <string name="action_export">내보내기</string>
-    <string name="export_warning">보고서는 Downloads 폴더에 저장되며 기기 정보(통신사, 모델, RCS, Wallet, 증명 상태)를 담고 있습니다. 기기를 벗어나지 않지만 저장소 접근 권한이 있는 앱이라면 거기에서 읽을 수 있으므로 작업을 마치면 삭제하세요.</string>
+    <string name="export_warning">보고서에는 기기 정보(통신사, 모델, RCS, 월렛, 증명 상태)가 담겨 있습니다. 직접 저장하거나 공유한 곳으로만 전달됩니다. 저장소 접근 권한이 있는 앱이라면 저장된 사본을 읽을 수 있으므로 작업을 마치면 삭제하세요.</string>
     <string name="action_save">저장</string>
     <string name="rcs_carrier">통신사</string>
     <string name="rcs_carrier_m">회선의 이동통신사 (이름과 MCC/MNC).</string>
     <string name="rcs_invalid_reason">잘못된 구성 이유</string>
-    <string name="rcs_invalid_reason_m">RCS 구성이 잘못된 경우 서비스가 보고하는 이유.</string>
+    <string name="rcs_invalid_reason_m">RCS 구성이 잘못된 경우 백엔드가 보고하는 이유.</string>
 </resources>

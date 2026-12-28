@@ -187,7 +187,7 @@ cache obsoleta. Il tuo RCS può aver funzionato per anni in questo modo. La riga
   memorizzato nella cache su questo dispositivo, quindi è **Sconosciuto** finché un'app non lo
   richiede.
 - **Hardware NFC**, **Servizio Wallet**, **Pagamento contactless**, **Blocco schermo accettato**,
-  **Carta mai aggiunta**: gli elementi che rendono possibile il pagamento contactless.
+  **Carta già aggiunta in passato**: gli elementi che rendono possibile il pagamento contactless.
 
 ### 6.4 DroidGuard
 

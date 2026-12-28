@@ -27,12 +27,13 @@ package ru.vd171.vdgoogle
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -74,6 +75,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -94,12 +96,12 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import ru.vd171.vdgoogle.ui.AppViewModel
 import ru.vd171.vdgoogle.ui.RootGate
+import ru.vd171.vdgoogle.ui.UiState
 import ru.vd171.vdgoogle.ui.components.LanguageDialog
 import ru.vd171.vdgoogle.ui.screens.AboutScreen
 import ru.vd171.vdgoogle.ui.screens.AttScreen
 import ru.vd171.vdgoogle.ui.screens.DgScreen
 import ru.vd171.vdgoogle.ui.screens.RcsScreen
-import ru.vd171.vdgoogle.util.ActionLog
 import ru.vd171.vdgoogle.ui.screens.RootDeniedScreen
 import ru.vd171.vdgoogle.ui.screens.WalletScreen
 import ru.vd171.vdgoogle.ui.theme.VDGoogleTheme
@@ -116,6 +118,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        LocalePrefs.migrate(this)
         setContent {
             val ctx = LocalContext.current
             var themeMode by rememberSaveable { mutableStateOf(ThemePrefs.mode(ctx)) }
@@ -128,12 +131,11 @@ class MainActivity : ComponentActivity() {
                 val vm: AppViewModel = viewModel()
                 val state by vm.state.collectAsStateWithLifecycle()
                 var showLang by remember { mutableStateOf(!LocalePrefs.chosen(ctx)) }
-                var pendingReport by remember { mutableStateOf("") }
                 var confirmExport by remember { mutableStateOf<(() -> Unit)?>(null) }
                 val effectiveDark = darkOverride ?: isSystemInDarkTheme()
                 val saveLauncher = rememberLauncherForActivityResult(
-                    ActivityResultContracts.CreateDocument("application/json"),
-                ) { uri -> if (uri != null) ActionLog.record(ctx, "export_json", Export.writeTo(ctx, uri, pendingReport)) }
+                    Export.SaveInDownloads,
+                ) { uri -> if (uri != null) vm.saveReport(uri) }
 
                 Box(Modifier.fillMaxSize()) {
                     when (state.gate) {
@@ -146,7 +148,7 @@ class MainActivity : ComponentActivity() {
                             modifier = Modifier.fillMaxSize(),
                         )
                         RootGate.GRANTED -> MainScaffold(
-                            state.rcs, state.wallet, state.att,
+                            state,
                             isDark = effectiveDark,
                             onOpenLanguage = { showLang = true },
                             onRefresh = { vm.refresh() },
@@ -156,16 +158,17 @@ class MainActivity : ComponentActivity() {
                                 ThemePrefs.setMode(ctx, next)
                             },
                             onReloadAtt = { vm.reloadAtt() },
-                            onResetWallet = { vm.resetWalletCheck() },
-                            onExport = {
-                                confirmExport = {
-                                    val ok = Export.share(ctx, Export.buildReport(state.rcs, state.wallet, state.diag))
-                                    ActionLog.record(ctx, "export_json", ok)
+                            onResetWallet = {
+                                vm.resetWalletCheck { ok ->
+                                    val msg = if (ok) R.string.wallet_reset_done else R.string.wallet_reset_failed
+                                    Toast.makeText(ctx, msg, Toast.LENGTH_LONG).show()
                                 }
+                            },
+                            onExport = {
+                                confirmExport = { vm.withReport { Export.share(ctx, it) } }
                             },
                             onSave = {
                                 confirmExport = {
-                                    pendingReport = Export.buildReport(state.rcs, state.wallet, state.diag)
                                     runCatching { saveLauncher.launch(Fmt.exportFileName()) }
                                 }
                             },
@@ -196,11 +199,10 @@ class MainActivity : ComponentActivity() {
                         current = LocalePrefs.lang(ctx),
                         onPick = { code ->
                             LocalePrefs.markChosen(ctx)
+                            showLang = false
                             if (code != LocalePrefs.lang(ctx)) {
                                 LocalePrefs.setLang(ctx, code)
-                                (ctx as? Activity)?.recreate()
-                            } else {
-                                showLang = false
+                                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) (ctx as? Activity)?.recreate()
                             }
                         },
                         onDismiss = {
@@ -228,9 +230,7 @@ private data class Tab(val titleRes: Int, val icon: ImageVector)
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun MainScaffold(
-    rcs: ru.vd171.vdgoogle.data.RcsData?,
-    wallet: ru.vd171.vdgoogle.data.WalletData?,
-    att: ru.vd171.vdgoogle.data.AttData?,
+    state: UiState,
     isDark: Boolean,
     onOpenLanguage: () -> Unit,
     onRefresh: () -> Unit,
@@ -302,15 +302,7 @@ private fun MainScaffold(
                         selected = sel == i,
                         onClick = { sel = i },
                         icon = { Icon(tab.icon, null) },
-                        label = {
-                            Text(
-                                stringResource(tab.titleRes),
-                                maxLines = 1,
-                                softWrap = false,
-                                overflow = TextOverflow.Ellipsis,
-                                fontSize = 11.sp,
-                            )
-                        },
+                        label = { TabLabel(stringResource(tab.titleRes)) },
                     )
                 }
             }
@@ -335,11 +327,25 @@ private fun MainScaffold(
         ) {
             when (sel) {
                 0 -> AboutScreen()
-                1 -> DgScreen(att)
-                2 -> RcsScreen(rcs)
-                3 -> WalletScreen(wallet, onReset = onResetWallet)
-                else -> AttScreen(att, onReload = onReloadAtt)
+                1 -> DgScreen(state.att, state.attFailed, onReloadAtt)
+                2 -> RcsScreen(state.rcs, state.rcsFailed, onRefresh)
+                3 -> WalletScreen(state.wallet, state.walletFailed, onRetry = onRefresh, onReset = onResetWallet)
+                else -> AttScreen(state.att, state.attFailed, onReload = onReloadAtt)
             }
         }
     }
+}
+
+@Composable
+private fun TabLabel(text: String) {
+    var size by remember(text) { mutableFloatStateOf(11f) }
+    Text(
+        text,
+        maxLines = 1,
+        softWrap = false,
+        overflow = TextOverflow.Ellipsis,
+        fontSize = size.sp,
+        letterSpacing = 0.sp,
+        onTextLayout = { if (it.hasVisualOverflow && size > 8f) size -= 0.5f },
+    )
 }

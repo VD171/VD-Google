@@ -32,7 +32,7 @@ CONTRIBUTING.md is a real relative path to wherever that file lives.
 
 Banner-stamping: the repo's authoritative banner is the leading HTML comment of
 README.md (filled Source/license/XDA thread/contact chain). Every tracked .md
-that lacks a leading banner gets it prepended, closing the §9/dim_E ".md carries
+that lacks a leading banner gets it prepended, closing the ".md carries
 the contact-chain banner" gap by tooling instead of by hand. Insert-only and
 idempotent: a file that already opens with `<!-- -->` is left untouched.
 

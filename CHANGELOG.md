@@ -27,6 +27,18 @@
 
 All notable changes to VD Google. Dates are ISO (YYYY-MM-DD).
 
+## [1.22] - 2026-12-28
+
+- An app that already had root on a recent KernelSU could still open without it. It now asks for root through the current KernelSU interface as well.
+- A value that cannot be read says Unknown, with a retry, instead of an endless spinner or a No that was never read. This also applies to the exported report.
+- The Wallet reset confirms its own result: it checks that the old attestation did not come back before it reports success, in the app and in the WebUI.
+- The WebUI stays responsive while it reads, exports or resets, and a page closed halfway leaves no database copy behind.
+- The self-update is more careful. It recovers from an interrupted update or a full disk, never goes back to an older version, and with the boot check turned off it only finishes what was already prepared. The verification of each update is stricter too. The updater itself is only replaced by installing the zip, so install this version that way once.
+- The bundled sqlite3 is now compiled from the official SQLite source and carries no extra libraries. The module and the app read the same databases with a smaller, reproducible and auditable binary that also runs on Android 8.
+- Installing stops when the zip is cut short or the integrity check cannot run, and files written by the module are never writable by other users.
+- The WebUI fits narrow and low screens in every language, works on older WebViews, and can be used with a keyboard or a screen reader. The app now appears in the per-app language settings of Android 13 and later.
+- All 22 languages were reviewed, in the app, the WebUI and the documentation, and the user guide now quotes the labels exactly as the screen shows them.
+
 ## [1.21] - 2026-12-22
 
 - The WebUI now has an interface-scale control, so you can adjust the display size (DPI) to taste.

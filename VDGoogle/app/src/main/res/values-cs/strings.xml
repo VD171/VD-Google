@@ -39,18 +39,18 @@
     <string name="tz_footer">Časy se zobrazují v časovém pásmu vašeho zařízení: %1$s</string>
 
     <string name="root_needed_title">Je vyžadován přístup root</string>
-    <string name="root_needed_body">VD Google čte informace, které Google ukládá v chráněných oblastech přístupných pouze systému. Ke čtení je potřeba přístup superuživatele (root). Žádost byla odmítnuta nebo zamítnuta. Udělte přístup ve svém správci rootu a zkuste to znovu.</string>
+    <string name="root_needed_body">VD Google čte informace, které Google ukládá v chráněných oblastech přístupných pouze systému. Ke čtení je potřeba přístup superuživatele (root). Žádost byla zavřena nebo zamítnuta. Udělte přístup ve svém správci rootu a zkuste to znovu.</string>
     <string name="root_retry">Zkusit znovu</string>
 
     <string name="rcs_chip_active">RCS</string>
-    <string name="rcs_chip_backend">Služba</string>
+    <string name="rcs_chip_backend">Backend</string>
     <string name="rcs_chip_gemini">Gemini</string>
     <string name="rcs_chip_magic">Magic Compose</string>
     <string name="rcs_callout_mversion_zero">Verze konfigurace je 0, což obvykle znamená, že operátor nebo Google dosud nedodal pro tuto linku platnou konfiguraci RCS. Dokud zůstává 0, RCS se normálně nemůže zapnout, ani na nedotčeném telefonu.</string>
 
     <string name="rcs_sec_status">Stav</string>
     <string name="rcs_available">Příznak dostupnosti (v mezipaměti)</string>
-    <string name="rcs_available_m">Uložený příznak, který aplikace zpráv udržuje pro vaše vlastní číslo. Může zůstat neaktuální i poté, co RCS už funguje, proto se řiďte řádkem Připojení výše.</string>
+    <string name="rcs_available_m">Uložený příznak, který aplikace pro zprávy udržuje pro vaše vlastní číslo. Může zůstat neaktuální i poté, co RCS už funguje, proto se řiďte řádkem Připojení výše.</string>
     <string name="rcs_connected">Připojení</string>
     <string name="rcs_connected_m">Zda je RCS na této lince skutečně nastavené a funkční, podle konfigurace chatu a zřizovacího enginu. Toto je spolehlivý ukazatel. Příznak dostupnosti níže je mezipaměť pro jednotlivé kontakty a může se zpožďovat.</string>
     <string name="rcs_st_connected">Připojeno</string>
@@ -59,21 +59,21 @@
     <string name="rcs_self_number">Vaše číslo RCS</string>
     <string name="rcs_self_number_m">Telefonní číslo registrované pro RCS v tomto zařízení.</string>
     <string name="rcs_state">Stav provisioningu (v mezipaměti)</string>
-    <string name="rcs_state_m">Interní hodnota provisioningu, kterou aplikace zpráv udržuje pro vaši linku. Může zůstat na 0, i když RCS už funguje, proto se řiďte řádkem Připojení výše.</string>
+    <string name="rcs_state_m">Interní hodnota provisioningu, kterou aplikace pro zprávy udržuje pro vaši linku. Může zůstat na 0, i když RCS už funguje, proto se řiďte řádkem Připojení výše.</string>
     <string name="rcs_cfg_version">Verze konfigurace</string>
-    <string name="rcs_cfg_version_m">Verze konfigurace RCS dodané na tuto linku. Hodnota 0 znamená, že platná konfigurace dosud nedorazila. 0 zde je normální, když vaše RCS běží přes vlastní backend Googlu místo přes operátora.</string>
+    <string name="rcs_cfg_version_m">Verze konfigurace RCS dodané na tuto linku. Hodnota 0 znamená, že platná konfigurace dosud nedorazila. To je normální, když vaše RCS běží přes vlastní backend Googlu místo přes operátora.</string>
     <string name="rcs_capable">Kontakty s podporou RCS</string>
     <string name="rcs_capable_m">Kolik vašich kontaktů je momentálně známo jako podporující chat RCS.</string>
     <string name="rcs_flag_enabled">Příznak funkce (v mezipaměti)</string>
-    <string name="rcs_flag_enabled_m">Uložený příznak, zda aplikace zpráv zapnula funkci RCS. Může zůstat vypnutý, i když RCS už funguje, proto se řiďte řádkem Připojení výše.</string>
+    <string name="rcs_flag_enabled_m">Uložený příznak, zda aplikace pro zprávy zapnula funkci RCS. Může zůstat vypnutý, i když RCS už funguje, proto se řiďte řádkem Připojení výše.</string>
     <string name="rcs_flag_unavailable">Označeno jako nedostupné</string>
-    <string name="rcs_flag_unavailable_m">Zda služba označila RCS pro tuto linku jako nedostupné.</string>
+    <string name="rcs_flag_unavailable_m">Zda backend označil RCS pro tuto linku jako nedostupné.</string>
     <string name="rcs_entitlement">Oprávnění operátora</string>
-    <string name="rcs_entitlement_m">Zda je zapnuta služba oprávnění operátora, která autorizuje RCS. 0 zde je normální, když vaše RCS běží přes vlastní backend Googlu místo přes operátora.</string>
+    <string name="rcs_entitlement_m">Zda je zapnuta služba oprávnění operátora, která autorizuje RCS. Hodnota 0 je zde normální, když vaše RCS běží přes vlastní backend Googlu místo přes operátora.</string>
     <string name="rcs_uce">Přítomnost (UCE)</string>
-    <string name="rcs_uce_m">User Capability Exchange, který umožňuje vaší lince oznamovat a zjišťovat možnosti RCS. Ne zde je normální, když vaše RCS běží přes vlastní backend Googlu místo přes operátora.</string>
+    <string name="rcs_uce_m">User Capability Exchange, který umožňuje vaší lince oznamovat a zjišťovat možnosti RCS. Hodnota Ne je zde normální, když vaše RCS běží přes vlastní backend Googlu místo přes operátora.</string>
     <string name="rcs_ims_pkg">Služba IMS přítomna</string>
-    <string name="rcs_ims_pkg_m">Zda je v zařízení nainstalována služba IMS operátora, na níž RCS závisí. Ne zde je normální, když vaše RCS běží přes vlastní backend Googlu místo přes operátora.</string>
+    <string name="rcs_ims_pkg_m">Zda je v zařízení nainstalována služba IMS operátora, na níž RCS závisí. Hodnota Ne je zde normální, když vaše RCS běží přes vlastní backend Googlu místo přes operátora.</string>
 
     <string name="rcs_sec_times">Časové značky</string>
     <string name="rcs_cfg_updated">Konfigurace aktualizována</string>
@@ -122,7 +122,7 @@
 
     <string name="wallet_sec_att">Atestace</string>
     <string name="wallet_attested">Zařízení atestováno</string>
-    <string name="wallet_attested_m">Zda Google vyhodnotil toto zařízení jako pravé a dostatečně bezpečné pro uchování platebních karet. Pokud je Ne, placení přiložením obvykle nefunguje. Je to poslední výsledek, který Google uložil v tomto zařízení, takže se oproti aplikaci Wallet může opožďovat, dokud Google neprovede novou kontrolu.</string>
+    <string name="wallet_attested_m">Zda Google vyhodnotil toto zařízení jako pravé a dostatečně bezpečné pro uchování platebních karet. Pokud je Ne, placení přiložením obvykle nefunguje. Je to poslední výsledek, který Google uložil v tomto zařízení, takže se oproti aplikaci Peněženka může opožďovat, dokud Google neprovede novou kontrolu.</string>
     <string name="wallet_attested_time">Naposledy zkontrolováno</string>
     <string name="wallet_attested_time_m">Kdy zařízení naposledy dokončilo tuto bezpečnostní kontrolu.</string>
     <string name="wallet_service">Služba Peněženky</string>
@@ -133,11 +133,13 @@
     <string name="wallet_password_m">Zda byl váš zámek obrazovky vyhodnocen jako dostatečně silný pro platby. Peněženka vyžaduje bezpečný zámek obrazovky.</string>
     <string name="wallet_token">Karta někdy přidána</string>
     <string name="wallet_token_m">Zda byla na tomto zařízení někdy nastavena platební karta.</string>
-    <string name="wallet_reset_btn">Obnovit bezpečnostní kontrolu Wallet</string>
-    <string name="wallet_reset_msg">Vymazat nyní čas poslední bezpečnostní kontroly Google Wallet, aby při příští atestaci zkontroloval znovu? Služby Google Play se krátce restartují.</string>
+    <string name="wallet_reset_btn">Vymazat bezpečnostní kontrolu Peněženky</string>
+    <string name="wallet_reset_msg">Vymazat nyní uložený výsledek bezpečnostní kontroly Peněženky Google, aby při příští atestaci zkontrolovala znovu? Služby Google Play se krátce restartují.</string>
     <string name="wallet_reset_confirm">Vymazat</string>
     <string name="wallet_reset_cancel">Zrušit</string>
-    <string name="wallet_reset_info">Odstraní uložený výsledek atestace a jeho časové razítko (last_attestation_result*) z GMS tapandpay a restartuje služby Play. Wallet pak považuje kontrolu za nevyřízenou a znovu atestuje při příští kontrole na pozadí nebo při platbě; do té doby stav zobrazuje Neznámé. Zaznamenáno lokálně.</string>
+    <string name="wallet_reset_done">Bezpečnostní kontrola Peněženky byla vymazána.</string>
+    <string name="wallet_reset_failed">Bezpečnostní kontrolu Peněženky se nepodařilo vymazat.</string>
+    <string name="wallet_reset_info">Odstraní uložený výsledek atestace a jeho časové razítko (last_attestation_result*) z GMS tapandpay a restartuje služby Play. Peněženka pak považuje kontrolu za nevyřízenou a znovu atestuje při příští kontrole, obvykle při otevření Peněženky. Do té doby stav zobrazuje Neznámé. Zaznamenáno lokálně.</string>
 
     <string name="att_sec_apps">Aplikace, které požádaly o atestaci</string>
     <string name="att_intro">Tyto aplikace nedávno požádaly Google Play Integrity, aby se za toto zařízení zaručil. Takto bankovní a jiné citlivé aplikace rozhodují, zda důvěřují zařízení, na kterém běží.</string>
@@ -156,7 +158,7 @@
     <string name="about_see_also">Viz také</string>
     <string name="about_seealso_vdinfos_desc">Ladicí nástroj metod zařízení, který čte každou položku všemi metodami, jež ji umí přečíst, a porovnává je vedle sebe.</string>
     <string name="about_seealso_vdbackup_desc">Úplné zálohování a obnovení aplikací a dat pomocí root, ovládané výhradně z WebUI.</string>
-    <string name="about_seealso_copgvd_desc">Globální falšování otisku zařízení a Play Integrity, pro celé zařízení s rozsahem pro jednotlivé aplikace a s WebUI.</string>
+    <string name="about_seealso_copgvd_desc">Globální falšování otisku zařízení, pro celé zařízení s rozsahem pro jednotlivé aplikace a s WebUI.</string>
     <string name="about_seealso_vddropbear_desc">Samostatný rootovaný SSH démon (Dropbear).</string>
     <string name="about_seealso_vdinstaller_desc">Bezproblémový rootový instalátor pro sideload jednotlivých, dávkových a rozdělených APK, s přepínačem ověřování Play Protect a falšováním zdroje instalace.</string>
     <string name="about_seealso_vdliveupdate_desc">Přírůstkový engine pro samoaktualizaci bez flashování, vložený do modulů KernelSU, APatch a Magisk.</string>
@@ -180,10 +182,10 @@
     <string name="action_theme">Motiv</string>
     <string name="action_info">Info</string>
     <string name="action_export">Exportovat</string>
-    <string name="export_warning">Zpráva se ukládá do složky Downloads a obsahuje údaje o vašem zařízení (operátor, model, RCS, Wallet a stav atestace). Vaše zařízení nikdy neopustí, ale může ji tam přečíst jakákoli aplikace s přístupem k úložišti, takže ji po dokončení smažte.</string>
+    <string name="export_warning">Zpráva obsahuje údaje o vašem zařízení (operátor, model, RCS, Peněženka a stav atestace). Dostane se jen tam, kam ji uložíte nebo komu ji nasdílíte. Uloženou kopii může přečíst jakákoli aplikace s přístupem k úložišti, takže ji po dokončení smažte.</string>
     <string name="action_save">Uložit</string>
     <string name="rcs_carrier">Operátor</string>
     <string name="rcs_carrier_m">Mobilní operátor vaší linky (název a MCC/MNC).</string>
     <string name="rcs_invalid_reason">Důvod neplatné konfigurace</string>
-    <string name="rcs_invalid_reason_m">Pokud je konfigurace RCS neplatná, důvod hlášený službou.</string>
+    <string name="rcs_invalid_reason_m">Pokud je konfigurace RCS neplatná, důvod hlášený backendem.</string>
 </resources>

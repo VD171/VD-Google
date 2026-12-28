@@ -33,40 +33,51 @@ Bagaimana repositori VD Google ditata, agar Anda bisa menemukan jalan di dalam s
 
 ```
 VD-Google/
-├── README.md, README.<lang>.md       # the readme, in 21 languages
+├── README.md, README.<lang>.md       # readme, dalam 22 bahasa
 ├── LICENSE                           # GNU AGPL-3.0-or-later
-├── CHANGELOG.md                      # user-facing release notes
-├── images/                           # screenshots used by the readme
-├── docs/                             # this documentation (source of the wiki)
-│   ├── USER-GUIDE.md, ARCHITECTURE.md, PRIVACY.md, BINARIES.md, FILE-STRUCTURE.md
-│   └── <lang>/                       # the same docs in each language
-├── tools/                            # maintenance scripts (wiki, docs nav)
-├── .github/                          # CI and the wiki-sync workflow
+├── CHANGELOG.md                      # catatan rilis untuk pengguna
+├── CONTRIBUTING.md, CODE_OF_CONDUCT.md, SECURITY.md   # tata kelola (bahasa Inggris kanonis)
+├── images/                           # logo dan gambar promosi
+├── docs/                             # dokumentasi ini (sumber wiki)
+│   ├── USER-GUIDE.md, ARCHITECTURE.md, PRIVACY.md, BINARIES.md, FILE-STRUCTURE.md, AI-AGENTS.md
+│   ├── screenshots/<lang>/           # tangkapan layar aplikasi, per bahasa
+│   └── <lang>/                       # dokumen yang sama dalam setiap bahasa
+├── tools/                            # gen-update-json.sh, yang menulis update.json
+├── .github/                          # alur kerja CI, rilis, dan wiki-sync
 │   ├── workflows/
-│   └── scripts/gen_wiki.sh
-└── VDGoogle/                         # the Gradle project
-    ├── app/                          # the Android app
+│   └── scripts/                      # gen_wiki.sh, build_bin.sh, pemeriksaan asal-usul
+└── VDGoogle/                         # proyek Gradle
+    ├── app/                          # aplikasi Android
     │   └── src/main/
     │       ├── java/ru/vd171/vdgoogle/
-    │       │   ├── data/             # the readers and their data models
-    │       │   ├── ui/               # Compose screens and view model
-    │       │   ├── root/             # the libsu RootService bridge
-    │       │   └── util/             # export, formatting, action log
-    │       ├── res/                  # layouts and the 21-language strings
-    │       └── assets/bin/           # the bundled sqlite3 (see BINARIES.md)
-    └── webui/                        # the WebUI module
-        ├── module.prop, customize.sh, update.json
-        ├── bin/                      # the bundled sqlite3, per ABI
-        └── webroot/                  # the HTML/JS/CSS WebUI
-            ├── index.html, scripts.js
-            └── lang/                 # the 21-language strings for the WebUI
+    │       │   ├── MainActivity.kt, VDGoogleApp.kt
+    │       │   ├── data/             # pembaca dan model datanya
+    │       │   ├── ui/               # layar Compose dan view model
+    │       │   ├── root/             # jembatan libsu RootService
+    │       │   └── util/             # ekspor, pemformatan, log tindakan
+    │       ├── cpp/                  # ksusu.c, pembantu root-exec (dibangun menjadi .so)
+    │       ├── aidl/                 # antarmuka IPC RootService
+    │       ├── res/                  # ikon, tema, dan string 22 bahasa
+    │       └── assets/bin/           # sqlite3 bawaan (lihat BINARIES.md)
+    ├── dex/                          # sumber dex pembantu WebUI
+    └── webui/                        # modul WebUI
+        ├── module.prop, customize.sh, service.sh, uninstall.sh, update.json, package.sh
+        ├── bin/                      # sqlite3 bawaan, per ABI
+        ├── etc/                      # vdgoogle_helper.dex, pembantu di perangkat (dibangun dari dex/)
+        ├── vdlu/                     # subsistem pembaruan mandiri bertanda tangan
+        │   ├── update.sh, vdlu-verify, config.default
+        │   ├── keyring/              # kunci publik proyek
+        │   └── verify/<abi>/         # verifikator ed25519-mini (lihat BINARIES.md)
+        └── webroot/                  # WebUI HTML/JS/CSS
+            ├── index.html, scripts.js, shell.js, boot.js, ns.js, i18n.js, cs-dropdown.js, vdlu.js
+            └── lang/                 # string 22 bahasa untuk WebUI
 ```
 
 ## Di mana segala sesuatu berada
 
 - **Para pembaca (readers)**: apa yang dibaca VD Google dan bagaimana ia membacanya, hanya berada di `VDGoogle/app/src/main/java/ru/vd171/vdgoogle/data/` (aplikasi) dan `VDGoogle/webui/webroot/scripts.js` (WebUI). Keduanya saling mencerminkan dengan persis.
-- **String** adalah satu-satunya sumber setiap label, dalam 21 bahasa: aplikasi di bawah `res/values*/strings.xml`, WebUI di bawah `webroot/lang/`. Sebuah label tidak pernah ditulis dua kali.
-- **Dokumentasi** berada di `docs/`. Ia adalah sumber kebenaran untuk wiki proyek, wiki dihasilkan darinya (lihat `tools/` dan `.github/scripts/gen_wiki.sh`).
+- **String** memuat setiap label dalam 22 bahasa, dalam dua set yang saling mencerminkan: aplikasi di bawah `res/values*/strings.xml`, WebUI di bawah `webroot/lang/`. Label yang diubah di satu set diubah juga di set lainnya.
+- **Dokumentasi** berada di `docs/`. Ia adalah sumber kebenaran untuk wiki proyek, wiki dihasilkan darinya (lihat `.github/scripts/gen_wiki.sh`).
 - **Alat yang disertakan** (`sqlite3`) berada di `assets/bin/` untuk aplikasi dan `bin/` untuk modul, dan didokumentasikan di [Biner yang disertakan](BINARIES.md).
 
 ## Keluaran build
@@ -77,8 +88,9 @@ Build release menghasilkan APK dan ZIP WebUI. Artefak build tidak di-commit. Lih
 
 Di perangkat, modul WebUI menyimpan statusnya di bawah `/data/adb/vdgoogle/`:
 
-- `scratch/`: salinan berumur-pendek dari sebuah basis data, diambil ke samping agar sebuah kueri tidak pernah menyentuh berkas langsung. Setiap pembacaan menghapus salinannya sendiri, dan sisa apa pun dari proses yang terhenti akan dibersihkan pada kali berikutnya WebUI dibuka. Tidak ada yang disimpan di sini.
-- `actions.jsonl`: log lokal tindakan yang mengubah status (penghapusan cache Google Wallet), masing-masing satu baris JSON, dibatasi hingga 200 entri terakhir. Ia tidak pernah meninggalkan perangkat.
+- `.job-*`: ruang kerja sementara dari satu pembacaan di latar belakang: keluarannya dan salinan basis data yang disisihkan agar sebuah kueri tidak pernah menyentuh berkas yang sedang dipakai. Setiap pembacaan menghapus miliknya sendiri, dan sisa apa pun dari proses yang terhenti akan dibersihkan oleh pembacaan berikutnya. Tidak ada yang disimpan di sini.
+- `actions.jsonl`: log lokal tindakan (penghapusan cache Google Wallet / Google Pay dan setiap ekspor), masing-masing satu baris JSON, dibatasi hingga 200 entri terakhir. Ia tidak pernah meninggalkan perangkat.
+- `vdlu/`: pengaturan dan status pembaruan-mandiri. Keduanya berada di luar modul, sehingga memasang ulang modul tidak menyetel ulang keduanya.
 
 Sebagai gantinya, aplikasi menyimpan salinan scratch berumur-pendek yang sama di cache privatnya sendiri, dan menulis log tindakannya di dalam direktori berkas privatnya sendiri.
 

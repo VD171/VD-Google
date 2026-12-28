@@ -31,125 +31,128 @@
 
 VD Google lovar att inget ogenomskinligt levereras inuti det. Det körs som root och läser
 ditt mest privata tillstånd, så du måste kunna se exakt vad det bär med sig. Den här sidan
-listar det enda inbyggda verktyg som appen och modulen levererar, varifrån det kommer och
-hur man verifierar det.
+listar varje inbyggt verktyg som appen och modulen levererar, varifrån vart och ett kommer
+och hur man verifierar det.
 
 ## Princip
 
-VD Google levererar exakt ett inbyggt verktyg: ett `sqlite3`-kommando, med den lilla
-uppsättning delade bibliotek det behöver. Det krävs eftersom Androids eget ramverks-SQLite
-misslyckas med att öppna andra appars databaser på vissa tillverkar-ROM:ar, vilket skulle
-få VD Google att inte läsa något på de enheterna. Se [Arkitektur](ARCHITECTURE.md) för
-varför.
+VD Google levererar två inbyggda verktyg, båda kompilerade från källkod. Både appen och
+WebUI-modulen bär ett `sqlite3`-kommando, vilket krävs eftersom Androids eget
+ramverks-SQLite misslyckas med att öppna andra appars databaser på
+vissa tillverkar-ROM:ar, vilket skulle få VD Google att inte läsa något på de enheterna
+(se [Arkitektur](ARCHITECTURE.md) för varför). WebUI-modulen bär dessutom `ed25519-mini`,
+en liten signaturverifierare som självuppdateringsdelsystemet kör för att kontrollera att
+varje uppdatering det hämtar är signerad av projektnyckeln innan den tillämpas.
 
-- **Hämtat från uppström, aldrig från en enhet.** `sqlite3` och dess bibliotek kommer från
-  det officiella **Termux**-paketförrådet (`packages.termux.dev/apt`), de signerade
-  `.deb`-paketen, aldrig kopierade ur en Termux installerad på någon telefon.
-- **Samma byte överallt.** De identiska filerna levereras i appen (under `assets/bin/`)
+- **Kompilerat från källkod, aldrig från en enhet.** Båda verktygen byggs från sin
+  officiella källkod (allmän egendom) med Android NDK, aldrig kopierade ur en telefon och
+  aldrig levererade som ett förbyggt paket. `sqlite3` länkas endast mot Androids eget
+  C-bibliotek, så den bär inga egna medföljande bibliotek.
+- **Samma byte överallt.** Den identiska `sqlite3` levereras i appen (under `assets/bin/`)
   och i WebUI-modulen (under `bin/`), så båda läser genom en motor och är överens.
 - **Kontrollsumman är identiteten.** Oavsett vilken sökväg en kopia ligger på är den det
   verkliga verktyget endast om dess SHA-256 matchar det registrerade värdet.
 - **Ett registrerat granskningsspår.** Varje ABI-katalog bär en `PROVENANCE.json` som
-  listar varje källpaket (namn, version, URL, `.deb`-SHA-256) och SHA-256 för varje
-  levererad fil. Ingenting levereras utan en post du kan kontrollera.
+  registrerar källan (version, URL, SHA-256), kompileringsflaggorna, verktygskedjan och
+  SHA-256 för den levererade binären. Ingenting levereras utan en post du kan kontrollera.
 
 ## Ursprung
 
-`.github/scripts/build_bin.sh` sätter samman nyttolasten vid byggtid, utan kompilator och
-utan NDK. För varje ABI:
+`.github/scripts/build_bin.sh` bygger `sqlite3` i tre steg:
 
-1. läser den Termux Packages-indexet och löser upp `sqlite`-paketet plus dess transitiva
-   beroenden (`readline`, `ncurses`, `zlib`, `libandroid-support`);
-2. laddar ner och extraherar de officiella signerade `.deb`-filerna;
-3. kopierar `sqlite3`, kopierar sedan endast det delade-bibliotek-hölje som binären
-   faktiskt behöver (upplöst med `readelf`), och hoppar över de bibliotek som Android alltid
-   tillhandahåller själv;
-4. skriver `PROVENANCE.json`.
+1. Det laddar ner den officiella **SQLite-amalgamationen** från `sqlite.org`, en enda
+   `sqlite3.c` i allmän egendom, fastlåst och verifierad mot en registrerad SHA-256.
+2. Det kompilerar den för varje ABI med Android NDK (`clang`, API 26) till `sqlite3`-kommandoradsskalet, med
+   de interaktiva skalfunktionerna (`readline`, `ncurses`) utelämnade, eftersom VD Google alltid kör den
+   icke-interaktivt.
+3. Det strippar varje binär och skriver dess `PROVENANCE.json`.
 
-Termux-binärer är dynamiskt länkade mot Termux egna bibliotek, så VD Google levererar det
-höljet tillsammans med `sqlite3` och kör det med `LD_LIBRARY_PATH` pekande på den
-medföljande `lib/`-katalogen. Termux använder versionerade soname:er (`libz.so.1`,
-`libreadline.so.8`, `libncursesw.so.6`), så de krockar aldrig med Android-ramverkets egna
-bibliotek. `LD_LIBRARY_PATH` sätts endast för `sqlite3`-processen, aldrig globalt.
+Eftersom den byggs mot Androids eget C-bibliotek (`bionic`) och inget annat är binären
+självständig: det finns inga delade bibliotek att skicka med och ingen
+`LD_LIBRARY_PATH` att sätta. De enda funktionerna som kompileras in är den vanliga
+frågemotorn, plus FTS5, R*Tree, matematikfunktionerna och tabellen `dbstat`. Inläsning av externa tillägg är
+inaktiverad.
 
 ## Filerna
 
-Uppströms kommandoradsskal för **SQLite**, Termux-paketet **sqlite 3.54.1-1**. En nyttolast
-per ABI: `sqlite3`-binären plus dess fyra-biblioteks-hölje
-(`libreadline.so.8`, `libncursesw.so.6`, `libz.so.1`, `libandroid-support.so`). Varje
-levererad fil, med sin SHA-256 och storlek:
+Uppströms kommandoradsskal för **SQLite**, byggt från **SQLite-amalgamationen 3.55.0**. En
+självständig binär per ABI, utan medföljande bibliotek. Varje binär, med sin SHA-256 och
+storlek:
 
 `arm64-v8a`:
 
 ```
-7aa726994d3b6316941eebd5a19e8155492281cd10d86dd9e04c9f11a400dad3  sqlite3  (1584288 bytes)
-739cf829511d71dafd6c67fdbb70f3f0c6048642ea2e1967790ee961fde14430  lib/libandroid-support.so  (20736 bytes)
-795f855f5a988d9e89116847b2c9aa03720cedbc02026259ca735be25398c4c5  lib/libncursesw.so.6  (384496 bytes)
-7437d5e30e2a326f3000286295cb9ba30a2e45f9ca5a91feba9ec12d0f1a161d  lib/libreadline.so.8  (321912 bytes)
-df5e95e3ea1ffb8f2e0dcebfc43a6c0824b6aebec11752ad8f8764123e24f8a6  lib/libz.so.1  (74056 bytes)
+d6b3c6b3078bb272ea669a7392830c014ea70292428a5ecda0fe92e51e19f851  sqlite3  (1817320 bytes)
 ```
 
 `armeabi-v7a`:
 
 ```
-ca1f5837b178a4b08b10baba585e80565b83ebe269d60770795cb8aa3bd3e053  sqlite3  (1079112 bytes)
-2d569da2ffc5515fd4d634f22ab5d13c2686d38e8869ceed847ad3319c6bf999  lib/libandroid-support.so  (17384 bytes)
-e7c301bc235e39984ab71f1906b00cc8cdfaea3451207597bc96132c8e247ca9  lib/libncursesw.so.6  (255700 bytes)
-9151947397181668cc3cf5bdb9560f0e1b299d7b43bf2b5b65fc236de081c5b8  lib/libreadline.so.8  (206236 bytes)
-fcf98d0343a3bc6326e08f92ca30f7a456eca87aa3834c05c1042a1c2daedeac  lib/libz.so.1  (56048 bytes)
+9f0b72b528f4da92a25dd4a8509b061837fdc6f6813b528ac5eaf00fdb639e60  sqlite3  (1852416 bytes)
 ```
 
 `x86`:
 
 ```
-9b936d8539634249836b7bfb1b51b68f108f94b5cf3b9e02bab8cbb4a222250c  sqlite3  (1637296 bytes)
-b1004239a469cb492b683f28f1b59d525cb40715be6bcb51bf86c3351c0b59d8  lib/libandroid-support.so  (19656 bytes)
-e3a0c521443635effaf29bbd3387b080e960b86fea2a50c2c49cd74ead637079  lib/libncursesw.so.6  (357980 bytes)
-026876da62e303293d2ea3e33f14231964a02a12a93b076938d9589392323b73  lib/libreadline.so.8  (268876 bytes)
-1b5e10b598b40dedac5c51636067c1f94f8b83b643912bc5ad2b8d0b15d7552f  lib/libz.so.1  (77892 bytes)
+b743ecf324a24a2c5efc1cdcbf1ffbbde880a585f108b50009efb0ef15e2c43a  sqlite3  (1843144 bytes)
 ```
 
 `x86_64`:
 
 ```
-70ef3fff45e735859d139fb893300cdf7d4cf371030c7d2e6fc3dc737de0642c  sqlite3  (1612376 bytes)
-f0f44e60090b07b3536729993fad94bb6127ff1c6f70188f5c6dab6a33b85dda  lib/libandroid-support.so  (20640 bytes)
-79789fd21d13b82fa87d6373382c815b3d97838962351ab3ec2f7f77edf79c09  lib/libncursesw.so.6  (384896 bytes)
-f8b0eb7ef121241c400824c0cc59e1eb2c02ca8901d526d428d41ee20fc40a13  lib/libreadline.so.8  (308584 bytes)
-9ac487f65c341194dd285b5cdb5464190552813800d78379953a45023d5b2a34  lib/libz.so.1  (82824 bytes)
+42681d444695222dbcac4ae66b067ae82fd3c83392e4c066b3cf167a3ea63186  sqlite3  (1863496 bytes)
 ```
 
 Samma kontrollsummor är registrerade i varje `bin/<abi>/PROVENANCE.json`, som levereras
 bredvid binären.
+
+## Uppdateringsverifieraren
+
+WebUI-modulen levererar också `ed25519-mini`, en liten binär per ABI, under
+`webui/vdlu/verify/<abi>/`. Det är verifieraren som självuppdateringsdelsystemet kör för
+att kontrollera Ed25519-signaturen på varje uppdatering innan den tillämpas. Ingenting
+installeras som projektnyckeln inte har signerat. Precis som `sqlite3` byggs den
+från källkod (TweetNaCl 20140427, allmän egendom) med Android NDK, och varje ABI-katalog
+bär sin egen `PROVENANCE.json` (käll-URL, version,
+byggflaggor, verktygskedja, SHA-256). Källkoden och byggskriptet finns i kodförrådet [VDLiveUpdate](https://github.com/VD171/VDLiveUpdate).
+
+Varje levererad verifierare, med sin SHA-256 och storlek:
+
+```
+e1162dab26b6cfb6dfe5dd144ef7d03c767c22b9ed97bbaedcf502bdb9e0cf30  arm64-v8a/ed25519-mini  (18120 bytes)
+0ad2c891553f9e340544a4a16dd44af8b67dde02c030a29c457708c75d44a608  armeabi-v7a/ed25519-mini  (25304 bytes)
+4d7a1455c8b3380283dd19e627c3480dca195a5be94b3899b50bf1d4fb9f47bb  x86/ed25519-mini  (25832 bytes)
+b6e0cc5cdc3ba1b696721715470a3a7b49fcc9af897a679df891a288d745a42d  x86_64/ed25519-mini  (25232 bytes)
+```
 
 ## Verifiera själv
 
 Från en utcheckning av källkoden, bekräfta varje levererad fil:
 
 ```sh
-sha256sum VDGoogle/app/src/main/assets/bin/*/sqlite3 VDGoogle/app/src/main/assets/bin/*/lib/* \
-          VDGoogle/webui/bin/*/sqlite3 VDGoogle/webui/bin/*/lib/*
+sha256sum VDGoogle/app/src/main/assets/bin/*/sqlite3 VDGoogle/webui/bin/*/sqlite3 \
+          VDGoogle/webui/vdlu/verify/*/ed25519-mini
 ```
 
-Varje hash måste matcha listan ovan, och app- och WebUI-kopiorna måste matcha varandra. För
-att granska hela nyttolasten från början till slut, hämta på nytt de fastnålade
-`.deb`-URL:erna som listas i varje `PROVENANCE.json`, extrahera dem och jämför filernas
-SHA-256-värden.
+Varje hash måste matcha listan ovan, och app- och WebUI-kopiorna av `sqlite3` måste matcha
+varandra. För att granska ett verktyg från början till slut, hämta på nytt den fastlåsta
+källan som listas i dess `PROVENANCE.json`, verifiera dess SHA-256, kompilera om den med de
+registrerade flaggorna och verktygskedjan och jämför resultatet mot binären som levereras. Bygget av `sqlite3` är reproducerbart: samma källkod, flaggor och NDK-revision ger samma byte, oavsett vilken katalog det byggs i.
 
 ## Integritet vid flashning
 
 WebUI-modulen kontrollerar sig själv medan den installeras. Varje levererad fil levereras
-bredvid en `.sha256`-kompanjon, och `customize.sh` verifierar var och en innan den rör
-systemet, om en fil var skadad eller om `.zip`-filen kapades under överföringen avbryts
+bredvid en `.sha256`-kompanjon, och `customize.sh` verifierar var och en innan den rör systemet. Om en fil var skadad eller om `.zip`-filen kapades under överföringen avbryts
 flashningen med ett tydligt meddelande i stället för att installera en skadad nyttolast.
-Kontrollen hoppas säkert över på den sällsynta enhet vars recovery saknar en `sha256sum`
+Kontrollen hoppas säkert över på den sällsynta enhet vars skal saknar en `sha256sum`
 som förstår `-c`.
 
 ## Vad den används till
 
 `sqlite3` körs som root, mot en kopia av en databas tagen åt sidan, enbart för att **läsa**.
 Den används aldrig för att skriva till någon av Googles databaser. Dess enda uppgift är att
-låta VD Google läsa samma värden på varje enhet. Ingen annan inbyggd binär levereras.
+låta VD Google läsa samma värden på varje enhet. Den enda andra medföljande binären är
+`ed25519-mini`-verifieraren som beskrivs ovan. WebUI-modulen innehåller även `etc/vdgoogle_helper.dex`, en liten hjälpare som kompileras från `VDGoogle/dex/` i detta kodförråd när utgåvan byggs och som bara används för att visa appnamn och ikoner i listan Attesteringar. Appen innehåller även två små bibliotek som läggs till när APK-filen byggs: `libksusu.so`, kompilerat från `ksusu.c` i detta kodförråd, och `libandroidx.graphics.path.so`, en del av Googles AndroidX.
 
 <!-- doc-footer -->
 

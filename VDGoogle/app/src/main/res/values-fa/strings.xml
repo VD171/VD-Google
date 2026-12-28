@@ -43,16 +43,16 @@
     <string name="root_retry">تلاش دوباره</string>
 
     <string name="rcs_chip_active">RCS</string>
-    <string name="rcs_chip_backend">سرویس</string>
+    <string name="rcs_chip_backend">بک‌اند</string>
     <string name="rcs_chip_gemini">Gemini</string>
     <string name="rcs_chip_magic">Magic Compose</string>
     <string name="rcs_callout_mversion_zero">نسخه پیکربندی ۰ است، که معمولاً یعنی اپراتور یا Google هنوز یک پیکربندی معتبر RCS برای این خط نفرستاده است. تا زمانی که ۰ بماند، RCS معمولاً حتی روی گوشی دست‌نخورده هم روشن نمی‌شود.</string>
 
     <string name="rcs_sec_status">وضعیت</string>
     <string name="rcs_available">پرچم دردسترس‌بودن (کش‌شده)</string>
-    <string name="rcs_available_m">نشانگری ذخیره‌شده که برنامهٔ پیام‌رسان برای شمارهٔ خودتان نگه می‌دارد. ممکن است پس از کارکردن RCS همچنان قدیمی بماند، پس به خط اتصال بالا اعتماد کنید.</string>
+    <string name="rcs_available_m">نشانگری کش‌شده که اپ پیام‌رسان برای شمارهٔ خودتان نگه می‌دارد. ممکن است پس از کارکردن RCS همچنان قدیمی بماند، پس به خط اتصال بالا اعتماد کنید.</string>
     <string name="rcs_connected">اتصال</string>
-    <string name="rcs_connected_m">اینکه آیا RCS واقعاً روی این خط تنظیم شده و کار می‌کند، بر اساس پیکربندی گفتگو و موتور تأمین. این نشانهٔ قابل‌اعتماد است. نشانگر دسترس‌پذیری پایین یک حافظهٔ موقت برای هر مخاطب است و ممکن است عقب بماند.</string>
+    <string name="rcs_connected_m">اینکه آیا RCS واقعاً روی این خط تنظیم شده و کار می‌کند، بر اساس پیکربندی گفت‌وگو و موتور تدارک. این نشانهٔ قابل‌اعتماد است. نشانگر دسترس‌پذیری پایین یک حافظهٔ موقت برای هر مخاطب است و ممکن است عقب بماند.</string>
     <string name="rcs_st_connected">متصل</string>
     <string name="rcs_st_setup">متصل نیست</string>
     <string name="rcs_st_off">خاموش</string>
@@ -61,19 +61,19 @@
     <string name="rcs_state">وضعیت تدارک (کش‌شده)</string>
     <string name="rcs_state_m">یک مقدار تدارک داخلی که اپ پیام‌رسان برای خط شما نگه می‌دارد. ممکن است پس از کارکردن RCS همچنان ۰ بماند، پس به خط اتصال بالا اعتماد کنید.</string>
     <string name="rcs_cfg_version">نسخه پیکربندی</string>
-    <string name="rcs_cfg_version_m">نسخه پیکربندی RCS که به این خط رسیده است. مقدار ۰ یعنی هنوز پیکربندی معتبری نرسیده است. وجود ۰ در اینجا طبیعی است وقتی RCS شما به‌جای اپراتور از بک‌اند خود Google عبور می‌کند.</string>
+    <string name="rcs_cfg_version_m">نسخه پیکربندی RCS که به این خط رسیده است. مقدار ۰ یعنی هنوز پیکربندی معتبری نرسیده است. این طبیعی است وقتی RCS شما به‌جای اپراتور از بک‌اند خود Google عبور می‌کند.</string>
     <string name="rcs_capable">مخاطبان با قابلیت RCS</string>
-    <string name="rcs_capable_m">چند نفر از مخاطبان شما در حال حاضر شناخته‌شده‌اند که از گفتگوی RCS پشتیبانی می‌کنند.</string>
+    <string name="rcs_capable_m">چند نفر از مخاطبان شما در حال حاضر شناخته‌شده‌اند که از گفت‌وگوی RCS پشتیبانی می‌کنند.</string>
     <string name="rcs_flag_enabled">پرچم قابلیت (کش‌شده)</string>
     <string name="rcs_flag_enabled_m">نشانگری کش‌شده از اینکه اپ پیام‌رسان قابلیت RCS را روشن کرده است یا نه. ممکن است پس از کارکردن RCS همچنان خاموش بماند، پس به خط اتصال بالا اعتماد کنید.</string>
     <string name="rcs_flag_unavailable">علامت‌خورده به‌عنوان در دسترس نبودن</string>
-    <string name="rcs_flag_unavailable_m">اینکه آیا سرویس، RCS را برای این خط به‌عنوان در دسترس نبودن علامت زده است.</string>
+    <string name="rcs_flag_unavailable_m">اینکه آیا بک‌اند، RCS را برای این خط به‌عنوان در دسترس نبودن علامت زده است.</string>
     <string name="rcs_entitlement">اجازه اپراتور</string>
-    <string name="rcs_entitlement_m">اینکه آیا سرویس اجازه اپراتور که RCS را مجاز می‌کند فعال است. وجود ۰ در اینجا طبیعی است وقتی RCS شما به‌جای اپراتور از بک‌اند خود Google عبور می‌کند.</string>
+    <string name="rcs_entitlement_m">اینکه آیا سرویس اجازه اپراتور که RCS را مجاز می‌کند فعال است. مقدار ۰ در اینجا طبیعی است وقتی RCS شما به‌جای اپراتور از بک‌اند خود Google عبور می‌کند.</string>
     <string name="rcs_uce">حضور (UCE)</string>
-    <string name="rcs_uce_m">User Capability Exchange، که به خط شما اجازه می‌دهد قابلیت‌های RCS را اعلام و کشف کند. وجود «خیر» در اینجا طبیعی است وقتی RCS شما به‌جای اپراتور از بک‌اند خود Google عبور می‌کند.</string>
+    <string name="rcs_uce_m">User Capability Exchange، که به خط شما اجازه می‌دهد قابلیت‌های RCS را اعلام و کشف کند. مقدار «خیر» در اینجا طبیعی است وقتی RCS شما به‌جای اپراتور از بک‌اند خود Google عبور می‌کند.</string>
     <string name="rcs_ims_pkg">سرویس IMS موجود</string>
-    <string name="rcs_ims_pkg_m">اینکه آیا سرویس IMS اپراتور که RCS به آن متکی است روی دستگاه نصب است. وجود «خیر» در اینجا طبیعی است وقتی RCS شما به‌جای اپراتور از بک‌اند خود Google عبور می‌کند.</string>
+    <string name="rcs_ims_pkg_m">اینکه آیا سرویس IMS اپراتور که RCS به آن متکی است روی دستگاه نصب است. مقدار «خیر» در اینجا طبیعی است وقتی RCS شما به‌جای اپراتور از بک‌اند خود Google عبور می‌کند.</string>
 
     <string name="rcs_sec_times">برچسب‌های زمانی</string>
     <string name="rcs_cfg_updated">پیکربندی به‌روزرسانی شد</string>
@@ -89,7 +89,7 @@
     <string name="rcs_msg_last">آخرین پیام RCS</string>
     <string name="rcs_msg_last_m">زمانی که تازه‌ترین پیام ارسال یا دریافت‌شده از طریق RCS ثبت شد.</string>
     <string name="rcs_cap_refresh">قابلیت‌ها تازه‌سازی شد</string>
-    <string name="rcs_cap_refresh_m">آخرین باری که حافظه نهان قابلیت‌های RCS مخاطبان تازه‌سازی شد.</string>
+    <string name="rcs_cap_refresh_m">آخرین باری که حافظهٔ موقت قابلیت‌های RCS مخاطبان تازه‌سازی شد.</string>
     <string name="rcs_full_sync">همگام‌سازی کامل</string>
     <string name="rcs_full_sync_m">آخرین باری که اپ پیام‌رسان همگام‌سازی کامل انجام داد.</string>
     <string name="rcs_last_sync">آخرین همگام‌سازی</string>
@@ -108,13 +108,13 @@
 
     <string name="wallet_sec_device">دستگاه</string>
     <string name="wallet_nfc">سخت‌افزار NFC</string>
-    <string name="wallet_nfc_m">اینکه آیا این دستگاه تراشه NFC لازم برای پرداخت با تماس را دارد.</string>
-    <string name="wallet_pkg">Google Wallet نصب‌شده</string>
-    <string name="wallet_pkg_m">اینکه آیا اپ Google Wallet روی این دستگاه نصب است.</string>
+    <string name="wallet_nfc_m">اینکه آیا این دستگاه تراشه NFC لازم برای پرداخت بدون تماس را دارد.</string>
+    <string name="wallet_pkg">کیف پول Google نصب‌شده</string>
+    <string name="wallet_pkg_m">اینکه آیا اپ کیف پول Google روی این دستگاه نصب است.</string>
     <string name="wallet_pay_pkg">Google Pay نصب‌شده</string>
-    <string name="wallet_pay_pkg_m">اینکه آیا اپ Google Pay روی این دستگاه نصب است. Google پرداخت‌ها را بسته به کشور بین Google Wallet و Google Pay تقسیم می‌کند، بنابراین ممکن است یکی از آن‌ها یا هر دو را داشته باشید.</string>
+    <string name="wallet_pay_pkg_m">اینکه آیا اپ Google Pay روی این دستگاه نصب است. Google پرداخت‌ها را بسته به کشور بین کیف پول Google و Google Pay تقسیم می‌کند، بنابراین ممکن است یکی از آن‌ها یا هر دو را داشته باشید.</string>
     <string name="wallet_quick_pkg">کیف پول دسترسی سریع</string>
-    <string name="wallet_quick_pkg_m">اینکه آیا این دستگاه کیف پول دسترسی سریع داخلی را دارد، همان کیف پولی که روی صفحه قفل و منوی روشن/خاموش است و بخشی از رابط سیستم Android محسوب می‌شود. این قابلیت در بیشتر دستگاه‌ها هست و از اپ‌های Google Wallet و Google Pay جداست.</string>
+    <string name="wallet_quick_pkg_m">اینکه آیا این دستگاه کیف پول دسترسی سریع داخلی را دارد، همان کیف پولی که روی صفحه قفل و منوی روشن/خاموش است و بخشی از رابط سیستم Android محسوب می‌شود. این قابلیت در بیشتر دستگاه‌ها هست و از اپ‌های کیف پول Google و Google Pay جداست.</string>
     <string name="wallet_allowlist">مجاز برای پرداخت‌ها</string>
     <string name="wallet_allowlist_m">اینکه آیا Google در حال حاضر به این دستگاه اجازه می‌دهد کارت‌های پرداخت را اضافه یا استفاده کند. این از احکام پرداخت هر اپ که Google روی این دستگاه ذخیره کرده گرفته می‌شود، بنابراین تا زمانی که اپی درخواست ندهد نامشخص می‌ماند.</string>
     <string name="wallet_allowlist_count">اپ‌های پرداخت مجاز</string>
@@ -122,22 +122,24 @@
 
     <string name="wallet_sec_att">گواهی</string>
     <string name="wallet_attested">دستگاه گواهی‌شده</string>
-    <string name="wallet_attested_m">اینکه آیا Google این دستگاه را اصل و به‌اندازه کافی امن برای نگهداری کارت‌های پرداخت دانسته است. اگر خیر باشد، پرداخت با تماس معمولاً کار نمی‌کند. این آخرین نتیجه‌ای است که Google روی این دستگاه ذخیره کرده است، بنابراین ممکن است تا زمانی که Google دوباره بررسی کند از برنامهٔ Wallet عقب باشد.</string>
+    <string name="wallet_attested_m">اینکه آیا Google این دستگاه را اصل و به‌اندازه کافی امن برای نگهداری کارت‌های پرداخت دانسته است. اگر خیر باشد، پرداخت بدون تماس معمولاً کار نمی‌کند. این آخرین نتیجه‌ای است که Google روی این دستگاه ذخیره کرده است، بنابراین ممکن است تا زمانی که Google دوباره بررسی کند از اپ کیف پول عقب باشد.</string>
     <string name="wallet_attested_time">آخرین بررسی</string>
     <string name="wallet_attested_time_m">آخرین باری که دستگاه این بررسی امنیتی را کامل کرد.</string>
     <string name="wallet_service">سرویس کیف پول</string>
-    <string name="wallet_service_m">اینکه آیا سرویس پرداخت درون Google Wallet روشن است.</string>
-    <string name="wallet_tapandpay">پرداخت با تماس</string>
+    <string name="wallet_service_m">اینکه آیا سرویس پرداخت درون کیف پول Google روشن است.</string>
+    <string name="wallet_tapandpay">پرداخت بدون تماس</string>
     <string name="wallet_tapandpay_m">اینکه آیا پرداخت بدون تماس با نزدیک کردن فعال است.</string>
     <string name="wallet_password">قفل صفحه پذیرفته‌شده</string>
     <string name="wallet_password_m">اینکه آیا قفل صفحه شما برای پرداخت‌ها به‌اندازه کافی قوی تشخیص داده شد. کیف پول به یک قفل صفحه امن نیاز دارد.</string>
     <string name="wallet_token">تا کنون کارتی افزوده شده</string>
     <string name="wallet_token_m">اینکه آیا تا کنون کارت پرداختی روی این دستگاه تنظیم شده است.</string>
-    <string name="wallet_reset_btn">بازنشانی بررسی امنیتی Wallet</string>
-    <string name="wallet_reset_msg">زمان آخرین بررسی امنیتی Google Wallet اکنون پاک شود تا در تأیید بعدی دوباره بررسی کند؟ سرویس‌های Google Play کمی بازراه‌اندازی می‌شوند.</string>
+    <string name="wallet_reset_btn">پاک کردن بررسی امنیتی کیف پول</string>
+    <string name="wallet_reset_msg">نتیجهٔ ذخیره‌شدهٔ بررسی امنیتی کیف پول Google اکنون پاک شود تا در گواهی بعدی دوباره بررسی کند؟ سرویس‌های Google Play برای لحظاتی دوباره راه‌اندازی می‌شوند.</string>
     <string name="wallet_reset_confirm">پاک کردن</string>
     <string name="wallet_reset_cancel">لغو</string>
-    <string name="wallet_reset_info">نتیجه گواهی ذخیره‌شده و مهر زمانی آن (last_attestation_result*) را از GMS tapandpay حذف می‌کند و سرویس‌های Play را دوباره راه‌اندازی می‌کند. سپس Wallet بررسی را سررسید تلقی می‌کند و در بررسی پس‌زمینه یا پرداخت بعدی دوباره گواهی می‌کند؛ تا آن زمان وضعیت نامشخص نشان داده می‌شود. به‌صورت محلی ثبت می‌شود.</string>
+    <string name="wallet_reset_done">بررسی امنیتی کیف پول پاک شد.</string>
+    <string name="wallet_reset_failed">پاک کردن بررسی امنیتی کیف پول ناموفق بود.</string>
+    <string name="wallet_reset_info">نتیجه گواهی ذخیره‌شده و مهر زمانی آن (last_attestation_result*) را از GMS tapandpay حذف می‌کند و سرویس‌های Play را دوباره راه‌اندازی می‌کند. سپس کیف پول بررسی را سررسید تلقی می‌کند و در بررسی بعدی، معمولاً هنگام باز شدن کیف پول، دوباره گواهی می‌کند. تا آن زمان وضعیت نامشخص نشان داده می‌شود. به‌صورت محلی ثبت می‌شود.</string>
 
     <string name="att_sec_apps">اپ‌هایی که درخواست گواهی داده‌اند</string>
     <string name="att_intro">این اپ‌ها اخیراً از Google Play Integrity خواسته‌اند تا این دستگاه را تضمین کند. اپ‌های بانکی و دیگر اپ‌های حساس این‌گونه تصمیم می‌گیرند که آیا به دستگاهی که روی آن اجرا می‌شوند اعتماد کنند یا نه.</string>
@@ -147,7 +149,7 @@
     <string name="att_sec_cert">Play Protect</string>
     <string name="att_cert">تأییدشده</string>
     <string name="att_cert_m">اینکه Google Play این دستگاه را تأییدشده بشناسد. این همان گواهی Play Protect است که در Play Store نمایش داده می‌شود.</string>
-    <string name="att_sec_dg">حافظهٔ گواهی‌ها (DroidGuard)</string>
+    <string name="att_sec_dg">حافظهٔ موقت گواهی‌ها (DroidGuard)</string>
     <string name="att_dg_intro">گواهی‌هایی که این دستگاه برای Play Integrity و DroidGuard در حافظهٔ موقت دارد. زمان نمایش‌داده‌شده زمان انقضای هر کدام است.</string>
     <string name="att_dg_valid">معتبر برای %1$s</string>
 
@@ -156,7 +158,7 @@
     <string name="about_see_also">همچنین ببینید</string>
     <string name="about_seealso_vdinfos_desc">دیباگر روش‌های دستگاه که هر مورد را از طریق هر روشی که می‌تواند آن را بخواند می‌خواند و آن‌ها را کنار هم مقایسه می‌کند.</string>
     <string name="about_seealso_vdbackup_desc">پشتیبان‌گیری و بازیابی کامل اپ و داده با root، که به‌طور کامل از یک WebUI اداره می‌شود.</string>
-    <string name="about_seealso_copgvd_desc">جعل سراسری اثرانگشت دستگاه و Play Integrity، برای کل دستگاه با دامنهٔ هر اپ و یک WebUI.</string>
+    <string name="about_seealso_copgvd_desc">جعل سراسری اثرانگشت دستگاه، برای کل دستگاه با دامنهٔ هر اپ و یک WebUI.</string>
     <string name="about_seealso_vddropbear_desc">یک دیمون SSH مستقل با root (Dropbear).</string>
     <string name="about_seealso_vdinstaller_desc">نصب‌کنندهٔ نصب جانبی روان با root برای APKهای تکی، دسته‌ای و تکه‌تکه، با کلید فعال‌سازی بررسی‌کنندهٔ Play Protect و جعل منبع نصب.</string>
     <string name="about_seealso_vdliveupdate_desc">موتور به‌روزرسانی خودکار تدریجی و بدون فلش، تعبیه‌شده در ماژول‌های KernelSU، APatch و Magisk.</string>
@@ -174,16 +176,16 @@
     <string name="action_language">زبان</string>
     <string name="lang_title">انتخاب زبان</string>
     <string name="lang_system">پیش‌فرض سیستم</string>
-    <string name="att_search">جستجوی برنامه‌ها</string>
-    <string name="root_needed_su">در KernelSU سازگاری su را روشن کنید تا برنامه‌ها بتوانند روت بگیرند.</string>
+    <string name="att_search">جستجوی اپ‌ها</string>
+    <string name="root_needed_su">در KernelSU سازگاری su را روشن کنید تا اپ‌ها بتوانند روت بگیرند.</string>
     <string name="action_reload">بارگذاری مجدد</string>
     <string name="action_theme">پوسته</string>
     <string name="action_info">اطلاعات</string>
     <string name="action_export">برون‌بری</string>
-    <string name="export_warning">گزارش در پوشه Downloads ذخیره می‌شود و جزئیات دستگاه شما (اپراتور، مدل، RCS، Wallet و وضعیت گواهی) را در بر دارد. هرگز از دستگاه شما خارج نمی‌شود، اما هر برنامه‌ای که به حافظه دسترسی داشته باشد می‌تواند آن را همان‌جا بخواند، پس پس از پایان کار آن را حذف کنید.</string>
+    <string name="export_warning">گزارش جزئیات دستگاه شما (اپراتور، مدل، RCS، کیف پول و وضعیت گواهی) را در بر دارد. تنها به جایی می‌رود که خودتان ذخیره یا هم‌رسانی کنید. هر اپی که به حافظه دسترسی داشته باشد می‌تواند نسخهٔ ذخیره‌شده را بخواند، پس پس از پایان کار آن را حذف کنید.</string>
     <string name="action_save">ذخیره</string>
     <string name="rcs_carrier">اپراتور</string>
     <string name="rcs_carrier_m">اپراتور تلفن همراه خط شما (نام و MCC/MNC).</string>
     <string name="rcs_invalid_reason">دلیل پیکربندی نامعتبر</string>
-    <string name="rcs_invalid_reason_m">اگر پیکربندی RCS نامعتبر باشد، دلیلی که سرویس گزارش می‌دهد.</string>
+    <string name="rcs_invalid_reason_m">اگر پیکربندی RCS نامعتبر باشد، دلیلی که بک‌اند گزارش می‌دهد.</string>
 </resources>

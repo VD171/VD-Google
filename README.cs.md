@@ -110,11 +110,11 @@ VD Google zapisuje jediný **export** JSON: strukturovaný, strojově čitelný 
 
 ## Sestavení
 
-Vždy release, nikdy debug. Aplikace pro Android se sestavuje z `VDGoogle/` příkazem `./gradlew assembleRelease`, modul WebUI se balí pomocí `webui/package.sh`. Jediným nativním binárním souborem je `sqlite3`, stažený z repozitáře Termux i s uzávěrem knihoven a zaznamenaný se svým SHA-256. Viz [Přispívání](CONTRIBUTING.md), [Přibalené binární soubory](https://github.com/VD171/VD-Google/wiki/BINARIES) a [wiki](https://github.com/VD171/VD-Google/wiki).
+Vždy release, nikdy debug. Aplikace pro Android se sestavuje z `VDGoogle/` příkazem `./gradlew assembleRelease`, modul WebUI se balí pomocí `webui/package.sh`. Nativní binární soubor `sqlite3` se kompiluje z amalgamace SQLite ve volném díle pomocí Android NDK a zaznamenává se se svým SHA-256. Viz [Přispívání](docs/cs/CONTRIBUTING.md), [Přibalené binární soubory](https://github.com/VD171/VD-Google/wiki/cs-BINARIES) a [wiki](https://github.com/VD171/VD-Google/wiki/cs-Home).
 
 ## Přírůstkové aktualizace (VDLU)
 
-VD Google obsahuje engine **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** (vendorovaný v `webui/vdlu/`): modul WebUI se aktualizuje stažením pouze změněných souborů (obsahově adresované bloby plus podepsaný `manifest.json`) místo stažení celého `.zip`. **Zpevněný** profil činí podpis ed25519 povinným a blokuje downgrady, a celý `.zip` zůstává platný jako záloha. Aplikace `.apk` tím není dotčena a zachovává čtení na zařízení bez jakéhokoli oprávnění.
+VD Google obsahuje engine **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** (vendorovaný v `webui/vdlu/`): modul WebUI se aktualizuje stažením pouze změněných souborů (obsahově adresované bloby plus podepsaný `manifest.json`) místo stažení celého `.zip`. Profil **hardened** činí podpis ed25519 povinným a blokuje downgrady, a celý `.zip` zůstává platný jako záloha. Aplikace `.apk` tím není dotčena a zachovává čtení na zařízení bez jakéhokoli oprávnění.
 
 - **Živě, bez přeflashování**: aktualizace se použije na místě, když otevřete WebUI, nebo ze záložky Aktualizace, a `service.sh` navíc při startu kontroluje aktualizace na pozadí. Není-li dostupný žádný feed, nedělá nic.
 - **Stav** žije v `/data/adb/vdgoogle/vdlu/`, mimo modul, takže přežije přeflashnutí.

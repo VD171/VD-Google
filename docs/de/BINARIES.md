@@ -31,126 +31,130 @@
 
 VD Google verspricht, dass nichts Undurchsichtiges in ihm mitgeliefert wird. Es läuft als Root und
 liest deinen privatesten Zustand, daher musst du genau sehen können, was es mit sich führt. Diese
-Seite listet das eine native Werkzeug auf, das die App und das Modul mitliefern, woher es stammt und
+Seite listet jedes native Werkzeug auf, das die App und das Modul mitliefern, woher jedes stammt und
 wie man es verifiziert.
 
 ## Grundsatz
 
-VD Google liefert genau ein natives Werkzeug mit: einen `sqlite3`-Befehl, zusammen mit dem kleinen
-Satz an gemeinsam genutzten Bibliotheken, die er benötigt. Er wird benötigt, weil Androids eigenes
-Framework-SQLite auf manchen Hersteller-ROMs daran scheitert, die Datenbanken anderer Apps zu öffnen,
-was VD Google auf diesen Geräten nichts lesen lassen würde. Siehe [Architektur](ARCHITECTURE.md) für
-das Warum.
+VD Google liefert zwei native Werkzeuge mit, beide aus dem Quellcode gebaut. Die App und das
+WebUI-Modul tragen beide einen `sqlite3`-Befehl, erforderlich, weil Androids eigenes Framework-SQLite
+auf manchen Hersteller-ROMs daran scheitert, die Datenbanken anderer Apps zu öffnen, was VD Google
+auf diesen Geräten nichts lesen lassen würde (siehe [Architektur](ARCHITECTURE.md) für das Warum).
+Das WebUI-Modul trägt zusätzlich `ed25519-mini`, einen winzigen Signaturprüfer, den das
+Selbstaktualisierungs-Subsystem ausführt, um zu prüfen, dass jede Aktualisierung, die es abruft, mit
+dem Projektschlüssel signiert ist, bevor sie angewendet wird.
 
-- **Von Upstream bezogen, niemals von einem Gerät.** `sqlite3` und seine Bibliotheken stammen aus dem
-  offiziellen **Termux**-Paket-Repository (`packages.termux.dev/apt`), den signierten `.deb`-Paketen,
-  niemals aus einem auf irgendeinem Telefon installierten Termux kopiert.
-- **Überall dieselben Bytes.** Die identischen Dateien werden in der App (unter `assets/bin/`) und im
+- **Aus dem Quellcode gebaut, niemals von einem Gerät.** Beide Werkzeuge werden aus ihrem offiziellen
+  gemeinfreien Quellcode mit dem Android NDK gebaut, niemals aus einem Telefon kopiert und niemals als
+  vorgefertigtes Paket ausgeliefert. `sqlite3` ist allein gegen Androids eigene C-Bibliothek gelinkt,
+  trägt also keine eigenen Bibliotheken mit sich.
+- **Überall dieselben Bytes.** Das identische `sqlite3` wird in der App (unter `assets/bin/`) und im
   WebUI-Modul (unter `bin/`) mitgeliefert, sodass beide über eine Engine lesen und übereinstimmen.
 - **Die Prüfsumme ist die Identität.** An welchem Pfad eine Kopie auch liegt, sie ist nur dann das
   echte Werkzeug, wenn ihr SHA-256 mit dem festgehaltenen Wert übereinstimmt.
-- **Eine festgehaltene Prüfspur.** Jedes ABI-Verzeichnis trägt eine `PROVENANCE.json`, die jedes
-  Quellpaket (Name, Version, URL, `.deb`-SHA-256) und den SHA-256 jeder mitgelieferten Datei
-  auflistet. Nichts wird ohne einen Eintrag mitgeliefert, den du prüfen kannst.
+- **Eine festgehaltene Prüfspur.** Jedes ABI-Verzeichnis trägt eine `PROVENANCE.json`, die die Quelle
+  (Version, URL, SHA-256), die Compile-Flags, die Toolchain und den SHA-256 der mitgelieferten
+  Binärdatei festhält. Nichts wird ohne einen Eintrag mitgeliefert, den du prüfen kannst.
 
 ## Herkunft
 
-`.github/scripts/build_bin.sh` setzt die Nutzlast zur Build-Zeit zusammen, ohne Compiler und ohne
-NDK. Für jedes ABI tut es Folgendes:
+`.github/scripts/build_bin.sh` baut `sqlite3` in drei Schritten:
 
-1. es liest den Index der Termux Packages und löst das `sqlite`-Paket samt seinen transitiven
-   Abhängigkeiten (`readline`, `ncurses`, `zlib`, `libandroid-support`) auf;
-2. es lädt die offiziellen signierten `.deb`-Dateien herunter und entpackt sie;
-3. es kopiert `sqlite3`, dann kopiert es nur den Abschluss an gemeinsam genutzten Bibliotheken, den
-   die Binärdatei tatsächlich benötigt (aufgelöst mit `readelf`), und lässt die Bibliotheken aus, die
-   Android stets selbst bereitstellt;
-4. es schreibt `PROVENANCE.json`.
+1. Es lädt die offizielle **SQLite-Amalgamation** von `sqlite.org` herunter, eine einzelne
+   gemeinfreie `sqlite3.c`, fixiert und gegen einen festgehaltenen SHA-256 verifiziert.
+2. Es kompiliert sie für jedes ABI mit dem Android NDK (`clang`, API 26) zur `sqlite3`-Kommandozeilen-Shell, wobei
+   die Funktionen der interaktiven Shell (`readline`, `ncurses`) weggelassen werden, weil VD Google
+   sie ohnehin nur nicht-interaktiv ausführt.
+3. Es strippt jede Binärdatei und schreibt ihre `PROVENANCE.json`.
 
-Termux-Binärdateien sind dynamisch gegen Termux' eigene Bibliotheken gelinkt, daher liefert VD Google
-diesen Abschluss zusammen mit `sqlite3` mit und führt ihn mit `LD_LIBRARY_PATH` aus, das auf das
-mitgelieferte `lib/`-Verzeichnis zeigt. Termux verwendet versionierte sonames (`libz.so.1`,
-`libreadline.so.8`, `libncursesw.so.6`), sodass sie niemals mit den eigenen Bibliotheken des
-Android-Frameworks kollidieren. Der `LD_LIBRARY_PATH` wird nur für den `sqlite3`-Prozess gesetzt,
-niemals global.
+Da sie gegen Androids eigene C-Bibliothek (`bionic`) und nichts weiter gebaut wird, ist die
+Binärdatei eigenständig: es gibt keinen Abschluss an gemeinsam genutzten Bibliotheken auszuliefern
+und keinen `LD_LIBRARY_PATH` zu setzen. Die einzigen einkompilierten Funktionen sind die
+Standard-Abfrage-Engine sowie FTS5, R*Tree, die Mathematikfunktionen und die Tabelle `dbstat`. Das Laden externer
+Erweiterungen ist deaktiviert.
 
 ## Die Dateien
 
-Upstream-**SQLite**-Kommandozeilen-Shell, Termux-Paket **sqlite 3.54.1-1**. Eine Nutzlast pro ABI:
-die `sqlite3`-Binärdatei plus ihr Vier-Bibliotheken-Abschluss (`libreadline.so.8`, `libncursesw.so.6`,
-`libz.so.1`, `libandroid-support.so`). Jede mitgelieferte Datei, mit ihrem SHA-256 und ihrer Größe:
+Upstream-**SQLite**-Kommandozeilen-Shell, gebaut aus der **SQLite-Amalgamation 3.55.0**. Eine
+eigenständige Binärdatei pro ABI, ohne mitgelieferte Bibliotheken. Jede Binärdatei, mit ihrem SHA-256
+und ihrer Größe:
 
 `arm64-v8a`:
 
 ```
-7aa726994d3b6316941eebd5a19e8155492281cd10d86dd9e04c9f11a400dad3  sqlite3  (1584288 bytes)
-739cf829511d71dafd6c67fdbb70f3f0c6048642ea2e1967790ee961fde14430  lib/libandroid-support.so  (20736 bytes)
-795f855f5a988d9e89116847b2c9aa03720cedbc02026259ca735be25398c4c5  lib/libncursesw.so.6  (384496 bytes)
-7437d5e30e2a326f3000286295cb9ba30a2e45f9ca5a91feba9ec12d0f1a161d  lib/libreadline.so.8  (321912 bytes)
-df5e95e3ea1ffb8f2e0dcebfc43a6c0824b6aebec11752ad8f8764123e24f8a6  lib/libz.so.1  (74056 bytes)
+d6b3c6b3078bb272ea669a7392830c014ea70292428a5ecda0fe92e51e19f851  sqlite3  (1817320 bytes)
 ```
 
 `armeabi-v7a`:
 
 ```
-ca1f5837b178a4b08b10baba585e80565b83ebe269d60770795cb8aa3bd3e053  sqlite3  (1079112 bytes)
-2d569da2ffc5515fd4d634f22ab5d13c2686d38e8869ceed847ad3319c6bf999  lib/libandroid-support.so  (17384 bytes)
-e7c301bc235e39984ab71f1906b00cc8cdfaea3451207597bc96132c8e247ca9  lib/libncursesw.so.6  (255700 bytes)
-9151947397181668cc3cf5bdb9560f0e1b299d7b43bf2b5b65fc236de081c5b8  lib/libreadline.so.8  (206236 bytes)
-fcf98d0343a3bc6326e08f92ca30f7a456eca87aa3834c05c1042a1c2daedeac  lib/libz.so.1  (56048 bytes)
+9f0b72b528f4da92a25dd4a8509b061837fdc6f6813b528ac5eaf00fdb639e60  sqlite3  (1852416 bytes)
 ```
 
 `x86`:
 
 ```
-9b936d8539634249836b7bfb1b51b68f108f94b5cf3b9e02bab8cbb4a222250c  sqlite3  (1637296 bytes)
-b1004239a469cb492b683f28f1b59d525cb40715be6bcb51bf86c3351c0b59d8  lib/libandroid-support.so  (19656 bytes)
-e3a0c521443635effaf29bbd3387b080e960b86fea2a50c2c49cd74ead637079  lib/libncursesw.so.6  (357980 bytes)
-026876da62e303293d2ea3e33f14231964a02a12a93b076938d9589392323b73  lib/libreadline.so.8  (268876 bytes)
-1b5e10b598b40dedac5c51636067c1f94f8b83b643912bc5ad2b8d0b15d7552f  lib/libz.so.1  (77892 bytes)
+b743ecf324a24a2c5efc1cdcbf1ffbbde880a585f108b50009efb0ef15e2c43a  sqlite3  (1843144 bytes)
 ```
 
 `x86_64`:
 
 ```
-70ef3fff45e735859d139fb893300cdf7d4cf371030c7d2e6fc3dc737de0642c  sqlite3  (1612376 bytes)
-f0f44e60090b07b3536729993fad94bb6127ff1c6f70188f5c6dab6a33b85dda  lib/libandroid-support.so  (20640 bytes)
-79789fd21d13b82fa87d6373382c815b3d97838962351ab3ec2f7f77edf79c09  lib/libncursesw.so.6  (384896 bytes)
-f8b0eb7ef121241c400824c0cc59e1eb2c02ca8901d526d428d41ee20fc40a13  lib/libreadline.so.8  (308584 bytes)
-9ac487f65c341194dd285b5cdb5464190552813800d78379953a45023d5b2a34  lib/libz.so.1  (82824 bytes)
+42681d444695222dbcac4ae66b067ae82fd3c83392e4c066b3cf167a3ea63186  sqlite3  (1863496 bytes)
 ```
 
 Dieselben Prüfsummen sind in jeder `bin/<abi>/PROVENANCE.json` festgehalten, die neben der Binärdatei
 mitgeliefert wird.
+
+## Der Aktualisierungsprüfer
+
+Das WebUI-Modul liefert außerdem `ed25519-mini` aus, eine kleine Binärdatei pro ABI, unter
+`webui/vdlu/verify/<abi>/`. Es ist der Prüfer, den das Selbstaktualisierungs-Subsystem ausführt, um
+die Ed25519-Signatur jeder Aktualisierung vor dem Anwenden zu prüfen. Nichts wird installiert, das
+der Projektschlüssel nicht signiert hat. Wie `sqlite3` wird er aus dem Quellcode gebaut
+(TweetNaCl 20140427, Public Domain) mit dem Android NDK, und jedes
+ABI-Verzeichnis trägt seine eigene `PROVENANCE.json` (Quell-URL, Version, Build-Flags, Toolchain,
+SHA-256). Quellcode und Build-Skript liegen im Repository [VDLiveUpdate](https://github.com/VD171/VDLiveUpdate).
+
+Jeder ausgelieferte Prüfer, mit seinem SHA-256 und seiner Größe:
+
+```
+e1162dab26b6cfb6dfe5dd144ef7d03c767c22b9ed97bbaedcf502bdb9e0cf30  arm64-v8a/ed25519-mini  (18120 bytes)
+0ad2c891553f9e340544a4a16dd44af8b67dde02c030a29c457708c75d44a608  armeabi-v7a/ed25519-mini  (25304 bytes)
+4d7a1455c8b3380283dd19e627c3480dca195a5be94b3899b50bf1d4fb9f47bb  x86/ed25519-mini  (25832 bytes)
+b6e0cc5cdc3ba1b696721715470a3a7b49fcc9af897a679df891a288d745a42d  x86_64/ed25519-mini  (25232 bytes)
+```
 
 ## Verifiziere es selbst
 
 Aus einem Checkout des Quellcodes, bestätige jede mitgelieferte Datei:
 
 ```sh
-sha256sum VDGoogle/app/src/main/assets/bin/*/sqlite3 VDGoogle/app/src/main/assets/bin/*/lib/* \
-          VDGoogle/webui/bin/*/sqlite3 VDGoogle/webui/bin/*/lib/*
+sha256sum VDGoogle/app/src/main/assets/bin/*/sqlite3 VDGoogle/webui/bin/*/sqlite3 \
+          VDGoogle/webui/vdlu/verify/*/ed25519-mini
 ```
 
-Jeder Hash muss mit der obigen Auflistung übereinstimmen, und die Kopien der App und der WebUI müssen
-miteinander übereinstimmen. Um die gesamte Nutzlast von Anfang bis Ende zu prüfen, hole die in jeder
-`PROVENANCE.json` aufgeführten, fixierten `.deb`-URLs erneut, entpacke sie und vergleiche die
-SHA-256-Werte der Dateien.
+Jeder Hash muss mit der obigen Auflistung übereinstimmen, und die `sqlite3`-Kopien der App und der
+WebUI müssen miteinander übereinstimmen. Um ein Werkzeug von Anfang bis Ende zu prüfen, hole die in
+seiner `PROVENANCE.json` aufgeführte, fixierte Quelle erneut, verifiziere ihren SHA-256, kompiliere
+sie mit den festgehaltenen Flags und der Toolchain neu und vergleiche das Ergebnis mit der
+ausgelieferten Binärdatei. Der Build von `sqlite3` ist reproduzierbar: Derselbe Quellcode, dieselben Flags und dieselbe NDK-Revision ergeben dieselben Bytes, egal in welchem Verzeichnis gebaut wird.
 
 ## Integrität beim Flashen
 
 Das WebUI-Modul prüft sich selbst, während es installiert wird. Jede mitgelieferte Datei
 wird neben einer `.sha256`-Begleitdatei ausgeliefert, und `customize.sh` verifiziert jede
-einzelne, bevor es das System anfasst, wurde eine Datei beschädigt oder die `.zip` unterwegs
+einzelne, bevor es das System anfasst. Wurde eine Datei beschädigt oder die `.zip` unterwegs
 abgeschnitten, wird das Flashen mit einer klaren Meldung abgebrochen, statt eine beschädigte
-Nutzlast zu installieren. Die Prüfung wird auf dem seltenen Gerät, dessen Recovery kein
+Nutzlast zu installieren. Die Prüfung wird auf dem seltenen Gerät, dessen Shell kein
 `sha256sum` mit Unterstützung für `-c` hat, sicher übersprungen.
 
 ## Wofür es verwendet wird
 
 `sqlite3` wird als Root gegen eine beiseitegelegte Kopie einer Datenbank ausgeführt, rein zum
 **Lesen**. Es wird niemals verwendet, um in irgendeine von Googles Datenbanken zu schreiben. Seine
-einzige Aufgabe ist es, VD Google auf jedem Gerät dieselben Werte lesen zu lassen. Keine weitere
-native Binärdatei wird mitgeliefert.
+einzige Aufgabe ist es, VD Google auf jedem Gerät dieselben Werte lesen zu lassen. Die einzige
+weitere mitgelieferte Binärdatei ist der oben beschriebene `ed25519-mini`-Prüfer. Das WebUI-Modul enthält außerdem `etc/vdgoogle_helper.dex`, einen kleinen Helfer, der beim Bauen des Releases aus `VDGoogle/dex/` in diesem Repository kompiliert wird und nur dazu dient, App-Namen und Symbole in der Liste Attestierungen anzuzeigen. Die App enthält außerdem zwei kleine Bibliotheken, die beim Bauen der APK hinzukommen: `libksusu.so`, kompiliert aus `ksusu.c` in diesem Repository, und `libandroidx.graphics.path.so`, ein Teil von Googles AndroidX.
 
 <!-- doc-footer -->
 

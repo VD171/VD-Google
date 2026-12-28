@@ -110,11 +110,11 @@ VD Google skriver en enda JSON-**export**: en strukturerad, maskinläsbar ögonb
 
 ## Bygga
 
-Alltid release, aldrig debug. Android-appen byggs från `VDGoogle/` med `./gradlew assembleRelease`, WebUI-modulen paketeras med `webui/package.sh`. Den enda inbyggda binären är `sqlite3`, hämtad från Termux-förrådet med sin biblioteksstängning och registrerad med sitt SHA-256. Se [Bidra](CONTRIBUTING.md), [Medföljande binärer](https://github.com/VD171/VD-Google/wiki/BINARIES) och [wikin](https://github.com/VD171/VD-Google/wiki).
+Alltid release, aldrig debug. Android-appen byggs från `VDGoogle/` med `./gradlew assembleRelease`, WebUI-modulen paketeras med `webui/package.sh`. Den nativa binären `sqlite3` kompileras från SQLite-amalgamationen (allmän egendom) med Android NDK och registreras med sitt SHA-256. Se [Bidra](docs/sv/CONTRIBUTING.md), [Medföljande binärer](https://github.com/VD171/VD-Google/wiki/sv-BINARIES) och [wikin](https://github.com/VD171/VD-Google/wiki/sv-Home).
 
 ## Inkrementella uppdateringar (VDLU)
 
-VD Google levererar motorn **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** (vendorerad i `webui/vdlu/`): WebUI-modulen uppdaterar sig själv genom att bara hämta de filer som ändrats (innehållsadresserade blobbar plus en signerad `manifest.json`), i stället för att ladda ner hela `.zip` igen. Den **härdade** profilen gör ed25519-signaturen obligatorisk och blockerar nedgraderingar, och den fullständiga `.zip` förblir giltig som reserv. Appen `.apk` påverkas inte och behåller sina läsningar på enheten utan någon behörighet.
+VD Google levererar motorn **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** (vendorerad i `webui/vdlu/`): WebUI-modulen uppdaterar sig själv genom att bara hämta de filer som ändrats (innehållsadresserade blobbar plus en signerad `manifest.json`), i stället för att ladda ner hela `.zip` igen. **hardened**-profilen gör ed25519-signaturen obligatorisk och blockerar nedgraderingar, och den fullständiga `.zip` förblir giltig som reserv. Appen `.apk` påverkas inte och behåller sina läsningar på enheten utan någon behörighet.
 
 - **Live, utan omflashning**: en uppdatering tillämpas på plats när du öppnar WebUI eller från fliken Uppdateringar, och `service.sh` kontrollerar dessutom i bakgrunden vid uppstart. När inget flöde kan nås gör den ingenting.
 - **Tillståndet** bor i `/data/adb/vdgoogle/vdlu/`, utanför modulen, så det överlever en omflashning.

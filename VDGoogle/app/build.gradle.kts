@@ -44,8 +44,8 @@ android {
         applicationId = "ru.vd171.vdgoogle"
         minSdk = 26
         targetSdk = 35
-        versionCode = 102100
-        versionName = "1.21"
+        versionCode = 102200
+        versionName = "1.22"
         vectorDrawables.useSupportLibrary = true
         ndk {
             abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86", "x86_64")
@@ -110,6 +110,9 @@ android {
         resources.excludes += "/META-INF/{AL2.0,LGPL2.1}"
         jniLibs.useLegacyPackaging = true
     }
+
+    sourceSets["main"].res.srcDir(layout.buildDirectory.dir("generated/vd-res"))
+
     applicationVariants.all {
         val vn = versionName
         val bt = buildType.name
@@ -139,3 +142,9 @@ dependencies {
     implementation(libs.libsu.service)
     debugImplementation(libs.androidx.ui.tooling)
 }
+
+val syncIndonesianBcp47 = tasks.register<Copy>("syncIndonesianBcp47") {
+    from("src/main/res/values-in")
+    into(layout.buildDirectory.dir("generated/vd-res/values-b+id"))
+}
+tasks.named("preBuild").configure { dependsOn(syncIndonesianBcp47) }

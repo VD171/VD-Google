@@ -43,16 +43,16 @@
     <string name="root_retry">Opnieuw proberen</string>
 
     <string name="rcs_chip_active">RCS</string>
-    <string name="rcs_chip_backend">Dienst</string>
+    <string name="rcs_chip_backend">Backend</string>
     <string name="rcs_chip_gemini">Gemini</string>
     <string name="rcs_chip_magic">Magic Compose</string>
     <string name="rcs_callout_mversion_zero">De configuratieversie is 0, wat meestal betekent dat je provider of Google nog geen geldige RCS-configuratie aan deze lijn heeft geleverd. Zolang deze op 0 blijft, kan RCS normaal gesproken niet worden ingeschakeld, zelfs niet op een ongewijzigd toestel.</string>
 
     <string name="rcs_sec_status">Status</string>
     <string name="rcs_available">Beschikbaarheidsvlag (in cache)</string>
-    <string name="rcs_available_m">Een gecachte indicator die de berichten-app voor je eigen nummer bijhoudt. Die kan verouderd blijven terwijl RCS al werkt, vertrouw dus op de regel Verbinding hierboven.</string>
+    <string name="rcs_available_m">Een gecachte vlag die de berichten-app voor je eigen nummer bijhoudt. Die kan verouderd blijven terwijl RCS al werkt, vertrouw dus op de regel Verbinding hierboven.</string>
     <string name="rcs_connected">Verbinding</string>
-    <string name="rcs_connected_m">Of RCS op deze lijn echt is ingesteld en werkt, op basis van de chatconfiguratie en de provisioning-engine. Dit is het betrouwbare signaal. De beschikbaarheidsindicator hieronder is een cache per contact en kan achterlopen.</string>
+    <string name="rcs_connected_m">Of RCS op deze lijn echt is ingesteld en werkt, op basis van de chatconfiguratie en de provisioning-engine. Dit is het betrouwbare signaal. De beschikbaarheidsvlag hieronder is een cache per contact en kan achterlopen.</string>
     <string name="rcs_st_connected">Verbonden</string>
     <string name="rcs_st_setup">Niet verbonden</string>
     <string name="rcs_st_off">Uitgeschakeld</string>
@@ -61,19 +61,19 @@
     <string name="rcs_state">Provisioningstatus (in cache)</string>
     <string name="rcs_state_m">Een interne provisioningwaarde die de berichten-app voor je lijn bijhoudt. Die kan op 0 blijven terwijl RCS al werkt, vertrouw dus op de regel Verbinding hierboven.</string>
     <string name="rcs_cfg_version">Configuratieversie</string>
-    <string name="rcs_cfg_version_m">Versie van de aan deze lijn geleverde RCS-configuratie. De waarde 0 betekent dat er nog geen geldige configuratie is aangekomen. Een 0 hier is normaal wanneer je RCS via Google\'s eigen backend loopt in plaats van via je provider.</string>
+    <string name="rcs_cfg_version_m">Versie van de aan deze lijn geleverde RCS-configuratie. De waarde 0 betekent dat er nog geen geldige configuratie is aangekomen. Dat is normaal wanneer je RCS via Googles eigen backend loopt in plaats van via je provider.</string>
     <string name="rcs_capable">RCS-geschikte contacten</string>
     <string name="rcs_capable_m">Hoeveel van je contacten op dit moment bekend staan als geschikt voor RCS-chat.</string>
     <string name="rcs_flag_enabled">Functievlag (in cache)</string>
-    <string name="rcs_flag_enabled_m">Een gecachte indicator of de berichten-app de RCS-functie heeft ingeschakeld. Die kan uitgeschakeld blijven terwijl RCS al werkt, vertrouw dus op de regel Verbinding hierboven.</string>
+    <string name="rcs_flag_enabled_m">Een gecachte vlag die aangeeft of de berichten-app de RCS-functie heeft ingeschakeld. Die kan uitgeschakeld blijven terwijl RCS al werkt, vertrouw dus op de regel Verbinding hierboven.</string>
     <string name="rcs_flag_unavailable">Gemarkeerd als niet beschikbaar</string>
-    <string name="rcs_flag_unavailable_m">Of de dienst RCS als niet beschikbaar heeft gemarkeerd voor deze lijn.</string>
+    <string name="rcs_flag_unavailable_m">Of het backend RCS als niet beschikbaar heeft gemarkeerd voor deze lijn.</string>
     <string name="rcs_entitlement">Providerrechten</string>
-    <string name="rcs_entitlement_m">Of de rechtendienst van de provider die RCS toestaat is ingeschakeld. Een 0 hier is normaal wanneer je RCS via Google\'s eigen backend loopt in plaats van via je provider.</string>
+    <string name="rcs_entitlement_m">Of de rechtendienst van de provider die RCS toestaat is ingeschakeld. De waarde 0 is hier normaal wanneer je RCS via Googles eigen backend loopt in plaats van via je provider.</string>
     <string name="rcs_uce">Aanwezigheid (UCE)</string>
-    <string name="rcs_uce_m">User Capability Exchange, waarmee je lijn RCS-mogelijkheden kan aankondigen en ontdekken. Een Nee hier is normaal wanneer je RCS via Google\'s eigen backend loopt in plaats van via je provider.</string>
+    <string name="rcs_uce_m">User Capability Exchange, waarmee je lijn RCS-mogelijkheden kan aankondigen en ontdekken. De waarde Nee is hier normaal wanneer je RCS via Googles eigen backend loopt in plaats van via je provider.</string>
     <string name="rcs_ims_pkg">IMS-dienst aanwezig</string>
-    <string name="rcs_ims_pkg_m">Of de IMS-dienst van de provider, waarvan RCS afhankelijk is, op het toestel is geïnstalleerd. Een Nee hier is normaal wanneer je RCS via Google\'s eigen backend loopt in plaats van via je provider.</string>
+    <string name="rcs_ims_pkg_m">Of de IMS-dienst van de provider, waarvan RCS afhankelijk is, op het toestel is geïnstalleerd. De waarde Nee is hier normaal wanneer je RCS via Googles eigen backend loopt in plaats van via je provider.</string>
 
     <string name="rcs_sec_times">Tijdstempels</string>
     <string name="rcs_cfg_updated">Configuratie bijgewerkt</string>
@@ -122,7 +122,7 @@
 
     <string name="wallet_sec_att">Attestatie</string>
     <string name="wallet_attested">Toestel geattesteerd</string>
-    <string name="wallet_attested_m">Of Google dit toestel echt en veilig genoeg achtte om betaalkaarten te bewaren. Als dit Nee is, werkt tikken om te betalen normaal gesproken niet. Dit is het laatste resultaat dat Google op dit apparaat heeft opgeslagen, dus het kan achterlopen op de Wallet-app totdat Google opnieuw controleert.</string>
+    <string name="wallet_attested_m">Of Google dit toestel echt en veilig genoeg achtte om betaalkaarten te bewaren. Als dit Nee is, werkt tikken om te betalen normaal gesproken niet. Dit is het laatste resultaat dat Google op dit toestel heeft opgeslagen, dus het kan achterlopen op de Wallet-app totdat Google opnieuw controleert.</string>
     <string name="wallet_attested_time">Laatst gecontroleerd</string>
     <string name="wallet_attested_time_m">Wanneer het toestel deze beveiligingscontrole voor het laatst heeft voltooid.</string>
     <string name="wallet_service">Wallet-dienst</string>
@@ -133,11 +133,13 @@
     <string name="wallet_password_m">Of je schermvergrendeling sterk genoeg werd bevonden voor betalingen. Wallet vereist een veilige schermvergrendeling.</string>
     <string name="wallet_token">Ooit kaart toegevoegd</string>
     <string name="wallet_token_m">Of er ooit een betaalkaart op dit toestel is ingesteld.</string>
-    <string name="wallet_reset_btn">Wallet-beveiligingscontrole opnieuw instellen</string>
-    <string name="wallet_reset_msg">De tijd van de laatste beveiligingscontrole van Google Wallet nu wissen, zodat het opnieuw controleert bij de volgende attestatie? Google Play-services starten kort opnieuw op.</string>
+    <string name="wallet_reset_btn">Wallet-beveiligingscontrole wissen</string>
+    <string name="wallet_reset_msg">Het opgeslagen resultaat van de beveiligingscontrole van Google Wallet nu wissen, zodat het opnieuw controleert bij de volgende attestatie? Google Play-services starten kort opnieuw op.</string>
     <string name="wallet_reset_confirm">Wissen</string>
     <string name="wallet_reset_cancel">Annuleren</string>
-    <string name="wallet_reset_info">Verwijdert het opgeslagen attestatieresultaat en de tijdstempel (last_attestation_result*) uit GMS tapandpay en herstart de Play-services. Wallet beschouwt de controle dan als verschuldigd en attesteert opnieuw bij de volgende achtergrond- of betaalcontrole; tot dan toont de status Onbekend. Lokaal gelogd.</string>
+    <string name="wallet_reset_done">Wallet-beveiligingscontrole is gewist.</string>
+    <string name="wallet_reset_failed">De Wallet-beveiligingscontrole kon niet worden gewist.</string>
+    <string name="wallet_reset_info">Verwijdert het opgeslagen attestatieresultaat en de tijdstempel (last_attestation_result*) uit GMS tapandpay en herstart de Play-services. Wallet beschouwt de controle dan als openstaand en attesteert opnieuw bij de volgende controle, meestal wanneer Wallet wordt geopend. Tot dan toont de status Onbekend. Lokaal gelogd.</string>
 
     <string name="att_sec_apps">Apps die om attestatie vroegen</string>
     <string name="att_intro">Deze apps hebben onlangs Google Play Integrity gevraagd om voor dit toestel in te staan. Zo bepalen bank-apps en andere gevoelige apps of ze het toestel vertrouwen waarop ze draaien.</string>
@@ -146,9 +148,9 @@
     <string name="att_calls">Verzoeken in het huidige venster: %1$s</string>
     <string name="att_sec_cert">Play Protect</string>
     <string name="att_cert">Gecertificeerd</string>
-    <string name="att_cert_m">Of Google Play dit apparaat als gecertificeerd herkent. Dit is de Play Protect-certificering die in de Play Store wordt getoond.</string>
+    <string name="att_cert_m">Of Google Play dit toestel als gecertificeerd herkent. Dit is de Play Protect-certificering die in de Play Store wordt getoond.</string>
     <string name="att_sec_dg">Attestatiecache (DroidGuard)</string>
-    <string name="att_dg_intro">Attestaties die dit apparaat in de cache heeft voor Play Integrity en DroidGuard. De getoonde tijd is wanneer elk verloopt.</string>
+    <string name="att_dg_intro">Attestaties die dit toestel in de cache heeft voor Play Integrity en DroidGuard. De getoonde tijd is wanneer elk verloopt.</string>
     <string name="att_dg_valid">Geldig voor %1$s</string>
 
     <string name="about_no_internet">Deze app leest alles alleen op het toestel, zonder enige telemetrie. Niets van wat je hier ziet verlaat ooit je toestel.</string>
@@ -156,7 +158,7 @@
     <string name="about_see_also">Zie ook</string>
     <string name="about_seealso_vdinfos_desc">Een methode-debugger voor het apparaat die elk item leest via elke methode die het kan lezen en ze naast elkaar vergelijkt.</string>
     <string name="about_seealso_vdbackup_desc">Volledige back-up en herstel van apps en gegevens als root, volledig aangestuurd vanuit een WebUI.</string>
-    <string name="about_seealso_copgvd_desc">Globale spoofing van apparaatvingerafdruk en Play Integrity, voor het hele apparaat met bereik per app en een WebUI.</string>
+    <string name="about_seealso_copgvd_desc">Globale spoofing van de apparaatvingerafdruk, voor het hele apparaat met bereik per app en een WebUI.</string>
     <string name="about_seealso_vddropbear_desc">Een zelfstandige SSH-daemon met root (Dropbear).</string>
     <string name="about_seealso_vdinstaller_desc">Een moeiteloze root-sideload-installer voor losse, batch- en split-APK\'s, met een schakelaar voor de Play Protect-verifier en spoofing van de installatiebron.</string>
     <string name="about_seealso_vdliveupdate_desc">Een flashloze, incrementele zelfupdate-engine, ingebed in KernelSU-, APatch- en Magisk-modules.</string>
@@ -180,10 +182,10 @@
     <string name="action_theme">Thema</string>
     <string name="action_info">Info</string>
     <string name="action_export">Exporteren</string>
-    <string name="export_warning">Het rapport wordt opgeslagen in de map Downloads en bevat de gegevens van je apparaat (provider, model, RCS, Wallet en attestatiestatus). Het verlaat je apparaat nooit, maar elke app met toegang tot de opslag kan het daar lezen, dus verwijder het zodra je klaar bent.</string>
+    <string name="export_warning">Het rapport bevat de gegevens van je toestel (provider, model, RCS, Wallet en attestatiestatus). Het gaat alleen naar de plek waar je het opslaat of deelt. Elke app met toegang tot de opslag kan een opgeslagen kopie lezen, dus verwijder die zodra je klaar bent.</string>
     <string name="action_save">Opslaan</string>
     <string name="rcs_carrier">Provider</string>
     <string name="rcs_carrier_m">De mobiele provider van je lijn (naam en MCC/MNC).</string>
     <string name="rcs_invalid_reason">Reden ongeldige configuratie</string>
-    <string name="rcs_invalid_reason_m">Als de RCS-configuratie ongeldig is, de reden die de dienst meldt.</string>
+    <string name="rcs_invalid_reason_m">Als de RCS-configuratie ongeldig is, de reden die het backend meldt.</string>
 </resources>

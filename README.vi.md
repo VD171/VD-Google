@@ -110,7 +110,7 @@ VD Google ghi một **bản xuất** JSON duy nhất: một ảnh chụp có c�
 
 ## Xây dựng
 
-Luôn release, không bao giờ debug. Ứng dụng Android được build từ `VDGoogle/` bằng `./gradlew assembleRelease`, mô-đun WebUI được đóng gói bằng `webui/package.sh`. Tệp nhị phân gốc duy nhất là `sqlite3`, lấy từ kho Termux cùng với bao đóng thư viện của nó và được ghi lại bằng SHA-256. Xem [Đóng góp](CONTRIBUTING.md), [Tệp nhị phân đi kèm](https://github.com/VD171/VD-Google/wiki/BINARIES) và [wiki](https://github.com/VD171/VD-Google/wiki).
+Luôn release, không bao giờ debug. Ứng dụng Android được build từ `VDGoogle/` bằng `./gradlew assembleRelease`, mô-đun WebUI được đóng gói bằng `webui/package.sh`. Tệp nhị phân gốc `sqlite3` được biên dịch từ amalgamation SQLite thuộc phạm vi công cộng bằng Android NDK và được ghi lại bằng SHA-256. Xem [Đóng góp](docs/vi/CONTRIBUTING.md), [Tệp nhị phân đi kèm](https://github.com/VD171/VD-Google/wiki/vi-BINARIES) và [wiki](https://github.com/VD171/VD-Google/wiki/vi-Home).
 
 ## Cập nhật tăng dần (VDLU)
 

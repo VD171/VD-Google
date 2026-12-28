@@ -29,92 +29,88 @@
 
 # Biner yang disertakan: asal-usul dan audit
 
-VD Google berjanji bahwa tidak ada yang buram dikirim di dalamnya. Ia berjalan sebagai root dan membaca status Anda yang paling pribadi, sehingga Anda harus bisa melihat persis apa yang dibawanya. Halaman ini mencantumkan satu alat native yang disertakan oleh aplikasi dan modul, dari mana ia berasal, dan cara memverifikasinya.
+VD Google berjanji bahwa tidak ada yang buram dikirim di dalamnya. Ia berjalan sebagai root dan membaca status Anda yang paling pribadi, sehingga Anda harus bisa melihat persis apa yang dibawanya. Halaman ini mencantumkan setiap alat native yang disertakan oleh aplikasi dan modul, dari mana masing-masing berasal, dan cara memverifikasinya.
 
 ## Prinsip
 
-VD Google menyertakan tepat satu alat native: perintah `sqlite3`, beserta sekumpulan kecil pustaka bersama yang dibutuhkannya. Ia diperlukan karena SQLite kerangka kerja Android sendiri gagal membuka basis data aplikasi lain pada sejumlah ROM pabrikan, yang akan membuat VD Google tidak membaca apa pun di perangkat tersebut. Lihat [Arsitektur](ARCHITECTURE.md) untuk alasannya.
+VD Google menyertakan dua alat native, keduanya dikompilasi dari sumber. Aplikasi dan modul WebUI sama-sama membawa perintah `sqlite3`, diperlukan karena SQLite kerangka kerja Android sendiri gagal membuka basis data aplikasi lain pada sejumlah ROM pabrikan, yang akan membuat VD Google tidak membaca apa pun di perangkat tersebut (lihat [Arsitektur](ARCHITECTURE.md) untuk alasannya). Modul WebUI juga membawa `ed25519-mini`, sebuah pemverifikasi tanda tangan mungil yang dijalankan subsistem self-update untuk memeriksa bahwa setiap pembaruan yang diambilnya ditandatangani oleh kunci proyek sebelum diterapkan.
 
-- **Diambil dari upstream, tidak pernah dari perangkat.** `sqlite3` dan pustakanya berasal dari repositori paket **Termux** resmi (`packages.termux.dev/apt`), paket `.deb` yang telah ditandatangani, tidak pernah disalin dari Termux yang terpasang di suatu ponsel.
-- **Byte yang sama di mana-mana.** Berkas yang identik dikirim dalam aplikasi (di bawah `assets/bin/`) dan dalam modul WebUI (di bawah `bin/`), sehingga keduanya membaca melalui satu mesin dan sepakat.
+- **Dikompilasi dari sumber, tidak pernah dari perangkat.** Kedua alat dibangun dari sumber publik-domain resminya dengan Android NDK, tidak pernah disalin dari sebuah ponsel dan tidak pernah dikirim sebagai paket prabangun. `sqlite3` ditautkan hanya terhadap pustaka C milik Android sendiri, sehingga ia tidak membawa pustaka tersertakan miliknya sendiri.
+- **Byte yang sama di mana-mana.** `sqlite3` yang identik dikirim dalam aplikasi (di bawah `assets/bin/`) dan dalam modul WebUI (di bawah `bin/`), sehingga keduanya membaca melalui satu mesin dan sepakat.
 - **Checksum adalah identitasnya.** Di jalur mana pun sebuah salinan berada, ia adalah alat yang sebenarnya hanya jika SHA-256-nya cocok dengan nilai yang dicatat.
-- **Jejak audit yang tercatat.** Setiap direktori ABI membawa sebuah `PROVENANCE.json` yang mencantumkan setiap paket sumber (nama, versi, URL, SHA-256 `.deb`) dan SHA-256 setiap berkas yang dikirim. Tidak ada yang disertakan tanpa entri yang bisa Anda periksa.
+- **Jejak audit yang tercatat.** Setiap direktori ABI membawa sebuah `PROVENANCE.json` yang mencatat sumbernya (versi, URL, SHA-256), flag kompilasi, toolchain, dan SHA-256 biner yang dikirim. Tidak ada yang disertakan tanpa entri yang bisa Anda periksa.
 
 ## Asal-usul
 
-`.github/scripts/build_bin.sh` merakit payload pada saat build, tanpa kompilator dan tanpa NDK. Untuk setiap ABI, ia:
+`.github/scripts/build_bin.sh` membangun `sqlite3` dalam tiga langkah:
 
-1. membaca indeks Termux Packages dan menyelesaikan paket `sqlite` beserta dependensi transitifnya (`readline`, `ncurses`, `zlib`, `libandroid-support`);
-2. mengunduh dan mengekstrak berkas `.deb` resmi yang telah ditandatangani;
-3. menyalin `sqlite3`, lalu menyalin hanya closure pustaka bersama yang benar-benar dibutuhkan biner tersebut (diselesaikan dengan `readelf`), melewati pustaka yang selalu disediakan Android sendiri;
-4. menulis `PROVENANCE.json`.
+1. Ia mengunduh **amalgamation SQLite** resmi dari `sqlite.org`, satu `sqlite3.c` domain-publik tunggal, dipatok dan diverifikasi terhadap SHA-256 yang dicatat.
+2. Ia mengompilasinya untuk setiap ABI dengan Android NDK (`clang`, API 26) menjadi shell baris perintah `sqlite3`, dengan fitur shell-interaktif (`readline`, `ncurses`) ditiadakan, karena VD Google selalu menjalankannya secara non-interaktif.
+3. Ia melakukan strip pada setiap biner dan menulis `PROVENANCE.json`-nya.
 
-Biner Termux ditautkan secara dinamis terhadap pustaka Termux sendiri, sehingga VD Google mengirim closure itu bersama `sqlite3` dan menjalankannya dengan `LD_LIBRARY_PATH` yang menunjuk ke direktori `lib/` yang disertakan. Termux menggunakan soname berversi (`libz.so.1`, `libreadline.so.8`, `libncursesw.so.6`), sehingga keduanya tidak pernah berbenturan dengan pustaka milik kerangka kerja Android sendiri. `LD_LIBRARY_PATH` disetel hanya untuk proses `sqlite3`, tidak pernah secara global.
+Karena ia dibangun terhadap pustaka C milik Android sendiri (`bionic`) dan tidak ada yang lain, biner ini mandiri: tidak ada closure pustaka bersama untuk dikirim dan tidak ada `LD_LIBRARY_PATH` untuk disetel. Satu-satunya fitur yang dikompilasi ke dalamnya adalah mesin kueri standar, ditambah FTS5, R*Tree, fungsi matematika, dan tabel `dbstat`. Pemuatan ekstensi eksternal dinonaktifkan.
 
 ## Berkas-berkasnya
 
-Shell baris perintah **SQLite** upstream, paket Termux **sqlite 3.54.1-1**. Satu payload per ABI: biner `sqlite3` beserta closure empat-pustakanya (`libreadline.so.8`, `libncursesw.so.6`, `libz.so.1`, `libandroid-support.so`). Setiap berkas yang dikirim, dengan SHA-256 dan ukurannya:
+Shell baris perintah **SQLite** upstream, dibangun dari **amalgamation SQLite 3.55.0**. Satu biner mandiri per ABI, tanpa pustaka tersertakan. Setiap biner, dengan SHA-256 dan ukurannya:
 
 `arm64-v8a`:
 
 ```
-7aa726994d3b6316941eebd5a19e8155492281cd10d86dd9e04c9f11a400dad3  sqlite3  (1584288 bytes)
-739cf829511d71dafd6c67fdbb70f3f0c6048642ea2e1967790ee961fde14430  lib/libandroid-support.so  (20736 bytes)
-795f855f5a988d9e89116847b2c9aa03720cedbc02026259ca735be25398c4c5  lib/libncursesw.so.6  (384496 bytes)
-7437d5e30e2a326f3000286295cb9ba30a2e45f9ca5a91feba9ec12d0f1a161d  lib/libreadline.so.8  (321912 bytes)
-df5e95e3ea1ffb8f2e0dcebfc43a6c0824b6aebec11752ad8f8764123e24f8a6  lib/libz.so.1  (74056 bytes)
+d6b3c6b3078bb272ea669a7392830c014ea70292428a5ecda0fe92e51e19f851  sqlite3  (1817320 bytes)
 ```
 
 `armeabi-v7a`:
 
 ```
-ca1f5837b178a4b08b10baba585e80565b83ebe269d60770795cb8aa3bd3e053  sqlite3  (1079112 bytes)
-2d569da2ffc5515fd4d634f22ab5d13c2686d38e8869ceed847ad3319c6bf999  lib/libandroid-support.so  (17384 bytes)
-e7c301bc235e39984ab71f1906b00cc8cdfaea3451207597bc96132c8e247ca9  lib/libncursesw.so.6  (255700 bytes)
-9151947397181668cc3cf5bdb9560f0e1b299d7b43bf2b5b65fc236de081c5b8  lib/libreadline.so.8  (206236 bytes)
-fcf98d0343a3bc6326e08f92ca30f7a456eca87aa3834c05c1042a1c2daedeac  lib/libz.so.1  (56048 bytes)
+9f0b72b528f4da92a25dd4a8509b061837fdc6f6813b528ac5eaf00fdb639e60  sqlite3  (1852416 bytes)
 ```
 
 `x86`:
 
 ```
-9b936d8539634249836b7bfb1b51b68f108f94b5cf3b9e02bab8cbb4a222250c  sqlite3  (1637296 bytes)
-b1004239a469cb492b683f28f1b59d525cb40715be6bcb51bf86c3351c0b59d8  lib/libandroid-support.so  (19656 bytes)
-e3a0c521443635effaf29bbd3387b080e960b86fea2a50c2c49cd74ead637079  lib/libncursesw.so.6  (357980 bytes)
-026876da62e303293d2ea3e33f14231964a02a12a93b076938d9589392323b73  lib/libreadline.so.8  (268876 bytes)
-1b5e10b598b40dedac5c51636067c1f94f8b83b643912bc5ad2b8d0b15d7552f  lib/libz.so.1  (77892 bytes)
+b743ecf324a24a2c5efc1cdcbf1ffbbde880a585f108b50009efb0ef15e2c43a  sqlite3  (1843144 bytes)
 ```
 
 `x86_64`:
 
 ```
-70ef3fff45e735859d139fb893300cdf7d4cf371030c7d2e6fc3dc737de0642c  sqlite3  (1612376 bytes)
-f0f44e60090b07b3536729993fad94bb6127ff1c6f70188f5c6dab6a33b85dda  lib/libandroid-support.so  (20640 bytes)
-79789fd21d13b82fa87d6373382c815b3d97838962351ab3ec2f7f77edf79c09  lib/libncursesw.so.6  (384896 bytes)
-f8b0eb7ef121241c400824c0cc59e1eb2c02ca8901d526d428d41ee20fc40a13  lib/libreadline.so.8  (308584 bytes)
-9ac487f65c341194dd285b5cdb5464190552813800d78379953a45023d5b2a34  lib/libz.so.1  (82824 bytes)
+42681d444695222dbcac4ae66b067ae82fd3c83392e4c066b3cf167a3ea63186  sqlite3  (1863496 bytes)
 ```
 
 Checksum yang sama dicatat dalam setiap `bin/<abi>/PROVENANCE.json`, yang dikirim di samping biner.
+
+## Pemverifikasi pembaruan
+
+Modul WebUI juga mengirim `ed25519-mini`, satu biner kecil per ABI, di bawah `webui/vdlu/verify/<abi>/`. Ia adalah pemverifikasi yang dijalankan subsistem self-update untuk memeriksa tanda tangan Ed25519 pada setiap pembaruan sebelum menerapkannya. Tidak ada yang dipasang yang tidak ditandatangani oleh kunci proyek. Seperti `sqlite3`, ia dibangun dari sumber (TweetNaCl 20140427, domain publik) dengan Android NDK, dan setiap direktori ABI membawa `PROVENANCE.json` miliknya sendiri (URL sumber, versi, flag build, toolchain, SHA-256). Kode sumber dan skrip build-nya ada di repositori [VDLiveUpdate](https://github.com/VD171/VDLiveUpdate).
+
+Setiap pemverifikasi yang dikirim, dengan SHA-256 dan ukurannya:
+
+```
+e1162dab26b6cfb6dfe5dd144ef7d03c767c22b9ed97bbaedcf502bdb9e0cf30  arm64-v8a/ed25519-mini  (18120 bytes)
+0ad2c891553f9e340544a4a16dd44af8b67dde02c030a29c457708c75d44a608  armeabi-v7a/ed25519-mini  (25304 bytes)
+4d7a1455c8b3380283dd19e627c3480dca195a5be94b3899b50bf1d4fb9f47bb  x86/ed25519-mini  (25832 bytes)
+b6e0cc5cdc3ba1b696721715470a3a7b49fcc9af897a679df891a288d745a42d  x86_64/ed25519-mini  (25232 bytes)
+```
 
 ## Verifikasi sendiri
 
 Dari checkout sumber, pastikan setiap berkas yang dikirim:
 
 ```sh
-sha256sum VDGoogle/app/src/main/assets/bin/*/sqlite3 VDGoogle/app/src/main/assets/bin/*/lib/* \
-          VDGoogle/webui/bin/*/sqlite3 VDGoogle/webui/bin/*/lib/*
+sha256sum VDGoogle/app/src/main/assets/bin/*/sqlite3 VDGoogle/webui/bin/*/sqlite3 \
+          VDGoogle/webui/vdlu/verify/*/ed25519-mini
 ```
 
-Setiap hash harus cocok dengan daftar di atas, dan salinan aplikasi dan WebUI harus cocok satu sama lain. Untuk mengaudit seluruh payload dari ujung ke ujung, ambil ulang URL `.deb` yang dipatok yang tercantum di setiap `PROVENANCE.json`, ekstrak, dan bandingkan nilai SHA-256 berkasnya.
+Setiap hash harus cocok dengan daftar di atas, dan salinan `sqlite3` aplikasi dan WebUI harus cocok satu sama lain. Untuk mengaudit sebuah alat dari ujung ke ujung, ambil ulang sumber yang dipatok yang tercantum di `PROVENANCE.json`-nya, verifikasi SHA-256-nya, kompilasi ulang dengan flag dan toolchain yang dicatat, dan bandingkan hasilnya dengan biner yang dikirim. Build `sqlite3` dapat direproduksi: kode sumber, flag, dan revisi NDK yang sama menghasilkan byte yang sama, di direktori mana pun ia dibangun.
 
 ## Integritas saat flash
 
-Modul WebUI memeriksa dirinya sendiri selama pemasangan. Setiap berkas yang disertakan dikirim di samping sebuah pendamping `.sha256`, dan `customize.sh` memverifikasi masing-masing sebelum menyentuh sistem, jika sebuah berkas rusak atau `.zip`-nya terpotong saat transit, flash dibatalkan dengan pesan yang jelas alih-alih memasang payload yang rusak. Pemeriksaan ini dilewati dengan aman pada perangkat langka yang recovery-nya tidak memiliki `sha256sum` yang memahami `-c`.
+Modul WebUI memeriksa dirinya sendiri selama pemasangan. Setiap berkas yang disertakan dikirim di samping sebuah pendamping `.sha256`, dan `customize.sh` memverifikasi masing-masing sebelum menyentuh sistem. Jika sebuah berkas rusak atau `.zip`-nya terpotong saat transit, flash dibatalkan dengan pesan yang jelas alih-alih memasang payload yang rusak. Pemeriksaan ini dilewati dengan aman pada perangkat langka yang shell-nya tidak memiliki `sha256sum` yang memahami `-c`.
 
 ## Untuk apa ia digunakan
 
-`sqlite3` dijalankan sebagai root, terhadap salinan sebuah basis data yang diambil ke samping, murni untuk **membaca**. Ia tidak pernah digunakan untuk menulis ke basis data Google mana pun. Satu-satunya tugasnya adalah membiarkan VD Google membaca nilai yang sama di setiap perangkat. Tidak ada biner native lain yang disertakan.
+`sqlite3` dijalankan sebagai root, terhadap salinan basis data yang disisihkan, murni untuk **membaca**. Ia tidak pernah digunakan untuk menulis ke basis data Google mana pun. Satu-satunya tugasnya adalah membiarkan VD Google membaca nilai yang sama di setiap perangkat. Satu-satunya biner lain yang disertakan adalah pemverifikasi `ed25519-mini` yang dijelaskan di atas. Modul WebUI juga membawa `etc/vdgoogle_helper.dex`, sebuah helper kecil yang dikompilasi dari `VDGoogle/dex/` di repositori ini saat rilis dibangun, dan hanya dipakai untuk menampilkan nama dan ikon aplikasi di daftar Atestasi. Aplikasi juga membawa dua pustaka kecil yang disertakan saat APK dibangun: `libksusu.so`, dikompilasi dari `ksusu.c` di repositori ini, dan `libandroidx.graphics.path.so`, bagian dari AndroidX milik Google.
 
 <!-- doc-footer -->
 

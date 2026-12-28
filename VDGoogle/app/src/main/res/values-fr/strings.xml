@@ -43,7 +43,7 @@
     <string name="root_retry">Réessayer</string>
 
     <string name="rcs_chip_active">RCS</string>
-    <string name="rcs_chip_backend">Service</string>
+    <string name="rcs_chip_backend">Backend</string>
     <string name="rcs_chip_gemini">Gemini</string>
     <string name="rcs_chip_magic">Magic Compose</string>
     <string name="rcs_callout_mversion_zero">La version de la configuration est 0, ce qui signifie généralement que votre opérateur ou Google n\'a pas encore fourni de configuration RCS valide à cette ligne. Tant qu\'elle reste à 0, le RCS ne peut normalement pas s\'activer, même sur un téléphone intact.</string>
@@ -52,7 +52,7 @@
     <string name="rcs_available">Indicateur de disponibilité (en cache)</string>
     <string name="rcs_available_m">Un indicateur en cache que l\'application de messagerie conserve pour votre propre numéro. Il peut rester obsolète alors que le RCS fonctionne déjà, fiez-vous donc à la ligne Connexion ci-dessus.</string>
     <string name="rcs_connected">Connexion</string>
-    <string name="rcs_connected_m">Si le RCS est réellement configuré et fonctionne sur cette ligne, d\'après la configuration de chat et le moteur de provisionnement. C\'est le signal fiable. L\'indicateur de disponibilité ci-dessous est un cache par contact qui peut être en retard.</string>
+    <string name="rcs_connected_m">Indique si le RCS est réellement configuré et fonctionne sur cette ligne, d\'après la configuration de chat et le moteur de provisionnement. C\'est le signal fiable. L\'indicateur de disponibilité ci-dessous est un cache par contact qui peut être en retard.</string>
     <string name="rcs_st_connected">Connecté</string>
     <string name="rcs_st_setup">Non connecté</string>
     <string name="rcs_st_off">Désactivé</string>
@@ -61,19 +61,19 @@
     <string name="rcs_state">État de provisionnement (en cache)</string>
     <string name="rcs_state_m">Une valeur interne de provisionnement que l\'application de messagerie conserve pour votre ligne. Elle peut rester à 0 alors que le RCS fonctionne déjà, fiez-vous donc à la ligne Connexion ci-dessus.</string>
     <string name="rcs_cfg_version">Version de la configuration</string>
-    <string name="rcs_cfg_version_m">Version de la configuration RCS fournie à cette ligne. Une valeur de 0 signifie qu\'aucune configuration valide n\'est encore arrivée. Un 0 ici est normal lorsque votre RCS passe par le propre backend de Google au lieu de votre opérateur.</string>
+    <string name="rcs_cfg_version_m">Version de la configuration RCS fournie à cette ligne. Une valeur de 0 signifie qu\'aucune configuration valide n\'est encore arrivée. C\'est normal lorsque votre RCS passe par le propre backend de Google au lieu de votre opérateur.</string>
     <string name="rcs_capable">Contacts compatibles RCS</string>
     <string name="rcs_capable_m">Combien de vos contacts sont actuellement connus comme prenant en charge le chat RCS.</string>
     <string name="rcs_flag_enabled">Indicateur de fonction (en cache)</string>
     <string name="rcs_flag_enabled_m">Un indicateur en cache précisant si l\'application de messagerie a activé la fonction RCS. Il peut rester désactivé alors que le RCS fonctionne déjà, fiez-vous donc à la ligne Connexion ci-dessus.</string>
     <string name="rcs_flag_unavailable">Marqué indisponible</string>
-    <string name="rcs_flag_unavailable_m">Si le service a marqué le RCS comme indisponible pour cette ligne.</string>
+    <string name="rcs_flag_unavailable_m">Indique si le backend a marqué le RCS comme indisponible pour cette ligne.</string>
     <string name="rcs_entitlement">Autorisation opérateur</string>
-    <string name="rcs_entitlement_m">Si le service d\'autorisation de l\'opérateur qui active le RCS est activé. Un 0 ici est normal lorsque votre RCS passe par le propre backend de Google au lieu de votre opérateur.</string>
+    <string name="rcs_entitlement_m">Indique si le service d\'autorisation de l\'opérateur qui autorise le RCS est activé. Une valeur de 0 ici est normale lorsque votre RCS passe par le propre backend de Google au lieu de votre opérateur.</string>
     <string name="rcs_uce">Présence (UCE)</string>
-    <string name="rcs_uce_m">User Capability Exchange, qui permet à votre ligne d\'annoncer et de découvrir les capacités RCS. Un Non ici est normal lorsque votre RCS passe par le propre backend de Google au lieu de votre opérateur.</string>
+    <string name="rcs_uce_m">User Capability Exchange, qui permet à votre ligne d\'annoncer et de découvrir les capacités RCS. Une valeur Non ici est normale lorsque votre RCS passe par le propre backend de Google au lieu de votre opérateur.</string>
     <string name="rcs_ims_pkg">Service IMS présent</string>
-    <string name="rcs_ims_pkg_m">Si le service IMS de l\'opérateur, dont dépend le RCS, est installé sur l\'appareil. Un Non ici est normal lorsque votre RCS passe par le propre backend de Google au lieu de votre opérateur.</string>
+    <string name="rcs_ims_pkg_m">Indique si le service IMS de l\'opérateur, dont dépend le RCS, est installé sur l\'appareil. Une valeur Non ici est normale lorsque votre RCS passe par le propre backend de Google au lieu de votre opérateur.</string>
 
     <string name="rcs_sec_times">Horodatages</string>
     <string name="rcs_cfg_updated">Configuration mise à jour</string>
@@ -101,43 +101,45 @@
     <string name="rcs_aicore">AICore</string>
     <string name="rcs_aicore_m">Le modèle sur l\'appareil (Gemini Nano, via AICore) qui alimente Magic Compose. Certains téléphones utilisent un autre moteur ou le cloud.</string>
     <string name="rcs_gemini_chat">Chat Gemini</string>
-    <string name="rcs_gemini_chat_m">Discuter avec Gemini dans Google Messages passe par le RCS ; il faut donc que le RCS soit connecté.</string>
+    <string name="rcs_gemini_chat_m">Discuter avec Gemini dans Google Messages passe par le RCS, il faut donc que le RCS soit connecté.</string>
 
     <string name="wallet_chip_attested">Attesté</string>
     <string name="wallet_chip_nfc">NFC</string>
 
     <string name="wallet_sec_device">Appareil</string>
     <string name="wallet_nfc">Matériel NFC</string>
-    <string name="wallet_nfc_m">Si cet appareil possède la puce NFC nécessaire au paiement sans contact.</string>
+    <string name="wallet_nfc_m">Indique si cet appareil possède la puce NFC nécessaire au paiement sans contact.</string>
     <string name="wallet_pkg">Google Wallet installé</string>
-    <string name="wallet_pkg_m">Si l\'application Google Wallet est installée sur cet appareil.</string>
+    <string name="wallet_pkg_m">Indique si l\'application Google Wallet est installée sur cet appareil.</string>
     <string name="wallet_pay_pkg">Google Pay installé</string>
-    <string name="wallet_pay_pkg_m">Si l\'application Google Pay est installée sur cet appareil. Google répartit les paiements entre Google Wallet et Google Pay selon le pays ; vous pouvez donc avoir l\'une, l\'autre, ou les deux.</string>
+    <string name="wallet_pay_pkg_m">Indique si l\'application Google Pay est installée sur cet appareil. Google répartit les paiements entre Google Wallet et Google Pay selon le pays, vous pouvez donc avoir l\'une, l\'autre ou les deux.</string>
     <string name="wallet_quick_pkg">Portefeuille d\'accès rapide</string>
-    <string name="wallet_quick_pkg_m">Si cet appareil dispose du Portefeuille d\'accès rapide intégré, le portefeuille de l\'écran de verrouillage et du menu d\'alimentation qui fait partie de l\'interface système d\'Android. Il est présent sur la plupart des appareils et est distinct des applications Google Wallet et Google Pay.</string>
+    <string name="wallet_quick_pkg_m">Indique si cet appareil dispose du Portefeuille d\'accès rapide intégré, le portefeuille de l\'écran de verrouillage et du menu d\'alimentation qui fait partie de l\'interface système d\'Android. Il est présent sur la plupart des appareils et est distinct des applications Google Wallet et Google Pay.</string>
     <string name="wallet_allowlist">Autorisé pour les paiements</string>
-    <string name="wallet_allowlist_m">Si Google autorise actuellement cet appareil à ajouter ou utiliser des cartes de paiement. C\'est déduit des verdicts de paiement par application que Google a mis en cache sur cet appareil ; la valeur reste donc Inconnu jusqu\'à ce qu\'une application le demande.</string>
+    <string name="wallet_allowlist_m">Indique si Google autorise actuellement cet appareil à ajouter ou utiliser des cartes de paiement. C\'est déduit des verdicts de paiement par application que Google a mis en cache sur cet appareil, la valeur reste donc Inconnu jusqu\'à ce qu\'une application le demande.</string>
     <string name="wallet_allowlist_count">Applications de paiement autorisées</string>
     <string name="wallet_allowlist_count_m">Combien des applications qui ont demandé à Google un verdict de paiement sur cet appareil ont été autorisées, sur le total de celles qui l\'ont demandé.</string>
 
     <string name="wallet_sec_att">Attestation</string>
     <string name="wallet_attested">Appareil attesté</string>
-    <string name="wallet_attested_m">Si Google a jugé cet appareil authentique et assez sûr pour contenir des cartes de paiement. Si c\'est Non, le paiement sans contact ne fonctionne normalement pas. C\'est le dernier résultat que Google a enregistré sur cet appareil ; il peut donc être en retard sur l\'application Wallet jusqu\'à ce que Google vérifie à nouveau.</string>
+    <string name="wallet_attested_m">Indique si Google a jugé cet appareil authentique et assez sûr pour contenir des cartes de paiement. Si c\'est Non, le paiement sans contact ne fonctionne normalement pas. C\'est le dernier résultat que Google a enregistré sur cet appareil, il peut donc être en retard sur l\'application Wallet jusqu\'à ce que Google vérifie à nouveau.</string>
     <string name="wallet_attested_time">Dernière vérification</string>
     <string name="wallet_attested_time_m">Quand l\'appareil a effectué cette vérification de sécurité pour la dernière fois.</string>
     <string name="wallet_service">Service Wallet</string>
-    <string name="wallet_service_m">Si le service de paiement dans Google Wallet est activé.</string>
+    <string name="wallet_service_m">Indique si le service de paiement dans Google Wallet est activé.</string>
     <string name="wallet_tapandpay">Paiement sans contact</string>
-    <string name="wallet_tapandpay_m">Si le paiement sans contact est activé.</string>
+    <string name="wallet_tapandpay_m">Indique si le paiement sans contact est activé.</string>
     <string name="wallet_password">Verrouillage d\'écran accepté</string>
-    <string name="wallet_password_m">Si votre verrouillage d\'écran a été jugé assez robuste pour les paiements. Wallet exige un écran de verrouillage sécurisé.</string>
+    <string name="wallet_password_m">Indique si votre verrouillage d\'écran a été jugé assez robuste pour les paiements. Wallet exige un écran de verrouillage sécurisé.</string>
     <string name="wallet_token">Carte déjà ajoutée</string>
-    <string name="wallet_token_m">Si une carte de paiement a déjà été provisionnée sur cet appareil.</string>
-    <string name="wallet_reset_btn">Réinitialiser la vérification de sécurité de Wallet</string>
-    <string name="wallet_reset_msg">Effacer maintenant l\'heure de la dernière vérification de sécurité de Google Wallet, pour qu\'il revérifie à la prochaine attestation ? Les services Google Play redémarreront brièvement.</string>
+    <string name="wallet_token_m">Indique si une carte de paiement a déjà été provisionnée sur cet appareil.</string>
+    <string name="wallet_reset_btn">Effacer la vérification de sécurité de Wallet</string>
+    <string name="wallet_reset_msg">Effacer maintenant le résultat enregistré de la vérification de sécurité de Google Wallet, pour qu\'il revérifie à la prochaine attestation ? Les services Google Play redémarreront brièvement.</string>
     <string name="wallet_reset_confirm">Effacer</string>
     <string name="wallet_reset_cancel">Annuler</string>
-    <string name="wallet_reset_info">Supprime le résultat d\'attestation enregistré et son horodatage (last_attestation_result*) de GMS tapandpay et redémarre les services Play. Wallet considère alors la vérification comme due et réatteste à sa prochaine vérification en arrière-plan ou de paiement ; jusque-là le statut affiche Inconnu. Journalisé localement.</string>
+    <string name="wallet_reset_done">Vérification de sécurité de Wallet effacée.</string>
+    <string name="wallet_reset_failed">Impossible d\'effacer la vérification de sécurité de Wallet.</string>
+    <string name="wallet_reset_info">Supprime le résultat d\'attestation enregistré et son horodatage (last_attestation_result*) de GMS tapandpay et redémarre les services Play. Wallet considère alors la vérification comme due et réatteste à sa prochaine vérification, généralement à l\'ouverture de Wallet. Jusque-là, le statut affiche Inconnu. Journalisé localement.</string>
 
     <string name="att_sec_apps">Applications ayant demandé une attestation</string>
     <string name="att_intro">Ces applications ont récemment demandé à Google Play Integrity de se porter garant de cet appareil. C\'est ainsi que les applications bancaires et autres applications sensibles décident si elles font confiance à l\'appareil sur lequel elles s\'exécutent.</string>
@@ -146,7 +148,7 @@
     <string name="att_calls">Demandes dans la fenêtre actuelle : %1$s</string>
     <string name="att_sec_cert">Play Protect</string>
     <string name="att_cert">Certifié</string>
-    <string name="att_cert_m">Si Google Play reconnaît cet appareil comme certifié. C\'est la certification Play Protect affichée dans le Play Store.</string>
+    <string name="att_cert_m">Indique si Google Play reconnaît cet appareil comme certifié. C\'est la certification Play Protect affichée dans le Play Store.</string>
     <string name="att_sec_dg">Cache d\'attestations (DroidGuard)</string>
     <string name="att_dg_intro">Attestations que cet appareil a mises en cache pour Play Integrity et DroidGuard. L\'heure indiquée est celle de leur expiration.</string>
     <string name="att_dg_valid">Valable %1$s</string>
@@ -156,7 +158,7 @@
     <string name="about_see_also">Voir aussi</string>
     <string name="about_seealso_vdinfos_desc">Un débogueur de méthodes pour l\'appareil qui lit chaque élément via toutes les méthodes capables de le lire et les compare côte à côte.</string>
     <string name="about_seealso_vdbackup_desc">Sauvegarde et restauration complètes des applications et des données en root, entièrement pilotées depuis une WebUI.</string>
-    <string name="about_seealso_copgvd_desc">Usurpation globale de l\'empreinte de l\'appareil et de Play Integrity, pour tout l\'appareil avec une portée par application et une WebUI.</string>
+    <string name="about_seealso_copgvd_desc">Usurpation globale de l\'empreinte de l\'appareil, pour tout l\'appareil avec une portée par application et une WebUI.</string>
     <string name="about_seealso_vddropbear_desc">Un démon SSH autonome en root (Dropbear).</string>
     <string name="about_seealso_vdinstaller_desc">Un installateur root par sideload sans friction pour les APK uniques, par lots et scindés, avec un commutateur pour le vérificateur Play Protect et l\'usurpation de la source d\'installation.</string>
     <string name="about_seealso_vdliveupdate_desc">Un moteur d\'auto-mise à jour incrémentale et sans flash, intégré aux modules KernelSU, APatch et Magisk.</string>
@@ -174,16 +176,16 @@
     <string name="action_language">Langue</string>
     <string name="lang_title">Choisir la langue</string>
     <string name="lang_system">Par défaut du système</string>
-    <string name="att_search">Rechercher des apps</string>
+    <string name="att_search">Rechercher des applications</string>
     <string name="root_needed_su">Sur KernelSU, activez la compatibilité su pour que les applications puissent obtenir le root.</string>
     <string name="action_reload">Recharger</string>
     <string name="action_theme">Thème</string>
     <string name="action_info">Infos</string>
     <string name="action_export">Exporter</string>
-    <string name="export_warning">Le rapport est enregistré dans le dossier Downloads et contient les informations de votre appareil (opérateur, modèle, RCS, Wallet et état d\'attestation). Il ne quitte jamais votre appareil, mais toute application ayant accès au stockage peut l\'y lire, alors supprimez-le une fois terminé.</string>
+    <string name="export_warning">Le rapport contient les informations de votre appareil (opérateur, modèle, RCS, Wallet et état d\'attestation). Il ne va que là où vous l\'enregistrez ou le partagez. Toute application ayant accès au stockage peut lire une copie enregistrée, alors supprimez-la une fois terminé.</string>
     <string name="action_save">Enregistrer</string>
     <string name="rcs_carrier">Opérateur</string>
     <string name="rcs_carrier_m">L\'opérateur mobile de votre ligne (nom et MCC/MNC).</string>
     <string name="rcs_invalid_reason">Raison de config invalide</string>
-    <string name="rcs_invalid_reason_m">Si la configuration RCS est invalide, la raison signalée par le service.</string>
+    <string name="rcs_invalid_reason_m">Si la configuration RCS est invalide, la raison signalée par le backend.</string>
 </resources>

@@ -43,7 +43,7 @@
     <string name="root_retry">Thử lại</string>
 
     <string name="rcs_chip_active">RCS</string>
-    <string name="rcs_chip_backend">Dịch vụ</string>
+    <string name="rcs_chip_backend">Backend</string>
     <string name="rcs_chip_gemini">Gemini</string>
     <string name="rcs_chip_magic">Magic Compose</string>
     <string name="rcs_callout_mversion_zero">Phiên bản cấu hình là 0, thường có nghĩa là nhà mạng hoặc Google chưa gửi một cấu hình RCS hợp lệ cho số máy này. Khi còn là 0, RCS thường không thể bật, ngay cả trên một chiếc máy còn nguyên vẹn.</string>
@@ -52,7 +52,7 @@
     <string name="rcs_available">Cờ khả dụng (đã lưu trong bộ nhớ đệm)</string>
     <string name="rcs_available_m">Một chỉ báo được lưu đệm mà ứng dụng nhắn tin giữ cho số của bạn. Nó có thể vẫn cũ ngay cả khi RCS đã hoạt động, vì vậy hãy tin vào dòng Kết nối ở trên.</string>
     <string name="rcs_connected">Kết nối</string>
-    <string name="rcs_connected_m">RCS có thực sự được thiết lập và hoạt động trên đường dây này hay không, dựa trên cấu hình trò chuyện và công cụ cấp phép. Đây là tín hiệu đáng tin cậy. Chỉ báo khả dụng bên dưới là bộ nhớ đệm theo từng liên hệ và có thể bị trễ.</string>
+    <string name="rcs_connected_m">RCS có thực sự được thiết lập và hoạt động trên số máy này hay không, dựa trên cấu hình trò chuyện và công cụ cấp phép. Đây là tín hiệu đáng tin cậy. Chỉ báo khả dụng bên dưới là bộ nhớ đệm theo từng liên hệ và có thể bị trễ.</string>
     <string name="rcs_st_connected">Đã kết nối</string>
     <string name="rcs_st_setup">Chưa kết nối</string>
     <string name="rcs_st_off">Đã tắt</string>
@@ -61,19 +61,19 @@
     <string name="rcs_state">Trạng thái cấp phép (đã lưu trong bộ nhớ đệm)</string>
     <string name="rcs_state_m">Một giá trị cấp phép nội bộ mà ứng dụng nhắn tin giữ cho số máy của bạn. Nó có thể vẫn ở mức 0 ngay cả khi RCS đã hoạt động, vì vậy hãy tin vào dòng Kết nối ở trên.</string>
     <string name="rcs_cfg_version">Phiên bản cấu hình</string>
-    <string name="rcs_cfg_version_m">Phiên bản cấu hình RCS được gửi cho số máy này. Giá trị 0 nghĩa là chưa có cấu hình hợp lệ nào đến. Giá trị 0 ở đây là bình thường khi RCS của bạn chạy qua backend riêng của Google thay vì nhà mạng.</string>
+    <string name="rcs_cfg_version_m">Phiên bản cấu hình RCS được gửi cho số máy này. Giá trị 0 nghĩa là chưa có cấu hình hợp lệ nào đến. Điều đó là bình thường khi RCS của bạn chạy qua backend riêng của Google thay vì nhà mạng.</string>
     <string name="rcs_capable">Liên hệ hỗ trợ RCS</string>
     <string name="rcs_capable_m">Hiện có bao nhiêu liên hệ của bạn được biết là hỗ trợ trò chuyện RCS.</string>
     <string name="rcs_flag_enabled">Cờ tính năng (đã lưu trong bộ nhớ đệm)</string>
     <string name="rcs_flag_enabled_m">Một cờ được lưu đệm cho biết ứng dụng nhắn tin đã bật tính năng RCS hay chưa. Nó có thể vẫn tắt ngay cả khi RCS đã hoạt động, vì vậy hãy tin vào dòng Kết nối ở trên.</string>
     <string name="rcs_flag_unavailable">Bị đánh dấu không khả dụng</string>
-    <string name="rcs_flag_unavailable_m">Dịch vụ có đánh dấu RCS là không khả dụng cho số máy này hay không.</string>
+    <string name="rcs_flag_unavailable_m">Backend có đánh dấu RCS là không khả dụng cho số máy này hay không.</string>
     <string name="rcs_entitlement">Quyền của nhà mạng</string>
     <string name="rcs_entitlement_m">Dịch vụ cấp quyền của nhà mạng cho phép RCS có được bật hay không. Giá trị 0 ở đây là bình thường khi RCS của bạn chạy qua backend riêng của Google thay vì nhà mạng.</string>
     <string name="rcs_uce">Hiện diện (UCE)</string>
-    <string name="rcs_uce_m">User Capability Exchange, cho phép số máy của bạn thông báo và phát hiện khả năng RCS. Không ở đây là bình thường khi RCS của bạn chạy qua backend riêng của Google thay vì nhà mạng.</string>
+    <string name="rcs_uce_m">User Capability Exchange, cho phép số máy của bạn thông báo và phát hiện khả năng RCS. Giá trị Không ở đây là bình thường khi RCS của bạn chạy qua backend riêng của Google thay vì nhà mạng.</string>
     <string name="rcs_ims_pkg">Có dịch vụ IMS</string>
-    <string name="rcs_ims_pkg_m">Dịch vụ IMS của nhà mạng mà RCS dựa vào có được cài trên thiết bị hay không. Không ở đây là bình thường khi RCS của bạn chạy qua backend riêng của Google thay vì nhà mạng.</string>
+    <string name="rcs_ims_pkg_m">Dịch vụ IMS của nhà mạng mà RCS dựa vào có được cài trên thiết bị hay không. Giá trị Không ở đây là bình thường khi RCS của bạn chạy qua backend riêng của Google thay vì nhà mạng.</string>
 
     <string name="rcs_sec_times">Dấu thời gian</string>
     <string name="rcs_cfg_updated">Cấu hình được cập nhật</string>
@@ -91,9 +91,9 @@
     <string name="rcs_cap_refresh">Khả năng được làm mới</string>
     <string name="rcs_cap_refresh_m">Thời điểm bộ nhớ đệm khả năng RCS của các liên hệ được làm mới gần nhất.</string>
     <string name="rcs_full_sync">Đồng bộ toàn bộ</string>
-    <string name="rcs_full_sync_m">Thời điểm ứng dụng tin nhắn thực hiện đồng bộ toàn bộ gần nhất.</string>
+    <string name="rcs_full_sync_m">Thời điểm ứng dụng nhắn tin thực hiện đồng bộ toàn bộ gần nhất.</string>
     <string name="rcs_last_sync">Đồng bộ gần nhất</string>
-    <string name="rcs_last_sync_m">Thời điểm ứng dụng tin nhắn đồng bộ gần nhất.</string>
+    <string name="rcs_last_sync_m">Thời điểm ứng dụng nhắn tin đồng bộ gần nhất.</string>
 
     <string name="rcs_gemini_sec">Gemini</string>
     <string name="rcs_magic_compose">Magic Compose</string>
@@ -122,9 +122,9 @@
 
     <string name="wallet_sec_att">Chứng thực</string>
     <string name="wallet_attested">Thiết bị đã chứng thực</string>
-    <string name="wallet_attested_m">Google có đánh giá thiết bị này là chính hãng và đủ an toàn để lưu thẻ thanh toán hay không. Nếu là Không, thanh toán bằng cách chạm thường không hoạt động. Đây là kết quả gần nhất mà Google đã lưu trên thiết bị này, nên nó có thể chậm hơn ứng dụng Wallet cho đến khi Google kiểm tra lại.</string>
+    <string name="wallet_attested_m">Google có đánh giá thiết bị này là chính hãng và đủ an toàn để lưu thẻ thanh toán hay không. Nếu là Không, thanh toán bằng cách chạm thường không hoạt động. Đây là kết quả gần nhất mà Google đã lưu trên thiết bị này, nên nó có thể chậm hơn ứng dụng Ví cho đến khi Google kiểm tra lại.</string>
     <string name="wallet_attested_time">Kiểm tra gần nhất</string>
-    <string name="wallet_attested_time_m">Thời điểm thiết bị hoàn tất lần kiểm tra an toàn này gần nhất.</string>
+    <string name="wallet_attested_time_m">Thời điểm thiết bị hoàn tất lần kiểm tra bảo mật này gần nhất.</string>
     <string name="wallet_service">Dịch vụ Ví</string>
     <string name="wallet_service_m">Dịch vụ thanh toán bên trong Google Ví có được bật hay không.</string>
     <string name="wallet_tapandpay">Chạm để thanh toán</string>
@@ -133,11 +133,13 @@
     <string name="wallet_password_m">Khóa màn hình của bạn có được đánh giá đủ mạnh để thanh toán hay không. Ví yêu cầu khóa màn hình an toàn.</string>
     <string name="wallet_token">Đã từng thêm thẻ</string>
     <string name="wallet_token_m">Đã từng có thẻ thanh toán nào được thiết lập trên thiết bị này hay chưa.</string>
-    <string name="wallet_reset_btn">Đặt lại kiểm tra bảo mật Wallet</string>
-    <string name="wallet_reset_msg">Xóa thời điểm kiểm tra bảo mật gần nhất của Google Wallet ngay bây giờ, để nó kiểm tra lại ở lần chứng thực tiếp theo? Dịch vụ Google Play sẽ khởi động lại trong giây lát.</string>
+    <string name="wallet_reset_btn">Xóa kiểm tra bảo mật Ví</string>
+    <string name="wallet_reset_msg">Xóa kết quả kiểm tra bảo mật đã lưu của Google Ví ngay bây giờ, để nó kiểm tra lại ở lần chứng thực tiếp theo? Dịch vụ Google Play sẽ khởi động lại trong giây lát.</string>
     <string name="wallet_reset_confirm">Xóa</string>
     <string name="wallet_reset_cancel">Hủy</string>
-    <string name="wallet_reset_info">Xóa kết quả chứng thực đã lưu và dấu thời gian của nó (last_attestation_result*) khỏi GMS tapandpay và khởi động lại dịch vụ Play. Wallet khi đó coi việc kiểm tra là đến hạn và chứng thực lại ở lần kiểm tra nền hoặc thanh toán tiếp theo; cho đến lúc đó trạng thái hiển thị Không rõ. Ghi nhật ký cục bộ.</string>
+    <string name="wallet_reset_done">Đã xóa kiểm tra bảo mật Ví.</string>
+    <string name="wallet_reset_failed">Không thể xóa kiểm tra bảo mật Ví.</string>
+    <string name="wallet_reset_info">Xóa kết quả chứng thực đã lưu và dấu thời gian của nó (last_attestation_result*) khỏi GMS tapandpay và khởi động lại dịch vụ Play. Ví khi đó coi việc kiểm tra là đến hạn và chứng thực lại ở lần kiểm tra tiếp theo, thường là khi mở Ví. Cho đến lúc đó trạng thái hiển thị Không rõ. Ghi nhật ký cục bộ.</string>
 
     <string name="att_sec_apps">Ứng dụng đã yêu cầu chứng thực</string>
     <string name="att_intro">Những ứng dụng này gần đây đã yêu cầu Google Play Integrity bảo đảm cho thiết bị này. Đó là cách ứng dụng ngân hàng và các ứng dụng nhạy cảm khác quyết định có tin tưởng thiết bị mà chúng đang chạy hay không.</string>
@@ -156,7 +158,7 @@
     <string name="about_see_also">Xem thêm</string>
     <string name="about_seealso_vdinfos_desc">Trình gỡ lỗi phương thức trên thiết bị, đọc mỗi mục bằng mọi phương thức có thể đọc nó rồi so sánh cạnh nhau.</string>
     <string name="about_seealso_vdbackup_desc">Sao lưu và khôi phục toàn bộ ứng dụng và dữ liệu bằng quyền root, điều khiển hoàn toàn từ một WebUI.</string>
-    <string name="about_seealso_copgvd_desc">Giả mạo dấu vân tay thiết bị toàn cục và Play Integrity, trên toàn thiết bị với phạm vi theo từng ứng dụng và một WebUI.</string>
+    <string name="about_seealso_copgvd_desc">Giả mạo dấu vân tay thiết bị toàn cục, trên toàn thiết bị với phạm vi theo từng ứng dụng và một WebUI.</string>
     <string name="about_seealso_vddropbear_desc">Một daemon SSH chạy bằng quyền root độc lập (Dropbear).</string>
     <string name="about_seealso_vdinstaller_desc">Một trình cài đặt sideload bằng quyền root mượt mà cho APK đơn, hàng loạt và tách, kèm nút bật/tắt trình xác minh Play Protect và giả mạo nguồn cài đặt.</string>
     <string name="about_seealso_vdliveupdate_desc">Một engine tự cập nhật tăng dần, không cần flash, được nhúng vào các mô-đun KernelSU, APatch và Magisk.</string>
@@ -180,10 +182,10 @@
     <string name="action_theme">Giao diện</string>
     <string name="action_info">Thông tin</string>
     <string name="action_export">Xuất</string>
-    <string name="export_warning">Báo cáo được lưu vào thư mục Downloads và chứa thông tin thiết bị của bạn (nhà mạng, kiểu máy, RCS, Wallet và trạng thái chứng thực). Báo cáo không bao giờ rời khỏi thiết bị của bạn, nhưng bất kỳ ứng dụng nào có quyền truy cập bộ nhớ đều có thể đọc nó ở đó, vì vậy hãy xóa nó khi bạn hoàn tất.</string>
+    <string name="export_warning">Báo cáo chứa thông tin thiết bị của bạn (nhà mạng, kiểu máy, RCS, Ví và trạng thái chứng thực). Báo cáo chỉ đến nơi bạn lưu hoặc chia sẻ. Bất kỳ ứng dụng nào có quyền truy cập bộ nhớ đều có thể đọc bản đã lưu, vì vậy hãy xóa nó khi bạn hoàn tất.</string>
     <string name="action_save">Lưu</string>
     <string name="rcs_carrier">Nhà mạng</string>
     <string name="rcs_carrier_m">Nhà mạng di động của số máy bạn (tên và MCC/MNC).</string>
     <string name="rcs_invalid_reason">Lý do cấu hình không hợp lệ</string>
-    <string name="rcs_invalid_reason_m">Nếu cấu hình RCS không hợp lệ, lý do do dịch vụ báo cáo.</string>
+    <string name="rcs_invalid_reason_m">Nếu cấu hình RCS không hợp lệ, lý do do backend báo cáo.</string>
 </resources>

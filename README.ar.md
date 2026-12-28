@@ -110,11 +110,11 @@
 
 ## البناء
 
-دائمًا release ولا تستخدم debug أبدًا. يُبنى تطبيق Android من `VDGoogle/` بالأمر `./gradlew assembleRelease`؛ وتُحزَم وحدة WebUI باستخدام `webui/package.sh`. الملف الثنائي الأصلي الوحيد هو `sqlite3`، يُجلَب من مستودع Termux مع إغلاق مكتباته ويُسجَّل مع بصمته SHA-256. راجع [المساهمة](CONTRIBUTING.md) و[الملفات الثنائية المضمّنة](https://github.com/VD171/VD-Google/wiki/BINARIES) و[الويكي](https://github.com/VD171/VD-Google/wiki).
+دائمًا release ولا تستخدم debug أبدًا. يُبنى تطبيق Android من `VDGoogle/` بالأمر `./gradlew assembleRelease`، ويُحزَم موديول WebUI باستخدام `webui/package.sh`. الملف الثنائي الأصلي `sqlite3` مُجمَّع من amalgamation الخاصة بـ SQLite ذات الملكية العامة بواسطة Android NDK ويُسجَّل مع بصمته SHA-256. راجع [المساهمة](docs/ar/CONTRIBUTING.md) و[الملفات الثنائية المضمَّنة](https://github.com/VD171/VD-Google/wiki/ar-BINARIES) و[الويكي](https://github.com/VD171/VD-Google/wiki/ar-Home).
 
 ## التحديثات التزايدية (VDLU)
 
-يتضمّن VD Google محرّك **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** (مضمّن في `webui/vdlu/`): يحدّث موديول الـ WebUI نفسه بجلب الملفات التي تغيّرت فقط (كتل معنونة بالمحتوى مع `manifest.json` موقّع)، بدل إعادة تنزيل الـ `.zip` كاملًا. الوضع **المتشدّد** يجعل توقيع ed25519 إلزاميًا ويمنع التخفيض، ويبقى الـ `.zip` الكامل صالحًا كبديل احتياطي. تطبيق الـ `.apk` غير متأثّر ويحتفظ بقراءاته على الجهاز بلا أي إذن.
+يتضمّن VD Google محرّك **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** (مضمّن في `webui/vdlu/`): يحدّث موديول الـ WebUI نفسه بجلب الملفات التي تغيّرت فقط (كتل معنونة بالمحتوى مع `manifest.json` موقّع)، بدل إعادة تنزيل الـ `.zip` كاملًا. الوضع **hardened** يجعل توقيع ed25519 إلزاميًا ويمنع التخفيض، ويبقى الـ `.zip` الكامل صالحًا كبديل احتياطي. تطبيق الـ `.apk` غير متأثّر ويحتفظ بقراءاته على الجهاز بلا أي إذن.
 
 - **حيّ، دون إعادة فلاش**: يُطبَّق التحديث في مكانه عند فتح WebUI أو من تبويب التحديثات، ويتحقّق `service.sh` أيضًا في الخلفية عند الإقلاع. وإذا تعذّر الوصول إلى أي خلاصة فلا يفعل شيئًا.
 - **الحالة** توجد في `/data/adb/vdgoogle/vdlu/`، خارج الموديول، فتنجو من إعادة الفلاش.

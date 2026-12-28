@@ -33,33 +33,44 @@
 
 ```
 VD-Google/
-├── README.md, README.<lang>.md       # the readme, in 21 languages
+├── README.md, README.<lang>.md       # readme, на 22 языках
 ├── LICENSE                           # GNU AGPL-3.0-or-later
-├── CHANGELOG.md                      # user-facing release notes
-├── images/                           # screenshots used by the readme
-├── docs/                             # this documentation (source of the wiki)
-│   ├── USER-GUIDE.md, ARCHITECTURE.md, PRIVACY.md, BINARIES.md, FILE-STRUCTURE.md
-│   └── <lang>/                       # the same docs in each language
-├── tools/                            # maintenance scripts (wiki, docs nav)
-├── .github/                          # CI and the wiki-sync workflow
+├── CHANGELOG.md                      # заметки о релизе для пользователя
+├── CONTRIBUTING.md, CODE_OF_CONDUCT.md, SECURITY.md   # управление (английский канонический)
+├── images/                           # логотип и промо-изображения
+├── docs/                             # эта документация (источник wiki)
+│   ├── USER-GUIDE.md, ARCHITECTURE.md, PRIVACY.md, BINARIES.md, FILE-STRUCTURE.md, AI-AGENTS.md
+│   ├── screenshots/<lang>/           # снимки экрана приложения, по языкам
+│   └── <lang>/                       # те же документы на каждом языке
+├── tools/                            # gen-update-json.sh, который записывает update.json
+├── .github/                          # рабочие процессы CI, релиза и wiki-sync
 │   ├── workflows/
-│   └── scripts/gen_wiki.sh
-└── VDGoogle/                         # the Gradle project
-    ├── app/                          # the Android app
+│   └── scripts/                      # gen_wiki.sh, build_bin.sh, проверки происхождения
+└── VDGoogle/                         # проект Gradle
+    ├── app/                          # приложение Android
     │   └── src/main/
     │       ├── java/ru/vd171/vdgoogle/
-    │       │   ├── data/             # the readers and their data models
-    │       │   ├── ui/               # Compose screens and view model
-    │       │   ├── root/             # the libsu RootService bridge
-    │       │   └── util/             # export, formatting, action log
-    │       ├── res/                  # layouts and the 21-language strings
-    │       └── assets/bin/           # the bundled sqlite3 (see BINARIES.md)
-    └── webui/                        # the WebUI module
-        ├── module.prop, customize.sh, update.json
-        ├── bin/                      # the bundled sqlite3, per ABI
-        └── webroot/                  # the HTML/JS/CSS WebUI
-            ├── index.html, scripts.js
-            └── lang/                 # the 21-language strings for the WebUI
+    │       │   ├── MainActivity.kt, VDGoogleApp.kt
+    │       │   ├── data/             # читатели и их модели данных
+    │       │   ├── ui/               # экраны Compose и view model
+    │       │   ├── root/             # мост libsu RootService
+    │       │   └── util/             # экспорт, форматирование, журнал действий
+    │       ├── cpp/                  # ksusu.c, помощник root-exec (собран в .so)
+    │       ├── aidl/                 # интерфейс IPC RootService
+    │       ├── res/                  # значки, темы и строки на 22 языках
+    │       └── assets/bin/           # встроенный sqlite3 (см. BINARIES.md)
+    ├── dex/                          # исходный код вспомогательного dex для WebUI
+    └── webui/                        # модуль WebUI
+        ├── module.prop, customize.sh, service.sh, uninstall.sh, update.json, package.sh
+        ├── bin/                      # встроенный sqlite3, по ABI
+        ├── etc/                      # vdgoogle_helper.dex, помощник на устройстве (собирается из dex/)
+        ├── vdlu/                     # подсистема подписанного самообновления
+        │   ├── update.sh, vdlu-verify, config.default
+        │   ├── keyring/              # публичный ключ проекта
+        │   └── verify/<abi>/         # верификатор ed25519-mini (см. BINARIES.md)
+        └── webroot/                  # WebUI на HTML/JS/CSS
+            ├── index.html, scripts.js, shell.js, boot.js, ns.js, i18n.js, cs-dropdown.js, vdlu.js
+            └── lang/                 # строки на 22 языках для WebUI
 ```
 
 ## Где что живёт
@@ -67,11 +78,10 @@ VD-Google/
 - **Читатели** (что VD Google читает и как он это читает) живут только в
   `VDGoogle/app/src/main/java/ru/vd171/vdgoogle/data/` (приложение) и
   `VDGoogle/webui/webroot/scripts.js` (WebUI). Эти два точно зеркалят друг друга.
-- **Строки**: единственный источник каждой подписи, на 21 языке: у приложения под
-  `res/values*/strings.xml`, у WebUI под `webroot/lang/`. Подпись никогда не пишется
-  дважды.
+- **Строки** содержат каждую подпись на 22 языках, в двух зеркальных наборах: у приложения в
+  `res/values*/strings.xml`, у WebUI в `webroot/lang/`. Подпись, изменённая в одном, меняется и в другом.
 - **Документация** живёт в `docs/`. Это источник истины для вики проекта, вики
-  генерируется из неё (см. `tools/` и `.github/scripts/gen_wiki.sh`).
+  генерируется из неё (см. `.github/scripts/gen_wiki.sh`).
 - **Встроенный инструмент** (`sqlite3`) живёт в `assets/bin/` для приложения и `bin/` для
   модуля и описан в разделе [Встроенные двоичные файлы](BINARIES.md).
 
@@ -84,15 +94,14 @@ VD-Google/
 
 На устройстве модуль WebUI держит своё состояние в `/data/adb/vdgoogle/`:
 
-- `scratch/`: недолговечные копии базы данных, отложенные в сторону, чтобы запрос никогда
-  не трогал живой файл. Каждое чтение удаляет свои собственные копии, а любой остаток от
-  прерванного запуска очищается при следующем открытии WebUI. Ничего здесь не хранится.
-- `actions.jsonl`: локальный журнал действий, изменяющих состояние (очистка кеша Google
-  Wallet), по одной JSON-строке на каждое, ограниченный последними 200 записями. Он никогда
+- `.job-*`: недолговечная рабочая область одного фонового чтения: его вывод и копии базы данных, отложенные в сторону, чтобы запрос никогда не трогал живой файл. Каждое чтение удаляет свою, а любой остаток от прерванного запуска очищается одним из последующих чтений. Здесь ничего не хранится.
+- `actions.jsonl`: локальный журнал действий (очистка кэша Google
+  Wallet / Google Pay и каждый экспорт), по одной JSON-строке на каждое, ограниченный последними 200 записями. Он никогда
   не покидает устройство.
+- `vdlu/`: настройки и состояние самообновления. Они лежат вне модуля, поэтому его переустановка их не сбрасывает.
 
 Приложение держит такие же недолговечные временные копии вместо этого в своём собственном
-приватном кеше и пишет свой журнал действий внутри собственного приватного каталога файлов.
+приватном кэше и пишет свой журнал действий внутри собственного приватного каталога файлов.
 
 <!-- doc-footer -->
 

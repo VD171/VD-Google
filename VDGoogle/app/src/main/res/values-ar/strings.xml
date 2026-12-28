@@ -38,19 +38,19 @@
     <string name="action_hide">إخفاء</string>
     <string name="tz_footer">تُعرض الأوقات حسب المنطقة الزمنية لجهازك: %1$s</string>
 
-    <string name="root_needed_title">يلزم وصول الجذر</string>
-    <string name="root_needed_body">يقرأ VD Google معلومات يخزّنها Google في مناطق محمية لا يصل إليها سوى النظام. تتطلب قراءتها وصول المستخدم الخارق (الجذر). تم رفض الطلب أو تجاهله. امنح الوصول في مدير الجذر لديك ثم أعد المحاولة.</string>
+    <string name="root_needed_title">يلزم الوصول بصلاحية root</string>
+    <string name="root_needed_body">يقرأ VD Google معلومات يخزّنها Google في مناطق محمية لا يصل إليها سوى النظام. تتطلب قراءتها وصول المستخدم الخارق (root). تم رفض الطلب أو تجاهله. امنح الوصول في مدير root لديك ثم أعد المحاولة.</string>
     <string name="root_retry">إعادة المحاولة</string>
 
     <string name="rcs_chip_active">RCS</string>
-    <string name="rcs_chip_backend">الخدمة</string>
+    <string name="rcs_chip_backend">الخادم</string>
     <string name="rcs_chip_gemini">Gemini</string>
     <string name="rcs_chip_magic">Magic Compose</string>
     <string name="rcs_callout_mversion_zero">إصدار الإعداد هو 0، وهذا يعني عادةً أن مشغّل الشبكة أو Google لم يسلّم بعد إعداد RCS صالحًا لهذا الخط. وطالما بقي 0، لا يمكن عادةً تشغيل RCS، حتى على هاتف لم يُعبث به.</string>
 
     <string name="rcs_sec_status">الحالة</string>
     <string name="rcs_available">علامة التوفر (مخزَّنة مؤقتًا)</string>
-    <string name="rcs_available_m">مؤشر مخزّن مؤقتًا يحتفظ به تطبيق الرسائل لرقمك. قد يبقى قديمًا بعد أن يعمل RCS فعلاً، لذا اعتمد على سطر الاتصال أعلاه.</string>
+    <string name="rcs_available_m">مؤشر مخزّن مؤقتًا يحتفظ به تطبيق الرسائل لرقمك. قد يبقى قديمًا بعد أن يعمل RCS فعلًا، لذا اعتمد على سطر الاتصال أعلاه.</string>
     <string name="rcs_connected">الاتصال</string>
     <string name="rcs_connected_m">ما إذا كان RCS مُعدًّا ويعمل فعليًا على هذا الخط، استنادًا إلى إعدادات الدردشة ومحرّك التزويد. هذه هي الإشارة الموثوقة. أما مؤشر التوفّر أدناه فهو ذاكرة مؤقتة لكل جهة اتصال وقد يتأخّر.</string>
     <string name="rcs_st_connected">متصل</string>
@@ -59,21 +59,21 @@
     <string name="rcs_self_number">رقم RCS الخاص بك</string>
     <string name="rcs_self_number_m">رقم الهاتف المسجَّل لـ RCS على هذا الجهاز.</string>
     <string name="rcs_state">حالة التهيئة (مخزَّنة مؤقتًا)</string>
-    <string name="rcs_state_m">قيمة تهيئة داخلية يحتفظ بها تطبيق الرسائل لخطك. قد تبقى 0 بعد أن يعمل RCS فعلاً، لذا اعتمد على سطر الاتصال أعلاه.</string>
+    <string name="rcs_state_m">قيمة تهيئة داخلية يحتفظ بها تطبيق الرسائل لخطك. قد تبقى 0 بعد أن يعمل RCS فعلًا، لذا اعتمد على سطر الاتصال أعلاه.</string>
     <string name="rcs_cfg_version">إصدار الإعداد</string>
-    <string name="rcs_cfg_version_m">إصدار إعداد RCS المسلَّم إلى هذا الخط. القيمة 0 تعني أنه لم يصل بعد إعداد صالح. وجود 0 هنا أمر طبيعي عندما يعمل RCS لديك عبر خادم Google الخاص بدلاً من مشغّل شبكتك.</string>
+    <string name="rcs_cfg_version_m">إصدار إعداد RCS المسلَّم إلى هذا الخط. القيمة 0 تعني أنه لم يصل بعد إعداد صالح. هذا أمر طبيعي عندما يعمل RCS لديك عبر خادم Google نفسه بدلًا من مشغّل شبكتك.</string>
     <string name="rcs_capable">جهات الاتصال التي تدعم RCS</string>
     <string name="rcs_capable_m">كم عدد جهات اتصالك المعروف حاليًا أنها تدعم دردشة RCS.</string>
     <string name="rcs_flag_enabled">علامة الميزة (مخزَّنة مؤقتًا)</string>
-    <string name="rcs_flag_enabled_m">مؤشر مخزّن مؤقتًا لما إذا كان تطبيق الرسائل قد شغّل ميزة RCS. قد يبقى معطَّلاً بعد أن يعمل RCS فعلاً، لذا اعتمد على سطر الاتصال أعلاه.</string>
+    <string name="rcs_flag_enabled_m">مؤشر مخزّن مؤقتًا لما إذا كان تطبيق الرسائل قد شغّل ميزة RCS. قد يبقى معطَّلًا بعد أن يعمل RCS فعلًا، لذا اعتمد على سطر الاتصال أعلاه.</string>
     <string name="rcs_flag_unavailable">مُعلَّم كغير متاح</string>
-    <string name="rcs_flag_unavailable_m">ما إذا كانت الخدمة قد وضعت علامة على RCS كغير متاح لهذا الخط.</string>
+    <string name="rcs_flag_unavailable_m">ما إذا كان الخادم قد وضع علامة على RCS كغير متاح لهذا الخط.</string>
     <string name="rcs_entitlement">تخويل المشغّل</string>
-    <string name="rcs_entitlement_m">ما إذا كانت خدمة تخويل المشغّل التي تصرّح بـ RCS مفعَّلة. وجود 0 هنا أمر طبيعي عندما يعمل RCS لديك عبر خادم Google الخاص بدلاً من مشغّل شبكتك.</string>
+    <string name="rcs_entitlement_m">ما إذا كانت خدمة تخويل المشغّل التي تصرّح بـ RCS مفعَّلة. وجود القيمة 0 هنا أمر طبيعي عندما يعمل RCS لديك عبر خادم Google نفسه بدلًا من مشغّل شبكتك.</string>
     <string name="rcs_uce">الحضور (UCE)</string>
-    <string name="rcs_uce_m">User Capability Exchange، الذي يتيح لخطك الإعلان عن قدرات RCS واكتشافها. وجود «لا» هنا أمر طبيعي عندما يعمل RCS لديك عبر خادم Google الخاص بدلاً من مشغّل شبكتك.</string>
+    <string name="rcs_uce_m">User Capability Exchange، الذي يتيح لخطك الإعلان عن قدرات RCS واكتشافها. وجود القيمة «لا» هنا أمر طبيعي عندما يعمل RCS لديك عبر خادم Google نفسه بدلًا من مشغّل شبكتك.</string>
     <string name="rcs_ims_pkg">خدمة IMS موجودة</string>
-    <string name="rcs_ims_pkg_m">ما إذا كانت خدمة IMS الخاصة بالمشغّل، التي يعتمد عليها RCS، مثبَّتة على الجهاز. وجود «لا» هنا أمر طبيعي عندما يعمل RCS لديك عبر خادم Google الخاص بدلاً من مشغّل شبكتك.</string>
+    <string name="rcs_ims_pkg_m">ما إذا كانت خدمة IMS الخاصة بالمشغّل، التي يعتمد عليها RCS، مثبَّتة على الجهاز. وجود القيمة «لا» هنا أمر طبيعي عندما يعمل RCS لديك عبر خادم Google نفسه بدلًا من مشغّل شبكتك.</string>
 
     <string name="rcs_sec_times">الطوابع الزمنية</string>
     <string name="rcs_cfg_updated">تم تحديث الإعداد</string>
@@ -81,7 +81,7 @@
     <string name="rcs_cfg_validity">صلاحية الإعداد</string>
     <string name="rcs_cfg_validity_m">كم يبقى الإعداد الحالي صالحًا قبل أن يحتاج إلى التجديد.</string>
     <string name="rcs_token_exp">انتهاء الرمز المميز</string>
-    <string name="rcs_token_exp_m">متى ينتهي صلاحية رمز التهيئة الحالي.</string>
+    <string name="rcs_token_exp_m">متى تنتهي صلاحية رمز التهيئة الحالي.</string>
     <string name="rcs_prov_last">آخر تهيئة</string>
     <string name="rcs_prov_last_m">متى حاول الجهاز آخر مرة تهيئة RCS لدى المشغّل.</string>
     <string name="rcs_prov_next">التهيئة التالية</string>
@@ -109,12 +109,12 @@
     <string name="wallet_sec_device">الجهاز</string>
     <string name="wallet_nfc">عتاد NFC</string>
     <string name="wallet_nfc_m">ما إذا كان هذا الجهاز يحتوي على شريحة NFC اللازمة للدفع باللمس.</string>
-    <string name="wallet_pkg">Google Wallet مثبَّت</string>
-    <string name="wallet_pkg_m">ما إذا كان تطبيق Google Wallet مثبَّتًا على هذا الجهاز.</string>
+    <string name="wallet_pkg">محفظة Google مثبَّتة</string>
+    <string name="wallet_pkg_m">ما إذا كان تطبيق محفظة Google مثبَّتًا على هذا الجهاز.</string>
     <string name="wallet_pay_pkg">Google Pay مثبَّت</string>
-    <string name="wallet_pay_pkg_m">ما إذا كان تطبيق Google Pay مثبَّتًا على هذا الجهاز. يوزّع Google المدفوعات بين Google Wallet و Google Pay حسب البلد، لذا قد يكون لديك أحدهما أو الآخر أو كلاهما.</string>
+    <string name="wallet_pay_pkg_m">ما إذا كان تطبيق Google Pay مثبَّتًا على هذا الجهاز. يوزّع Google المدفوعات بين محفظة Google و Google Pay حسب البلد، لذا قد يكون لديك أحدهما أو الآخر أو كلاهما.</string>
     <string name="wallet_quick_pkg">محفظة الوصول السريع</string>
-    <string name="wallet_quick_pkg_m">ما إذا كان هذا الجهاز يحتوي على محفظة الوصول السريع المدمجة، وهي المحفظة الموجودة على شاشة القفل وقائمة التشغيل كجزء من واجهة نظام Android. وهي موجودة على معظم الأجهزة ومنفصلة عن تطبيقَي Google Wallet و Google Pay.</string>
+    <string name="wallet_quick_pkg_m">ما إذا كان هذا الجهاز يحتوي على محفظة الوصول السريع المدمجة، وهي المحفظة الموجودة على شاشة القفل وقائمة التشغيل كجزء من واجهة نظام Android. وهي موجودة على معظم الأجهزة ومنفصلة عن تطبيقَي محفظة Google و Google Pay.</string>
     <string name="wallet_allowlist">مُدرَج في قائمة السماح للمدفوعات</string>
     <string name="wallet_allowlist_m">ما إذا كان Google يسمح حاليًا لهذا الجهاز بإضافة بطاقات الدفع أو استخدامها. وهو مُستمَد من أحكام الدفع لكل تطبيق التي خزّنها Google على هذا الجهاز، لذا يبقى غير معروف إلى أن يطلبه أحد التطبيقات.</string>
     <string name="wallet_allowlist_count">تطبيقات الدفع المُدرَجة في قائمة السماح</string>
@@ -122,22 +122,24 @@
 
     <string name="wallet_sec_att">الإثبات</string>
     <string name="wallet_attested">الجهاز مُثبَت</string>
-    <string name="wallet_attested_m">ما إذا كان Google قد اعتبر هذا الجهاز أصليًا وآمنًا بما يكفي لحفظ بطاقات الدفع. إذا كانت الإجابة لا، فلن يعمل الدفع باللمس عادةً. هذه هي آخر نتيجة حفظها Google على هذا الجهاز، لذا قد تتأخّر عن تطبيق Wallet إلى أن يعيد Google التحقّق.</string>
+    <string name="wallet_attested_m">ما إذا كان Google قد اعتبر هذا الجهاز أصليًا وآمنًا بما يكفي لحفظ بطاقات الدفع. إذا كانت الإجابة لا، فلن يعمل الدفع باللمس عادةً. هذه هي آخر نتيجة حفظها Google على هذا الجهاز، لذا قد تتأخّر عن تطبيق المحفظة إلى أن يعيد Google التحقّق.</string>
     <string name="wallet_attested_time">آخر فحص</string>
     <string name="wallet_attested_time_m">متى أكمل الجهاز آخر مرة فحص الأمان هذا.</string>
     <string name="wallet_service">خدمة المحفظة</string>
-    <string name="wallet_service_m">ما إذا كانت خدمة الدفع داخل Google Wallet مشغَّلة.</string>
+    <string name="wallet_service_m">ما إذا كانت خدمة الدفع داخل محفظة Google مشغَّلة.</string>
     <string name="wallet_tapandpay">الدفع باللمس</string>
     <string name="wallet_tapandpay_m">ما إذا كان الدفع اللاتلامسي باللمس مفعَّلًا.</string>
     <string name="wallet_password">قفل الشاشة مقبول</string>
     <string name="wallet_password_m">ما إذا اعتُبر قفل شاشتك قويًا بما يكفي للمدفوعات. تتطلب المحفظة قفل شاشة آمنًا.</string>
     <string name="wallet_token">سبق إضافة بطاقة</string>
     <string name="wallet_token_m">ما إذا سبق أن تمت تهيئة بطاقة دفع على هذا الجهاز.</string>
-    <string name="wallet_reset_btn">إعادة تعيين فحص أمان Wallet</string>
-    <string name="wallet_reset_msg">مسح وقت آخر فحص أمان لـ Google Wallet الآن ليعيد الفحص في التصديق التالي؟ ستُعاد خدمات Google Play تشغيلها لفترة وجيزة.</string>
+    <string name="wallet_reset_btn">مسح فحص أمان المحفظة</string>
+    <string name="wallet_reset_msg">مسح نتيجة فحص الأمان المحفوظة لمحفظة Google الآن لتعيد الفحص في الإثبات التالي؟ سيُعاد تشغيل خدمات Google Play لفترة وجيزة.</string>
     <string name="wallet_reset_confirm">مسح</string>
     <string name="wallet_reset_cancel">إلغاء</string>
-    <string name="wallet_reset_info">يحذف نتيجة التصديق المحفوظة وطابعها الزمني (last_attestation_result*) من GMS tapandpay ويعيد تشغيل خدمات Play. عندئذ يعتبر Wallet الفحص مستحقًا ويعيد التصديق في فحصه التالي في الخلفية أو عند الدفع؛ حتى ذلك الحين تظهر الحالة غير معروف. يُسجَّل محليًا.</string>
+    <string name="wallet_reset_done">تم مسح فحص أمان المحفظة.</string>
+    <string name="wallet_reset_failed">تعذّر مسح فحص أمان المحفظة.</string>
+    <string name="wallet_reset_info">يحذف نتيجة الإثبات المحفوظة وطابعها الزمني (last_attestation_result*) من GMS tapandpay ويعيد تشغيل خدمات Play. عندئذ تعتبر المحفظة الفحص مستحقًا وتعيد الإثبات في فحصها التالي، عادةً عند فتح المحفظة. وحتى ذلك الحين تظهر الحالة غير معروف. يُسجَّل محليًا.</string>
 
     <string name="att_sec_apps">التطبيقات التي طلبت الإثبات</string>
     <string name="att_intro">طلبت هذه التطبيقات مؤخرًا من Google Play Integrity أن يضمن هذا الجهاز. هكذا تقرر التطبيقات المصرفية وغيرها من التطبيقات الحساسة ما إذا كانت تثق بالجهاز الذي تعمل عليه.</string>
@@ -147,8 +149,8 @@
     <string name="att_sec_cert">Play Protect</string>
     <string name="att_cert">معتمد</string>
     <string name="att_cert_m">ما إذا كان Google Play يعترف بهذا الجهاز كجهاز معتمد. هذه هي شهادة Play Protect الظاهرة في متجر Play.</string>
-    <string name="att_sec_dg">ذاكرة التصديقات المؤقتة (DroidGuard)</string>
-    <string name="att_dg_intro">التصديقات التي خزّنها هذا الجهاز مؤقتًا لـ Play Integrity و DroidGuard. الوقت المعروض هو موعد انتهاء صلاحية كل منها.</string>
+    <string name="att_sec_dg">ذاكرة الإثباتات المؤقتة (DroidGuard)</string>
+    <string name="att_dg_intro">الإثباتات التي خزّنها هذا الجهاز مؤقتًا لـ Play Integrity و DroidGuard. الوقت المعروض هو موعد انتهاء صلاحية كل منها.</string>
     <string name="att_dg_valid">صالح لمدة %1$s</string>
 
     <string name="about_no_internet">يقرأ هذا التطبيق كل شيء على الجهاز فقط، دون أي قياس عن بُعد. لا شيء مما تراه هنا يغادر جهازك أبدًا.</string>
@@ -156,7 +158,7 @@
     <string name="about_see_also">انظر أيضًا</string>
     <string name="about_seealso_vdinfos_desc">مُنقّح لطرق الجهاز يقرأ كل عنصر من خلال كل طريقة قادرة على قراءته ويقارن بينها جنبًا إلى جنب.</string>
     <string name="about_seealso_vdbackup_desc">نسخ احتياطي واستعادة كاملان للتطبيقات والبيانات بصلاحية root، يُدار بالكامل من WebUI.</string>
-    <string name="about_seealso_copgvd_desc">انتحال شامل لبصمة الجهاز و Play Integrity، للجهاز بأكمله مع نطاق لكل تطبيق و WebUI.</string>
+    <string name="about_seealso_copgvd_desc">انتحال شامل لبصمة الجهاز، للجهاز بأكمله مع نطاق لكل تطبيق و WebUI.</string>
     <string name="about_seealso_vddropbear_desc">خادم SSH مستقل يعمل بصلاحية root (Dropbear).</string>
     <string name="about_seealso_vdinstaller_desc">مثبّت تثبيت جانبي سلس بصلاحية root لملفات APK المفردة والمجمّعة والمقسّمة، مع مفتاح لمدقّق Play Protect وانتحال مصدر التثبيت.</string>
     <string name="about_seealso_vdliveupdate_desc">محرّك تحديث ذاتي تدريجي بلا فلاش، مدمج في وحدات KernelSU و APatch و Magisk.</string>
@@ -168,22 +170,22 @@
     <string name="about_license">الترخيص</string>
     <string name="about_contacts">جهات الاتصال</string>
     <string name="about_support">الدعم</string>
-    <string name="about_trademarks">VD Google هو مشروع مستقل وغير رسمي، وغير مرتبط بشركة Google LLC أو معتمد منها أو برعايتها. إن Google وGoogle Wallet وGoogle Play وPlay Integrity وAndroid هي علامات تجارية لشركة Google LLC.</string>
+    <string name="about_trademarks">VD Google هو مشروع مستقل وغير رسمي، وغير مرتبط بشركة Google LLC أو معتمد منها أو برعايتها. إن Google و Google Wallet و Google Play و Play Integrity و Android هي علامات تجارية لشركة Google LLC.</string>
 
     <string name="action_close">إغلاق</string>
     <string name="action_language">اللغة</string>
     <string name="lang_title">اختر اللغة</string>
     <string name="lang_system">افتراضي النظام</string>
     <string name="att_search">البحث عن التطبيقات</string>
-    <string name="root_needed_su">في KernelSU، فعّل توافق su حتى تتمكن التطبيقات من الحصول على الجذر.</string>
+    <string name="root_needed_su">في KernelSU، فعّل توافق su حتى تتمكن التطبيقات من الحصول على صلاحية root.</string>
     <string name="action_reload">إعادة تحميل</string>
     <string name="action_theme">المظهر</string>
     <string name="action_info">معلومات</string>
     <string name="action_export">تصدير</string>
-    <string name="export_warning">يُحفظ التقرير في مجلد Downloads ويحتوي على تفاصيل جهازك (المشغّل والطراز وRCS وWallet وحالة التثبيت). لا يغادر جهازك أبدًا، لكن يمكن لأي تطبيق لديه صلاحية الوصول إلى مساحة التخزين قراءته هناك، لذا احذفه بمجرد الانتهاء.</string>
+    <string name="export_warning">يحتوي التقرير على تفاصيل جهازك (المشغّل والطراز و RCS والمحفظة وحالة الإثبات). ولا يذهب إلا إلى المكان الذي تحفظه فيه أو تشاركه معه. ويمكن لأي تطبيق لديه صلاحية الوصول إلى مساحة التخزين قراءة النسخة المحفوظة، لذا احذفها بمجرد الانتهاء.</string>
     <string name="action_save">حفظ</string>
     <string name="rcs_carrier">المشغّل</string>
     <string name="rcs_carrier_m">مشغّل الهاتف المحمول لخطك (الاسم و MCC/MNC).</string>
     <string name="rcs_invalid_reason">سبب الإعداد غير الصالح</string>
-    <string name="rcs_invalid_reason_m">إذا كان إعداد RCS غير صالح، السبب الذي تبلّغ عنه الخدمة.</string>
+    <string name="rcs_invalid_reason_m">إذا كان إعداد RCS غير صالح، السبب الذي يبلّغ عنه الخادم.</string>
 </resources>

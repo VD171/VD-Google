@@ -22,6 +22,29 @@
  *  E-mail         : vd.priv8@pm.me
  * ======================================================================
  */
+/* ======================================================================
+ *  webui/theme.css :: canonical WebUI theme + scale tokens (SSOT).
+ *
+ *  Vendored into each module's webroot and loaded BEFORE the module's own
+ *  styles.css. Logic byte-identical across modules (webui-parity.sh compares
+ *  banner-stripped); the module's banner header replaces this one on vendor.
+ *  Only shared theming lives here: the module keeps its UI styles in its own
+ *  styles.css, built on these tokens.
+ *
+ *  - 3-state theme via html[data-theme=auto|dark|light]; "auto" follows
+ *    prefers-color-scheme. Default when unset = dark.
+ *  - Neutral token names (--accent/--danger/--ok...), so no module inherits
+ *    another's domain semantics. A module may alias them to brand names.
+ *  - Interface scale: --ui-scale on <html>, body{zoom}.
+ *  - VDLU widget bridge: the --fg/--surface2/--green/... names the Updates
+ *    panel expects, so it follows the theme.
+ *
+ *  SPDX-License-Identifier: Apache-2.0
+ *  Licensed under the Apache License, Version 2.0; a copy is at
+ *  http://www.apache.org/licenses/LICENSE-2.0
+ *
+ *  Identity-neutral: this shared stylesheet carries no account name.
+ * ====================================================================== */
 
 :root {
   /* dark palette (default) */
@@ -48,14 +71,11 @@
   --accent-weak:#15322A; --shadow-pop:0 20px 60px -12px rgba(0,0,0,.66);
 }
 
-/* light palette: explicit data-theme=light, OR data-theme=auto under a light system */
-html[data-theme="light"],
-html[data-theme="auto"] { }
-
+/* light palette: explicit data-theme=light (below), OR data-theme=auto under a light system (@media). */
 html[data-theme="light"] {
   --bg:#eef2f7; --bg-2:#e7edf4; --surface:#ffffff; --surface-2:#f3f6fb;
   --line:#dfe6ef; --line-strong:#c7d2e0;
-  --text:#0e1a2b; --muted:#5a6b82; --faint:#8595ab;
+  --text:#0e1a2b; --muted:#5a6b82; --faint:#5c6c85;   /* faint darkened for WCAG AA (>=4.5:1 on the light bg); was #8595ab ~2.6:1 */
   --accent:#0f9d6b; --accent-ink:#ffffff; --danger:#d6453d; --danger-ink:#ffffff;
   --ok:var(--accent); --info:#2563eb; --warn:#b45309; --err:var(--danger);
   --silver:#41506a; --shadow:0 10px 26px -16px rgba(20,40,80,.4);
@@ -66,7 +86,7 @@ html[data-theme="light"] {
   html[data-theme="auto"] {
     --bg:#eef2f7; --bg-2:#e7edf4; --surface:#ffffff; --surface-2:#f3f6fb;
     --line:#dfe6ef; --line-strong:#c7d2e0;
-    --text:#0e1a2b; --muted:#5a6b82; --faint:#8595ab;
+    --text:#0e1a2b; --muted:#5a6b82; --faint:#5c6c85;   /* faint darkened for WCAG AA (>=4.5:1 on the light bg); was #8595ab ~2.6:1 */
     --accent:#0f9d6b; --accent-ink:#ffffff; --danger:#d6453d; --danger-ink:#ffffff;
     --ok:var(--accent); --info:#2563eb; --warn:#b45309; --err:var(--danger);
     --silver:#41506a; --shadow:0 10px 26px -16px rgba(20,40,80,.4);

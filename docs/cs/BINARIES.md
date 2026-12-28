@@ -31,124 +31,126 @@
 
 VD Google slibuje, že uvnitř se nedodává nic neprůhledného. Běží jako root a čte váš
 nejsoukromější stav, takže musíte vidět přesně to, co s sebou nese. Tato stránka uvádí
-jediný nativní nástroj, který aplikace a modul přibalují, odkud pochází a jak jej ověřit.
+každý nativní nástroj, který aplikace a modul přibalují, odkud který pochází a jak jej
+ověřit.
 
 ## Princip
 
-VD Google přibaluje přesně jeden nativní nástroj: příkaz `sqlite3` spolu s malou sadou
-sdílených knihoven, které potřebuje. Je potřeba, protože frameworkové SQLite v Androidu na
+VD Google přibaluje dva nativní nástroje, oba sestavené ze zdrojového kódu. Aplikace i modul
+WebUI nesou příkaz `sqlite3`, což je nutné, protože frameworkové SQLite v Androidu na
 některých výrobcovských ROM selhává při otevírání databází jiných aplikací, což by na
-těchto zařízeních způsobilo, že by VD Google nepřečetl nic. Proč, viz
-[Architektura](ARCHITECTURE.md).
+těchto zařízeních způsobilo, že by VD Google nepřečetl nic (proč, viz
+[Architektura](ARCHITECTURE.md)). Modul WebUI navíc nese `ed25519-mini`, drobný ověřovač
+podpisů, který subsystém samoaktualizace spouští, aby u každé aktualizace, kterou stáhne,
+ověřil, že je podepsána klíčem projektu, než se použije.
 
-- **Stažen z upstreamu, nikdy ze zařízení.** `sqlite3` a jeho knihovny pocházejí z
-  oficiálního repozitáře balíčků **Termux** (`packages.termux.dev/apt`), z podepsaných
-  balíčků `.deb`, nikdy zkopírované z nějakého Termuxu nainstalovaného na telefonu.
-- **Všude stejné byty.** Identické soubory se dodávají v aplikaci (pod `assets/bin/`) i v
+- **Sestaven ze zdrojového kódu, nikdy ze zařízení.** Oba nástroje se sestavují ze svého
+  oficiálního zdrojového kódu ve volném díle pomocí Android NDK, nikdy se nekopírují z
+  telefonu a nikdy se nedodávají jako předpřipravený balíček. `sqlite3` je linkován pouze
+  proti vlastní knihovně C Androidu, takže s sebou nenese žádné vlastní knihovny.
+- **Všude stejné byty.** Identický `sqlite3` se dodává v aplikaci (pod `assets/bin/`) i v
   modulu WebUI (pod `bin/`), takže obě čtou jedním enginem a shodují se.
 - **Kontrolní součet je identita.** Ať kopie leží na jakékoli cestě, je to pravý nástroj
   jen tehdy, pokud se její SHA-256 shoduje se zaznamenanou hodnotou.
 - **Zaznamenaná auditní stopa.** Každý adresář ABI nese soubor `PROVENANCE.json`, který
-  uvádí každý zdrojový balíček (název, verzi, URL, SHA-256 souboru `.deb`) a SHA-256
-  každého dodaného souboru. Nic se nepřibaluje bez záznamu, který si můžete ověřit.
+  zaznamenává zdroj (verzi, URL, SHA-256), kompilační flagy, toolchain a SHA-256 dodané
+  binárky. Nic se nepřibaluje bez záznamu, který si můžete ověřit.
 
 ## Původ
 
-`.github/scripts/build_bin.sh` sestavuje payload v době sestavení, bez kompilátoru a bez
-NDK. Pro každou ABI:
+`.github/scripts/build_bin.sh` sestavuje `sqlite3` ve třech krocích:
 
-1. čte index Termux Packages a rozřeší balíček `sqlite` plus jeho tranzitivní závislosti
-   (`readline`, `ncurses`, `zlib`, `libandroid-support`);
-2. stáhne a rozbalí oficiální podepsané soubory `.deb`;
-3. zkopíruje `sqlite3`, pak zkopíruje jen uzávěr sdílených knihoven, které binárka
-   skutečně potřebuje (rozřešený pomocí `readelf`), a přeskočí knihovny, které si Android
-   vždy poskytuje sám;
-4. zapíše `PROVENANCE.json`.
+1. Stáhne oficiální **amalgamaci SQLite** z `sqlite.org`, jediný `sqlite3.c` ve volném
+   díle, připnutý a ověřený proti zaznamenanému SHA-256.
+2. Zkompiluje ji pro každé ABI pomocí Android NDK (`clang`, API 26) do shellu příkazové řádky `sqlite3`,
+   přičemž vynechá funkce interaktivního shellu (`readline`, `ncurses`), protože jej VD Google
+   spouští jen neinteraktivně.
+3. Odstraní symboly (strip) z každé binárky a zapíše její `PROVENANCE.json`.
 
-Binárky z Termuxu jsou dynamicky linkované proti vlastním knihovnám Termuxu, takže VD
-Google dodává tento uzávěr vedle `sqlite3` a spouští jej s `LD_LIBRARY_PATH` ukazujícím na
-přibalený adresář `lib/`. Termux používá verzované sonames (`libz.so.1`,
-`libreadline.so.8`, `libncursesw.so.6`), takže se nikdy nestřetnou s vlastními knihovnami
-frameworku Androidu. `LD_LIBRARY_PATH` se nastavuje jen pro proces `sqlite3`, nikdy
-globálně.
+Protože se sestavuje proti vlastní knihovně C Androidu (`bionic`) a ničemu dalšímu, je
+binárka soběstačná: není co dodávat jako uzávěr sdílených knihoven ani co nastavovat přes
+`LD_LIBRARY_PATH`. Jediné zkompilované funkce jsou standardní dotazovací engine plus FTS5,
+R*Tree, matematické funkce a tabulka `dbstat`. Načítání externích rozšíření je zakázáno.
 
 ## Soubory
 
-Shell příkazové řádky upstreamového **SQLite**, balíček Termuxu **sqlite 3.54.1-1**. Jeden
-payload na každou ABI: binárka `sqlite3` plus její uzávěr čtyř knihoven
-(`libreadline.so.8`, `libncursesw.so.6`, `libz.so.1`, `libandroid-support.so`). Každý
-dodaný soubor, s jeho SHA-256 a velikostí:
+Shell příkazové řádky upstreamového **SQLite**, sestavený z **amalgamace SQLite 3.55.0**.
+Jedna soběstačná binárka na každou ABI, bez přibalených knihoven. Každá binárka, s jejím
+SHA-256 a velikostí:
 
 `arm64-v8a`:
 
 ```
-7aa726994d3b6316941eebd5a19e8155492281cd10d86dd9e04c9f11a400dad3  sqlite3  (1584288 bytes)
-739cf829511d71dafd6c67fdbb70f3f0c6048642ea2e1967790ee961fde14430  lib/libandroid-support.so  (20736 bytes)
-795f855f5a988d9e89116847b2c9aa03720cedbc02026259ca735be25398c4c5  lib/libncursesw.so.6  (384496 bytes)
-7437d5e30e2a326f3000286295cb9ba30a2e45f9ca5a91feba9ec12d0f1a161d  lib/libreadline.so.8  (321912 bytes)
-df5e95e3ea1ffb8f2e0dcebfc43a6c0824b6aebec11752ad8f8764123e24f8a6  lib/libz.so.1  (74056 bytes)
+d6b3c6b3078bb272ea669a7392830c014ea70292428a5ecda0fe92e51e19f851  sqlite3  (1817320 bytes)
 ```
 
 `armeabi-v7a`:
 
 ```
-ca1f5837b178a4b08b10baba585e80565b83ebe269d60770795cb8aa3bd3e053  sqlite3  (1079112 bytes)
-2d569da2ffc5515fd4d634f22ab5d13c2686d38e8869ceed847ad3319c6bf999  lib/libandroid-support.so  (17384 bytes)
-e7c301bc235e39984ab71f1906b00cc8cdfaea3451207597bc96132c8e247ca9  lib/libncursesw.so.6  (255700 bytes)
-9151947397181668cc3cf5bdb9560f0e1b299d7b43bf2b5b65fc236de081c5b8  lib/libreadline.so.8  (206236 bytes)
-fcf98d0343a3bc6326e08f92ca30f7a456eca87aa3834c05c1042a1c2daedeac  lib/libz.so.1  (56048 bytes)
+9f0b72b528f4da92a25dd4a8509b061837fdc6f6813b528ac5eaf00fdb639e60  sqlite3  (1852416 bytes)
 ```
 
 `x86`:
 
 ```
-9b936d8539634249836b7bfb1b51b68f108f94b5cf3b9e02bab8cbb4a222250c  sqlite3  (1637296 bytes)
-b1004239a469cb492b683f28f1b59d525cb40715be6bcb51bf86c3351c0b59d8  lib/libandroid-support.so  (19656 bytes)
-e3a0c521443635effaf29bbd3387b080e960b86fea2a50c2c49cd74ead637079  lib/libncursesw.so.6  (357980 bytes)
-026876da62e303293d2ea3e33f14231964a02a12a93b076938d9589392323b73  lib/libreadline.so.8  (268876 bytes)
-1b5e10b598b40dedac5c51636067c1f94f8b83b643912bc5ad2b8d0b15d7552f  lib/libz.so.1  (77892 bytes)
+b743ecf324a24a2c5efc1cdcbf1ffbbde880a585f108b50009efb0ef15e2c43a  sqlite3  (1843144 bytes)
 ```
 
 `x86_64`:
 
 ```
-70ef3fff45e735859d139fb893300cdf7d4cf371030c7d2e6fc3dc737de0642c  sqlite3  (1612376 bytes)
-f0f44e60090b07b3536729993fad94bb6127ff1c6f70188f5c6dab6a33b85dda  lib/libandroid-support.so  (20640 bytes)
-79789fd21d13b82fa87d6373382c815b3d97838962351ab3ec2f7f77edf79c09  lib/libncursesw.so.6  (384896 bytes)
-f8b0eb7ef121241c400824c0cc59e1eb2c02ca8901d526d428d41ee20fc40a13  lib/libreadline.so.8  (308584 bytes)
-9ac487f65c341194dd285b5cdb5464190552813800d78379953a45023d5b2a34  lib/libz.so.1  (82824 bytes)
+42681d444695222dbcac4ae66b067ae82fd3c83392e4c066b3cf167a3ea63186  sqlite3  (1863496 bytes)
 ```
 
 Tytéž kontrolní součty jsou zaznamenány v každém `bin/<abi>/PROVENANCE.json`, který se
 dodává vedle binárky.
+
+## Ověřovač aktualizací
+
+Modul WebUI také dodává `ed25519-mini`, jednu malou binárku na každou ABI, pod
+`webui/vdlu/verify/<abi>/`. Je to ověřovač, který subsystém samoaktualizace spouští, aby u
+každé aktualizace před jejím použitím zkontroloval podpis Ed25519. Nic, co klíč projektu
+nepodepsal, se nenainstaluje. Stejně jako `sqlite3` je sestaven ze zdrojového kódu
+(TweetNaCl 20140427, volné dílo) pomocí Android NDK, a každý
+adresář ABI nese vlastní `PROVENANCE.json` (URL zdroje, verze, build flagy, toolchain,
+SHA-256). Jeho zdrojový kód a sestavovací skript jsou v repozitáři [VDLiveUpdate](https://github.com/VD171/VDLiveUpdate).
+
+Každý dodaný ověřovač, s jeho SHA-256 a velikostí:
+
+```
+e1162dab26b6cfb6dfe5dd144ef7d03c767c22b9ed97bbaedcf502bdb9e0cf30  arm64-v8a/ed25519-mini  (18120 bytes)
+0ad2c891553f9e340544a4a16dd44af8b67dde02c030a29c457708c75d44a608  armeabi-v7a/ed25519-mini  (25304 bytes)
+4d7a1455c8b3380283dd19e627c3480dca195a5be94b3899b50bf1d4fb9f47bb  x86/ed25519-mini  (25832 bytes)
+b6e0cc5cdc3ba1b696721715470a3a7b49fcc9af897a679df891a288d745a42d  x86_64/ed25519-mini  (25232 bytes)
+```
 
 ## Ověřte si to sami
 
 Z checkoutu zdrojového kódu ověřte každý dodaný soubor:
 
 ```sh
-sha256sum VDGoogle/app/src/main/assets/bin/*/sqlite3 VDGoogle/app/src/main/assets/bin/*/lib/* \
-          VDGoogle/webui/bin/*/sqlite3 VDGoogle/webui/bin/*/lib/*
+sha256sum VDGoogle/app/src/main/assets/bin/*/sqlite3 VDGoogle/webui/bin/*/sqlite3 \
+          VDGoogle/webui/vdlu/verify/*/ed25519-mini
 ```
 
-Každý hash se musí shodovat s výpisem výše a kopie v aplikaci a ve WebUI se musí shodovat
-mezi sebou. Pro audit celého payloadu od začátku do konce znovu stáhněte připnuté URL
-souborů `.deb` uvedené v každém `PROVENANCE.json`, rozbalte je a porovnejte hodnoty
-SHA-256 souborů.
+Každý hash se musí shodovat s výpisem výše a kopie `sqlite3` v aplikaci a ve WebUI se musí
+shodovat mezi sebou. Pro audit nástroje od začátku do konce znovu stáhněte připnutý zdroj
+uvedený v jeho `PROVENANCE.json`, ověřte jeho SHA-256, znovu jej zkompilujte se
+zaznamenanými flagy a toolchainem a porovnejte výsledek s dodávanou binárkou. Sestavení `sqlite3` je reprodukovatelné: stejný zdrojový kód, příznaky a revize NDK dají stejné bajty bez ohledu na adresář, ve kterém se sestavuje.
 
 ## Integrita při flashování
 
 Modul WebUI se během instalace kontroluje sám. Každý přibalený soubor se dodává vedle
-doprovodného souboru `.sha256` a `customize.sh` ověří každý z nich, než se dotkne systému;
-pokud byl soubor poškozen nebo se `.zip` cestou ořízl, je flashování přerušeno s jasnou
-zprávou, místo aby se nainstaloval poškozený payload. Na vzácném zařízení, jehož recovery
+doprovodného souboru `.sha256` a `customize.sh` ověří každý z nich, než se dotkne systému. Pokud byl soubor poškozen nebo se `.zip` cestou ořízl, je flashování přerušeno s jasnou
+zprávou, místo aby se nainstaloval poškozený payload. Na vzácném zařízení, jehož shell
 nemá `sha256sum` rozumějící `-c`, se kontrola bezpečně přeskočí.
 
 ## K čemu slouží
 
 `sqlite3` se spouští jako root proti kopii databáze vzaté stranou, čistě pro **čtení**.
 Nikdy se nepoužívá k zápisu do žádné z databází Google. Jeho jediným úkolem je nechat VD
-Google číst stejné hodnoty na každém zařízení. Žádná jiná nativní binárka se nepřibaluje.
+Google číst stejné hodnoty na každém zařízení. Jedinou další přibalenou binárkou je
+ověřovač `ed25519-mini` popsaný výše. Modul WebUI nese také `etc/vdgoogle_helper.dex`, malého pomocníka zkompilovaného z `VDGoogle/dex/` v tomto repozitáři při sestavení vydání, který slouží jen k zobrazení názvů a ikon aplikací v seznamu Atestace. Aplikace navíc nese dvě malé knihovny přibalené při sestavení APK: `libksusu.so`, zkompilovanou z `ksusu.c` v tomto repozitáři, a `libandroidx.graphics.path.so`, součást AndroidX od Googlu.
 
 <!-- doc-footer -->
 

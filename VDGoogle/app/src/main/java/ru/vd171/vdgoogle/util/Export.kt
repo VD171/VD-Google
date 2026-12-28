@@ -28,6 +28,9 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
+import android.os.Environment
+import android.provider.DocumentsContract
+import androidx.activity.result.contract.ActivityResultContracts
 import org.json.JSONObject
 import ru.vd171.vdgoogle.BuildConfig
 import ru.vd171.vdgoogle.data.RcsData
@@ -113,7 +116,7 @@ object Export {
             r.put("markedUnavailable", jb(it.flagUnavailable))
             r.put("carrierEntitlement", jb(it.entitlement))
             r.put("presenceUce", jb(it.uce))
-            r.put("imsServicePresent", it.imsPkgPresent)
+            r.put("imsServicePresent", it.imsPkgPresent ?: JSONObject.NULL)
             r.put("configUpdated", js(Fmt.tsSecs(it.cfgUpdSecs)))
             r.put("configValidity", js(Fmt.durationSecs(it.cfgValiditySecs)))
             r.put("tokenExpiration", js(Fmt.tsMs(it.tokenExpMs)))
@@ -136,9 +139,9 @@ object Export {
             w.put("deviceAttested", jb(it.attested))
             w.put("lastChecked", js(Fmt.tsMs(it.attestedTimeMs)))
             w.put("nfcHardware", it.hasNfc)
-            w.put("walletInstalled", it.walletPkgPresent)
-            w.put("payInstalled", it.payPkgPresent)
-            w.put("quickAccessWallet", it.quickWalletPresent)
+            w.put("walletInstalled", it.walletPkgPresent ?: JSONObject.NULL)
+            w.put("payInstalled", it.payPkgPresent ?: JSONObject.NULL)
+            w.put("quickAccessWallet", it.quickWalletPresent ?: JSONObject.NULL)
             w.put("paymentAppsAllowlisted", it.paymentApps.count { it.allowlisted })
             w.put("paymentAppsChecked", it.paymentApps.size)
             w.put("walletService", jb(it.serviceEnabled))
@@ -151,6 +154,14 @@ object Export {
         if (diag != null) root.put("diagnostics", toJson(diag))
 
         return root.toString(2)
+    }
+
+    object SaveInDownloads : ActivityResultContracts.CreateDocument("application/json") {
+        override fun createIntent(context: Context, input: String): Intent =
+            super.createIntent(context, input).putExtra(
+                DocumentsContract.EXTRA_INITIAL_URI,
+                DocumentsContract.buildDocumentUri("com.android.externalstorage.documents", "primary:${Environment.DIRECTORY_DOWNLOADS}"),
+            )
     }
 
     fun share(ctx: Context, text: String): Boolean {

@@ -43,7 +43,7 @@
     <string name="root_retry">ลองอีกครั้ง</string>
 
     <string name="rcs_chip_active">RCS</string>
-    <string name="rcs_chip_backend">บริการ</string>
+    <string name="rcs_chip_backend">แบ็กเอนด์</string>
     <string name="rcs_chip_gemini">Gemini</string>
     <string name="rcs_chip_magic">Magic Compose</string>
     <string name="rcs_callout_mversion_zero">เวอร์ชันการกำหนดค่าเป็น 0 ซึ่งมักหมายความว่าผู้ให้บริการหรือ Google ยังไม่ได้ส่งการกำหนดค่า RCS ที่ใช้ได้มายังเลขหมายนี้ ตราบใดที่ยังเป็น 0 โดยปกติ RCS จะเปิดใช้งานไม่ได้ แม้บนเครื่องที่ไม่ได้ถูกแก้ไข</string>
@@ -52,7 +52,7 @@
     <string name="rcs_available">แฟล็กความพร้อมใช้งาน (แคช)</string>
     <string name="rcs_available_m">ตัวบ่งชี้ที่แคชไว้ซึ่งแอปข้อความเก็บไว้สำหรับหมายเลขของคุณเอง อาจยังเก่าอยู่แม้ว่า RCS จะทำงานแล้ว จึงควรเชื่อถือบรรทัดการเชื่อมต่อด้านบน</string>
     <string name="rcs_connected">การเชื่อมต่อ</string>
-    <string name="rcs_connected_m">RCS ได้รับการตั้งค่าและทำงานบนสายนี้จริงหรือไม่ โดยอ้างอิงจากการกำหนดค่าแชทและเอนจินการจัดเตรียม นี่คือสัญญาณที่เชื่อถือได้ ตัวบ่งชี้ความพร้อมใช้งานด้านล่างเป็นแคชต่อผู้ติดต่อและอาจล่าช้าได้</string>
+    <string name="rcs_connected_m">RCS ได้รับการตั้งค่าและทำงานบนเลขหมายนี้จริงหรือไม่ โดยอ้างอิงจากการกำหนดค่าแชตและเอนจินการจัดเตรียม นี่คือสัญญาณที่เชื่อถือได้ ตัวบ่งชี้ความพร้อมใช้งานด้านล่างเป็นแคชแยกตามรายชื่อและอาจล่าช้าได้</string>
     <string name="rcs_st_connected">เชื่อมต่อแล้ว</string>
     <string name="rcs_st_setup">ไม่ได้เชื่อมต่อ</string>
     <string name="rcs_st_off">ปิดอยู่</string>
@@ -61,19 +61,19 @@
     <string name="rcs_state">สถานะการจัดเตรียม (แคช)</string>
     <string name="rcs_state_m">ค่าการจัดเตรียมภายในที่แอปข้อความเก็บไว้สำหรับเลขหมายของคุณ อาจยังเป็น 0 แม้ว่า RCS จะทำงานแล้ว จึงควรเชื่อถือบรรทัดการเชื่อมต่อด้านบน</string>
     <string name="rcs_cfg_version">เวอร์ชันการกำหนดค่า</string>
-    <string name="rcs_cfg_version_m">เวอร์ชันของการกำหนดค่า RCS ที่ส่งมายังเลขหมายนี้ ค่า 0 หมายความว่ายังไม่มีการกำหนดค่าที่ใช้ได้มาถึง เลข 0 ตรงนี้เป็นเรื่องปกติเมื่อ RCS ของคุณทำงานผ่านแบ็กเอนด์ของ Google เองแทนที่จะเป็นผู้ให้บริการของคุณ</string>
+    <string name="rcs_cfg_version_m">เวอร์ชันของการกำหนดค่า RCS ที่ส่งมายังเลขหมายนี้ ค่า 0 หมายความว่ายังไม่มีการกำหนดค่าที่ใช้ได้มาถึง กรณีนี้เป็นเรื่องปกติเมื่อ RCS ของคุณทำงานผ่านแบ็กเอนด์ของ Google เองแทนที่จะเป็นผู้ให้บริการของคุณ</string>
     <string name="rcs_capable">รายชื่อที่รองรับ RCS</string>
     <string name="rcs_capable_m">จำนวนรายชื่อของคุณที่ทราบในปัจจุบันว่ารองรับแชต RCS</string>
     <string name="rcs_flag_enabled">แฟล็กฟีเจอร์ (แคช)</string>
     <string name="rcs_flag_enabled_m">แฟล็กที่แคชไว้ว่าแอปข้อความเปิดฟีเจอร์ RCS หรือไม่ อาจยังปิดอยู่แม้ว่า RCS จะทำงานแล้ว จึงควรเชื่อถือบรรทัดการเชื่อมต่อด้านบน</string>
     <string name="rcs_flag_unavailable">ถูกทำเครื่องหมายว่าไม่พร้อมใช้งาน</string>
-    <string name="rcs_flag_unavailable_m">ว่าบริการได้ทำเครื่องหมาย RCS ว่าไม่พร้อมใช้งานสำหรับเลขหมายนี้หรือไม่</string>
+    <string name="rcs_flag_unavailable_m">ว่าแบ็กเอนด์ได้ทำเครื่องหมาย RCS ว่าไม่พร้อมใช้งานสำหรับเลขหมายนี้หรือไม่</string>
     <string name="rcs_entitlement">สิทธิ์จากผู้ให้บริการ</string>
-    <string name="rcs_entitlement_m">ว่าบริการสิทธิ์ของผู้ให้บริการที่อนุญาต RCS เปิดใช้งานอยู่หรือไม่ เลข 0 ตรงนี้เป็นเรื่องปกติเมื่อ RCS ของคุณทำงานผ่านแบ็กเอนด์ของ Google เองแทนที่จะเป็นผู้ให้บริการของคุณ</string>
+    <string name="rcs_entitlement_m">ว่าบริการสิทธิ์ของผู้ให้บริการที่อนุญาต RCS เปิดใช้งานอยู่หรือไม่ ค่า 0 ตรงนี้เป็นเรื่องปกติเมื่อ RCS ของคุณทำงานผ่านแบ็กเอนด์ของ Google เองแทนที่จะเป็นผู้ให้บริการของคุณ</string>
     <string name="rcs_uce">การแสดงตน (UCE)</string>
-    <string name="rcs_uce_m">User Capability Exchange ซึ่งให้เลขหมายของคุณประกาศและค้นพบความสามารถ RCS ได้ ไม่ ตรงนี้เป็นเรื่องปกติเมื่อ RCS ของคุณทำงานผ่านแบ็กเอนด์ของ Google เองแทนที่จะเป็นผู้ให้บริการของคุณ</string>
+    <string name="rcs_uce_m">User Capability Exchange ซึ่งให้เลขหมายของคุณประกาศและค้นพบความสามารถ RCS ได้ ค่า ไม่ ตรงนี้เป็นเรื่องปกติเมื่อ RCS ของคุณทำงานผ่านแบ็กเอนด์ของ Google เองแทนที่จะเป็นผู้ให้บริการของคุณ</string>
     <string name="rcs_ims_pkg">มีบริการ IMS</string>
-    <string name="rcs_ims_pkg_m">ว่าบริการ IMS ของผู้ให้บริการที่ RCS ต้องพึ่งพานั้นติดตั้งอยู่บนอุปกรณ์หรือไม่ ไม่ ตรงนี้เป็นเรื่องปกติเมื่อ RCS ของคุณทำงานผ่านแบ็กเอนด์ของ Google เองแทนที่จะเป็นผู้ให้บริการของคุณ</string>
+    <string name="rcs_ims_pkg_m">ว่าบริการ IMS ของผู้ให้บริการที่ RCS ต้องพึ่งพานั้นติดตั้งอยู่บนอุปกรณ์หรือไม่ ค่า ไม่ ตรงนี้เป็นเรื่องปกติเมื่อ RCS ของคุณทำงานผ่านแบ็กเอนด์ของ Google เองแทนที่จะเป็นผู้ให้บริการของคุณ</string>
 
     <string name="rcs_sec_times">การประทับเวลา</string>
     <string name="rcs_cfg_updated">อัปเดตการกำหนดค่าแล้ว</string>
@@ -100,8 +100,8 @@
     <string name="rcs_magic_compose_m">ตัวช่วยเขียนของ Gemini ใน Google Messages บนเครื่อง (เขียนใหม่และแนะนำคำตอบ)</string>
     <string name="rcs_aicore">AICore</string>
     <string name="rcs_aicore_m">โมเดลบนเครื่อง (Gemini Nano ผ่าน AICore) ที่ขับเคลื่อน Magic Compose บางเครื่องใช้เอนจินอื่นหรือคลาวด์</string>
-    <string name="rcs_gemini_chat">แชท Gemini</string>
-    <string name="rcs_gemini_chat_m">การแชทกับ Gemini ภายใน Google Messages ส่งผ่าน RCS จึงต้องเชื่อมต่อ RCS</string>
+    <string name="rcs_gemini_chat">แชต Gemini</string>
+    <string name="rcs_gemini_chat_m">การแชตกับ Gemini ภายใน Google Messages ส่งผ่าน RCS จึงต้องเชื่อมต่อ RCS</string>
 
     <string name="wallet_chip_attested">รับรองแล้ว</string>
     <string name="wallet_chip_nfc">NFC</string>
@@ -133,11 +133,13 @@
     <string name="wallet_password_m">ว่าการล็อกหน้าจอของคุณถูกตัดสินว่าแข็งแรงพอสำหรับการชำระเงินหรือไม่ Wallet ต้องใช้การล็อกหน้าจอที่ปลอดภัย</string>
     <string name="wallet_token">เคยเพิ่มบัตรหรือไม่</string>
     <string name="wallet_token_m">ว่าเคยมีการตั้งค่าบัตรชำระเงินบนอุปกรณ์นี้หรือไม่</string>
-    <string name="wallet_reset_btn">รีเซ็ตการตรวจสอบความปลอดภัยของ Wallet</string>
-    <string name="wallet_reset_msg">ล้างเวลาการตรวจสอบความปลอดภัยครั้งล่าสุดของ Google Wallet ตอนนี้ เพื่อให้ตรวจสอบใหม่ในการรับรองครั้งถัดไปไหม บริการ Google Play จะรีสตาร์ทชั่วครู่</string>
+    <string name="wallet_reset_btn">ล้างการตรวจสอบความปลอดภัยของ Wallet</string>
+    <string name="wallet_reset_msg">ล้างผลการตรวจสอบความปลอดภัยที่บันทึกไว้ของ Google Wallet ตอนนี้ เพื่อให้ตรวจสอบใหม่ในการรับรองครั้งถัดไปไหม บริการ Google Play จะรีสตาร์ตชั่วครู่</string>
     <string name="wallet_reset_confirm">ล้าง</string>
     <string name="wallet_reset_cancel">ยกเลิก</string>
-    <string name="wallet_reset_info">ลบผลการรับรองที่บันทึกไว้และการประทับเวลา (last_attestation_result*) ออกจาก GMS tapandpay แล้วรีสตาร์ตบริการ Play จากนั้น Wallet จะถือว่าการตรวจสอบถึงกำหนดและรับรองใหม่ในการตรวจสอบเบื้องหลังหรือการชำระเงินครั้งถัดไป จนกว่าจะถึงตอนนั้นสถานะจะแสดงไม่ทราบ บันทึกในเครื่อง</string>
+    <string name="wallet_reset_done">ล้างการตรวจสอบความปลอดภัยของ Wallet แล้ว</string>
+    <string name="wallet_reset_failed">ไม่สามารถล้างการตรวจสอบความปลอดภัยของ Wallet ได้</string>
+    <string name="wallet_reset_info">ลบผลการรับรองที่บันทึกไว้และการประทับเวลา (last_attestation_result*) ออกจาก GMS tapandpay แล้วรีสตาร์ตบริการ Play จากนั้น Wallet จะถือว่าการตรวจสอบถึงกำหนดและรับรองใหม่ในการตรวจสอบครั้งถัดไป ซึ่งมักเป็นตอนเปิด Wallet จนกว่าจะถึงตอนนั้นสถานะจะแสดงไม่ทราบ บันทึกในเครื่อง</string>
 
     <string name="att_sec_apps">แอปที่ขอการรับรอง</string>
     <string name="att_intro">แอปเหล่านี้เพิ่งขอให้ Google Play Integrity รับรองอุปกรณ์นี้ นี่คือวิธีที่แอปธนาคารและแอปที่มีความอ่อนไหวอื่น ๆ ใช้ตัดสินว่าจะเชื่อถืออุปกรณ์ที่ตนทำงานอยู่หรือไม่</string>
@@ -146,7 +148,7 @@
     <string name="att_calls">คำขอในช่วงเวลาปัจจุบัน: %1$s</string>
     <string name="att_sec_cert">Play Protect</string>
     <string name="att_cert">ได้รับการรับรอง</string>
-    <string name="att_cert_m">Google Play รับรองอุปกรณ์นี้ว่าผ่านการรับรองหรือไม่ นี่คือการรับรอง Play Protect ที่แสดงใน Play Store</string>
+    <string name="att_cert_m">Google Play ถือว่าอุปกรณ์นี้ได้รับการรับรองหรือไม่ นี่คือการรับรอง Play Protect ที่แสดงใน Play Store</string>
     <string name="att_sec_dg">แคชการรับรอง (DroidGuard)</string>
     <string name="att_dg_intro">การรับรองที่อุปกรณ์นี้แคชไว้สำหรับ Play Integrity และ DroidGuard เวลาที่แสดงคือเวลาที่แต่ละรายการหมดอายุ</string>
     <string name="att_dg_valid">ใช้ได้ %1$s</string>
@@ -156,11 +158,11 @@
     <string name="about_see_also">ดูเพิ่มเติม</string>
     <string name="about_seealso_vdinfos_desc">ดีบักเกอร์เมธอดของอุปกรณ์ที่อ่านแต่ละรายการผ่านทุกเมธอดที่อ่านมันได้ แล้วนำมาเปรียบเทียบเคียงข้างกัน</string>
     <string name="about_seealso_vdbackup_desc">สำรองและกู้คืนแอปและข้อมูลทั้งหมดด้วย root ควบคุมทั้งหมดผ่าน WebUI</string>
-    <string name="about_seealso_copgvd_desc">ปลอมลายนิ้วมืออุปกรณ์ระดับสากลและ Play Integrity ทั้งอุปกรณ์พร้อมขอบเขตแยกตามแอปและ WebUI</string>
+    <string name="about_seealso_copgvd_desc">ปลอมลายนิ้วมืออุปกรณ์ทั้งระบบ ทั้งอุปกรณ์พร้อมขอบเขตแยกตามแอปและ WebUI</string>
     <string name="about_seealso_vddropbear_desc">เดมอน SSH แบบสแตนด์อโลนที่ทำงานด้วย root (Dropbear)</string>
     <string name="about_seealso_vdinstaller_desc">ตัวติดตั้งแบบไซด์โหลดด้วย root ที่ราบรื่น สำหรับ APK แบบเดี่ยว แบบชุด และแบบแยก พร้อมสวิตช์ตัวตรวจสอบ Play Protect และการปลอมแหล่งที่มาของการติดตั้ง</string>
     <string name="about_seealso_vdliveupdate_desc">เอนจินอัปเดตตัวเองแบบเพิ่มทีละส่วนโดยไม่ต้องแฟลช ฝังอยู่ในโมดูล KernelSU, APatch และ Magisk</string>
-    <string name="about_seealso_vdmodules_desc">บ้านและแคตตาล็อกของระบบนิเวศ Android ของ VD171.</string>
+    <string name="about_seealso_vdmodules_desc">บ้านและแคตตาล็อกของระบบนิเวศ Android ของ VD171</string>
     <string name="about_seealso_buildprop_desc">ชุดข้อมูลลายนิ้วมือ build.prop ของ Pixel</string>
     <string name="about_seealso_mtprotostore_desc">ใช้ Telegram เป็นที่เก็บอ็อบเจกต์จาก Go CLI ขนาดเล็ก</string>
     <string name="about_developer">ผู้พัฒนา</string>
@@ -180,10 +182,10 @@
     <string name="action_theme">ธีม</string>
     <string name="action_info">ข้อมูล</string>
     <string name="action_export">ส่งออก</string>
-    <string name="export_warning">รายงานจะถูกบันทึกไว้ในโฟลเดอร์ Downloads และมีรายละเอียดอุปกรณ์ของคุณ (ผู้ให้บริการ รุ่น RCS Wallet และสถานะการรับรอง) รายงานจะไม่ออกจากอุปกรณ์ของคุณ แต่แอปใดก็ตามที่เข้าถึงพื้นที่จัดเก็บได้สามารถอ่านรายงานที่นั่นได้ ดังนั้นโปรดลบออกเมื่อเสร็จแล้ว</string>
+    <string name="export_warning">รายงานมีรายละเอียดอุปกรณ์ของคุณ (ผู้ให้บริการ รุ่น RCS Wallet และสถานะการรับรอง) และจะไปเฉพาะที่ที่คุณบันทึกหรือแชร์เท่านั้น แอปใดก็ตามที่เข้าถึงพื้นที่จัดเก็บได้สามารถอ่านสำเนาที่บันทึกไว้ได้ ดังนั้นโปรดลบออกเมื่อเสร็จแล้ว</string>
     <string name="action_save">บันทึก</string>
     <string name="rcs_carrier">ผู้ให้บริการ</string>
     <string name="rcs_carrier_m">ผู้ให้บริการมือถือของเลขหมายคุณ (ชื่อและ MCC/MNC)</string>
     <string name="rcs_invalid_reason">เหตุผลที่การกำหนดค่าไม่ถูกต้อง</string>
-    <string name="rcs_invalid_reason_m">หากการกำหนดค่า RCS ไม่ถูกต้อง เหตุผลที่บริการรายงาน</string>
+    <string name="rcs_invalid_reason_m">หากการกำหนดค่า RCS ไม่ถูกต้อง เหตุผลที่แบ็กเอนด์รายงาน</string>
 </resources>

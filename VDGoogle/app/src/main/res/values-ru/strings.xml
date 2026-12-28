@@ -43,37 +43,37 @@
     <string name="root_retry">Повторить</string>
 
     <string name="rcs_chip_active">RCS</string>
-    <string name="rcs_chip_backend">Служба</string>
+    <string name="rcs_chip_backend">Бэкенд</string>
     <string name="rcs_chip_gemini">Gemini</string>
     <string name="rcs_chip_magic">Magic Compose</string>
     <string name="rcs_callout_mversion_zero">Версия конфигурации равна 0, что обычно означает, что оператор или Google ещё не доставил действительную конфигурацию RCS на эту линию. Пока значение остаётся 0, RCS, как правило, не может включиться даже на нетронутом телефоне.</string>
 
     <string name="rcs_sec_status">Состояние</string>
-    <string name="rcs_available">Флаг доступности (из кеша)</string>
+    <string name="rcs_available">Флаг доступности (из кэша)</string>
     <string name="rcs_available_m">Кэшированный признак, который приложение сообщений хранит для вашего номера. Он может оставаться устаревшим даже после того, как RCS уже работает, поэтому ориентируйтесь на строку Подключение выше.</string>
     <string name="rcs_connected">Подключение</string>
-    <string name="rcs_connected_m">Действительно ли RCS настроен и работает на этой линии, судя по конфигурации чата и движку подготовки. Это надёжный признак. Показатель доступности ниже является кэшем по каждому контакту, и он может отставать.</string>
+    <string name="rcs_connected_m">Действительно ли RCS настроен и работает на этой линии, судя по конфигурации чата и движку подготовки. Это надёжный признак. Флаг доступности ниже является кэшем по каждому контакту, и он может отставать.</string>
     <string name="rcs_st_connected">Подключено</string>
     <string name="rcs_st_setup">Не подключено</string>
     <string name="rcs_st_off">Выключено</string>
     <string name="rcs_self_number">Ваш номер RCS</string>
     <string name="rcs_self_number_m">Номер телефона, зарегистрированный для RCS на этом устройстве.</string>
-    <string name="rcs_state">Состояние подготовки (из кеша)</string>
+    <string name="rcs_state">Состояние подготовки (из кэша)</string>
     <string name="rcs_state_m">Внутреннее значение подготовки, которое приложение сообщений хранит для вашей линии. Оно может оставаться равным 0, даже когда RCS уже работает, поэтому ориентируйтесь на строку Подключение выше.</string>
     <string name="rcs_cfg_version">Версия конфигурации</string>
-    <string name="rcs_cfg_version_m">Версия конфигурации RCS, доставленной на эту линию. Значение 0 означает, что действительная конфигурация ещё не поступила. 0 здесь нормально, когда ваш RCS работает через собственный бэкенд Google, а не через оператора.</string>
+    <string name="rcs_cfg_version_m">Версия конфигурации RCS, доставленной на эту линию. Значение 0 означает, что действительная конфигурация ещё не поступила. Это нормально, когда ваш RCS работает через собственный бэкенд Google, а не через оператора.</string>
     <string name="rcs_capable">Контакты с поддержкой RCS</string>
     <string name="rcs_capable_m">Сколько ваших контактов в настоящее время известны как поддерживающие чат RCS.</string>
-    <string name="rcs_flag_enabled">Флаг функции (из кеша)</string>
+    <string name="rcs_flag_enabled">Флаг функции (из кэша)</string>
     <string name="rcs_flag_enabled_m">Кэшированный признак того, включило ли приложение сообщений функцию RCS. Он может оставаться выключенным, даже когда RCS уже работает, поэтому ориентируйтесь на строку Подключение выше.</string>
     <string name="rcs_flag_unavailable">Помечено как недоступное</string>
-    <string name="rcs_flag_unavailable_m">Пометила ли служба RCS как недоступный для этой линии.</string>
+    <string name="rcs_flag_unavailable_m">Пометил ли бэкенд RCS как недоступный для этой линии.</string>
     <string name="rcs_entitlement">Разрешение оператора</string>
-    <string name="rcs_entitlement_m">Включена ли служба разрешений оператора, которая авторизует RCS. 0 здесь нормально, когда ваш RCS работает через собственный бэкенд Google, а не через оператора.</string>
+    <string name="rcs_entitlement_m">Включена ли служба разрешений оператора, которая авторизует RCS. Значение 0 здесь нормально, когда ваш RCS работает через собственный бэкенд Google, а не через оператора.</string>
     <string name="rcs_uce">Присутствие (UCE)</string>
-    <string name="rcs_uce_m">User Capability Exchange, позволяющий вашей линии объявлять и обнаруживать возможности RCS. «Нет» здесь нормально, когда ваш RCS работает через собственный бэкенд Google, а не через оператора.</string>
+    <string name="rcs_uce_m">User Capability Exchange, позволяющий вашей линии объявлять и обнаруживать возможности RCS. Значение Нет здесь нормально, когда ваш RCS работает через собственный бэкенд Google, а не через оператора.</string>
     <string name="rcs_ims_pkg">Служба IMS присутствует</string>
-    <string name="rcs_ims_pkg_m">Установлена ли на устройстве служба IMS оператора, от которой зависит RCS. «Нет» здесь нормально, когда ваш RCS работает через собственный бэкенд Google, а не через оператора.</string>
+    <string name="rcs_ims_pkg_m">Установлена ли на устройстве служба IMS оператора, от которой зависит RCS. Значение Нет здесь нормально, когда ваш RCS работает через собственный бэкенд Google, а не через оператора.</string>
 
     <string name="rcs_sec_times">Метки времени</string>
     <string name="rcs_cfg_updated">Конфигурация обновлена</string>
@@ -118,11 +118,11 @@
     <string name="wallet_allowlist">В списке разрешённых для платежей</string>
     <string name="wallet_allowlist_m">Разрешает ли Google в настоящее время этому устройству добавлять и использовать платёжные карты. Значение выводится из сохранённых Google на этом устройстве платёжных вердиктов по каждому приложению, поэтому остаётся Неизвестно, пока какое-нибудь приложение не сделает запрос.</string>
     <string name="wallet_allowlist_count">Разрешённые платёжные приложения</string>
-    <string name="wallet_allowlist_count_m">Скольким приложениям, запросившим у Google платёжный вердикт на этом устройстве, он был разрешён, из общего числа запросивших.</string>
+    <string name="wallet_allowlist_count_m">Сколько приложений из тех, что запросили у Google платёжный вердикт на этом устройстве, получили разрешение, из общего числа запросивших.</string>
 
     <string name="wallet_sec_att">Аттестация</string>
     <string name="wallet_attested">Устройство аттестовано</string>
-    <string name="wallet_attested_m">Счёл ли Google это устройство подлинным и достаточно безопасным для хранения платёжных карт. Если здесь Нет, оплата прикосновением обычно не работает. Это последний результат, сохранённый Google на этом устройстве, поэтому он может отставать от приложения Wallet, пока Google не выполнит повторную проверку.</string>
+    <string name="wallet_attested_m">Счёл ли Google это устройство подлинным и достаточно безопасным для хранения платёжных карт. Если здесь Нет, оплата прикосновением обычно не работает. Это последний результат, сохранённый Google на этом устройстве, поэтому он может отставать от приложения Кошелёк, пока Google не выполнит повторную проверку.</string>
     <string name="wallet_attested_time">Последняя проверка</string>
     <string name="wallet_attested_time_m">Когда устройство в последний раз завершило эту проверку безопасности.</string>
     <string name="wallet_service">Служба Кошелька</string>
@@ -133,11 +133,13 @@
     <string name="wallet_password_m">Сочтена ли ваша блокировка экрана достаточно надёжной для платежей. Кошелёк требует безопасной блокировки экрана.</string>
     <string name="wallet_token">Карта когда-либо добавлялась</string>
     <string name="wallet_token_m">Была ли на этом устройстве когда-либо настроена платёжная карта.</string>
-    <string name="wallet_reset_btn">Сбросить проверку безопасности Wallet</string>
-    <string name="wallet_reset_msg">Очистить сейчас время последней проверки безопасности Google Wallet, чтобы он перепроверил при следующей аттестации? Сервисы Google Play ненадолго перезапустятся.</string>
+    <string name="wallet_reset_btn">Очистить проверку безопасности Кошелька</string>
+    <string name="wallet_reset_msg">Очистить сейчас сохранённый результат проверки безопасности Google Кошелька, чтобы он перепроверил при следующей аттестации? Сервисы Google Play ненадолго перезапустятся.</string>
     <string name="wallet_reset_confirm">Очистить</string>
     <string name="wallet_reset_cancel">Отмена</string>
-    <string name="wallet_reset_info">Удаляет сохранённый результат аттестации и его метку времени (last_attestation_result*) из GMS tapandpay и перезапускает сервисы Play. Затем Wallet считает проверку назревшей и повторно аттестует при следующей фоновой или платёжной проверке; до тех пор статус показывает Неизвестно. Записывается локально.</string>
+    <string name="wallet_reset_done">Проверка безопасности Кошелька очищена.</string>
+    <string name="wallet_reset_failed">Не удалось очистить проверку безопасности Кошелька.</string>
+    <string name="wallet_reset_info">Удаляет сохранённый результат аттестации и его метку времени (last_attestation_result*) из GMS tapandpay и перезапускает сервисы Play. Затем Кошелёк считает проверку назревшей и повторно аттестует при следующей проверке, обычно при открытии Кошелька. До тех пор статус показывает Неизвестно. Записывается локально.</string>
 
     <string name="att_sec_apps">Приложения, запросившие аттестацию</string>
     <string name="att_intro">Эти приложения недавно попросили Google Play Integrity поручиться за это устройство. Так банковские и другие чувствительные приложения решают, доверять ли устройству, на котором они работают.</string>
@@ -156,7 +158,7 @@
     <string name="about_see_also">Смотрите также</string>
     <string name="about_seealso_vdinfos_desc">Отладчик методов устройства, который читает каждый элемент всеми методами, способными его прочитать, и сравнивает их рядом.</string>
     <string name="about_seealso_vdbackup_desc">Полное резервное копирование и восстановление приложений и данных с root, полностью управляемое из WebUI.</string>
-    <string name="about_seealso_copgvd_desc">Глобальная подмена отпечатка устройства и Play Integrity, для всего устройства с охватом по приложениям и с WebUI.</string>
+    <string name="about_seealso_copgvd_desc">Глобальная подмена отпечатка устройства, для всего устройства с охватом по приложениям и с WebUI.</string>
     <string name="about_seealso_vddropbear_desc">Автономный SSH-демон с root (Dropbear).</string>
     <string name="about_seealso_vdinstaller_desc">Беспроблемный установщик с root для одиночных, пакетных и разделённых APK в обход магазина, с переключателем проверки Play Protect и подменой источника установки.</string>
     <string name="about_seealso_vdliveupdate_desc">Инкрементный движок самообновления без прошивки, встроенный в модули KernelSU, APatch и Magisk.</string>
@@ -180,10 +182,10 @@
     <string name="action_theme">Тема</string>
     <string name="action_info">Инфо</string>
     <string name="action_export">Экспорт</string>
-    <string name="export_warning">Отчёт сохраняется в папку Downloads и содержит данные вашего устройства (оператор, модель, RCS, Wallet и состояние аттестации). Он никогда не покидает ваше устройство, но любое приложение с доступом к хранилищу может прочитать его там, поэтому удалите его, когда закончите.</string>
+    <string name="export_warning">Отчёт содержит данные вашего устройства (оператор, модель, RCS, Кошелёк и состояние аттестации). Он попадает только туда, куда вы его сохраните или отправите. Сохранённую копию может прочитать любое приложение с доступом к хранилищу, поэтому удалите её, когда закончите.</string>
     <string name="action_save">Сохранить</string>
     <string name="rcs_carrier">Оператор</string>
     <string name="rcs_carrier_m">Мобильный оператор вашей линии (название и MCC/MNC).</string>
     <string name="rcs_invalid_reason">Причина недействительной конфигурации</string>
-    <string name="rcs_invalid_reason_m">Если конфигурация RCS недействительна, причина, сообщаемая службой.</string>
+    <string name="rcs_invalid_reason_m">Если конфигурация RCS недействительна, причина, сообщаемая бэкендом.</string>
 </resources>

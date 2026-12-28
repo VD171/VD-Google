@@ -43,16 +43,16 @@
     <string name="root_retry">Tentar de novo</string>
 
     <string name="rcs_chip_active">RCS</string>
-    <string name="rcs_chip_backend">Serviço</string>
+    <string name="rcs_chip_backend">Backend</string>
     <string name="rcs_chip_gemini">Gemini</string>
     <string name="rcs_chip_magic">Magic Compose</string>
     <string name="rcs_callout_mversion_zero">A versão da configuração é 0, o que normalmente significa que a operadora ou o Google ainda não entregou uma configuração RCS válida para esta linha. Enquanto ficar em 0, o RCS geralmente não liga, mesmo num aparelho intacto.</string>
 
     <string name="rcs_sec_status">Situação</string>
     <string name="rcs_available">Sinalizador de disponibilidade (cache)</string>
-    <string name="rcs_available_m">Um indicador em cache que o app de mensagens mantém para o seu próprio número. Ele pode ficar desatualizado mesmo com o RCS já funcionando, então confie na linha Conexão acima.</string>
+    <string name="rcs_available_m">Um sinalizador em cache que o app de mensagens mantém para o seu próprio número. Ele pode ficar desatualizado mesmo com o RCS já funcionando, então confie na linha Conexão acima.</string>
     <string name="rcs_connected">Conexão</string>
-    <string name="rcs_connected_m">Se o RCS está realmente configurado e funcionando nesta linha, com base na configuração de chat e no motor de provisionamento. Este é o sinal confiável. O indicador de disponibilidade abaixo é um cache por contato e pode ficar atrasado.</string>
+    <string name="rcs_connected_m">Se o RCS está realmente configurado e funcionando nesta linha, com base na configuração de chat e no motor de provisionamento. Este é o sinal confiável. O sinalizador de disponibilidade abaixo é um cache por contato e pode ficar atrasado.</string>
     <string name="rcs_st_connected">Conectado</string>
     <string name="rcs_st_setup">Não conectado</string>
     <string name="rcs_st_off">Desligado</string>
@@ -61,19 +61,19 @@
     <string name="rcs_state">Estado de provisionamento (cache)</string>
     <string name="rcs_state_m">Um valor interno de provisionamento que o app de mensagens mantém para a sua linha. Ele pode continuar em 0 mesmo com o RCS já funcionando, então confie na linha Conexão acima.</string>
     <string name="rcs_cfg_version">Versão da configuração</string>
-    <string name="rcs_cfg_version_m">Versão da configuração RCS entregue a esta linha. O valor 0 significa que nenhuma configuração válida chegou ainda. Um 0 aqui é normal quando o seu RCS passa pelo backend do próprio Google em vez da operadora.</string>
+    <string name="rcs_cfg_version_m">Versão da configuração RCS entregue a esta linha. O valor 0 significa que nenhuma configuração válida chegou ainda. Isso é normal quando o seu RCS passa pelo backend do próprio Google em vez da operadora.</string>
     <string name="rcs_capable">Contatos compatíveis com RCS</string>
     <string name="rcs_capable_m">Quantos dos seus contatos têm suporte a conversa por RCS no momento.</string>
     <string name="rcs_flag_enabled">Sinalizador de recurso (cache)</string>
     <string name="rcs_flag_enabled_m">Um sinalizador em cache que indica se o app de mensagens ligou o recurso RCS. Ele pode continuar desligado mesmo com o RCS já funcionando, então confie na linha Conexão acima.</string>
     <string name="rcs_flag_unavailable">Marcado como indisponível</string>
-    <string name="rcs_flag_unavailable_m">Se o serviço marcou o RCS como indisponível para esta linha.</string>
+    <string name="rcs_flag_unavailable_m">Se o backend marcou o RCS como indisponível para esta linha.</string>
     <string name="rcs_entitlement">Autorização da operadora</string>
-    <string name="rcs_entitlement_m">Se o serviço de autorização da operadora que libera o RCS está ativado. Um 0 aqui é normal quando o seu RCS passa pelo backend do próprio Google em vez da operadora.</string>
+    <string name="rcs_entitlement_m">Se o serviço de autorização da operadora que libera o RCS está ativado. Um valor 0 aqui é normal quando o seu RCS passa pelo backend do próprio Google em vez da operadora.</string>
     <string name="rcs_uce">Presença (UCE)</string>
-    <string name="rcs_uce_m">User Capability Exchange, que permite à sua linha anunciar e descobrir recursos de RCS. Um Não aqui é normal quando o seu RCS passa pelo backend do próprio Google em vez da operadora.</string>
+    <string name="rcs_uce_m">User Capability Exchange, que permite à sua linha anunciar e descobrir recursos de RCS. Um valor Não aqui é normal quando o seu RCS passa pelo backend do próprio Google em vez da operadora.</string>
     <string name="rcs_ims_pkg">Serviço IMS presente</string>
-    <string name="rcs_ims_pkg_m">Se o serviço IMS da operadora, do qual o RCS depende, está instalado no aparelho. Um Não aqui é normal quando o seu RCS passa pelo backend do próprio Google em vez da operadora.</string>
+    <string name="rcs_ims_pkg_m">Se o serviço IMS da operadora, do qual o RCS depende, está instalado no aparelho. Um valor Não aqui é normal quando o seu RCS passa pelo backend do próprio Google em vez da operadora.</string>
 
     <string name="rcs_sec_times">Datas e horários</string>
     <string name="rcs_cfg_updated">Configuração atualizada</string>
@@ -109,12 +109,12 @@
     <string name="wallet_sec_device">Aparelho</string>
     <string name="wallet_nfc">Hardware NFC</string>
     <string name="wallet_nfc_m">Se este aparelho tem o chip NFC necessário para pagar por aproximação.</string>
-    <string name="wallet_pkg">Google Carteira instalada</string>
-    <string name="wallet_pkg_m">Se o app Google Carteira está instalado neste aparelho.</string>
+    <string name="wallet_pkg">Carteira do Google instalada</string>
+    <string name="wallet_pkg_m">Se o app Carteira do Google está instalado neste aparelho.</string>
     <string name="wallet_pay_pkg">Google Pay instalado</string>
-    <string name="wallet_pay_pkg_m">Se o app Google Pay está instalado neste aparelho. O Google divide os pagamentos entre a Google Carteira e o Google Pay conforme o país, então você pode ter um, o outro ou os dois.</string>
+    <string name="wallet_pay_pkg_m">Se o app Google Pay está instalado neste aparelho. O Google divide os pagamentos entre a Carteira do Google e o Google Pay conforme o país, então você pode ter um, o outro ou os dois.</string>
     <string name="wallet_quick_pkg">Carteira de acesso rápido</string>
-    <string name="wallet_quick_pkg_m">Se este aparelho tem a Carteira de acesso rápido integrada, a carteira na tela de bloqueio e no menu de energia que faz parte da interface do sistema do Android. Ela está na maioria dos aparelhos e é separada dos apps Google Carteira e Google Pay.</string>
+    <string name="wallet_quick_pkg_m">Se este aparelho tem a Carteira de acesso rápido integrada, a carteira na tela de bloqueio e no menu de energia que faz parte da interface do sistema do Android. Ela está na maioria dos aparelhos e é separada dos apps Carteira do Google e Google Pay.</string>
     <string name="wallet_allowlist">Autorizado para pagamentos</string>
     <string name="wallet_allowlist_m">Se o Google permite no momento que este aparelho adicione ou use cartões de pagamento. É derivado dos veredictos de pagamento por app que o Google guardou neste aparelho, então fica Desconhecido até que algum app consulte.</string>
     <string name="wallet_allowlist_count">Apps de pagamento autorizados</string>
@@ -122,22 +122,24 @@
 
     <string name="wallet_sec_att">Atestação</string>
     <string name="wallet_attested">Aparelho atestado</string>
-    <string name="wallet_attested_m">Se o Google considerou este aparelho genuíno e seguro o bastante para guardar cartões de pagamento. Se estiver Não, o pagamento por aproximação normalmente não funciona. É o último resultado que o Google salvou neste aparelho, então pode atrasar em relação ao app Wallet até o Google reverificar.</string>
+    <string name="wallet_attested_m">Se o Google considerou este aparelho genuíno e seguro o bastante para guardar cartões de pagamento. Se estiver Não, o pagamento por aproximação normalmente não funciona. É o último resultado que o Google salvou neste aparelho, então pode atrasar em relação ao app Carteira até o Google reverificar.</string>
     <string name="wallet_attested_time">Última verificação</string>
     <string name="wallet_attested_time_m">Quando o aparelho concluiu essa verificação de segurança pela última vez.</string>
     <string name="wallet_service">Serviço da Carteira</string>
-    <string name="wallet_service_m">Se o serviço de pagamento dentro do Google Carteira está ligado.</string>
+    <string name="wallet_service_m">Se o serviço de pagamento dentro da Carteira do Google está ligado.</string>
     <string name="wallet_tapandpay">Pagar por aproximação</string>
     <string name="wallet_tapandpay_m">Se o pagamento por aproximação (contactless) está ativado.</string>
     <string name="wallet_password">Bloqueio de tela aceito</string>
     <string name="wallet_password_m">Se o seu bloqueio de tela foi considerado forte o bastante para pagamentos. A Carteira exige uma tela de bloqueio segura.</string>
     <string name="wallet_token">Cartão já adicionado</string>
     <string name="wallet_token_m">Se algum cartão de pagamento já foi provisionado neste aparelho.</string>
-    <string name="wallet_reset_btn">Limpar verificação de segurança do Wallet</string>
-    <string name="wallet_reset_msg">Limpar agora o horário da última verificação de segurança do Google Wallet, pra ele reatestar na próxima checagem? Os serviços do Google Play vão reiniciar por alguns segundos.</string>
+    <string name="wallet_reset_btn">Limpar verificação de segurança da Carteira</string>
+    <string name="wallet_reset_msg">Limpar agora o resultado salvo da verificação de segurança da Carteira do Google, para que ela verifique de novo na próxima atestação? Os serviços do Google Play vão reiniciar por alguns segundos.</string>
     <string name="wallet_reset_confirm">Limpar</string>
     <string name="wallet_reset_cancel">Cancelar</string>
-    <string name="wallet_reset_info">Apaga o resultado de atestação salvo e o timestamp (last_attestation_result*) do GMS tapandpay e reinicia o Play Services. Aí o Wallet trata a verificação como pendente e reataça na próxima checagem em segundo plano ou de pagamento; até lá o status mostra Desconhecido. Registrado localmente.</string>
+    <string name="wallet_reset_done">Verificação de segurança da Carteira limpa.</string>
+    <string name="wallet_reset_failed">Não foi possível limpar a verificação de segurança da Carteira.</string>
+    <string name="wallet_reset_info">Apaga o resultado de atestação salvo e o timestamp (last_attestation_result*) do GMS tapandpay e reinicia os serviços do Play. Aí a Carteira trata a verificação como pendente e atesta novamente na próxima checagem, normalmente quando a Carteira é aberta. Até lá o status mostra Desconhecido. Registrado localmente.</string>
 
     <string name="att_sec_apps">Apps que pediram atestação</string>
     <string name="att_intro">Estes apps pediram recentemente ao Google Play Integrity que atestasse este aparelho. É assim que apps de banco e outros apps sensíveis decidem se confiam no aparelho em que estão rodando.</string>
@@ -156,7 +158,7 @@
     <string name="about_see_also">Veja também</string>
     <string name="about_seealso_vdinfos_desc">Um depurador de métodos do aparelho que lê cada item por todos os métodos que conseguem lê-lo e compara lado a lado.</string>
     <string name="about_seealso_vdbackup_desc">Backup e restauração completos de apps e dados como root, tudo por uma WebUI.</string>
-    <string name="about_seealso_copgvd_desc">Spoofing global de fingerprint e Play Integrity do aparelho, por aparelho inteiro com escopo por app e uma WebUI.</string>
+    <string name="about_seealso_copgvd_desc">Spoofing global do fingerprint do aparelho, no aparelho inteiro com escopo por app e uma WebUI.</string>
     <string name="about_seealso_vddropbear_desc">Um daemon SSH independente com root (Dropbear).</string>
     <string name="about_seealso_vdinstaller_desc">Um instalador root de sideload sem fricção para APKs únicos, em lote e split, com interruptor do verificador do Play Protect e spoofing da fonte de instalação.</string>
     <string name="about_seealso_vdliveupdate_desc">Um motor de autoatualização sem flash e incremental embarcado em módulos KernelSU, APatch e Magisk.</string>
@@ -180,10 +182,10 @@
     <string name="action_theme">Tema</string>
     <string name="action_info">Info</string>
     <string name="action_export">Exportar</string>
-    <string name="export_warning">O relatório é salvo na pasta Downloads e contém os dados do seu aparelho (operadora, modelo, RCS, Carteira e estado da atestação). Ele nunca sai do seu aparelho, mas qualquer app com acesso ao armazenamento pode lê-lo ali, então apague-o assim que terminar.</string>
+    <string name="export_warning">O relatório contém os dados do seu aparelho (operadora, modelo, RCS, Carteira e estado da atestação). Ele só vai para onde você salvar ou compartilhar. Qualquer app com acesso ao armazenamento pode ler uma cópia salva, então apague-a assim que terminar.</string>
     <string name="action_save">Salvar</string>
     <string name="rcs_carrier">Operadora</string>
     <string name="rcs_carrier_m">A operadora da sua linha (nome e MCC/MNC).</string>
     <string name="rcs_invalid_reason">Motivo da config inválida</string>
-    <string name="rcs_invalid_reason_m">Se a configuração RCS está inválida, o motivo informado pelo serviço.</string>
+    <string name="rcs_invalid_reason_m">Se a configuração RCS está inválida, o motivo informado pelo backend.</string>
 </resources>

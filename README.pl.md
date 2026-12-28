@@ -110,11 +110,11 @@ VD Google zapisuje pojedynczy **eksport** JSON: ustrukturyzowaną, czytelną mas
 
 ## Budowanie
 
-Zawsze release, nigdy debug. Aplikacja na Androida buduje się z `VDGoogle/` poleceniem `./gradlew assembleRelease`, moduł WebUI pakuje się za pomocą `webui/package.sh`. Jedynym natywnym plikiem binarnym jest `sqlite3`, pobierany z repozytorium Termux wraz z domknięciem bibliotek i odnotowany z jego SHA-256. Zobacz [Współtworzenie](CONTRIBUTING.md), [Dołączone pliki binarne](https://github.com/VD171/VD-Google/wiki/BINARIES) oraz [wiki](https://github.com/VD171/VD-Google/wiki).
+Zawsze release, nigdy debug. Aplikacja na Androida buduje się z `VDGoogle/` poleceniem `./gradlew assembleRelease`, moduł WebUI pakuje się za pomocą `webui/package.sh`. Natywny plik binarny `sqlite3` jest kompilowany z amalgamacji SQLite w domenie publicznej za pomocą Android NDK i odnotowany z jego SHA-256. Zobacz [Współtworzenie](docs/pl/CONTRIBUTING.md), [Wbudowane pliki binarne](https://github.com/VD171/VD-Google/wiki/pl-BINARIES) oraz [wiki](https://github.com/VD171/VD-Google/wiki/pl-Home).
 
 ## Aktualizacje przyrostowe (VDLU)
 
-VD Google zawiera silnik **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** (wbudowany w `webui/vdlu/`): moduł WebUI aktualizuje się, pobierając tylko zmienione pliki (bloby adresowane treścią oraz podpisany `manifest.json`), zamiast pobierać cały `.zip` od nowa. Profil **wzmocniony** czyni podpis ed25519 obowiązkowym i blokuje downgrade, a pełny `.zip` pozostaje ważny jako zapas. Aplikacja `.apk` nie jest tym dotknięta i zachowuje odczyty na urządzeniu bez żadnych uprawnień.
+VD Google zawiera silnik **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** (wbudowany w `webui/vdlu/`): moduł WebUI aktualizuje się, pobierając tylko zmienione pliki (bloby adresowane treścią oraz podpisany `manifest.json`), zamiast pobierać cały `.zip` od nowa. Profil **hardened** czyni podpis ed25519 obowiązkowym i blokuje downgrade, a pełny `.zip` pozostaje ważny jako zapas. Aplikacja `.apk` nie jest tym dotknięta i zachowuje odczyty na urządzeniu bez żadnych uprawnień.
 
 - **Na żywo, bez ponownego flashowania**: aktualizacja jest stosowana w miejscu, gdy otwierasz WebUI, albo z karty Aktualizacje, a `service.sh` sprawdza też aktualizacje w tle przy rozruchu. Gdy żaden feed nie jest osiągalny, nic nie robi.
 - **Stan** mieszka w `/data/adb/vdgoogle/vdlu/`, poza modułem, więc przetrwa ponowne flashowanie.

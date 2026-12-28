@@ -31,120 +31,120 @@
 
 VD Google promette che niente di opaco viene distribuito al suo interno. Gira come root e
 legge il tuo stato più privato, quindi devi poter vedere esattamente cosa trasporta. Questa
-pagina elenca l'unico strumento nativo che l'app e il modulo includono, da dove proviene e
-come verificarlo.
+pagina elenca ogni strumento nativo che l'app e il modulo includono, da dove proviene
+ciascuno e come verificarlo.
 
 ## Principio
 
-VD Google include esattamente uno strumento nativo: un comando `sqlite3`, con il piccolo
-insieme di librerie condivise di cui ha bisogno. È necessario perché il SQLite del framework
-di Android non riesce ad aprire i database di altre app su alcune ROM dei produttori, il che
-farebbe sì che VD Google non legga nulla su quei dispositivi. Vedi
-[Architettura](ARCHITECTURE.md) per il perché.
+VD Google include due strumenti nativi, entrambi compilati dal sorgente. L'app e il modulo
+WebUI portano entrambi un comando `sqlite3`, necessario perché il SQLite del framework di
+Android non riesce ad aprire i database di altre app su alcune ROM dei produttori, il che
+farebbe sì che VD Google non legga nulla su quei dispositivi (vedi
+[Architettura](ARCHITECTURE.md) per il perché). Il modulo WebUI porta inoltre `ed25519-mini`,
+un piccolo verificatore di firma che il sottosistema di self-update esegue per controllare
+che ogni aggiornamento che recupera sia firmato con la chiave del progetto prima di essere
+applicato.
 
-- **Preso dall'upstream, mai da un dispositivo.** `sqlite3` e le sue librerie provengono dal
-  repository ufficiale dei pacchetti **Termux** (`packages.termux.dev/apt`), i pacchetti
-  `.deb` firmati, mai copiati da un Termux installato su qualche telefono.
-- **Gli stessi byte ovunque.** I file identici sono distribuiti nell'app (sotto
+- **Compilato dal sorgente, mai da un dispositivo.** Entrambi gli strumenti sono costruiti dal
+  loro sorgente ufficiale di dominio pubblico con l'NDK di Android, mai copiati da un telefono
+  e mai distribuiti come pacchetto precompilato. `sqlite3` è collegato solo alla libreria C
+  propria di Android, quindi non porta con sé alcuna libreria inclusa.
+- **Gli stessi byte ovunque.** Lo stesso identico `sqlite3` è distribuito nell'app (sotto
   `assets/bin/`) e nel modulo WebUI (sotto `bin/`), così entrambi leggono tramite un unico
   motore e concordano.
 - **Il checksum è l'identità.** Qualunque percorso una copia occupi, è lo strumento reale
   solo se il suo SHA-256 corrisponde al valore registrato.
 - **Una traccia di audit registrata.** Ogni directory ABI porta un `PROVENANCE.json` che
-  elenca ciascun pacchetto sorgente (nome, versione, URL, SHA-256 del `.deb`) e lo SHA-256 di
-  ogni file distribuito. Niente viene incluso senza una voce che puoi controllare.
+  registra il sorgente (versione, URL, SHA-256), i flag di compilazione, la toolchain e lo
+  SHA-256 del binario distribuito. Niente viene incluso senza una voce che puoi controllare.
 
 ## Origine
 
-`.github/scripts/build_bin.sh` assembla il payload in fase di build, senza alcun compilatore
-e senza NDK. Per ciascuna ABI:
+`.github/scripts/build_bin.sh` costruisce `sqlite3` in tre passaggi:
 
-1. legge l'indice dei pacchetti Termux e risolve il pacchetto `sqlite` più le sue dipendenze
-   transitive (`readline`, `ncurses`, `zlib`, `libandroid-support`);
-2. scarica ed estrae i file `.deb` ufficiali firmati;
-3. copia `sqlite3`, poi copia solo la chiusura delle librerie condivise di cui il binario ha
-   effettivamente bisogno (risolta con `readelf`), saltando le librerie che Android fornisce
-   sempre da sé;
-4. scrive `PROVENANCE.json`.
+1. Scarica l'**amalgamation SQLite** ufficiale da `sqlite.org`, un singolo `sqlite3.c` di
+   dominio pubblico, fissato e verificato rispetto a uno SHA-256 registrato.
+2. Lo compila per ciascuna ABI con l'NDK di Android (`clang`, API 26) nella shell a riga di comando `sqlite3`,
+   lasciando fuori le funzioni della shell interattiva (`readline`, `ncurses`), perché VD Google lo
+   esegue sempre e solo in modo non interattivo.
+3. Fa lo strip di ciascun binario e scrive il suo `PROVENANCE.json`.
 
-I binari di Termux sono collegati dinamicamente alle librerie proprie di Termux, quindi VD
-Google distribuisce quella chiusura insieme a `sqlite3` e lo esegue con `LD_LIBRARY_PATH` che
-punta alla directory `lib/` inclusa. Termux usa soname versionati (`libz.so.1`,
-`libreadline.so.8`, `libncursesw.so.6`), così non vanno mai in conflitto con le librerie
-proprie del framework Android. Il `LD_LIBRARY_PATH` è impostato solo per il processo
-`sqlite3`, mai globalmente.
+Poiché è costruito rispetto alla libreria C propria di Android (`bionic`) e nient'altro, il
+binario è autonomo: non c'è alcuna chiusura di librerie condivise da distribuire né alcun
+`LD_LIBRARY_PATH` da impostare. Le uniche funzioni compilate sono il motore di query standard,
+più FTS5, R*Tree, le funzioni matematiche e la tabella `dbstat`. Il caricamento di estensioni esterne è disabilitato.
 
 ## I file
 
-Shell a riga di comando **SQLite** upstream, pacchetto Termux **sqlite 3.54.1-1**. Un payload
-per ABI: il binario `sqlite3` più la sua chiusura di quattro librerie
-(`libreadline.so.8`, `libncursesw.so.6`, `libz.so.1`, `libandroid-support.so`). Ogni file
-distribuito, con il suo SHA-256 e la sua dimensione:
+Shell a riga di comando **SQLite** upstream, costruita dall'**amalgamation SQLite 3.55.0**. Un
+binario autonomo per ABI, senza librerie incluse. Ogni binario, con il suo SHA-256 e la sua
+dimensione:
 
 `arm64-v8a`:
 
 ```
-7aa726994d3b6316941eebd5a19e8155492281cd10d86dd9e04c9f11a400dad3  sqlite3  (1584288 bytes)
-739cf829511d71dafd6c67fdbb70f3f0c6048642ea2e1967790ee961fde14430  lib/libandroid-support.so  (20736 bytes)
-795f855f5a988d9e89116847b2c9aa03720cedbc02026259ca735be25398c4c5  lib/libncursesw.so.6  (384496 bytes)
-7437d5e30e2a326f3000286295cb9ba30a2e45f9ca5a91feba9ec12d0f1a161d  lib/libreadline.so.8  (321912 bytes)
-df5e95e3ea1ffb8f2e0dcebfc43a6c0824b6aebec11752ad8f8764123e24f8a6  lib/libz.so.1  (74056 bytes)
+d6b3c6b3078bb272ea669a7392830c014ea70292428a5ecda0fe92e51e19f851  sqlite3  (1817320 bytes)
 ```
 
 `armeabi-v7a`:
 
 ```
-ca1f5837b178a4b08b10baba585e80565b83ebe269d60770795cb8aa3bd3e053  sqlite3  (1079112 bytes)
-2d569da2ffc5515fd4d634f22ab5d13c2686d38e8869ceed847ad3319c6bf999  lib/libandroid-support.so  (17384 bytes)
-e7c301bc235e39984ab71f1906b00cc8cdfaea3451207597bc96132c8e247ca9  lib/libncursesw.so.6  (255700 bytes)
-9151947397181668cc3cf5bdb9560f0e1b299d7b43bf2b5b65fc236de081c5b8  lib/libreadline.so.8  (206236 bytes)
-fcf98d0343a3bc6326e08f92ca30f7a456eca87aa3834c05c1042a1c2daedeac  lib/libz.so.1  (56048 bytes)
+9f0b72b528f4da92a25dd4a8509b061837fdc6f6813b528ac5eaf00fdb639e60  sqlite3  (1852416 bytes)
 ```
 
 `x86`:
 
 ```
-9b936d8539634249836b7bfb1b51b68f108f94b5cf3b9e02bab8cbb4a222250c  sqlite3  (1637296 bytes)
-b1004239a469cb492b683f28f1b59d525cb40715be6bcb51bf86c3351c0b59d8  lib/libandroid-support.so  (19656 bytes)
-e3a0c521443635effaf29bbd3387b080e960b86fea2a50c2c49cd74ead637079  lib/libncursesw.so.6  (357980 bytes)
-026876da62e303293d2ea3e33f14231964a02a12a93b076938d9589392323b73  lib/libreadline.so.8  (268876 bytes)
-1b5e10b598b40dedac5c51636067c1f94f8b83b643912bc5ad2b8d0b15d7552f  lib/libz.so.1  (77892 bytes)
+b743ecf324a24a2c5efc1cdcbf1ffbbde880a585f108b50009efb0ef15e2c43a  sqlite3  (1843144 bytes)
 ```
 
 `x86_64`:
 
 ```
-70ef3fff45e735859d139fb893300cdf7d4cf371030c7d2e6fc3dc737de0642c  sqlite3  (1612376 bytes)
-f0f44e60090b07b3536729993fad94bb6127ff1c6f70188f5c6dab6a33b85dda  lib/libandroid-support.so  (20640 bytes)
-79789fd21d13b82fa87d6373382c815b3d97838962351ab3ec2f7f77edf79c09  lib/libncursesw.so.6  (384896 bytes)
-f8b0eb7ef121241c400824c0cc59e1eb2c02ca8901d526d428d41ee20fc40a13  lib/libreadline.so.8  (308584 bytes)
-9ac487f65c341194dd285b5cdb5464190552813800d78379953a45023d5b2a34  lib/libz.so.1  (82824 bytes)
+42681d444695222dbcac4ae66b067ae82fd3c83392e4c066b3cf167a3ea63186  sqlite3  (1863496 bytes)
 ```
 
 Gli stessi checksum sono registrati in ciascun `bin/<abi>/PROVENANCE.json`, che è distribuito
 accanto al binario.
+
+## Il verificatore degli aggiornamenti
+
+Il modulo WebUI distribuisce anche `ed25519-mini`, un piccolo binario per ABI, sotto
+`webui/vdlu/verify/<abi>/`. È il verificatore che il sottosistema di self-update esegue per
+controllare la firma Ed25519 di ogni aggiornamento prima di applicarlo. Non viene installato
+nulla che la chiave del progetto non abbia firmato. Come `sqlite3`, è compilato dal sorgente
+(TweetNaCl 20140427, dominio pubblico) con l'NDK di Android, e ogni directory ABI porta il
+proprio `PROVENANCE.json` (URL del sorgente, versione, flag di build, toolchain, SHA-256). Il suo sorgente e il suo script di build si trovano nel repository [VDLiveUpdate](https://github.com/VD171/VDLiveUpdate).
+
+Ogni verificatore distribuito, con il suo SHA-256 e la sua dimensione:
+
+```
+e1162dab26b6cfb6dfe5dd144ef7d03c767c22b9ed97bbaedcf502bdb9e0cf30  arm64-v8a/ed25519-mini  (18120 bytes)
+0ad2c891553f9e340544a4a16dd44af8b67dde02c030a29c457708c75d44a608  armeabi-v7a/ed25519-mini  (25304 bytes)
+4d7a1455c8b3380283dd19e627c3480dca195a5be94b3899b50bf1d4fb9f47bb  x86/ed25519-mini  (25832 bytes)
+b6e0cc5cdc3ba1b696721715470a3a7b49fcc9af897a679df891a288d745a42d  x86_64/ed25519-mini  (25232 bytes)
+```
 
 ## Verificalo tu stesso
 
 Da un checkout del sorgente, verifica ogni file distribuito:
 
 ```sh
-sha256sum VDGoogle/app/src/main/assets/bin/*/sqlite3 VDGoogle/app/src/main/assets/bin/*/lib/* \
-          VDGoogle/webui/bin/*/sqlite3 VDGoogle/webui/bin/*/lib/*
+sha256sum VDGoogle/app/src/main/assets/bin/*/sqlite3 VDGoogle/webui/bin/*/sqlite3 \
+          VDGoogle/webui/vdlu/verify/*/ed25519-mini
 ```
 
-Ogni hash deve corrispondere all'elenco qui sopra, e le copie dell'app e della WebUI devono
-corrispondere tra loro. Per verificare l'intero payload da capo a fondo, riscarica gli URL
-dei `.deb` fissati elencati in ciascun `PROVENANCE.json`, estraili e confronta i valori
-SHA-256 dei file.
+Ogni hash deve corrispondere all'elenco qui sopra, e le copie di `sqlite3` dell'app e della
+WebUI devono corrispondere tra loro. Per verificare uno strumento da capo a fondo, riscarica
+il sorgente fissato elencato nel suo `PROVENANCE.json`, verificane lo SHA-256, ricompilalo con
+i flag e la toolchain registrati e confronta il risultato con il binario distribuito. La build di `sqlite3` è riproducibile: lo stesso sorgente, gli stessi flag e la stessa revisione dell'NDK danno gli stessi byte, qualunque sia la directory in cui viene compilato.
 
 ## Integrità al momento dell'installazione
 
 Il modulo WebUI verifica sé stesso durante l'installazione. Ogni file incluso è distribuito
-accanto a un compagno `.sha256`, e `customize.sh` ne verifica ciascuno prima di toccare il
-sistema, se un file è stato corrotto o lo `.zip` è stato troncato durante il trasferimento,
+accanto a un compagno `.sha256`, e `customize.sh` ne verifica ciascuno prima di toccare il sistema. Se un file è stato corrotto o lo `.zip` è stato troncato durante il trasferimento,
 l'installazione viene interrotta con un messaggio chiaro invece di installare un payload
-danneggiato. Il controllo viene saltato in modo sicuro sul raro dispositivo il cui recovery
+danneggiato. Il controllo viene saltato in modo sicuro sul raro dispositivo la cui shell
 non dispone di un `sha256sum` che comprenda `-c`.
 
 ## A cosa serve
@@ -152,7 +152,7 @@ non dispone di un `sha256sum` che comprenda `-c`.
 `sqlite3` viene eseguito come root, contro una copia di un database messa da parte,
 puramente per **leggere**. Non viene mai usato per scrivere su alcun database di Google. Il
 suo unico compito è permettere a VD Google di leggere gli stessi valori su ogni dispositivo.
-Nessun altro binario nativo è incluso.
+L'unico altro binario incluso è il verificatore `ed25519-mini` descritto sopra. Il modulo WebUI contiene anche `etc/vdgoogle_helper.dex`, un piccolo helper compilato da `VDGoogle/dex/` in questo repository quando viene costruita la release, usato solo per mostrare i nomi e le icone delle app nell'elenco Attestazioni. L'app contiene anche due piccole librerie aggiunte durante la build dell'APK: `libksusu.so`, compilata da `ksusu.c` in questo repository, e `libandroidx.graphics.path.so`, parte di AndroidX di Google.
 
 <!-- doc-footer -->
 

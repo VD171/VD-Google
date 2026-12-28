@@ -110,7 +110,7 @@ VD Google menulis satu **ekspor** JSON: cuplikan terstruktur dan terbaca mesin t
 
 ## Build
 
-Selalu release, tidak pernah debug. Aplikasi Android dibangun dari `VDGoogle/` dengan `./gradlew assembleRelease`, modul WebUI dikemas dengan `webui/package.sh`. Satu-satunya biner native adalah `sqlite3`, diambil dari repositori Termux beserta penutup pustakanya dan dicatat dengan SHA-256-nya. Lihat [Berkontribusi](CONTRIBUTING.md), [Biner bawaan](https://github.com/VD171/VD-Google/wiki/BINARIES), dan [wiki](https://github.com/VD171/VD-Google/wiki).
+Selalu release, tidak pernah debug. Aplikasi Android dibangun dari `VDGoogle/` dengan `./gradlew assembleRelease`, modul WebUI dikemas dengan `webui/package.sh`. Biner native `sqlite3` dikompilasi dari amalgamation SQLite domain-publik dengan Android NDK dan dicatat dengan SHA-256-nya. Lihat [Berkontribusi](docs/id/CONTRIBUTING.md), [Biner yang disertakan](https://github.com/VD171/VD-Google/wiki/id-BINARIES), dan [wiki](https://github.com/VD171/VD-Google/wiki/id-Home).
 
 ## Pembaruan inkremental (VDLU)
 

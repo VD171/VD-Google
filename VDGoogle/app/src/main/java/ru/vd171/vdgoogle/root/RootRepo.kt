@@ -81,11 +81,14 @@ object RootRepo {
         }
     }
     suspend fun exists(path: String): Boolean = onIpc { it.exists(path) } ?: false
-    suspend fun exec(cmd: String): String? = onIpc { it.exec(cmd) }
+    suspend fun exec(cmd: String, timeoutSeconds: Int = 13): String? =
+        onIpc((timeoutSeconds + 2) * 1000L) { it.exec(cmd, timeoutSeconds) }
     suspend fun queryDb(dbPath: String, sql: String): List<String> =
         onIpc { it.queryDb(dbPath, sql) } ?: emptyList()
 
-    private suspend fun <T> onIpc(block: (IRootIpc) -> T): T? = withContext(Dispatchers.IO) {
-        ipc?.let { c -> withTimeoutOrNull(15_000) { runCatching { block(c) }.getOrNull() } }
+    suspend fun dropCopies() { onIpc { it.dropCopies() } }
+
+    private suspend fun <T> onIpc(timeoutMs: Long = 15_000, block: (IRootIpc) -> T): T? = withContext(Dispatchers.IO) {
+        ipc?.let { c -> withTimeoutOrNull(timeoutMs) { runCatching { block(c) }.getOrNull() } }
     }
 }

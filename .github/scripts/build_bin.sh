@@ -22,131 +22,107 @@
 #  E-mail         : vd.priv8@pm.me
 # ======================================================================
 #
-#  Assemble bin/<abi>/sqlite3 (+ its shared-library closure) by FETCHING the
-#  prebuilt sqlite package from the official Termux package REPOSITORY
-#  (packages.termux.dev/apt) - the signed .debs, never from a Termux installed on
-#  some Android device. VD Google needs exactly one native tool, sqlite3, to read
-#  Google's databases the same way on every device (see docs/ARCHITECTURE.md).
+#  Build bin/<abi>/sqlite3 by COMPILING the official SQLite amalgamation (public
+#  domain, a single sqlite3.c) with the Android NDK, for each ABI. Nothing
+#  prebuilt and nothing from a device: the source is fetched from sqlite.org,
+#  pinned and verified by SHA-256, then compiled. The result is linked only
+#  against the Android C library (bionic), so there is no shared-library closure
+#  to ship and no LD_LIBRARY_PATH to set. The interactive-shell features
+#  (readline, ncurses) are not built, VD Google only ever runs sqlite3
+#  non-interactively to read Google's databases the same way on every device
+#  (see docs/ARCHITECTURE.md). A PROVENANCE.json per ABI records the source (url,
+#  version, sha256), the compile flags, the toolchain, and the binary sha256.
 #
-#  For each ABI: resolve the sqlite package + its transitive Depends from the
-#  Termux Packages index, download and extract the .debs, copy sqlite3, then copy
-#  ONLY the shared-library closure it needs (resolved with readelf) into bin/<abi>/lib.
-#  The binary runs standalone once those libs ship alongside it and the caller sets
-#  LD_LIBRARY_PATH=bin/<abi>/lib (Termux uses versioned sonames, so no clash with
-#  the Android framework's own libraries). A PROVENANCE.json per ABI records the
-#  source .deb (url, version, sha256) and the sha256 of every shipped file.
+#  The same binary is mirrored into the app's assets/bin, so the app and the
+#  WebUI module carry a byte-identical sqlite3.
 #
-#  The same tree is mirrored into the app's assets/bin, so the app and the WebUI
-#  module carry byte-identical binaries and libraries.
+#  The API level equals the module's minimum (Android 8.0). Above it the NDK packs
+#  relocations in a format (RELR) that the Android 8 linker cannot apply.
 #
-#  Requirements: curl, ar (binutils), tar, xz, zstd, readelf. No NDK, no compiler.
+#  Compiled from inside the source directory with relative names, so no build path
+#  leaks into the binary and the same source, flags and NDK give the same bytes.
+#
+#  Requirements: curl, unzip, sha256sum, and the Android NDK pinned below. Set NDK
+#  or ANDROID_NDK_HOME to the NDK path.
 
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 OUT_BASE="$ROOT/VDGoogle/webui/bin"
 MIRROR_BASE="$ROOT/VDGoogle/app/src/main/assets/bin"
 if [ -z "${WORK:-}" ]; then WORK="$(mktemp -d)"; trap 'rm -rf "$WORK"' EXIT; fi
-REPO="${TERMUX_REPO:-https://packages.termux.dev/apt/termux-main}"
 
-termux_arch() { case "$1" in
-  arm64-v8a) echo aarch64 ;; armeabi-v7a) echo arm ;;
-  x86_64) echo x86_64 ;; x86) echo i686 ;;
-esac; }
+NDK_REV="29.0.14206865"
+NDK="${NDK:-${ANDROID_NDK_HOME:-${ANDROID_NDK_ROOT:-}}}"
+[ -n "$NDK" ] || { echo "set NDK or ANDROID_NDK_HOME to Android NDK $NDK_REV" >&2; exit 1; }
+[ "$(sed -n 's/^Pkg.Revision *= *//p' "$NDK/source.properties")" = "$NDK_REV" ] || { echo "ERROR this build is pinned to NDK $NDK_REV" >&2; exit 1; }
+TC="$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin"
+
+SQLITE_URL="https://sqlite.org/2026/sqlite-amalgamation-3550000.zip"
+SQLITE_VERSION="3.55.0"
+SQLITE_SHA256="c3408626159420e3096ff78825648787eb92e3e1250ecbae1ea096cfeb1fd782"
+API=26
+CFLAGS="-O2 -ffunction-sections -fdata-sections -Wl,--gc-sections -DSQLITE_THREADSAFE=0 -DSQLITE_ENABLE_FTS5 -DSQLITE_ENABLE_RTREE -DSQLITE_ENABLE_MATH_FUNCTIONS -DSQLITE_ENABLE_DBSTAT_VTAB -DSQLITE_OMIT_LOAD_EXTENSION"
 
 ABIS="arm64-v8a armeabi-v7a x86 x86_64"
-TOOL_PKGS="sqlite"
-WANT_BINS="sqlite3"
-BIONIC="libc.so libm.so libdl.so liblog.so libandroid.so libz.so libselinux.so libc++.so libc++_shared.so libstdc++.so libEGL.so libnativehelper.so libbinder.so"
-
-pkgfield() { awk -v p="$1" -v f="$2" '
-    $1=="Package:" {cur=$2}
-    cur==p && $1==f":" {$1=""; sub(/^ /,""); print; exit}' "$3"; }
+triple_for() { case "$1" in
+  arm64-v8a) echo aarch64-linux-android ;; armeabi-v7a) echo armv7a-linux-androideabi ;;
+  x86) echo i686-linux-android ;; x86_64) echo x86_64-linux-android ;;
+esac; }
 
 sha() { { sha256sum "$1" 2>/dev/null || true; } | cut -d' ' -f1; }
 
+SRC="$WORK/src"; mkdir -p "$SRC"
+curl -fsSL "$SQLITE_URL" -o "$WORK/amalg.zip"
+got="$(sha "$WORK/amalg.zip")"
+[ "$got" = "$SQLITE_SHA256" ] || { echo "ERROR amalgamation sha256 mismatch: got $got want $SQLITE_SHA256" >&2; exit 1; }
+unzip -oq "$WORK/amalg.zip" -d "$SRC"
+AMALG="$(dirname "$(find "$SRC" -name sqlite3.c | head -1)")"
+{ [ -f "$AMALG/sqlite3.c" ] && [ -f "$AMALG/shell.c" ]; } || { echo "ERROR amalgamation missing sqlite3.c/shell.c" >&2; exit 1; }
+
 write_provenance() {
-  local abi="$1" out="$OUT_BASE/$abi" w="$WORK/$abi" f rel first=1
-  {
-    printf '{\n'
-    printf '  "abi": "%s",\n' "$abi"
-    printf '  "generated_utc": "%s",\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-    printf '  "policy": "sqlite3 and its libraries are fetched at build time from the official Termux apt repository, never from a device. Audit: re-fetch the pinned sources, extract, and compare the file sha256 values.",\n'
-    printf '  "sources": [\n'
-    [ -s "$w/src.jsonl" ] && sed -e 's/^/    /' -e '$!s/$/,/' "$w/src.jsonl"
-    printf '  ],\n'
-    printf '  "files": [\n'
-    for f in "$out"/* "$out"/lib/*; do
-      [ -f "$f" ] || continue
-      case "$f" in */.gitkeep|*/PROVENANCE.json) continue ;; esac
-      rel="${f#"$out"/}"
-      [ "$first" = 1 ] || printf ',\n'; first=0
-      printf '    {"path": "%s", "bytes": %s, "sha256": "%s"}' "$rel" "$(stat -c%s "$f")" "$(sha "$f")"
-    done
-    printf '\n  ]\n}\n'
-  } > "$out/PROVENANCE.json"
-  echo "  provenance: $out/PROVENANCE.json ($(grep -c '"sha256"' "$out/PROVENANCE.json") files, $(grep -c '"version"' "$out/PROVENANCE.json") source packages)"
+  local abi="$1" out="$OUT_BASE/$abi"
+  cat > "$out/PROVENANCE.json" <<EOF
+{
+  "abi": "$abi",
+  "generated_utc": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
+  "policy": "sqlite3 is compiled from the official SQLite amalgamation (public domain), pinned and verified by sha256, with the Android NDK. It is linked only against bionic, there is no shared-library closure. The interactive-shell features (readline, ncurses) are not built. Audit: re-fetch the pinned amalgamation, verify its sha256, compile with the recorded flags and toolchain, and compare the binary sha256.",
+  "source": {
+    "type": "sqlite-amalgamation",
+    "version": "$SQLITE_VERSION",
+    "url": "$SQLITE_URL",
+    "zip_sha256": "$SQLITE_SHA256"
+  },
+  "build": {
+    "toolchain": "Android NDK $NDK_REV clang, api $API",
+    "cflags": "$CFLAGS",
+    "command": "clang \$CFLAGS -o sqlite3 shell.c sqlite3.c -lm; llvm-strip sqlite3"
+  },
+  "files": [
+    {"path": "sqlite3", "bytes": $(stat -c%s "$out/sqlite3"), "sha256": "$(sha "$out/sqlite3")"}
+  ]
+}
+EOF
+  echo "  provenance: $out/PROVENANCE.json"
 }
 
 build_abi() {
-  local abi="$1" arch; arch="$(termux_arch "$abi")"
-  local out="$OUT_BASE/$abi"; local w="$WORK/$abi"; local prefix="$w/prefix"
-  rm -rf "$out/lib"; mkdir -p "$out/lib" "$w/deb" "$prefix"
-  echo "== $abi ($arch) =="
-
-  local idx="$w/Packages"
-  curl -fsSL "$REPO/dists/stable/main/binary-$arch/Packages" -o "$idx"
-
-  local seen="" queue="$TOOL_PKGS" pkg dep deps
-  while [ -n "$queue" ]; do
-    pkg="${queue%% *}"; queue="${queue#"$pkg"}"; queue="${queue# }"
-    case " $seen " in *" $pkg "*) continue ;; esac; seen="$seen $pkg"
-    deps="$(pkgfield "$pkg" Depends "$idx" | tr ',' ' ' | sed 's/([^)]*)//g')"
-    for dep in $deps; do queue="$queue $dep"; done
-  done
-
-  : > "$w/src.jsonl"
-  for pkg in $seen; do
-    local fn ver; fn="$(pkgfield "$pkg" Filename "$idx")"; [ -n "$fn" ] || continue
-    curl -fsSL "$REPO/$fn" -o "$w/deb/$pkg.deb"
-    ver="$(pkgfield "$pkg" Version "$idx")"
-    printf '{"type": "termux-deb", "package": "%s", "version": "%s", "url": "%s", "deb_sha256": "%s"}\n' \
-      "$pkg" "$ver" "$REPO/$fn" "$(sha "$w/deb/$pkg.deb")" >> "$w/src.jsonl"
-    ( cd "$w/deb" && ar p "$pkg.deb" data.tar.xz 2>/dev/null | tar -xJ -C "$prefix" 2>/dev/null \
-      || ar p "$pkg.deb" data.tar.gz 2>/dev/null | tar -xz -C "$prefix" 2>/dev/null \
-      || ar p "$pkg.deb" data.tar.zst 2>/dev/null | tar --zstd -x -C "$prefix" 2>/dev/null ) || true
-  done
-  local U="$prefix/data/data/com.termux/files/usr"
-
-  local missing=""
-  for b in $WANT_BINS; do
-    if [ -e "$U/bin/$b" ]; then cp -Lf "$U/bin/$b" "$out/$b"; chmod 0755 "$out/$b"
-    else missing="$missing $b"; fi
-  done
-  [ -n "$missing" ] && { echo "  ERROR missing bins:$missing" >&2; return 1; }
-
-  local lqueue="" seenlib=""
-  for b in $WANT_BINS; do [ -f "$out/$b" ] && lqueue="$lqueue $out/$b"; done
-  while [ -n "$lqueue" ]; do
-    f="${lqueue%% *}"; lqueue="${lqueue#"$f"}"; lqueue="${lqueue# }"
-    for n in $(readelf -d "$f" 2>/dev/null | sed -n 's/.*(NEEDED).*\[\(.*\)\]/\1/p'); do
-      case " $BIONIC " in *" $n "*) continue ;; esac
-      case " $seenlib " in *" $n "*) continue ;; esac
-      [ -f "$U/lib/$n" ] || continue
-      seenlib="$seenlib $n"; cp "$U/lib/$n" "$out/lib/$n"; lqueue="$lqueue $out/lib/$n"
-    done
-  done
-
-  echo "  bin: sqlite3 ($(stat -c%s "$out/sqlite3") bytes)"
-  echo "  libs: $(ls "$out/lib" | wc -l) ($(du -sh "$out/lib" | cut -f1)): $(ls "$out/lib" | tr '\n' ' ')"
+  local abi="$1" triple; triple="$(triple_for "$abi")"
+  local out="$OUT_BASE/$abi"
+  rm -rf "$out/lib"; mkdir -p "$out"
+  echo "== $abi ($triple$API) =="
+  # shellcheck disable=SC2086
+  ( cd "$AMALG" && "$TC/${triple}${API}-clang" $CFLAGS -o "$out/sqlite3" shell.c sqlite3.c -lm )
+  "$TC/llvm-strip" "$out/sqlite3"
+  chmod 0755 "$out/sqlite3"
+  if "$TC/llvm-readelf" -d "$out/sqlite3" | grep -q RELR; then echo "  ERROR $abi: RELR relocations need a newer Android than API $API" >&2; return 1; fi
+  echo "  bin: sqlite3 ($(stat -c%s "$out/sqlite3") bytes), NEEDED: $("$TC/llvm-readelf" -d "$out/sqlite3" | sed -n 's/.*(NEEDED).*\[\(.*\)\]/\1/p' | tr '\n' ' ')"
 }
 
 for abi in $ABIS; do build_abi "$abi"; write_provenance "$abi"; done
 
-# mirror the exact tree into the app's assets/bin (app and WebUI stay byte-identical)
 for abi in $ABIS; do
   rm -rf "${MIRROR_BASE:?}/$abi"; mkdir -p "$MIRROR_BASE/$abi"
   cp -a "$OUT_BASE/$abi/." "$MIRROR_BASE/$abi/"
 done
 
-echo "done. sqlite3 + lib closure under $OUT_BASE/<abi>/ and $MIRROR_BASE/<abi>/"
-echo "runtime sets LD_LIBRARY_PATH=bin/<abi>/lib; PROVENANCE.json ships the audit trail"
+echo "done. self-contained sqlite3 under $OUT_BASE/<abi>/ and $MIRROR_BASE/<abi>/ (no lib closure, no LD_LIBRARY_PATH)"

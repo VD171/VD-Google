@@ -25,7 +25,7 @@ Usage:
 Produces <out_dir>/manifest.json (canonical, UNSIGNED) and <out_dir>/blobs/<sha256>[.gz].
 The manifest carries empty "key_id" and "sig" placeholders; run vdlu-sign afterwards.
 Determinism: files are sorted by path; set SOURCE_DATE_EPOCH for a reproducible `built`.
-See INTERFACES.md §3 and producer/README.md.
+See docs/INTERFACES.md §3 and docs/PRODUCER.md.
 """
 import argparse
 import datetime
@@ -143,6 +143,8 @@ def walk_files(tree):
         for name in files:
             ap = os.path.join(dp, name)
             rel = os.path.relpath(ap, tree).replace(os.sep, "/")
+            if any(c in rel for c in "\\\"\t\n\r"):
+                raise SystemExit("vdlu-pack: a path with a backslash, quote, tab or newline cannot travel in a manifest: %r" % rel)
             reason = exclusion_reason(rel)
             if reason is not None:
                 log(reason)
@@ -159,13 +161,29 @@ def walk_files(tree):
     return out
 
 
+def module_prop_version(tree):
+    """The human version string from the module's module.prop (KSU 'version=' line), or None.
+    Checked at the tree root and at module/ (the two common packaging layouts)."""
+    for mp in (os.path.join(tree, "module.prop"), os.path.join(tree, "module", "module.prop")):
+        try:
+            with open(mp, "r", encoding="utf-8", errors="replace") as fh:
+                for line in fh:
+                    if line.startswith("version="):
+                        return line.split("=", 1)[1].strip() or None
+        except OSError:
+            continue
+    return None
+
+
 def main():
     ap = argparse.ArgumentParser(prog="vdlu-pack", add_help=True)
     ap.add_argument("module_tree_dir")
     ap.add_argument("out_dir")
     ap.add_argument("module_id")
     ap.add_argument("version", type=int)
-    ap.add_argument("--version-name", default=None)
+    ap.add_argument("--version-name", default=None,
+                    help="human version shown in the VDLU widget; default = module.prop version=, "
+                         "else v<versionCode>")
     ap.add_argument("--channel", default="stable")
     ap.add_argument("--prev", default=None, help="previous manifest.json to compute delete[]")
     ap.add_argument("--engine-min", type=int, default=3)
@@ -220,11 +238,40 @@ def main():
                          if f["path"] not in now_paths
                          and exclusion_reason(f["path"]) is None)
 
+    # version_name is the HUMAN version shown in the VDLU widget. Default it from the module's
+    # module.prop version= (e.g. v6.25-vd), NOT the raw versionCode: a baseline packed without
+    # --version-name used to ship "v<versionCode>" (e.g. v602500) into the widget on fresh installs.
+    mp_ver = module_prop_version(tree)
+    if a.version_name is not None:
+        vname = a.version_name
+    elif mp_ver:
+        vname = mp_ver
+    else:
+        vname = "v%d" % a.version
+    # Refuse to ship the raw versionCode (e.g. v602500) as version_name, the HUMAN version the VDLU
+    # widget shows. Fires on the omission-without-module.prop-version and on an explicit --version-name
+    # that is the bare versionCode; allowed only when the module's own version= genuinely IS that string.
+    if vname == "v%d" % a.version and vname != mp_ver:
+        log("ERROR: version_name would be %r (the raw versionCode), which the VDLU widget shows as the "
+            "human version; module.prop version= is %r. Refusing to pack. Pass --version-name or set a "
+            "'version=' in module.prop." % (vname, mp_ver))
+        return 2
+
+    # The verifier accepts no quote, backslash or control character in version_name (it is the last
+    # field, right after the signature): a manifest packed with one could be signed and never verified.
+    if len(vname.encode("utf-8")) > 128:
+        log("ERROR: version_name is %d bytes, over the 128 a version label may take." % len(vname.encode("utf-8")))
+        return 2
+    if any(c in '"\\' or ord(c) < 0x20 for c in vname):
+        log("ERROR: version_name %r holds a quote, backslash or control character, which the device "
+            "verifier rejects. Refusing to pack." % vname)
+        return 2
+
     manifest = {
         "schema": 1,
         "module": a.module_id,
         "version": a.version,
-        "version_name": a.version_name if a.version_name is not None else "v%d" % a.version,
+        "version_name": vname,
         "built": iso_built(),
         "engine_min": a.engine_min,
         "key_id": "",
@@ -235,7 +282,7 @@ def main():
     }
 
     # Canonical store form: compact, sorted keys, UTF-8 (the exact bytes vdlu-sign hashes
-    # after stripping "sig"). See producer/README.md.
+    # after stripping "sig"). See docs/PRODUCER.md.
     text = json.dumps(manifest, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     mpath = os.path.join(out, "manifest.json")
     tmp = mpath + ".tmp"

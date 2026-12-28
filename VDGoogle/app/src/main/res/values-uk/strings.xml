@@ -42,7 +42,7 @@
     <string name="action_info">Відомості</string>
     <string name="action_save">Зберегти</string>
     <string name="action_export">Експортувати</string>
-    <string name="export_warning">Звіт зберігається в папку Downloads і містить дані вашого пристрою (оператор, модель, RCS, Wallet і стан атестації). Він ніколи не залишає ваш пристрій, але будь-який застосунок із доступом до сховища може прочитати його там, тож видаліть його, щойно закінчите.</string>
+    <string name="export_warning">Звіт містить дані вашого пристрою (оператор, модель, RCS, Гаманець і стан атестації). Він потрапляє лише туди, куди ви його збережете або надішлете. Збережену копію може прочитати будь-який додаток із доступом до сховища, тож видаліть її, щойно закінчите.</string>
     <string name="action_language">Мова</string>
     <string name="lang_title">Виберіть мову</string>
     <string name="lang_system">Типова мова системи</string>
@@ -54,7 +54,7 @@
     <string name="root_retry">Повторити спробу</string>
 
     <string name="rcs_chip_active">RCS</string>
-    <string name="rcs_chip_backend">Служба</string>
+    <string name="rcs_chip_backend">Бекенд</string>
     <string name="rcs_chip_gemini">Gemini</string>
     <string name="rcs_chip_magic">Magic Compose</string>
     <string name="rcs_callout_mversion_zero">Версія конфігурації дорівнює 0. Зазвичай це означає, що оператор або Google ще не надіслав чинну конфігурацію RCS для цієї SIM-картки. Поки значення залишається 0, RCS зазвичай не вдається активувати навіть на пристрої без модифікацій.</string>
@@ -70,21 +70,21 @@
     <string name="rcs_self_number">Ваш номер RCS</string>
     <string name="rcs_self_number_m">Номер телефону, зареєстрований для RCS на цьому пристрої.</string>
     <string name="rcs_state">Стан активації (кешовано)</string>
-    <string name="rcs_state_m">Внутрішнє значення активації, яке додаток Повідомлення зберігає для вашої лінії. Воно може лишатися нульовим, навіть коли RCS вже працює. Тому орієнтуйтеся на стан підключення вище.</string>
+    <string name="rcs_state_m">Внутрішнє значення активації, яке додаток Повідомлення зберігає для вашої SIM-картки. Воно може лишатися нульовим, навіть коли RCS вже працює. Тому орієнтуйтеся на стан підключення вище.</string>
     <string name="rcs_cfg_version">Версія конфігурації</string>
-    <string name="rcs_cfg_version_m">Версія конфігурації RCS, отриманої для цієї SIM-картки. Значення 0 означає, що чинну конфігурацію ще не отримано. 0 тут нормально, коли ваш RCS працює через власний бекенд Google, а не через оператора.</string>
+    <string name="rcs_cfg_version_m">Версія конфігурації RCS, отриманої для цієї SIM-картки. Значення 0 означає, що чинну конфігурацію ще не отримано. Це нормально, коли ваш RCS працює через власний бекенд Google, а не через оператора.</string>
     <string name="rcs_capable">Контакти з підтримкою RCS</string>
     <string name="rcs_capable_m">Кількість контактів, для яких наразі відомо, що вони підтримують чати RCS.</string>
     <string name="rcs_flag_enabled">Прапорець функції (кешовано)</string>
     <string name="rcs_flag_enabled_m">Кешований прапорець того, чи ввімкнув додаток Повідомлення функцію RCS. Він може лишатися вимкненим, навіть коли RCS вже працює. Тому орієнтуйтеся на стан підключення вище.</string>
     <string name="rcs_flag_unavailable">Позначено як недоступне</string>
-    <string name="rcs_flag_unavailable_m">Чи позначила служба RCS цю SIM-картку як таку, для якої RCS недоступний.</string>
+    <string name="rcs_flag_unavailable_m">Чи позначив бекенд цю SIM-картку як таку, для якої RCS недоступний.</string>
     <string name="rcs_entitlement">Авторизація оператора</string>
-    <string name="rcs_entitlement_m">Чи активна служба авторизації оператора, яка надає дозвіл на використання RCS. 0 тут нормально, коли ваш RCS працює через власний бекенд Google, а не через оператора.</string>
-    <string name="rcs_uce">Обмін відомостями про можливості (UCE)</string>
-    <string name="rcs_uce_m">User Capability Exchange є механізмом, за допомогою якого ваша SIM-картка повідомляє про підтримувані можливості RCS та виявляє такі можливості в інших абонентів. «Ні» тут нормально, коли ваш RCS працює через власний бекенд Google, а не через оператора.</string>
+    <string name="rcs_entitlement_m">Чи активна служба авторизації оператора, яка надає дозвіл на використання RCS. Значення 0 тут нормальне, коли ваш RCS працює через власний бекенд Google, а не через оператора.</string>
+    <string name="rcs_uce">Присутність (UCE)</string>
+    <string name="rcs_uce_m">User Capability Exchange є механізмом, за допомогою якого ваша SIM-картка повідомляє про підтримувані можливості RCS та виявляє такі можливості в інших абонентів. Значення «Ні» тут нормальне, коли ваш RCS працює через власний бекенд Google, а не через оператора.</string>
     <string name="rcs_ims_pkg">Службу IMS встановлено</string>
-    <string name="rcs_ims_pkg_m">Чи встановлено на пристрої службу IMS мобільного оператора, від якої залежить робота RCS. «Ні» тут нормально, коли ваш RCS працює через власний бекенд Google, а не через оператора.</string>
+    <string name="rcs_ims_pkg_m">Чи встановлено на пристрої службу IMS мобільного оператора, від якої залежить робота RCS. Значення «Ні» тут нормальне, коли ваш RCS працює через власний бекенд Google, а не через оператора.</string>
 
     <string name="rcs_sec_times">Часові позначки</string>
     <string name="rcs_cfg_updated">Конфігурацію оновлено</string>
@@ -102,7 +102,7 @@
     <string name="rcs_cap_refresh">Можливості оновлено</string>
     <string name="rcs_cap_refresh_m">Час останнього оновлення кешу можливостей RCS для ваших контактів.</string>
     <string name="rcs_full_sync">Повна синхронізація</string>
-    <string name="rcs_full_sync_m">Час останньої повної синхронізації, виконаної застосунком Повідомлення.</string>
+    <string name="rcs_full_sync_m">Час останньої повної синхронізації, виконаної додатком Повідомлення.</string>
     <string name="rcs_last_sync">Остання синхронізація</string>
     <string name="rcs_last_sync_m">Час останньої синхронізації додатка Повідомлення.</string>
 
@@ -112,7 +112,7 @@
     <string name="rcs_aicore">AICore</string>
     <string name="rcs_aicore_m">Модель на пристрої (Gemini Nano через AICore), що забезпечує Magic Compose. Деякі телефони використовують інший рушій або хмару.</string>
     <string name="rcs_gemini_chat">Чат Gemini</string>
-    <string name="rcs_gemini_chat_m">Спілкування з Gemini всередині Google Messages доставляється через RCS, тож потрібне підключене RCS.</string>
+    <string name="rcs_gemini_chat_m">Спілкування з Gemini всередині Google Messages доставляється через RCS, тож потрібен підключений RCS.</string>
 
     <string name="wallet_chip_attested">Атестовано</string>
     <string name="wallet_chip_nfc">NFC</string>
@@ -129,13 +129,13 @@
     <string name="wallet_allowlist">У списку дозволених для платежів</string>
     <string name="wallet_allowlist_m">Чи дозволяє Google наразі цьому пристрою додавати або використовувати платіжні картки. Значення виводиться зі збережених Google на цьому пристрої платіжних вердиктів для кожного додатка, тож лишається «Невідомо», доки якийсь додаток не надішле запит.</string>
     <string name="wallet_allowlist_count">Дозволені платіжні додатки</string>
-    <string name="wallet_allowlist_count_m">Скільком додаткам, що запитали в Google платіжний вердикт на цьому пристрої, його було дозволено, із загальної кількості тих, що запитали.</string>
+    <string name="wallet_allowlist_count_m">Скільки додатків із тих, що запитали в Google платіжний вердикт на цьому пристрої, отримали дозвіл, із загальної кількості тих, що запитали.</string>
 
     <string name="wallet_sec_att">Атестація</string>
     <string name="wallet_attested">Пристрій пройшов атестацію</string>
-    <string name="wallet_attested_m">Чи визнав Google пристрій справжнім і достатньо захищеним для зберігання платіжних карток. Якщо тут указано «Ні», безконтактна оплата зазвичай не працює. Це останній результат, який Google зберіг на цьому пристрої, тож він може відставати від застосунку Wallet, доки Google не перевірить знову.</string>
+    <string name="wallet_attested_m">Чи визнав Google пристрій справжнім і достатньо захищеним для зберігання платіжних карток. Якщо тут указано «Ні», безконтактна оплата зазвичай не працює. Це останній результат, який Google зберіг на цьому пристрої, тож він може відставати від додатка Google Гаманець, доки Google не перевірить знову.</string>
     <string name="wallet_attested_time">Остання перевірка</string>
-    <string name="wallet_attested_time_m">Час останнього успішного завершення цієї перевірки безпеки.</string>
+    <string name="wallet_attested_time_m">Час останнього завершення цієї перевірки безпеки.</string>
     <string name="wallet_service">Служба Гаманця</string>
     <string name="wallet_service_m">Чи ввімкнено платіжну службу всередині Google Гаманця.</string>
     <string name="wallet_tapandpay">Безконтактна оплата</string>
@@ -144,11 +144,13 @@
     <string name="wallet_password_m">Чи вважається вибраний спосіб блокування екрана достатньо надійним для здійснення платежів. Google Гаманець вимагає надійного блокування екрана.</string>
     <string name="wallet_token">Платіжну картку додавали раніше</string>
     <string name="wallet_token_m">Чи налаштовували коли-небудь на цьому пристрої платіжну картку.</string>
-    <string name="wallet_reset_btn">Скинути перевірку безпеки Google Гаманця</string>
-    <string name="wallet_reset_msg">Очистити часову мітку останньої перевірки безпеки Google Гаманця, щоб під час наступної атестації він перевірив пристрій повторно? Служби Google Play буде ненадовго перезапущено.</string>
+    <string name="wallet_reset_btn">Очистити перевірку безпеки Google Гаманця</string>
+    <string name="wallet_reset_msg">Очистити зараз збережений результат перевірки безпеки Google Гаманця, щоб під час наступної атестації він перевірив пристрій повторно? Сервіси Google Play буде ненадовго перезапущено.</string>
     <string name="wallet_reset_confirm">Очистити</string>
     <string name="wallet_reset_cancel">Скасувати</string>
-    <string name="wallet_reset_info">Видаляє збережений результат атестації та його позначку часу (last_attestation_result*) з GMS tapandpay і перезапускає сервіси Play. Тоді Wallet вважає перевірку простроченою й повторно атестує під час наступної фонової або платіжної перевірки; до того часу стан показує Невідомо. Записується локально.</string>
+    <string name="wallet_reset_done">Перевірку безпеки Google Гаманця очищено.</string>
+    <string name="wallet_reset_failed">Не вдалося очистити перевірку безпеки Google Гаманця.</string>
+    <string name="wallet_reset_info">Видаляє збережений результат атестації та його позначку часу (last_attestation_result*) з GMS tapandpay і перезапускає сервіси Play. Тоді Google Гаманець вважає перевірку простроченою й повторно атестує під час наступної перевірки, зазвичай коли відкривається Гаманець. До того часу стан показує Невідомо. Записується локально.</string>
 
     <string name="att_sec_apps">Додатки, які запитували атестацію</string>
     <string name="att_search">Пошук додатків</string>
@@ -168,7 +170,7 @@
     <string name="about_see_also">Дивіться також</string>
     <string name="about_seealso_vdinfos_desc">Налагоджувач методів пристрою, який зчитує кожен елемент усіма методами, здатними його зчитати, і порівнює їх поряд.</string>
     <string name="about_seealso_vdbackup_desc">Повне резервне копіювання та відновлення додатків і даних з root-правами, повністю кероване з WebUI.</string>
-    <string name="about_seealso_copgvd_desc">Глобальна підміна відбитка пристрою та Play Integrity, для всього пристрою з охопленням за додатками і з WebUI.</string>
+    <string name="about_seealso_copgvd_desc">Глобальна підміна відбитка пристрою, для всього пристрою з охопленням за додатками і з WebUI.</string>
     <string name="about_seealso_vddropbear_desc">Автономний демон SSH з root-правами (Dropbear).</string>
     <string name="about_seealso_vdinstaller_desc">Безпроблемний інсталятор з root-правами для окремих, пакетних і розділених APK в обхід магазину, з перемикачем перевірки Play Protect і підміною джерела встановлення.</string>
     <string name="about_seealso_vdliveupdate_desc">Інкрементний рушій самооновлення без прошивки, вбудований у модулі KernelSU, APatch і Magisk.</string>
@@ -184,6 +186,6 @@
 
     <string name="rcs_carrier">Мобільний оператор</string>
     <string name="rcs_carrier_m">Мобільний оператор, який обслуговує вашу SIM-картку (назва та коди MCC/MNC).</string>
-    <string name="rcs_invalid_reason">Недійсна причина RCS</string>
-    <string name="rcs_invalid_reason_m">Причина, яку повідомляє служба, якщо конфігурація RCS недійсна.</string>
+    <string name="rcs_invalid_reason">Причина недійсної конфігурації</string>
+    <string name="rcs_invalid_reason_m">Причина, яку повідомляє бекенд, якщо конфігурація RCS недійсна.</string>
 </resources>

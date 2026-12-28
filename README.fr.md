@@ -110,11 +110,11 @@ VD Google écrit un unique **export** JSON : un instantané structuré et lisibl
 
 ## Compilation
 
-Toujours en release, jamais en debug. L'application Android se compile depuis `VDGoogle/` avec `./gradlew assembleRelease`, le module WebUI est empaqueté avec `webui/package.sh`. Le seul binaire natif est `sqlite3`, récupéré depuis le dépôt Termux avec sa fermeture de bibliothèques et enregistré avec son SHA-256. Voir [Contribuer](CONTRIBUTING.md), [Binaires inclus](https://github.com/VD171/VD-Google/wiki/BINARIES) et le [wiki](https://github.com/VD171/VD-Google/wiki).
+Toujours en release, jamais en debug. L'application Android se compile depuis `VDGoogle/` avec `./gradlew assembleRelease`, le module WebUI est empaqueté avec `webui/package.sh`. Le binaire natif `sqlite3` est compilé à partir de l'amalgamation SQLite du domaine public avec le NDK Android et enregistré avec son SHA-256. Voir [Contribuer](docs/fr/CONTRIBUTING.md), [Binaires inclus](https://github.com/VD171/VD-Google/wiki/fr-BINARIES) et le [wiki](https://github.com/VD171/VD-Google/wiki/fr-Home).
 
 ## Mises à jour incrémentielles (VDLU)
 
-VD Google embarque le moteur **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** (intégré dans `webui/vdlu/`) : le module WebUI se met à jour en ne récupérant que les fichiers modifiés (blobs adressés par contenu et un `manifest.json` signé), au lieu de retélécharger tout le `.zip`. Le profil **durci** rend la signature ed25519 obligatoire et bloque les rétrogradations, et le `.zip` complet reste valable comme repli. L'app `.apk` n'est pas touchée et conserve ses lectures sur l'appareil, sans aucune permission.
+VD Google embarque le moteur **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** (intégré dans `webui/vdlu/`) : le module WebUI se met à jour en ne récupérant que les fichiers modifiés (blobs adressés par contenu et un `manifest.json` signé), au lieu de retélécharger tout le `.zip`. Le profil **hardened** rend la signature ed25519 obligatoire et bloque les rétrogradations, et le `.zip` complet reste valable comme repli. L'app `.apk` n'est pas touchée et conserve ses lectures sur l'appareil, sans aucune permission.
 
 - **En direct, sans reflasher**: une mise à jour s'applique sur place quand vous ouvrez la WebUI ou depuis l'onglet Mises à jour, et `service.sh` vérifie aussi en arrière-plan au démarrage. Si aucun flux n'est joignable, il ne fait rien.
 - **L'état** vit dans `/data/adb/vdgoogle/vdlu/`, hors du module, et survit donc à un reflash.

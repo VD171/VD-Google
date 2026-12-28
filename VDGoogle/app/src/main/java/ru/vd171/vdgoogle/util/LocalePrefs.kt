@@ -24,8 +24,11 @@
  */
 package ru.vd171.vdgoogle.util
 
+import android.app.LocaleManager
 import android.content.Context
 import android.content.res.Configuration
+import android.os.Build
+import android.os.LocaleList
 import java.util.Locale
 
 object LocalePrefs {
@@ -62,16 +65,43 @@ object LocalePrefs {
 
     private fun sp(c: Context) = c.getSharedPreferences(PREF, Context.MODE_PRIVATE)
 
-    fun lang(c: Context): String = runCatching { sp(c).getString(KEY_LANG, "") ?: "" }.getOrDefault("")
+    private fun manager(c: Context): LocaleManager? =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) c.getSystemService(LocaleManager::class.java) else null
 
-    fun setLang(c: Context, code: String) = runCatching { sp(c).edit().putString(KEY_LANG, code).apply() }.let {}
+    private fun saved(c: Context): String =
+        normalize(runCatching { sp(c).getString(KEY_LANG, "") ?: "" }.getOrDefault(""))
+
+    private fun normalize(code: String) = if (code == "in") "id" else code
+
+    fun lang(c: Context): String {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return saved(c)
+        val locales = manager(c)?.applicationLocales ?: return ""
+        return if (locales.isEmpty) "" else normalize(locales[0].language)
+    }
+
+    fun setLang(c: Context, code: String) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            manager(c)?.applicationLocales = LocaleList.forLanguageTags(code)
+        } else {
+            sp(c).edit().putString(KEY_LANG, code).apply()
+        }
+    }
+
+    fun migrate(c: Context) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+        val code = saved(c)
+        if (code.isEmpty()) return
+        sp(c).edit().remove(KEY_LANG).apply()
+        if (lang(c).isEmpty()) setLang(c, code)
+    }
 
     fun chosen(c: Context): Boolean = runCatching { sp(c).getBoolean(KEY_CHOSEN, false) }.getOrDefault(false)
 
     fun markChosen(c: Context) = runCatching { sp(c).edit().putBoolean(KEY_CHOSEN, true).apply() }.let {}
 
     fun wrap(base: Context): Context {
-        val code = lang(base)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) return base
+        val code = saved(base)
         if (code.isEmpty()) return base
         val locale = Locale(code)
         Locale.setDefault(locale)

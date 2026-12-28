@@ -22,6 +22,8 @@
 # ======================================================================
 # shellcheck shell=sh
 
+umask 022
+
 ui_print ""
 ui_print "  VD Google"
 MODULE_VERSION=$(grep_prop version "$MODPATH/module.prop")
@@ -39,6 +41,7 @@ if [ "$API" -lt 26 ]; then
   abort "  ! Android version is too old."
 fi
 
+[ -f "$MODPATH/.vd/sha256-gate.sh" ] || abort "! The integrity gate is missing from this zip (cut short?). Flash aborted, re-download the zip."
 . "$MODPATH/.vd/sha256-gate.sh"
 
 VDG_ARCH="$ARCH"

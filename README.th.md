@@ -110,7 +110,7 @@ VD Google เขียน **ไฟล์ส่งออก** JSON เพีย�
 
 ## การสร้าง
 
-เป็น release เสมอ ไม่เคยเป็น debug แอป Android สร้างจาก `VDGoogle/` ด้วย `./gradlew assembleRelease`, โมดูล WebUI แพ็กด้วย `webui/package.sh` ไบนารีเนทีฟเดียวคือ `sqlite3` ซึ่งดึงมาจากที่เก็บ Termux พร้อมคลอเชอร์ไลบรารีของมัน และบันทึกไว้พร้อม SHA-256 ดู [การร่วมพัฒนา](CONTRIBUTING.md), [ไบนารีที่แนบมา](https://github.com/VD171/VD-Google/wiki/BINARIES) และ [วิกิ](https://github.com/VD171/VD-Google/wiki)
+เป็น release เสมอ ไม่เคยเป็น debug แอป Android สร้างจาก `VDGoogle/` ด้วย `./gradlew assembleRelease`, โมดูล WebUI แพ็กด้วย `webui/package.sh` ไบนารีเนทีฟคือ `sqlite3` ซึ่งคอมไพล์จากอามัลกาเมชัน (amalgamation) ของ SQLite ที่เป็นสาธารณสมบัติด้วย Android NDK และบันทึกไว้พร้อม SHA-256 ดู [การร่วมพัฒนา](docs/th/CONTRIBUTING.md), [ไบนารีที่มาพร้อม](https://github.com/VD171/VD-Google/wiki/th-BINARIES) และ [วิกิ](https://github.com/VD171/VD-Google/wiki/th-Home)
 
 ## การอัปเดตแบบเพิ่มส่วน (VDLU)
 

@@ -29,6 +29,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="theme-color" content="#0b1220">
     <title>VD Google</title>
+    <link rel="icon" type="image/png" href="icon.png">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://vd171.github.io; form-action 'none'; base-uri 'none'">
     <script src="ns.js"></script>
     <script src="boot.js"></script>
@@ -60,20 +61,20 @@
             </button>
         </div>
 
-        <div class="tabs" id="tabs">
-            <button class="tab active" data-tab="about" data-i18n="tab_about">About</button>
-            <button class="tab" data-tab="droidguard" data-i18n="tab_droidguard">DroidGuard</button>
-            <button class="tab" data-tab="rcs" data-i18n="tab_rcs">RCS</button>
-            <button class="tab" data-tab="wallet" data-i18n="tab_wallet">Wallet</button>
-            <button class="tab" data-tab="att" data-i18n="tab_att">Attestations</button>
-            <button class="tab" data-tab="updates" data-i18n="tab_updates">Updates</button>
+        <div class="tabs" id="tabs" role="tablist">
+            <button class="tab active" id="tab-about" data-tab="about" data-i18n="tab_about" role="tab" aria-selected="true" aria-controls="view">About</button>
+            <button class="tab" id="tab-droidguard" data-tab="droidguard" data-i18n="tab_droidguard" role="tab" aria-selected="false" tabindex="-1" aria-controls="view">DroidGuard</button>
+            <button class="tab" id="tab-rcs" data-tab="rcs" data-i18n="tab_rcs" role="tab" aria-selected="false" tabindex="-1" aria-controls="view">RCS</button>
+            <button class="tab" id="tab-wallet" data-tab="wallet" data-i18n="tab_wallet" role="tab" aria-selected="false" tabindex="-1" aria-controls="view">Wallet</button>
+            <button class="tab" id="tab-att" data-tab="att" data-i18n="tab_att" role="tab" aria-selected="false" tabindex="-1" aria-controls="view">Attestations</button>
+            <button class="tab" id="tab-updates" data-tab="updates" data-i18n="tab_updates" role="tab" aria-selected="false" tabindex="-1" aria-controls="view">Updates</button>
         </div>
 
-        <div id="view"></div>
+        <div id="view" role="tabpanel" aria-labelledby="tab-about"></div>
     </div>
 
     <div class="overlay" id="confirm-ov">
-        <div class="dialog">
+        <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
             <h3 id="confirm-title"></h3>
             <p id="confirm-msg"></p>
             <div class="actions">
@@ -84,7 +85,7 @@
     </div>
 
     <div class="overlay" id="info-ov">
-        <div class="dialog">
+        <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="info-title">
             <h3 id="info-title"></h3>
             <p id="info-msg"></p>
             <div class="actions">
@@ -93,7 +94,7 @@
         </div>
     </div>
 
-    <div class="toast" id="toast"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script src="lang/en.js"></script>
     <script src="i18n.js"></script>

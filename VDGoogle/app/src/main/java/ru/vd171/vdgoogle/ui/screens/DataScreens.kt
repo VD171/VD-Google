@@ -124,6 +124,21 @@ private fun Loader() {
     }
 }
 
+@Composable
+private fun Pending(failed: Boolean, onRetry: () -> Unit) {
+    if (!failed) {
+        Loader(); return
+    }
+    Column(
+        Modifier.fillMaxSize(),
+        verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Text(stringResource(R.string.v_unknown), style = MaterialTheme.typography.titleMedium)
+        Button(onClick = onRetry) { Text(stringResource(R.string.root_retry)) }
+    }
+}
+
 private fun pageModifier() = Modifier
     .fillMaxSize()
     .padding(horizontal = 16.dp)
@@ -143,9 +158,9 @@ private fun imsRow(label: String, raw: String?, meaning: String, neutral: Boolea
 }
 
 @Composable
-fun RcsScreen(data: RcsData?, modifier: Modifier = Modifier) {
+fun RcsScreen(data: RcsData?, failed: Boolean, onRetry: () -> Unit, modifier: Modifier = Modifier) {
     if (data == null) {
-        Loader(); return
+        Pending(failed, onRetry); return
     }
     Column(modifier.then(pageModifier()).verticalScroll(rememberScrollState())) {
         val (healthWord, healthTone) = when (data.health) {
@@ -158,7 +173,7 @@ fun RcsScreen(data: RcsData?, modifier: Modifier = Modifier) {
         StatusStrip(
             listOf(
                 stringResource(R.string.rcs_chip_active) to healthTone,
-                stringResource(R.string.rcs_chip_backend) to (if (data.imsPkgPresent || connected) Tone.GOOD else Tone.WARN),
+                stringResource(R.string.rcs_chip_backend) to (if (data.imsPkgPresent == true || connected) Tone.GOOD else Tone.WARN),
                 stringResource(R.string.rcs_chip_gemini) to (if (connected) Tone.GOOD else Tone.WARN),
                 stringResource(R.string.rcs_chip_magic) to (if (magicOk) Tone.GOOD else Tone.WARN),
             ),
@@ -204,13 +219,13 @@ fun RcsScreen(data: RcsData?, modifier: Modifier = Modifier) {
             }
             InfoRow(stringResource(R.string.rcs_entitlement), data.entitlement, Tone.NEUTRAL, stringResource(R.string.rcs_entitlement_m))
             imsRow(stringResource(R.string.rcs_uce), data.uce, stringResource(R.string.rcs_uce_m), connected)
-            imsRow(stringResource(R.string.rcs_ims_pkg), if (data.imsPkgPresent) "true" else "false", stringResource(R.string.rcs_ims_pkg_m), connected)
+            imsRow(stringResource(R.string.rcs_ims_pkg), data.imsPkgPresent?.toString(), stringResource(R.string.rcs_ims_pkg_m), connected)
         }
 
         SectionTitle(stringResource(R.string.rcs_gemini_sec))
         InfoCard {
             boolRow(stringResource(R.string.rcs_magic_compose), data.magicCompose, stringResource(R.string.rcs_magic_compose_m))
-            boolRow(stringResource(R.string.rcs_aicore), if (data.aicorePresent) "true" else "false", stringResource(R.string.rcs_aicore_m))
+            boolRow(stringResource(R.string.rcs_aicore), data.aicorePresent?.toString(), stringResource(R.string.rcs_aicore_m))
             InfoRow(
                 stringResource(R.string.rcs_gemini_chat),
                 stringResource(if (connected) R.string.v_yes else R.string.v_no),
@@ -237,9 +252,9 @@ fun RcsScreen(data: RcsData?, modifier: Modifier = Modifier) {
 }
 
 @Composable
-fun WalletScreen(data: WalletData?, onReset: () -> Unit, modifier: Modifier = Modifier) {
+fun WalletScreen(data: WalletData?, failed: Boolean, onRetry: () -> Unit, onReset: () -> Unit, modifier: Modifier = Modifier) {
     if (data == null) {
-        Loader(); return
+        Pending(failed, onRetry); return
     }
     var confirmReset by remember { mutableStateOf(false) }
     var showInfo by remember { mutableStateOf(false) }
@@ -304,9 +319,9 @@ fun WalletScreen(data: WalletData?, onReset: () -> Unit, modifier: Modifier = Mo
         SectionTitle(stringResource(R.string.wallet_sec_device))
         InfoCard {
             boolRow(stringResource(R.string.wallet_nfc), if (data.hasNfc) "true" else "false", stringResource(R.string.wallet_nfc_m))
-            boolRow(stringResource(R.string.wallet_pkg), if (data.walletPkgPresent) "true" else "false", stringResource(R.string.wallet_pkg_m), neutral = true)
-            boolRow(stringResource(R.string.wallet_pay_pkg), if (data.payPkgPresent) "true" else "false", stringResource(R.string.wallet_pay_pkg_m), neutral = true)
-            boolRow(stringResource(R.string.wallet_quick_pkg), if (data.quickWalletPresent) "true" else "false", stringResource(R.string.wallet_quick_pkg_m), neutral = true)
+            boolRow(stringResource(R.string.wallet_pkg), data.walletPkgPresent?.toString(), stringResource(R.string.wallet_pkg_m), neutral = true)
+            boolRow(stringResource(R.string.wallet_pay_pkg), data.payPkgPresent?.toString(), stringResource(R.string.wallet_pay_pkg_m), neutral = true)
+            boolRow(stringResource(R.string.wallet_quick_pkg), data.quickWalletPresent?.toString(), stringResource(R.string.wallet_quick_pkg_m), neutral = true)
         }
 
         SectionTitle(stringResource(R.string.wallet_sec_att))
@@ -337,9 +352,9 @@ fun WalletScreen(data: WalletData?, onReset: () -> Unit, modifier: Modifier = Mo
 private class AppMeta(val label: String?, val icon: ImageBitmap?)
 
 @Composable
-fun AttScreen(data: AttData?, onReload: () -> Unit, modifier: Modifier = Modifier) {
+fun AttScreen(data: AttData?, failed: Boolean, onReload: () -> Unit, modifier: Modifier = Modifier) {
     if (data == null) {
-        Loader(); return
+        Pending(failed, onReload); return
     }
     val apps = data.apps
     val ctx = LocalContext.current
@@ -387,9 +402,9 @@ fun AttScreen(data: AttData?, onReload: () -> Unit, modifier: Modifier = Modifie
 }
 
 @Composable
-fun DgScreen(data: AttData?, modifier: Modifier = Modifier) {
+fun DgScreen(data: AttData?, failed: Boolean, onRetry: () -> Unit, modifier: Modifier = Modifier) {
     if (data == null) {
-        Loader(); return
+        Pending(failed, onRetry); return
     }
     Column(modifier.then(pageModifier()).verticalScroll(rememberScrollState())) {
         SectionTitle(stringResource(R.string.att_sec_cert))
@@ -454,12 +469,14 @@ private fun AttCard(a: AttApp, meta: AppMeta?) {
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.SemiBold,
             )
-            Text(
-                a.pkg,
-                style = MaterialTheme.typography.bodySmall,
-                fontFamily = FontFamily.Monospace,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            if (meta?.label != null && meta.label != a.pkg) {
+                Text(
+                    a.pkg,
+                    style = MaterialTheme.typography.bodySmall,
+                    fontFamily = FontFamily.Monospace,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
             Spacer(Modifier.size(6.dp))
             Text(
                 stringResource(R.string.att_last_call, Fmt.tsMs(a.lastCallMs) ?: "-"),

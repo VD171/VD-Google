@@ -135,17 +135,17 @@ med zonen märkt.
   tvekan, lita på den här raden.**
 - **Operatör**: mobiloperatören för din linje (namn och MCC/MNC), hämtad från ditt
   data-SIM på telefoner med dubbla SIM.
-- **Tillgänglighetsflagga (cachelagrad)**: en cachad flagga som meddelandeappen håller för ditt
+- **Tillgänglighetsflagga (cachad)**: en cachad flagga som meddelandeappen håller för ditt
   eget nummer. Den kan förbli inaktuell efter att RCS redan fungerar, så ett "Nej" här
   betyder inte att RCS är av. Lita på raden Anslutning ovan.
 - **Ditt RCS-nummer**: numret som registrerats för RCS, maskerat som standard. Tryck på
   ögat för att visa det.
-- **Provisioneringstillstånd (cachelagrat)** och **Konfigurationsversion**: interna värden som
+- **Provisioneringstillstånd (cachat)** och **Konfigurationsversion**: interna värden som
   meddelandeappen håller. De kan visa 0 även medan RCS fungerar. Se noten om operatör kontra
   Googles backend nedan.
 - **RCS-kapabla kontakter**: hur många av dina kontakter som för närvarande är kända för
   att stödja RCS-chatt.
-- **Funktionsflagga (cachelagrad)**: om meddelandeappen har RCS-funktionen påslagen. Flaggan är cachad, så den kan släpa efter.
+- **Funktionsflagga (cachad)**: om meddelandeappen har RCS-funktionen påslagen. Flaggan är cachad, så den kan släpa efter.
 - **Operatörsbehörighet**, **Närvaro (UCE)**, **IMS-tjänst finns**:
   dessa beskriver *operatörens* RCS-väg (operatörens IMS-nätverk). Ett "Nej" eller "0" här
   är normalt när din RCS körs genom Googles egen backend i stället för din operatör. Se

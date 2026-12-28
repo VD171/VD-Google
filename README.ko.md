@@ -110,7 +110,7 @@ VD Google은 단일 JSON **내보내기**를 작성합니다. 이는 Google이 �
 
 ## 빌드
 
-항상 릴리스, 디버그는 안 됩니다. Android 앱은 `VDGoogle/`에서 `./gradlew assembleRelease`로 빌드합니다. WebUI 모듈은 `webui/package.sh`로 패키징합니다. 유일한 네이티브 바이너리는 `sqlite3`로, Termux 저장소에서 라이브러리 클로저와 함께 가져와 그 SHA-256과 함께 기록합니다. [기여하기](CONTRIBUTING.md), [동봉 바이너리](https://github.com/VD171/VD-Google/wiki/BINARIES), [위키](https://github.com/VD171/VD-Google/wiki)를 참조하세요.
+항상 릴리스, 디버그는 안 됩니다. Android 앱은 `VDGoogle/`에서 `./gradlew assembleRelease`로 빌드합니다. WebUI 모듈은 `webui/package.sh`로 패키징합니다. 네이티브 바이너리 `sqlite3`는 퍼블릭 도메인 SQLite amalgamation에서 Android NDK로 컴파일하고 그 SHA-256과 함께 기록합니다. [기여하기](docs/ko/CONTRIBUTING.md), [내장 바이너리](https://github.com/VD171/VD-Google/wiki/ko-BINARIES), [위키](https://github.com/VD171/VD-Google/wiki/ko-Home)를 참조하세요.
 
 ## 증분 업데이트 (VDLU)
 
