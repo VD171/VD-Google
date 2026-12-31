@@ -24,6 +24,20 @@
  */
 package ru.vd171.vdgoogle
 
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.material3.Surface
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.activity.SystemBarStyle
+import android.graphics.Color
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
@@ -130,14 +144,21 @@ class MainActivity : ComponentActivity() {
             VDGoogleTheme(darkOverride = darkOverride) {
                 val vm: AppViewModel = viewModel()
                 val state by vm.state.collectAsStateWithLifecycle()
-                var showLang by remember { mutableStateOf(!LocalePrefs.chosen(ctx)) }
-                var confirmExport by remember { mutableStateOf<(() -> Unit)?>(null) }
+                var showLang by rememberSaveable { mutableStateOf(!LocalePrefs.chosen(ctx)) }
+                var confirmExport by rememberSaveable { mutableStateOf<String?>(null) }
+                val exportFailed = { Toast.makeText(ctx, R.string.export_failed, Toast.LENGTH_LONG).show() }
                 val effectiveDark = darkOverride ?: isSystemInDarkTheme()
+                LaunchedEffect(effectiveDark) {
+                    enableEdgeToEdge(
+                        SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { effectiveDark },
+                        SystemBarStyle.auto(Color.argb(0xe6, 0xff, 0xff, 0xff), Color.argb(0x80, 0x1b, 0x1b, 0x1b)) { effectiveDark },
+                    )
+                }
                 val saveLauncher = rememberLauncherForActivityResult(
                     Export.SaveInDownloads,
-                ) { uri -> if (uri != null) vm.saveReport(uri) }
+                ) { uri -> if (uri != null) vm.saveReport(uri) { ok -> if (!ok) exportFailed() } }
 
-                Box(Modifier.fillMaxSize()) {
+                Surface(Modifier.fillMaxSize()) {
                     when (state.gate) {
                         RootGate.CHECKING -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                             CircularProgressIndicator()
@@ -164,25 +185,26 @@ class MainActivity : ComponentActivity() {
                                     Toast.makeText(ctx, msg, Toast.LENGTH_LONG).show()
                                 }
                             },
-                            onExport = {
-                                confirmExport = { vm.withReport { Export.share(ctx, it) } }
-                            },
-                            onSave = {
-                                confirmExport = {
-                                    runCatching { saveLauncher.launch(Fmt.exportFileName()) }
-                                }
-                            },
+                            onExport = { confirmExport = "share" },
+                            onSave = { confirmExport = "save" },
                         )
                     }
                 }
 
-                confirmExport?.let { doExport ->
+                confirmExport?.let { kind ->
                     AlertDialog(
                         onDismissRequest = { confirmExport = null },
                         title = { Text(stringResource(R.string.action_export)) },
                         text = { Text(stringResource(R.string.export_warning)) },
                         confirmButton = {
-                            TextButton(onClick = { confirmExport = null; doExport() }) {
+                            TextButton(onClick = {
+                                confirmExport = null
+                                if (kind == "share") {
+                                    vm.withReport({ Export.share(ctx, it) }) { ok -> if (!ok) exportFailed() }
+                                } else {
+                                    runCatching { saveLauncher.launch(Fmt.exportFileName()) }.onFailure { exportFailed() }
+                                }
+                            }) {
                                 Text(stringResource(R.string.action_export))
                             }
                         },
@@ -250,12 +272,17 @@ private fun MainScaffold(
         )
     }
     var sel by rememberSaveable { mutableIntStateOf(0) }
+    var attQuery by rememberSaveable { mutableStateOf("") }
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val barInsets = WindowInsets.systemBars.union(WindowInsets.displayCutout)
     var spins by remember { mutableIntStateOf(0) }
     val spin by animateFloatAsState(spins * 360f, tween(durationMillis = 1000, easing = LinearEasing), label = "refreshSpin")
 
     Scaffold(
+        contentWindowInsets = barInsets,
         topBar = {
             TopAppBar(
+                windowInsets = barInsets.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top),
                 title = {
                     Column {
                         Text(
@@ -296,7 +323,7 @@ private fun MainScaffold(
             )
         },
         bottomBar = {
-            NavigationBar {
+            NavigationBar(windowInsets = barInsets.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom)) {
                 tabs.forEachIndexed { i, tab ->
                     NavigationBarItem(
                         selected = sel == i,
@@ -312,12 +339,14 @@ private fun MainScaffold(
             Modifier
                 .fillMaxSize()
                 .padding(inner)
-                .pointerInput(tabs.size) {
+                .consumeWindowInsets(inner)
+                .imePadding()
+                .pointerInput(tabs.size, rtl) {
                     val threshold = 56.dp.toPx()
                     var dx = 0f
                     detectHorizontalDragGestures(
                         onDragStart = { dx = 0f },
-                        onHorizontalDrag = { _, amount -> dx += amount },
+                        onHorizontalDrag = { _, amount -> dx += if (rtl) -amount else amount },
                         onDragEnd = {
                             if (dx <= -threshold && sel < tabs.lastIndex) sel++
                             else if (dx >= threshold && sel > 0) sel--
@@ -330,7 +359,7 @@ private fun MainScaffold(
                 1 -> DgScreen(state.att, state.attFailed, onReloadAtt)
                 2 -> RcsScreen(state.rcs, state.rcsFailed, onRefresh)
                 3 -> WalletScreen(state.wallet, state.walletFailed, onRetry = onRefresh, onReset = onResetWallet)
-                else -> AttScreen(state.att, state.attFailed, onReload = onReloadAtt)
+                else -> AttScreen(state.att, state.attFailed, attQuery, onQuery = { attQuery = it }, onReload = onReloadAtt)
             }
         }
     }

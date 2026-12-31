@@ -50,10 +50,10 @@ The export is one JSON object with these top-level keys:
 - `rcsConnected`, `walletAttested`, `paymentAllowlisted`: the headline verdicts as a plain true or false, or null when the device gives no answer, so an agent reads the answer without deriving it from the detail below.
 - `device`: manufacturer, model, Android release and SDK level.
 - `rcs`: availability, state, configuration version, capable contacts, carrier entitlement, presence (UCE) and the related timestamps.
-- `wallet`: which payment app is installed (Google Wallet and Google Pay), payment attestation, the payment allowlist summary (how many apps that asked Google for a payment verdict on this device were allowed), NFC hardware, the tap-to-pay state, screen-lock acceptance and whether a card was ever added.
+- `wallet`: which payment app is installed (Google Wallet and Google Pay), payment attestation, the payment allowlist summary (how many apps that asked Google for a payment verdict on this device were allowed), NFC hardware, the tap-to-pay state, screen-lock acceptance and whether a card was ever added. It also shows the reason Google Pay saved if it blocked the device.
 - `diagnostics`: a self-check section, built for bug reports.
 
-The export carries **no personal data**: no phone number, no credential, no message content, no contact name. Every value is the honest reading, a real negative stays negative, a stale cache is labelled cached, a missing value is Unknown.
+The export carries **no personal data**: no phone number, no credential, no message content, no contact name. Every value is the honest reading: a real negative stays `false` and a missing value is `null`. `available`, `state` and `featureEnabled` are flags Google caches and can lag, so trust `rcsConnected`.
 
 ## Read-only, with one logged action
 
@@ -61,7 +61,7 @@ VD Google reads. The one exception is a sanitizing action (clearing the cached G
 
 ## A file, not a network service
 
-VD Google exposes no network API and no socket for your data: the app declares no permissions at all, and the WebUI reaches the network only for its own signed updates. An agent consumes the **export file**, it does not call a service. That is the privacy guarantee, kept even for automation.
+VD Google exposes no network API and no socket for your data: the app declares no permissions at all, and the WebUI reaches the network only for its own signed updates and, when the device has no `curl`, a signed copy of that tool. An agent consumes the **export file**, it does not call a service. That is the privacy guarantee, kept even for automation.
 
 <!-- doc-footer -->
 

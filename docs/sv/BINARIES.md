@@ -144,8 +144,7 @@ registrerade flaggorna och verktygskedjan och jämför resultatet mot binären s
 WebUI-modulen kontrollerar sig själv medan den installeras. Varje levererad fil levereras
 bredvid en `.sha256`-kompanjon, och `customize.sh` verifierar var och en innan den rör systemet. Om en fil var skadad eller om `.zip`-filen kapades under överföringen avbryts
 flashningen med ett tydligt meddelande i stället för att installera en skadad nyttolast.
-Kontrollen hoppas säkert över på den sällsynta enhet vars skal saknar en `sha256sum`
-som förstår `-c`.
+Om enhetens `sha256sum` inte förstår `-c` hoppas den här kontrollen över med ett meddelande, och den medföljande `sqlite3` kontrolleras ändå mot sin registrerade SHA-256.
 
 ## Vad den används till
 
@@ -153,6 +152,8 @@ som förstår `-c`.
 Den används aldrig för att skriva till någon av Googles databaser. Dess enda uppgift är att
 låta VD Google läsa samma värden på varje enhet. Den enda andra medföljande binären är
 `ed25519-mini`-verifieraren som beskrivs ovan. WebUI-modulen innehåller även `etc/vdgoogle_helper.dex`, en liten hjälpare som kompileras från `VDGoogle/dex/` i detta kodförråd när utgåvan byggs och som bara används för att visa appnamn och ikoner i listan Attesteringar. Appen innehåller även två små bibliotek som läggs till när APK-filen byggs: `libksusu.so`, kompilerat från `ksusu.c` i detta kodförråd, och `libandroidx.graphics.path.so`, en del av Googles AndroidX.
+
+På en enhet utan `curl` laddar WebUI-modulen ned en från samma uppdateringskälla första gången den söker efter uppdateringar. Dess signerade manifest och dess SHA-256 verifieras innan den används, och den sparas i `/data/adb/vdgoogle/vdlu/tools/`.
 
 <!-- doc-footer -->
 

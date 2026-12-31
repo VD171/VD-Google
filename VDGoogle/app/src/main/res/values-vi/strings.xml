@@ -52,7 +52,7 @@
     <string name="rcs_available">Cờ khả dụng (đã lưu trong bộ nhớ đệm)</string>
     <string name="rcs_available_m">Một chỉ báo được lưu đệm mà ứng dụng nhắn tin giữ cho số của bạn. Nó có thể vẫn cũ ngay cả khi RCS đã hoạt động, vì vậy hãy tin vào dòng Kết nối ở trên.</string>
     <string name="rcs_connected">Kết nối</string>
-    <string name="rcs_connected_m">RCS có thực sự được thiết lập và hoạt động trên số máy này hay không, dựa trên cấu hình trò chuyện và công cụ cấp phép. Đây là tín hiệu đáng tin cậy. Chỉ báo khả dụng bên dưới là bộ nhớ đệm theo từng liên hệ và có thể bị trễ.</string>
+    <string name="rcs_connected_m">RCS có thực sự được thiết lập và hoạt động trên số máy này hay không, dựa trên cấu hình trò chuyện và công cụ cấp phép. Đây là tín hiệu đáng tin cậy. Cờ khả dụng bên dưới là bộ nhớ đệm theo từng liên hệ và có thể bị trễ.</string>
     <string name="rcs_st_connected">Đã kết nối</string>
     <string name="rcs_st_setup">Chưa kết nối</string>
     <string name="rcs_st_off">Đã tắt</string>
@@ -69,7 +69,7 @@
     <string name="rcs_flag_unavailable">Bị đánh dấu không khả dụng</string>
     <string name="rcs_flag_unavailable_m">Backend có đánh dấu RCS là không khả dụng cho số máy này hay không.</string>
     <string name="rcs_entitlement">Quyền của nhà mạng</string>
-    <string name="rcs_entitlement_m">Dịch vụ cấp quyền của nhà mạng cho phép RCS có được bật hay không. Giá trị 0 ở đây là bình thường khi RCS của bạn chạy qua backend riêng của Google thay vì nhà mạng.</string>
+    <string name="rcs_entitlement_m">Dịch vụ cấp quyền của nhà mạng cho phép RCS có được bật hay không. Chữ Không ở đây là bình thường khi RCS của bạn chạy qua backend riêng của Google thay vì nhà mạng.</string>
     <string name="rcs_uce">Hiện diện (UCE)</string>
     <string name="rcs_uce_m">User Capability Exchange, cho phép số máy của bạn thông báo và phát hiện khả năng RCS. Giá trị Không ở đây là bình thường khi RCS của bạn chạy qua backend riêng của Google thay vì nhà mạng.</string>
     <string name="rcs_ims_pkg">Có dịch vụ IMS</string>
@@ -113,6 +113,10 @@
     <string name="wallet_pkg_m">Ứng dụng Google Ví có được cài trên thiết bị này hay không.</string>
     <string name="wallet_pay_pkg">Đã cài Google Pay</string>
     <string name="wallet_pay_pkg_m">Ứng dụng Google Pay có được cài trên thiết bị này hay không. Google phân chia thanh toán giữa Google Ví và Google Pay theo từng quốc gia, nên bạn có thể có ứng dụng này, ứng dụng kia, hoặc cả hai.</string>
+    <string name="wallet_pay_block">Google Pay bị chặn</string>
+    <string name="wallet_pay_block_m">Lý do Google Pay đã lưu khi chặn thiết bị này. ROOTED_DEVICE nghĩa là ứng dụng coi thiết bị đã được root. Dấu \"-\" nghĩa là không có lệnh chặn nào được lưu, không phải là thiết bị đã được chấp thuận.</string>
+    <string name="wallet_pay_block_time">Google Pay bị chặn lúc</string>
+    <string name="wallet_pay_block_time_m">Thời điểm Google Pay lưu lệnh chặn. Ứng dụng có thể quay thẳng lại màn hình chặn mà không kiểm tra lại, nên một cách khắc phục sau đó có thể không thấy tác dụng. Xóa dữ liệu của Google Pay sẽ khiến ứng dụng kiểm tra lại, nhưng bạn sẽ bị đăng xuất khỏi ứng dụng. Kiểm tra này tách biệt với kiểm tra của Wallet: thiết bị có thể đã được chứng thực mà vẫn bị chặn.</string>
     <string name="wallet_quick_pkg">Ví truy cập nhanh</string>
     <string name="wallet_quick_pkg_m">Thiết bị này có Ví truy cập nhanh tích hợp sẵn hay không, tức là ví trên màn hình khóa và menu nguồn, vốn là một phần của giao diện hệ thống Android. Ví này có trên hầu hết thiết bị và tách biệt với ứng dụng Google Ví và Google Pay.</string>
     <string name="wallet_allowlist">Được cho phép thanh toán</string>
@@ -163,14 +167,14 @@
     <string name="about_seealso_vdinstaller_desc">Một trình cài đặt sideload bằng quyền root mượt mà cho APK đơn, hàng loạt và tách, kèm nút bật/tắt trình xác minh Play Protect và giả mạo nguồn cài đặt.</string>
     <string name="about_seealso_vdliveupdate_desc">Một engine tự cập nhật tăng dần, không cần flash, được nhúng vào các mô-đun KernelSU, APatch và Magisk.</string>
     <string name="about_seealso_vdmodules_desc">Ngôi nhà và danh mục của hệ sinh thái Android của VD171.</string>
-    <string name="about_seealso_buildprop_desc">Một tập dữ liệu dấu vân tay build.prop của Pixel.</string>
+    <string name="about_seealso_buildprop_desc">Một tập dữ liệu dấu vân tay build.prop của Pixel (fork của @T3SL4).</string>
     <string name="about_seealso_mtprotostore_desc">Dùng Telegram như một kho lưu trữ đối tượng từ một Go CLI nhỏ gọn.</string>
     <string name="about_developer">Nhà phát triển</string>
     <string name="about_source">Mã nguồn</string>
     <string name="about_license">Giấy phép</string>
     <string name="about_contacts">Liên hệ</string>
     <string name="about_support">Hỗ trợ</string>
-    <string name="about_trademarks">VD Google là một dự án độc lập, không chính thức, không liên kết với, không được chứng thực hoặc tài trợ bởi Google LLC. Google, Google Wallet, Google Play, Play Integrity và Android là các thương hiệu của Google LLC.</string>
+    <string name="about_trademarks">VD Google là một dự án độc lập, không chính thức, không liên kết với, không được chứng thực hoặc tài trợ bởi Google LLC. Google, Google Wallet, Google Pay, Google Play, Play Integrity và Android là các thương hiệu của Google LLC.</string>
 
     <string name="action_close">Đóng</string>
     <string name="action_language">Ngôn ngữ</string>
@@ -183,6 +187,7 @@
     <string name="action_info">Thông tin</string>
     <string name="action_export">Xuất</string>
     <string name="export_warning">Báo cáo chứa thông tin thiết bị của bạn (nhà mạng, kiểu máy, RCS, Ví và trạng thái chứng thực). Báo cáo chỉ đến nơi bạn lưu hoặc chia sẻ. Bất kỳ ứng dụng nào có quyền truy cập bộ nhớ đều có thể đọc bản đã lưu, vì vậy hãy xóa nó khi bạn hoàn tất.</string>
+    <string name="export_failed">Không thể lưu hoặc chia sẻ báo cáo.</string>
     <string name="action_save">Lưu</string>
     <string name="rcs_carrier">Nhà mạng</string>
     <string name="rcs_carrier_m">Nhà mạng di động của số máy bạn (tên và MCC/MNC).</string>

@@ -38,8 +38,8 @@ documentatie en code.
   Een echte negatief blijft negatief, een verouderde cache wordt gecachet gelabeld, een
   ontbrekende waarde is Onbekend. Zwak een aflezing niet af om er mooier uit te laten zien.
 - **Privacy is absoluut.** De app declareert geen permissies en leest alleen op het toestel.
-  De WebUI gebruikt het netwerk voor één ding alleen, om haar eigen ondertekende updates op
-  te halen, die ze ontvangt en nooit verstuurt. Houd het zo: voeg nooit een permissie aan de
+  De WebUI gebruikt het netwerk voor één ding alleen, om haar eigen ondertekende updates en, op een toestel zonder `curl`, een ondertekende kopie van dat downloadprogramma
+  op te halen. Houd het zo: voeg nooit een permissie aan de
   app toe, voeg nooit telemetrie toe, en verstuur nooit iets over de gebruiker van het
   toestel af.
 - **De app en de WebUI zijn identiek.** Elke wijziging aan wat wordt getoond, of aan het

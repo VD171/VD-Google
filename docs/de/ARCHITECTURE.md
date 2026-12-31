@@ -38,7 +38,7 @@ abdriften, der dieselben Werte fälschen möchte.
 
 1. **Die Wahrheit lesen.** Zeigen, was Googles eigene Apps bereits aufgezeichnet haben, es erklären
    und niemals einen Wert erfinden. Wenn das Gerät keine Antwort bereithält, sage Unbekannt.
-2. **Null Telemetrie.** Die App deklariert überhaupt keine Berechtigungen, und nichts, was du liest, wird jemals irgendwohin gesendet. Das WebUI-Modul greift nur auf das Netzwerk zu, um seine eigenen signierten Updates abzurufen. Seine Content-Security-Policy erlaubt nur diese Herkunft und blockiert alle anderen.
+2. **Null Telemetrie.** Die App deklariert überhaupt keine Berechtigungen, und nichts, was du liest, wird jemals irgendwohin gesendet. Das WebUI-Modul greift nur auf das Netzwerk zu, um seine eigenen signierten Updates und auf einem Gerät ohne `curl` auch eine signierte Kopie dieses Download-Werkzeugs abzurufen. Seine Content-Security-Policy erlaubt nur diese Herkunft und blockiert alle anderen.
 3. **Ein Verhalten, zwei Gesichter.** Die App und das WebUI-Modul werden im Gleichschritt gehalten:
    dieselben Signale, derselbe Wortlaut, derselbe exportierte Bericht.
 4. **Ehrlich statt schmeichelhaft.** Ein echtes Negativ wird als negativ gezeigt, ein veralteter
@@ -52,7 +52,7 @@ abdriften, der dieselben Werte fälschen möchte.
   privilegierten Dienstes.
 - **Das WebUI-Modul** ist ein kleiner HTML/JS-Web-Root, der von deinem Root-Manager (KernelSU,
   APatch oder Magisk) bereitgestellt wird. Es führt dieselben Lesevorgänge über die Root-Brücke des
-  Managers aus. Eine strikte Content-Security-Policy erlaubt nur die Herkunft des Update-Feeds und blockiert alle anderen, sodass die Seite nicht mit deinen Daten nach Hause telefonieren kann.
+  Managers aus. Eine strikte Content-Security-Policy erlaubt nur die Herkunft des Update-Feeds und blockiert alle anderen, sodass die Seite deine Daten nicht nach außen senden kann.
 
 Beide enthalten dieselben Zeichenketten in 22 Sprachen, gespiegelt zwischen der App und der WebUI, sodass eine Beschriftung auf beiden Gesichtern gleich lautet.
 
@@ -88,13 +88,13 @@ bedeutet.
 Der Export ist ein bereinigter JSON-Schnappschuss. Ein Bereiniger läuft, bevor irgendetwas
 geschrieben wird: Er verwirft Schlüssel und Werte, die wie Anmeldedaten aussehen, schwärzt lange
 Ziffernfolgen und gibt niemals deine Telefonnummer, Nachrichteninhalte, Kontaktnamen oder rohe
-Capability-Blobs aus. Der optionale Diagnoseabschnitt trägt nur Schemanamen, Zählwerte, Größen, Versionen und
+Capability-Blobs aus. Der Diagnoseabschnitt trägt nur Schemanamen, Zählwerte, Größen, Versionen und
 RCS-Feature-Flags, und selbst dort wird jeder in einem Namen eingebettete pro-Identität-Fingerabdruck
 zusammengefaltet und entfernt. Die App und die WebUI erzeugen dasselbe Schema.
 
 ## Was VD Google niemals tut
 
-- Die App deklariert niemals eine Netzwerkberechtigung. Die WebUI kontaktiert das Netzwerk nur, um ihre eigenen signierten Updates abzurufen, niemals um deine Daten zu senden.
+- Die App deklariert niemals eine Netzwerkberechtigung. Die WebUI kontaktiert das Netzwerk nur, um ihre eigenen signierten Updates und auf einem Gerät ohne `curl` auch eine signierte Kopie dieses Download-Werkzeugs abzurufen, niemals um deine Daten zu senden.
 - Es fälscht, täuscht oder verbirgt niemals einen Wert.
 - Es meldet niemals ein Play-Integrity-Urteil, weil dieses Urteil nicht auf dem Gerät liegt.
 - Es ändert den Zustand nur durch eine ausdrückliche, bestätigte, lokal protokollierte Aktion.

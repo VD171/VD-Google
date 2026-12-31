@@ -38,7 +38,7 @@ verifiëren.
 - **Er wordt geen internetpermissie gegeven.** Het manifest van de app declareert helemaal
   geen permissies: geen internet, geen opslag, geen contacten, niets. Er valt niets toe te
   staan.
-- **Niets van wat je leest wordt opgeslagen, verzonden of overgedragen** buiten je toestel. De WebUI-module kan zijn eigen ondertekende updates ophalen, maar verstuurt niets over jou.
+- **Niets van wat je leest wordt opgeslagen, verzonden of overgedragen** buiten je toestel. De WebUI-module kan zijn eigen ondertekende updates ophalen en, op een toestel zonder `curl`, een ondertekende kopie van dat downloadprogramma, maar verstuurt niets over jou.
 - Elke aflezing gebeurt **lokaal, via root**, en blijft op het toestel.
 
 ## Waarom het root nodig heeft in plaats van permissies

@@ -38,6 +38,7 @@ import sys
 
 GZ_MIN_SIZE = 4096       # below this, HTTP gzip-on-the-wire already covers it
 GZ_MIN_GAIN = 0.90       # keep the gz blob only when it saves >= 10%
+MAX_FILE = 134217728     # the engine refuses the whole manifest over one file above this (MAX_FILE_BYTES)
 
 SOFT_NAMES = {"service.sh", "post-fs-data.sh", "boot-completed.sh"}
 
@@ -81,6 +82,14 @@ def decide_blob(raw, gzip_ok):
         if comp is not None and len(comp) <= len(raw) * GZ_MIN_GAIN:
             return "gz", comp, ".gz"
     return "raw", raw, ""
+
+
+def same_bytes(path, data):
+    try:
+        with open(path, "rb") as fh:
+            return fh.read() == data
+    except OSError:
+        return False
 
 
 def iso_built():
@@ -132,6 +141,9 @@ def exclusion_reason(rel):
     if rel.startswith("vdlu/keyring/") or rel.startswith("keyring/") or \
        rel.startswith("vdlu/verify/") or rel.startswith("verify/"):
         return "skip vendored trust root (keyring/verify are flash-only, never feed-deliverable): " + rel
+    # What a lite or per-ABI .zip leaves out: it belongs to that .zip alone, and the feed is packed from the full tree.
+    if rel == "vdlu/omit":
+        return "skip vdlu/omit (each .zip carries its own)"
     return None
 
 
@@ -211,11 +223,21 @@ def main():
     for rel, ap in walk_files(tree):
         with open(ap, "rb") as fh:
             raw = fh.read()
+        if len(raw) > MAX_FILE:
+            log("ERROR: %s has %d bytes, and every device refuses an update with a file over %d." % (rel, len(raw), MAX_FILE))
+            return 2
+        if len(raw) > MAX_FILE * 0.9:
+            log("WARNING: %s has %d bytes, %d%% of what a device accepts." % (rel, len(raw), len(raw) * 100 // MAX_FILE))
         sha = hashlib.sha256(raw).hexdigest()
-        mode = format(os.lstat(ap).st_mode & 0o7777, "04o")
+        mode = os.lstat(ap).st_mode & 0o7777 & ~0o022    # not the umask of the build machine
+        # An update applies this mode as it is, and no installer runs after it: a script or a program that lost its execute
+        # bit on the way here (a checkout, an unzip, a copy) would stop running on every device.
+        if raw[:2] == b"#!" or raw[:4] == b"\x7fELF":
+            mode |= (mode & 0o444) >> 2    # for whoever may read it, so a private 0600 or 0700 stays private
+        mode = format(mode, "04o")
         enc, blob_bytes, suffix = decide_blob(raw, gzip_ok)
         blob_path = os.path.join(blobs_dir, sha + suffix)
-        if not os.path.exists(blob_path):          # dedup: content-addressed, write once
+        if not same_bytes(blob_path, blob_bytes):  # dedup: written once, unless what is there is damaged
             tmp = blob_path + ".tmp"
             with open(tmp, "wb") as bf:
                 bf.write(blob_bytes)
@@ -237,6 +259,15 @@ def main():
         deleted = sorted(f["path"] for f in prev.get("files", [])
                          if f["path"] not in now_paths
                          and exclusion_reason(f["path"]) is None)
+        for d in deleted:
+            if os.path.lexists(os.path.join(tree, d)) and not os.path.isdir(os.path.join(tree, d)):
+                log("ERROR: %s was a file and is now a link or a special file, which a manifest cannot carry. Refusing to pack." % d)
+                return 2
+            for p in now_paths:
+                if p.startswith(d + "/") or d.startswith(p + "/"):
+                    log("ERROR: %s was published before and %s is published now: a device cannot turn a file into a "
+                        "folder, or back, in one update. Use another name. Refusing to pack." % (d, p))
+                    return 2
 
     # version_name is the HUMAN version shown in the VDLU widget. Default it from the module's
     # module.prop version= (e.g. v6.25-vd), NOT the raw versionCode: a baseline packed without

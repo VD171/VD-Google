@@ -52,7 +52,7 @@
     <string name="rcs_available">Verfügbarkeits-Flag (im Cache)</string>
     <string name="rcs_available_m">Ein zwischengespeichertes Flag, das die Nachrichten-App für deine eigene Nummer führt. Es kann veraltet bleiben, obwohl RCS bereits funktioniert. Verlass dich daher auf die Zeile Verbindung oben.</string>
     <string name="rcs_connected">Verbindung</string>
-    <string name="rcs_connected_m">Ob RCS auf dieser Leitung wirklich eingerichtet ist und funktioniert, basierend auf der Chat-Konfiguration und der Provisioning-Engine. Das ist das zuverlässige Signal. Das Verfügbarkeits-Flag unten ist ein Cache pro Kontakt und kann hinterherhinken.</string>
+    <string name="rcs_connected_m">Ob RCS auf dieser Leitung wirklich eingerichtet ist und funktioniert, basierend auf der Chat-Konfiguration und der Bereitstellungs-Engine. Das ist das zuverlässige Signal. Das Verfügbarkeits-Flag unten ist ein Cache pro Kontakt und kann hinterherhinken.</string>
     <string name="rcs_st_connected">Verbunden</string>
     <string name="rcs_st_setup">Nicht verbunden</string>
     <string name="rcs_st_off">Deaktiviert</string>
@@ -69,7 +69,7 @@
     <string name="rcs_flag_unavailable">Als nicht verfügbar markiert</string>
     <string name="rcs_flag_unavailable_m">Ob das Backend RCS für diese Leitung als nicht verfügbar markiert hat.</string>
     <string name="rcs_entitlement">Anbieter-Berechtigung</string>
-    <string name="rcs_entitlement_m">Ob der Berechtigungsdienst des Anbieters, der RCS freigibt, aktiviert ist. Der Wert 0 ist hier normal, wenn dein RCS über Googles eigenes Backend statt über deinen Mobilfunkanbieter läuft.</string>
+    <string name="rcs_entitlement_m">Ob der Berechtigungsdienst des Anbieters, der RCS freigibt, aktiviert ist. Ein Nein ist hier normal, wenn dein RCS über Googles eigenes Backend statt über deinen Mobilfunkanbieter läuft.</string>
     <string name="rcs_uce">Präsenz (UCE)</string>
     <string name="rcs_uce_m">User Capability Exchange, womit deine Leitung RCS-Fähigkeiten ankündigen und erkennen kann. Der Wert Nein ist hier normal, wenn dein RCS über Googles eigenes Backend statt über deinen Mobilfunkanbieter läuft.</string>
     <string name="rcs_ims_pkg">IMS-Dienst vorhanden</string>
@@ -113,6 +113,10 @@
     <string name="wallet_pkg_m">Ob die Google-Wallet-App auf diesem Gerät installiert ist.</string>
     <string name="wallet_pay_pkg">Google Pay installiert</string>
     <string name="wallet_pay_pkg_m">Ob die Google-Pay-App auf diesem Gerät installiert ist. Google teilt Zahlungen je nach Land zwischen Google Wallet und Google Pay auf, du hast also vielleicht nur eine davon oder beide.</string>
+    <string name="wallet_pay_block">Google Pay blockiert</string>
+    <string name="wallet_pay_block_m">Der Grund, den Google Pay beim Blockieren dieses Geräts gespeichert hat. ROOTED_DEVICE bedeutet, dass es das Gerät für gerootet hält. Ein \"-\" bedeutet, dass keine Blockierung gespeichert ist, nicht dass das Gerät zugelassen wurde.</string>
+    <string name="wallet_pay_block_time">Google Pay blockiert am</string>
+    <string name="wallet_pay_block_time_m">Wann Google Pay die Blockierung gespeichert hat. Es kann ohne erneute Prüfung direkt zum Sperrhinweis zurückkehren, daher zeigt sich eine spätere Korrektur eventuell nicht. Das Löschen der Google Pay-Daten löst eine neue Prüfung aus, meldet dich dort aber ab. Diese Prüfung ist von der Wallet-Prüfung getrennt: Das Gerät kann attestiert und trotzdem blockiert sein.</string>
     <string name="wallet_quick_pkg">Schnellzugriff-Wallet</string>
     <string name="wallet_quick_pkg_m">Ob dieses Gerät die integrierte Schnellzugriff-Wallet hat, also die Wallet auf dem Sperrbildschirm und im Ein/Aus-Menü, die Teil der System-UI von Android ist. Sie ist auf den meisten Geräten vorhanden und von den Apps Google Wallet und Google Pay getrennt.</string>
     <string name="wallet_allowlist">Für Zahlungen freigegeben</string>
@@ -163,14 +167,14 @@
     <string name="about_seealso_vdinstaller_desc">Ein reibungsloser Root-Sideload-Installer für einzelne, Batch- und Split-APKs, mit einem Schalter für den Play Protect-Prüfer und Spoofing der Installationsquelle.</string>
     <string name="about_seealso_vdliveupdate_desc">Eine flashlose, inkrementelle Selbstaktualisierungs-Engine, eingebettet in KernelSU-, APatch- und Magisk-Module.</string>
     <string name="about_seealso_vdmodules_desc">Die Heimat und der Katalog des Android-Ökosystems von VD171.</string>
-    <string name="about_seealso_buildprop_desc">Ein Datensatz mit Pixel-build.prop-Fingerprints.</string>
+    <string name="about_seealso_buildprop_desc">Ein Datensatz mit Pixel-build.prop-Fingerprints (Fork von @T3SL4).</string>
     <string name="about_seealso_mtprotostore_desc">Telegram als Objektspeicher nutzen, über ein winziges Go-CLI.</string>
     <string name="about_developer">Entwickler</string>
     <string name="about_source">Quellcode</string>
     <string name="about_license">Lizenz</string>
     <string name="about_contacts">Kontakte</string>
     <string name="about_support">Support</string>
-    <string name="about_trademarks">VD Google ist ein unabhängiges, inoffizielles Projekt, das nicht mit Google LLC verbunden ist und weder von Google LLC unterstützt noch gesponsert wird. Google, Google Wallet, Google Play, Play Integrity und Android sind Marken von Google LLC.</string>
+    <string name="about_trademarks">VD Google ist ein unabhängiges, inoffizielles Projekt, das nicht mit Google LLC verbunden ist und weder von Google LLC unterstützt noch gesponsert wird. Google, Google Wallet, Google Pay, Google Play, Play Integrity und Android sind Marken von Google LLC.</string>
 
     <string name="action_close">Schließen</string>
     <string name="action_language">Sprache</string>
@@ -183,6 +187,7 @@
     <string name="action_info">Info</string>
     <string name="action_export">Exportieren</string>
     <string name="export_warning">Der Bericht enthält die Daten deines Geräts (Mobilfunkanbieter, Modell, RCS, Wallet und Attestierungsstatus). Er geht nur dorthin, wo du ihn speicherst oder teilst. Jede App mit Speicherzugriff kann eine gespeicherte Kopie lesen, lösche sie also, sobald du fertig bist.</string>
+    <string name="export_failed">Der Bericht konnte nicht gespeichert oder geteilt werden.</string>
     <string name="action_save">Speichern</string>
     <string name="rcs_carrier">Mobilfunkanbieter</string>
     <string name="rcs_carrier_m">Der Mobilfunkanbieter deiner Leitung (Name und MCC/MNC).</string>

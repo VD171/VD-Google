@@ -86,27 +86,14 @@ if [ -d "$MODPATH/vdlu" ]; then
   set_perm_recursive "$MODPATH/vdlu" 0 0 0755 0644
   chmod 0755 "$MODPATH/vdlu/update.sh" "$MODPATH/vdlu/vdlu-verify" 2>/dev/null
   find "$MODPATH/vdlu/verify" -name ed25519-mini -exec chmod 0755 {} + 2>/dev/null
-  if [ ! -f /data/adb/vdgoogle/vdlu/config ] && [ -f "$MODPATH/vdlu/config.default" ]; then
-    mkdir -p /data/adb/vdgoogle/vdlu
-    cp -f "$MODPATH/vdlu/config.default" /data/adb/vdgoogle/vdlu/config
-    chmod 0600 /data/adb/vdgoogle/vdlu/config
-  fi
 fi
 [ -f "$MODPATH/service.sh" ] && chmod 0755 "$MODPATH/service.sh"
 
-MID="${MODID:-$(grep_prop id "$MODPATH/module.prop")}"
-ACTIVE="/data/adb/modules/$MID"
-if [ "$BOOTMODE" = "true" ] && [ -n "$MID" ] && [ "$MODPATH" != "$ACTIVE" ]; then
-  rm -rf "$ACTIVE.new"
-  if cp -af "$MODPATH" "$ACTIVE.new" 2>/dev/null; then
-    rm -rf "$ACTIVE"
-    mv "$ACTIVE.new" "$ACTIVE"
-    rm -f "$ACTIVE/update" "$ACTIVE/remove" "$ACTIVE/disable"
-    setsid sh -c "n=0; while [ \$n -lt 30 ]; do rm -f '$ACTIVE/update' '$ACTIVE/remove' '$ACTIVE/disable'; sleep 1; n=\$((n+1)); done" >/dev/null 2>&1 &
-    ui_print "  Activated now, no reboot needed."
-  else
-    rm -rf "$ACTIVE.new"
-    ui_print "  ! Live activation failed; active after a reboot."
-  fi
-  ui_print ""
+. "$MODPATH/.vd/activate-now.sh"
+if vd_activate_now; then
+  sh /data/adb/modules/vdgoogle/service.sh config
+  ui_print "  Activated now, no reboot needed."
+else
+  ui_print "  Reboot to use the module."
 fi
+ui_print ""

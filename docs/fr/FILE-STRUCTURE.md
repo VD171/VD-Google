@@ -90,7 +90,7 @@ Sur l'appareil, le module WebUI conserve son état sous `/data/adb/vdgoogle/` :
 
 - `.job-*` : l'espace de travail éphémère d'une lecture en arrière-plan : sa sortie et les copies d'une base de données prises à part afin qu'une requête ne touche jamais au fichier actif. Chaque lecture supprime le sien, et tout reliquat d'une exécution interrompue est effacé par une lecture ultérieure. Rien ici n'est conservé.
 - `actions.jsonl` : le journal local des actions (l'effacement du cache de Google Wallet / Google Pay et chaque export), une ligne JSON chacune, plafonné aux 200 dernières entrées. Il ne quitte jamais l'appareil.
-- `vdlu/` : les réglages et l'état de la mise à jour automatique. Ils se trouvent hors du module, donc le réinstaller ne les réinitialise pas.
+- `vdlu/` : les réglages et l'état de la mise à jour automatique, ainsi que l'outil de téléchargement s'il a fallu en récupérer un. Ils se trouvent hors du module, donc le réinstaller ne les réinitialise pas.
 
 L'application conserve plutôt les mêmes copies éphémères dans son propre cache privé, et écrit son journal d'actions à l'intérieur de son propre répertoire de fichiers privés.
 

@@ -24,6 +24,7 @@
  */
 package ru.vd171.vdgoogle.util
 
+import android.content.res.Resources
 import android.app.LocaleManager
 import android.content.Context
 import android.content.res.Configuration
@@ -102,7 +103,10 @@ object LocalePrefs {
     fun wrap(base: Context): Context {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) return base
         val code = saved(base)
-        if (code.isEmpty()) return base
+        if (code.isEmpty()) {
+            Locale.setDefault(Resources.getSystem().configuration.locales[0])
+            return base
+        }
         val locale = Locale(code)
         Locale.setDefault(locale)
         val cfg = Configuration(base.resources.configuration)

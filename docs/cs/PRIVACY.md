@@ -36,7 +36,7 @@ aplikace s vašimi daty dělá a co ne, srozumitelně a ověřitelně.
 
 - **Nedává se žádné oprávnění k internetu.** Manifest aplikace nedeklaruje vůbec žádná
   oprávnění: ani internet, ani úložiště, ani kontakty, nic. Není co povolovat.
-- **Nic z toho, co čtete, se neukládá, neodesílá ani nepřenáší** mimo vaše zařízení. Modul WebUI může stahovat vlastní podepsané aktualizace, ale neodesílá nic o vás.
+- **Nic z toho, co čtete, se neukládá, neodesílá ani nepřenáší** mimo vaše zařízení. Modul WebUI může stahovat vlastní podepsané aktualizace a na zařízení bez `curl` také podepsanou kopii tohoto nástroje pro stahování, ale neodesílá nic o vás.
 - Každé čtení probíhá **lokálně, přes root**, a zůstává na zařízení.
 
 ## Proč potřebuje root místo oprávnění

@@ -24,6 +24,8 @@
  */
 package ru.vd171.vdgoogle.util
 
+import java.util.Locale
+import android.util.AtomicFile
 import android.content.Context
 import org.json.JSONArray
 import org.json.JSONObject
@@ -40,12 +42,12 @@ object ActionLog {
     @Synchronized
     fun record(ctx: Context, action: String, ok: Boolean) {
         runCatching {
-            val f = file(ctx)
-            val arr = runCatching { if (f.exists()) JSONArray(f.readText()) else JSONArray() }
+            val f = AtomicFile(file(ctx))
+            val arr = runCatching { JSONArray(f.readFully().decodeToString()) }
                 .getOrElse { JSONArray() }
             arr.put(
                 JSONObject()
-                    .put("time", Fmt.tsMs(System.currentTimeMillis()))
+                    .put("time", Fmt.tsMs(System.currentTimeMillis(), Locale.US))
                     .put("action", action)
                     .put("ok", ok)
                     .put("appVersion", BuildConfig.VERSION_NAME),
@@ -55,7 +57,10 @@ object ActionLog {
             } else {
                 arr
             }
-            f.writeText(trimmed.toString(2))
+            val out = f.startWrite()
+            runCatching { out.write(trimmed.toString(2).toByteArray()) }
+                .onSuccess { f.finishWrite(out) }
+                .onFailure { f.failWrite(out) }
         }
     }
 }

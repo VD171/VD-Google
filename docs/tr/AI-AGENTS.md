@@ -50,18 +50,18 @@ Dışa aktarım, şu üst düzey anahtarlara sahip tek bir JSON nesnesidir:
 - `rcsConnected`, `walletAttested`, `paymentAllowlisted`: ana kararları düz bir true veya false olarak, ya da cihaz yanıt vermediğinde null olarak verir, böylece bir ajan yanıtı aşağıdaki ayrıntılardan türetmeden okur.
 - `device`: üretici, model, Android sürümü ve SDK düzeyi.
 - `rcs`: kullanılabilirlik, durum, yapılandırma sürümü, uyumlu kişiler, operatör yetkilendirmesi, varlık (UCE) ve ilgili zaman damgaları.
-- `wallet`: hangi ödeme uygulamasının yüklü olduğu (Google Wallet ve Google Pay), ödeme tasdiki, ödeme izin listesi özeti (bu cihazda Google'dan ödeme kararı isteyen uygulamalardan kaçına izin verildiği), NFC donanımı, temassız ödeme durumu, ekran kilidinin kabulü ve hiç kart eklenip eklenmediği.
+- `wallet`: hangi ödeme uygulamasının yüklü olduğu (Google Wallet ve Google Pay), ödeme tasdiki, ödeme izin listesi özeti (bu cihazda Google'dan ödeme kararı isteyen uygulamalardan kaçına izin verildiği), NFC donanımı, temassız ödeme durumu, ekran kilidinin kabulü ve hiç kart eklenip eklenmediği. Google Pay cihazı engellediyse kaydettiği neden de gösterilir.
 - `diagnostics`: hata raporları için hazırlanmış bir öz denetim bölümü.
 
-Dışa aktarım **hiçbir kişisel veri** taşımaz: telefon numarası yok, kimlik bilgisi yok, mesaj içeriği yok, kişi adı yok. Her değer dürüst okumadır, gerçek bir hayır hayır olarak kalır, eski bir önbellek önbellekli olarak etiketlenir, eksik bir değer Bilinmiyor olur.
+Dışa aktarım **hiçbir kişisel veri** taşımaz: telefon numarası yok, kimlik bilgisi yok, mesaj içeriği yok, kişi adı yok. Her değer dürüst okumadır: gerçek bir olumsuz `false` olarak kalır, eksik bir değer `null` olur. `available`, `state` ve `featureEnabled`, Google'ın önbelleğe aldığı bayraklardır ve geride kalabilir, bu yüzden `rcsConnected` değerine güvenin.
 
-## Salt okunur, tek bir kayıtlı eylemle
+## Yalnızca okuma ve kayıtlı tek bir eylem
 
 VD Google okur. Tek istisna bir temizleme eylemidir (yeniden denetimi zorlamak için Google Wallet / Google Pay'in önbelleğe alınmış tasdik sonucunu silmek). Durumu değiştiren her eylem cihazda bir onay ister ve yerel bir JSON eylem günlüğüne yazılır. WebUI'yi yöneten bir ajan aynı onayı ve aynı günlüğü görür, gizli veya kaydı tutulmayan hiçbir yol yoktur.
 
 ## Dosya, ağ hizmeti değil
 
-VD Google verileriniz için hiçbir ağ API'si ve soket sunmaz: uygulama hiçbir izin beyan etmez ve WebUI ağa yalnızca kendi imzalı güncellemeleri için erişir. Bir ajan **dışa aktarım dosyasını** kullanır, bir hizmeti çağırmaz. Bu, otomasyonda bile korunan gizlilik güvencesidir.
+VD Google verileriniz için hiçbir ağ API'si ve soket sunmaz: uygulama hiçbir izin beyan etmez ve WebUI ağa yalnızca kendi imzalı güncellemeleri ve `curl` bulunmayan bir cihazda bu aracın imzalı bir kopyası için erişir. Bir ajan **dışa aktarım dosyasını** kullanır, bir hizmeti çağırmaz. Bu, otomasyonda bile korunan gizlilik güvencesidir.
 
 <!-- doc-footer -->
 

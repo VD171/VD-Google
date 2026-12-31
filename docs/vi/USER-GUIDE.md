@@ -87,7 +87,7 @@ như vậy.
 - **Root.** Dữ liệu mà VD Google đọc nằm ở những vùng được bảo vệ, chỉ-dành-cho-hệ-thống của
   Android, chỉ có thể tiếp cận bằng root. Mọi giải pháp root hiện đại đều hoạt động: KernelSU,
   KernelSU Next, APatch hoặc Magisk.
-- **Không thu thập dữ liệu.** Ứng dụng không khai báo quyền nào cả. WebUI chỉ truy cập mạng để tải về các bản cập nhật có chữ ký của chính nó, không bao giờ để gửi dữ liệu của bạn.
+- **Không thu thập dữ liệu.** Ứng dụng không khai báo quyền nào cả. WebUI chỉ truy cập mạng để tải về các bản cập nhật có chữ ký của chính nó và, trên thiết bị không có `curl`, một bản sao có chữ ký của công cụ đó, không bao giờ để gửi dữ liệu của bạn.
 
 ## 4. App hay WebUI
 
@@ -111,7 +111,7 @@ hỏi. Nếu bạn từ chối hoặc bỏ qua root, VD Google hiển thị mộ
 root và đề nghị thử lại.
 
 **WebUI:** nạp (flash) tệp ZIP như một module trong trình quản lý root của bạn, rồi mở WebUI
-của module từ trình quản lý. Nó đọc ngay khi mở.
+của module từ trình quản lý. Mỗi tab đọc dữ liệu của mình khi bạn mở tab đó.
 
 Trong ứng dụng, bạn có thể chọn ngôn ngữ ở lần mở đầu tiên và đổi nó sau từ biểu tượng bánh răng ở trên cùng. WebUI theo ngôn ngữ hệ thống của bạn, và bạn có thể đổi nó trong tab Giới thiệu của WebUI.
 
@@ -139,7 +139,7 @@ ghi nhãn múi giờ.
   của bạn. Nó có thể vẫn lỗi thời sau khi RCS đã hoạt động, nên một "Không" ở đây không có
   nghĩa là RCS đã tắt. Hãy tin dòng Kết nối ở trên.
 - **Số RCS của bạn**: số được đăng ký cho RCS, mặc định được che. Chạm vào biểu tượng con
-  mắt để lộ nó.
+  mắt (**Hiện** trong WebUI) để xem số.
 - **Trạng thái cấp phép (đã lưu trong bộ nhớ đệm)** và **Phiên bản cấu hình**: những giá trị nội bộ mà
   ứng dụng nhắn tin giữ. Chúng có thể hiển thị 0 ngay cả khi RCS hoạt động. Xem ghi chú về
   nhà mạng và backend của Google bên dưới.
@@ -147,8 +147,8 @@ ghi nhãn múi giờ.
   RCS.
 - **Cờ tính năng (đã lưu trong bộ nhớ đệm)**: liệu ứng dụng nhắn tin có bật tính năng RCS hay không. Cờ này được lưu đệm, nên nó có thể trễ.
 - **Quyền của nhà mạng**, **Hiện diện (UCE)**, **Có dịch vụ IMS**:
-  những thứ này mô tả đường RCS của *nhà mạng* (mạng IMS của nhà khai thác). Một "Không" hay
-  "0" ở đây là bình thường khi RCS của bạn chạy qua backend của chính Google thay vì nhà mạng
+  những thứ này mô tả đường RCS của *nhà mạng* (mạng IMS của nhà khai thác). Một "Không"
+  ở đây là bình thường khi RCS của bạn chạy qua backend của chính Google thay vì nhà mạng
   của bạn. Xem bên dưới.
 - **Gemini**: liệu Gemini trong Google Messages đã sẵn sàng chưa: **Magic Compose** (trợ
   giúp viết của Gemini), **AICore** (engine trên-thiết-bị chạy Gemini Nano), và **Trò chuyện Gemini**, được chuyển qua RCS nên cần RCS đã kết nối.
@@ -171,6 +171,10 @@ nối là thứ cho bạn biết nó đang hoạt động.
 - **Kiểm tra gần nhất**: khi nào lần kiểm tra bảo mật đó hoàn tất gần nhất.
 - **Đã cài Google Ví**, **Đã cài Google Pay**: bạn có ứng dụng thanh toán nào. Google
   phân chia thanh toán giữa Google Wallet và Google Pay theo quốc gia, nên bạn có thể có cái này, cái kia, hoặc cả hai.
+- **Google Pay bị chặn**: lý do Google Pay đã lưu khi chặn thiết bị này. `ROOTED_DEVICE`
+  nghĩa là ứng dụng coi thiết bị đã được root. Dấu "-" nghĩa là không có lệnh chặn nào được
+  lưu, không phải là thiết bị đã được chấp thuận.
+- **Google Pay bị chặn lúc**: Thời điểm Google Pay lưu lệnh chặn. Ứng dụng có thể quay thẳng lại màn hình chặn mà không kiểm tra lại, nên một cách khắc phục sau đó có thể không thấy tác dụng. Xóa dữ liệu của Google Pay sẽ khiến ứng dụng kiểm tra lại, nhưng bạn sẽ bị đăng xuất khỏi ứng dụng. Kiểm tra này tách biệt với kiểm tra của Wallet: thiết bị có thể đã được chứng thực mà vẫn bị chặn.
 - **Ví truy cập nhanh**: liệu lối tắt ví của chính Android, cái nằm trên màn hình khóa và trong menu nguồn, có mặt hay không. Nó tách biệt với hai ứng dụng ở trên.
 - **Được cho phép thanh toán**: liệu Google hiện có cho phép thiết bị này
   thêm hoặc dùng thẻ thanh toán hay không, kèm số lượng ứng dụng đã hỏi và được cho phép. Nó
@@ -189,7 +193,7 @@ nối là thứ cho bạn biết nó đang hoạt động.
 ### 6.5 Chứng thực
 
 Lịch sử những ứng dụng nào đã yêu cầu Play Integrity trên thiết bị của bạn: biểu tượng, tên,
-lần hỏi gần nhất, và bao nhiêu lần. Điều này cho phép bạn biết liệu một ứng dụng nhất định có
+lần hỏi gần nhất, và số yêu cầu chúng đã gửi trong cửa sổ hiện tại. Điều này cho phép bạn biết liệu một ứng dụng nhất định có
 kiểm tra tính toàn vẹn hay không. Dùng ô tìm kiếm để lọc theo tên ứng dụng hoặc gói
 (package).
 
@@ -198,13 +202,13 @@ kiểm tra tính toàn vẹn hay không. Dùng ô tìm kiếm để lọc theo t
 *Chỉ dành cho module WebUI.* VD Google giữ cho module luôn mới từ tab Cập nhật của nó. Nó
 kiểm tra xem có phiên bản đã ký mới hay không và áp dụng tại chỗ, theo từng phần, chỉ tải về
 những tập tin đã thay đổi và hiển thị tiến trình mà bạn có thể hủy. Cập nhật tự động được bật theo mặc định: module kiểm tra khi thiết bị khởi động và khi bạn mở WebUI, rồi áp dụng những gì tìm thấy. Bạn có thể tắt từng mục trong tab này. Đây là phần duy nhất của VD Google dùng mạng, và nó chỉ nhận các bản cập nhật đã ký
-của chính nó, không bao giờ gửi bất cứ điều gì về bạn. Ứng dụng (APK) không có tab như vậy, nên
+của chính nó (và, trên thiết bị không có `curl`, một bản sao đã ký của công cụ tải xuống đó), không bao giờ gửi bất cứ điều gì về bạn. Ứng dụng (APK) không có tab như vậy, nên
 bạn cập nhật nó như bất kỳ ứng dụng đã cài nào.
 
 ## 7. Xuất báo cáo của bạn
 
-Việc xuất ghi một báo cáo **JSON** với trạng thái thiết bị, RCS, Wallet và chứng thực của bạn. Trong ứng dụng, biểu tượng lưu ghi nó vào một tệp bạn chọn và biểu tượng chia sẻ gửi nó sang một ứng dụng khác. Trong WebUI, biểu tượng xuất lưu nó vào `Download/VDGoogle/`. Báo cáo **không chứa số điện thoại, thông tin xác thực hay nội dung cá nhân nào**: nó được làm sạch trước khi được
-ghi. Nó cũng bao gồm một phần **chẩn đoán** tùy chọn (tên lược đồ, số đếm, phiên bản và các cờ tính năng RCS, không
+Việc xuất ghi một báo cáo **JSON** với trạng thái thiết bị, RCS và Wallet của bạn, bao gồm kết quả chứng thực của Wallet. Các ứng dụng trong tab Chứng thực và chứng nhận Play Protect không có trong đó. Trong ứng dụng, biểu tượng lưu ghi nó vào một tệp bạn chọn và biểu tượng chia sẻ gửi nó sang một ứng dụng khác. Trong WebUI, biểu tượng xuất lưu nó vào `Download/VDGoogle/`. Báo cáo **không chứa số điện thoại, thông tin xác thực hay nội dung cá nhân nào**: nó được làm sạch trước khi được
+ghi. Nó cũng bao gồm một phần **chẩn đoán** (tên lược đồ, số đếm, phiên bản và các cờ tính năng RCS, không
 bao giờ là dữ liệu của bạn) giúp khắc phục những vấn đề riêng của từng thiết bị. Ứng dụng và
 WebUI ghi cùng một báo cáo.
 

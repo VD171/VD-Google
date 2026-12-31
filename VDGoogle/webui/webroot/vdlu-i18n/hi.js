@@ -26,7 +26,8 @@ window.VDLU_I18N_HI = {
   bootstrapping: 'अपडेटर तैयार हो रहा है…', bootstrapSub: 'फ़ेचर का एक-बार डाउनलोड', bootstrapFail: 'अपडेटर तैयार नहीं हो सका',
   searching: 'खोज हो रही है…', upToDate: 'अद्यतित', nothingNew: 'कुछ नया नहीं',
   ahead: 'फ़ीड से नया', aheadSub: 'आपका संस्करण प्रकाशित अपडेट से नया है', silentUpdate: 'मौन अपडेट', silentUpdateSub: 'रीबूट बार दिखाए बिना पृष्ठभूमि में अपडेट लागू करता है।',
-  deferred: 'डाउनलोड स्थगित', deferredSub: 'अनुमत नेटवर्क की प्रतीक्षा, अगली जाँच पर फिर शुरू होगा', deferredBusy: 'मॉड्यूल व्यस्त है, अगली जाँच पर फिर शुरू होगा',
+  deferred: 'डाउनलोड स्थगित', deferredSub: 'अनुमत नेटवर्क की प्रतीक्षा, अगली जाँच पर फिर शुरू होगा', deferredBusy: 'मॉड्यूल व्यस्त है, अगली जाँच पर फिर शुरू होगा', deferredZip: 'इस मॉड्यूल की एक .zip रीबूट की प्रतीक्षा में है, पहले रीबूट करें',
+  oldEngine: 'इस मॉड्यूल का अपडेटर इस स्क्रीन से पुराना है, और नया केवल .zip से आता है। मौजूदा .zip एक बार इंस्टॉल करें और रीबूट करें।',
   updateAvail: 'अपडेट उपलब्ध', install: 'इंस्टॉल करें', fileOne: 'फ़ाइल', fileFew: 'फ़ाइलें', fileMany: 'फ़ाइलें',
   requiresReboot: 'रीबूट आवश्यक', checkFail: 'जाँच विफल', offline: 'ऑफ़लाइन', busy: 'एक जाँच पहले से चल रही है', ksuUnavailable: 'KSU API अनुपलब्ध',
   pendingUpdate: 'लंबित अपडेट', notNow: 'अभी नहीं', srcPlaceholder: 'https://…/<मॉड्यूल>'

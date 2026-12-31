@@ -26,7 +26,8 @@ window.VDLU_I18N_ID = {
   bootstrapping: 'Menyiapkan pembaru…', bootstrapSub: 'unduhan sekali untuk pengambil', bootstrapFail: 'Tidak dapat menyiapkan pembaru',
   searching: 'Mencari…', upToDate: 'Terbaru', nothingNew: 'tidak ada yang baru',
   ahead: 'Lebih baru dari feed', aheadSub: 'versi Anda lebih baru dari pembaruan yang dipublikasikan', silentUpdate: 'Pembaruan senyap', silentUpdateSub: 'Menerapkan pembaruan di latar belakang tanpa menampilkan bilah mulai ulang.',
-  deferred: 'Unduhan ditunda', deferredSub: 'menunggu jaringan yang diizinkan, dilanjutkan pada pemeriksaan berikutnya', deferredBusy: 'modul sedang sibuk, dilanjutkan pada pemeriksaan berikutnya',
+  deferred: 'Unduhan ditunda', deferredSub: 'menunggu jaringan yang diizinkan, dilanjutkan pada pemeriksaan berikutnya', deferredBusy: 'modul sedang sibuk, dilanjutkan pada pemeriksaan berikutnya', deferredZip: 'sebuah .zip modul ini menunggu reboot, reboot dulu',
+  oldEngine: 'Pembaru modul ini lebih lama daripada layar ini, dan hanya .zip yang membawa versi barunya. Pasang .zip terkini sekali, lalu reboot.',
   updateAvail: 'Pembaruan tersedia', install: 'pasang', fileOne: 'berkas', fileFew: 'berkas', fileMany: 'berkas',
   requiresReboot: 'perlu mulai ulang', checkFail: 'Pemeriksaan gagal', offline: 'Luring', busy: 'Pemeriksaan sudah berjalan', ksuUnavailable: 'API KSU tidak tersedia',
   pendingUpdate: 'Pembaruan tertunda', notNow: 'Nanti saja', srcPlaceholder: 'https://…/<modul>'

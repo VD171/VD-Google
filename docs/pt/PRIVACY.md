@@ -39,7 +39,7 @@ pode verificar.
   permissão alguma: nem internet, nem armazenamento, nem contatos, nada. Não há nada a
   autorizar.
 - **Nada do que você lê é armazenado, enviado ou transmitido** para fora do seu dispositivo.
-  O módulo WebUI pode buscar as próprias atualizações assinadas, mas não envia nada sobre você.
+  O módulo WebUI pode buscar as próprias atualizações assinadas e, em um aparelho sem `curl`, uma cópia assinada dessa ferramenta de download, mas não envia nada sobre você.
 - Toda leitura acontece **localmente, por meio do root**, e permanece no dispositivo.
 
 ## Por que ele precisa de root em vez de permissões

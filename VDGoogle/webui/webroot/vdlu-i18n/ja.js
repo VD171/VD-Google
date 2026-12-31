@@ -26,7 +26,8 @@ window.VDLU_I18N_JA = {
   bootstrapping: 'アップデーターを準備中…', bootstrapSub: 'フェッチャーを一度だけダウンロード', bootstrapFail: 'アップデーターを準備できませんでした',
   searching: '検索中…', upToDate: '最新です', nothingNew: '新着なし',
   ahead: 'フィードより新しい', aheadSub: 'お使いのバージョンは公開済みの更新より新しいです', silentUpdate: 'サイレント更新', silentUpdateSub: '再起動バーを表示せずにバックグラウンドで更新を適用します。',
-  deferred: 'ダウンロードを延期', deferredSub: '許可されたネットワークを待機中、次回の確認で再開します', deferredBusy: 'モジュールが使用中、次回の確認で再開します',
+  deferred: 'ダウンロードを延期', deferredSub: '許可されたネットワークを待機中、次回の確認で再開します', deferredBusy: 'モジュールが使用中、次回の確認で再開します', deferredZip: 'このモジュールの .zip が再起動待ちです。先に再起動してください',
+  oldEngine: 'このモジュールのアップデーターはこの画面より古く、新しいものは .zip でしか届きません。現在の .zip を一度インストールして再起動してください。',
   updateAvail: '更新があります', install: 'インストール', fileOne: 'ファイル', fileFew: 'ファイル', fileMany: 'ファイル',
   requiresReboot: '再起動が必要', checkFail: '確認に失敗しました', offline: 'オフライン', busy: '確認はすでに実行中です', ksuUnavailable: 'KSU API を利用できません',
   pendingUpdate: '保留中の更新', notNow: '今はしない', srcPlaceholder: 'https://…/<モジュール>'

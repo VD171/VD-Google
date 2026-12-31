@@ -88,7 +88,7 @@ açıklamaktır.
 - **Root.** VD Google'ın okuduğu veriler, Android'in yalnızca root ile erişilebilen,
   korumalı, yalnızca sisteme özel alanlarında yaşar. Herhangi bir modern root çözümü
   çalışır: KernelSU, KernelSU Next, APatch veya Magisk.
-- **Sıfır telemetri.** Uygulama hiçbir izin beyan etmez. WebUI ağa yalnızca kendi imzalı güncellemelerini indirmek için erişir, asla verilerinizi göndermek için değil.
+- **Sıfır telemetri.** Uygulama hiçbir izin beyan etmez. WebUI ağa yalnızca kendi imzalı güncellemelerini ve `curl` bulunmayan bir cihazda bu aracın imzalı bir kopyasını indirmek için erişir, asla verilerinizi göndermek için değil.
 
 ## 4. Uygulama veya WebUI
 
@@ -112,7 +112,7 @@ verin. Root'u reddeder veya kapatırsanız, VD Google root'un neden gerekli oldu
 açıklayan bir ekran gösterir ve tekrar denemeyi önerir.
 
 **WebUI:** ZIP'i root yöneticinizde bir modül olarak flaşlayın, ardından modülün WebUI'sini
-yöneticiden açın. Açılır açılmaz okur.
+yöneticiden açın. Her sekme, siz onu açtığınızda verilerini okur.
 
 Uygulamada, ilk açılışta dilinizi seçebilir ve daha sonra üstteki dişli simgesinden değiştirebilirsiniz. WebUI sistem dilinize uyar, dili de Hakkında sekmesinden değiştirebilirsiniz.
 
@@ -142,10 +142,10 @@ saat diliminde gösterilir.
   önbelleklenmiş bir bayrak. RCS zaten çalışmaya başladıktan sonra güncelliğini
   yitirebilir, bu yüzden buradaki bir "Hayır", RCS'nin kapalı olduğu anlamına gelmez.
   Yukarıdaki Bağlantı satırına güvenin.
-- **RCS numaranız**: RCS için kayıtlı numara, varsayılan olarak maskelenir. Göstermek
-  için göz simgesine dokunun.
+- **RCS numaranız**: RCS için kayıtlı numara, varsayılan olarak maskelenir. Görmek
+  için göz simgesine (WebUI'de **Göster**) dokunun.
 - **Sağlama durumu (önbellekte)** ve **Yapılandırma sürümü**: mesajlaşma uygulamasının
-  tuttuğu dahili değerler. RCS çalışırken bile 0 okuyabilirler. Aşağıdaki operatör ve
+  tuttuğu dahili değerler. RCS çalışırken bile 0 gösterebilirler. Aşağıdaki operatör ve
   Google'ın arka ucu notuna bakın.
 - **RCS destekleyen kişiler**: kişilerinizden kaçının şu anda RCS sohbetini desteklediğinin
   bilindiği.
@@ -153,7 +153,7 @@ saat diliminde gösterilir.
   olmadığı, önbelleklenmiş olduğundan geride kalabilir.
 - **Operatör yetkisi**, **Mevcudiyet (UCE)**, **IMS hizmeti mevcut**: bunlar
   *operatörün* RCS yolunu (operatörün IMS ağı) tanımlar. RCS'niz operatörünüz yerine
-  Google'ın kendi arka ucu üzerinden çalıştığında, buradaki bir "Hayır" ya da "0" normaldir.
+  Google'ın kendi arka ucu üzerinden çalıştığında, buradaki bir "Hayır" normaldir.
   Aşağıya bakın.
 - **Gemini**: Google Messages'taki Gemini'nin hazır olup olmadığı: **Magic Compose**
   (Gemini'nin yazma yardımı), **AICore** (Gemini Nano'yu çalıştıran cihaz üzerindeki
@@ -178,6 +178,10 @@ ya da "0" olur ve bu doğrudur, eski bir önbellek değildir. RCS'niz bu şekild
 - **Google Cüzdan yüklü**, **Google Pay yüklü**: hangi ödeme uygulamasına sahip
   olduğunuz. Google, ödemeleri ülkeye göre Google Wallet ve Google Pay arasında paylaştırır,
   dolayısıyla birine, diğerine veya her ikisine sahip olabilirsiniz.
+- **Google Pay engellendi**: Google Pay'in bu cihazı engellerken kaydettiği neden.
+  `ROOTED_DEVICE`, cihazı root'lu saydığı anlamına gelir. "-" kayıtlı bir engel olmadığı
+  anlamına gelir, cihazın onaylandığı anlamına gelmez.
+- **Google Pay engellenme tarihi**: Google Pay'in engeli kaydettiği zaman. Yeniden denetlemeden doğrudan engel ekranına dönebilir, bu yüzden sonradan yapılan bir düzeltme görünmeyebilir. Google Pay verilerini temizlemek yeniden denetlemesini sağlar, ancak uygulamadaki oturumunuzu kapatır. Bu denetim Cüzdan denetiminden ayrıdır: cihaz onaylanmış olsa bile engellenmiş olabilir.
 - **Hızlı Erişim Cüzdanı**: Android'in kendi cüzdan kısayolunun, yani kilit ekranındaki ve güç menüsündeki kısayolun mevcut olup olmadığı. Yukarıdaki iki uygulamadan ayrıdır.
 - **Ödemeler için izin listesinde**: Google'ın şu anda bu cihazın ödeme kartı eklemesine veya
   kullanmasına izin verip vermediği ve isteyen uygulamalardan kaçına izin verildiğinin
@@ -196,7 +200,7 @@ ya da "0" olur ve bu doğrudur, eski bir önbellek değildir. RCS'niz bu şekild
 ### 6.5 Tasdikler
 
 Cihazınızda hangi uygulamaların Play Integrity istediğinin geçmişi: simge, ad, en son ne
-zaman istedikleri ve kaç kez. Bu, belirli bir uygulamanın bütünlüğü kontrol edip
+zaman istedikleri ve geçerli pencerede kaç istek yaptıkları. Bu, belirli bir uygulamanın bütünlüğü kontrol edip
 etmediğini anlamanızı sağlar. Uygulama adına veya pakete göre filtrelemek için arama
 kutusunu kullanın.
 
@@ -205,15 +209,15 @@ kutusunu kullanın.
 *Yalnızca WebUI modülü.* VD Google, modülü Güncellemeler sekmesinden güncel tutar. Yeni,
 imzalı bir sürüm olup olmadığını denetler ve onu yerinde, artımlı olarak uygular, yalnızca
 değişen dosyaları indirir ve iptal edebileceğiniz bir ilerleme gösterir. Otomatik güncellemeler varsayılan olarak açıktır: modül, cihaz başlatıldığında ve WebUI'yi açtığınızda güncellemeleri denetler ve bulduğunu uygular. İkisini de bu sekmeden kapatabilirsiniz. Bu, VD Google'ın ağı kullanan tek parçasıdır ve
-yalnızca kendi imzalı güncellemelerini alır, sizinle ilgili asla hiçbir şey göndermez.
+yalnızca kendi imzalı güncellemelerini (ve `curl` bulunmayan bir cihazda bu indirme aracının imzalı bir kopyasını) alır, sizinle ilgili asla hiçbir şey göndermez.
 Uygulamada (APK) böyle bir sekme yoktur, bu yüzden onu kurulu herhangi bir uygulama gibi
 güncellersiniz.
 
 ## 7. Raporunuzu dışa aktarın
 
-Dışa aktarma, cihaz, RCS, Wallet ve tasdik durumunuzu içeren bir **JSON** raporu yazar. Uygulamada kaydetme simgesi onu seçtiğiniz bir dosyaya yazar, paylaşma simgesi ise başka bir uygulamaya gönderir. WebUI'de dışa aktarma simgesi onu `Download/VDGoogle/` içine kaydeder. Rapor **hiçbir telefon
+Dışa aktarma, Wallet tasdik sonucu dahil cihaz, RCS ve Wallet durumunuzu içeren bir **JSON** raporu yazar. Tasdikler sekmesindeki uygulamalar ve Play Protect sertifikası raporda yer almaz. Uygulamada kaydetme simgesi onu seçtiğiniz bir dosyaya yazar, paylaşma simgesi ise başka bir uygulamaya gönderir. WebUI'de dışa aktarma simgesi onu `Download/VDGoogle/` içine kaydeder. Rapor **hiçbir telefon
 numarası, hiçbir kimlik bilgisi ve hiçbir kişisel içerik** içermez: yazılmadan önce
-temizlenir. Ayrıca, cihaza özgü sorunları gidermeye yardımcı olan isteğe bağlı bir
+temizlenir. Ayrıca, cihaza özgü sorunları gidermeye yardımcı olan bir
 **tanılama** bölümü de içerir (şema adları, sayılar, sürümler ve RCS özellik bayrakları, asla verileriniz değil).
 Uygulama ve WebUI aynı raporu yazar.
 

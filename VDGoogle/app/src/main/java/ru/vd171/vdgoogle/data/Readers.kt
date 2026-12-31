@@ -59,8 +59,8 @@ private fun jsonInt(xml: String?, field: String): String? =
 private fun jsonStr(xml: String?, field: String): String? =
     xml?.let { Regex("&quot;" + Regex.escape(field) + "&quot;:&quot;([^&]*)&quot;").find(it)?.groupValues?.get(1)?.takeIf { s -> s.isNotBlank() } }
 
-private val SENSITIVE_KEY = Regex("password|secret|token|user|identity|phone|iccid|msisdn|imsi|imei|cred|digest|cookie|acs", RegexOption.IGNORE_CASE)
-private val SENSITIVE_VALUE = Regex("cookie|secret|token|password|credential", RegexOption.IGNORE_CASE)
+private val SENSITIVE_KEY = Regex("password|secret|token|user|identity|phone|iccid|msisdn|imsi|imei|cred|digest|cookie|acs|sip|uri|email|display", RegexOption.IGNORE_CASE)
+private val SENSITIVE_VALUE = Regex("cookie|secret|token|password|credential|@", RegexOption.IGNORE_CASE)
 
 private fun unescapeUnicode(s: String): String =
     if (!s.contains("\\u")) s
@@ -118,11 +118,17 @@ object Root {
         RootRepo.exec("ls -1 $pattern 2>/dev/null")?.lineSequence()?.map { it.trim() }?.firstOrNull { it.isNotEmpty() }
 
     suspend fun present(pkg: String): Boolean? {
-        val list = pkgList ?: RootRepo.exec("pm list packages")
+        val list = pkgList ?: RootRepo.exec("pm list packages --user 0")
             ?.lineSequence()?.mapNotNull { it.removePrefix("package:").trim().ifEmpty { null } }?.toList()
             ?.takeIf { it.isNotEmpty() }?.also { pkgList = it }
             ?: return null
         return pkg in list
+    }
+
+    suspend fun enabled(pkg: String): Boolean? {
+        suspend fun listed(state: String): Boolean =
+            RootRepo.exec("pm list packages $state --user 0 $pkg")?.lineSequence()?.any { it.trim() == "package:$pkg" } == true
+        return if (listed("-e")) true else if (listed("-d")) false else null
     }
 
     suspend fun apkMap(): Map<String, String> {
@@ -145,12 +151,11 @@ object RcsReader {
         val msgLast = firstCell(RootRepo.queryDb(BUGLE, "SELECT MAX(max(IFNULL(received_timestamp,0), IFNULL(sent_timestamp,0))) FROM messages WHERE message_protocol=3"))?.toLongOrNull()
         val capLast = firstCell(RootRepo.queryDb(BUGLE, "SELECT MAX(last_refresh_timestamp) FROM rcs_remote_capabilities_cache"))?.toLongOrNull()
         val dataSub = RootRepo.exec("settings get global multi_sim_data_call")?.trim()?.toIntOrNull()?.takeIf { it > 0 }
-        val simCols = (dataSub?.let { RootRepo.queryDb(TELEPHONY, "SELECT carrier_name, mcc_string, mnc_string, ims_rcs_uce_enabled FROM siminfo WHERE _id=$it LIMIT 1").firstOrNull() }
-            ?: RootRepo.queryDb(TELEPHONY, "SELECT carrier_name, mcc_string, mnc_string, ims_rcs_uce_enabled FROM siminfo LIMIT 1").firstOrNull())?.split('\t')
-        val uce = simCols?.getOrNull(3)?.takeIf { it.isNotBlank() }
-        val carrierSim = simCols?.let { c ->
-            carrierLabel(c.getOrNull(0), c.getOrNull(1), c.getOrNull(2))
-        }
+        val simRow = dataSub?.takeIf { firstCell(RootRepo.queryDb(TELEPHONY, "SELECT COUNT(*) FROM siminfo WHERE _id=$it")) == "1" }
+            ?.let { "WHERE _id=$it" }.orEmpty()
+        suspend fun sim(column: String): String? = firstCell(RootRepo.queryDb(TELEPHONY, "SELECT $column FROM siminfo $simRow LIMIT 1"))
+        val uce = sim("ims_rcs_uce_enabled")?.takeIf { it.isNotBlank() }
+        val carrierSim = carrierLabel(sim("carrier_name"), sim("mcc_string"), sim("mnc_string"))
 
         val prov = (dataSub?.let { Root.text("$PREFS/provisioning_engine_state_cache_$it.pref.xml") }
             ?: Root.glob("$PREFS/provisioning_engine_state_cache_*.pref.xml")?.let { Root.text(it) })
@@ -158,8 +163,7 @@ object RcsReader {
         val carrier = carrierSim
             ?: propCarrier(RootRepo.exec("getprop gsm.sim.operator.alpha"), RootRepo.exec("getprop gsm.sim.operator.numeric"))
             ?: domainCarrier(jsonStr(prov, "mDomain"))
-        val entRaw = RootRepo.exec("dumpsys package com.android.imsserviceentitlement 2>/dev/null")
-        val entitlement = entRaw?.let { Regex("enabled=([A-Za-z0-9]+)").find(it)?.groupValues?.get(1) }
+        val entitlement = Root.enabled("com.android.imsserviceentitlement")?.toString()
 
         var flagEnabled: String? = null
         var flagUnavailable: String? = null
@@ -196,7 +200,7 @@ object RcsReader {
             rcsEnabled = boolPref(bugleXml, "enable_rcs"),
             engineState = strPref(prov, "provisioning_engine_state_key"),
             provStatusPev2 = intPref(bugleXml, "rcs_provisioning_status_pev2"),
-            tachyonRegistered = hasPref(bugleXml, "tachyon_registration_id"),
+            tachyonRegistered = bugleXml?.let { hasPref(it, "tachyon_registration_id") },
             magicCompose = magicCompose,
             aicorePresent = Root.present("com.google.android.aicore"),
             provConfig = provConfig(prov),
@@ -205,9 +209,17 @@ object RcsReader {
 }
 
 object WalletReader {
+    private suspend fun payBlock(): Pair<String, Long?>? =
+        RootRepo.exec(
+            "f=\$(ls -t /data/data/com.google.android.apps.nbu.paisa.user/files/.mfca/sessions/*/protoDataStore/account_state.pb 2>/dev/null | head -1); " +
+                "[ -z \"\$f\" ] || { grep -aoE 'PaisaErrorDetails[.]ErrorType[.][A-Z_]+' \"\$f\" | head -1; stat -c %Y \"\$f\"; }",
+        )?.lines()?.takeIf { it.first().startsWith("PaisaErrorDetails.") }
+            ?.let { it.first().trim().substringAfterLast('.') to it.getOrNull(1)?.trim()?.toLongOrNull() }
+
     suspend fun load(hasNfc: Boolean): WalletData {
         val tap = Root.text(TAP)
         val tapSet = Root.text(TAP_SET)
+        val block = payBlock()
         return WalletData(
             hasNfc = hasNfc,
             walletPkgPresent = Root.present("com.google.android.apps.walletnfcrel"),
@@ -218,6 +230,8 @@ object WalletReader {
             passwordSufficient = boolPref(tap, "was_password_sufficient"),
             hadToken = boolPref(tapSet, "device_had_token"),
             payPkgPresent = Root.present("com.google.android.apps.nbu.paisa.user"),
+            payBlock = block?.first,
+            payBlockTimeSecs = block?.second,
             quickWalletPresent = Root.present("com.android.systemui.plugin.globalactions.wallet"),
             paymentApps = payVerdicts(),
         )
@@ -259,15 +273,17 @@ object WalletReader {
         RootRepo.exec(
             """
             umask 077; f='$TAP'; tmp="${'$'}f.vdtmp.${'$'}${'$'}"
-            [ -f "${'$'}f" ] || { echo VDFAIL; exit 0; }
-            old=${'$'}(grep -o 'last_attestation_result_time" value="[^"]*"' "${'$'}f")
+            [ -f "${'$'}f" ] || [ -f "${'$'}f.bak" ] || { echo VDFAIL; exit 0; }
+            old=${'$'}(grep -o 'last_attestation_result_time" value="[^"]*"' "${'$'}f" 2>/dev/null)
             for n in 1 2 3; do
               am force-stop com.google.android.gms >/dev/null 2>&1 || { echo VDFAIL; exit 0; }
+              [ -f "${'$'}f.bak" ] && mv -f "${'$'}f.bak" "${'$'}f"
               grep -v 'name="last_attestation_result' "${'$'}f" > "${'$'}tmp" 2>/dev/null
-              [ -s "${'$'}tmp" ] && cat "${'$'}tmp" > "${'$'}f" && rm -f "${'$'}f.bak"
+              [ -s "${'$'}tmp" ] && cat "${'$'}tmp" > "${'$'}f"
               rm -f "${'$'}tmp"
               am force-stop com.google.android.gms >/dev/null 2>&1 || { echo VDFAIL; exit 0; }
               sleep 2
+              [ -f "${'$'}f" ] && [ ! -f "${'$'}f.bak" ] || continue
               if [ -n "${'$'}old" ]; then grep -qF "${'$'}old" "${'$'}f"; else grep -q 'name="last_attestation_result' "${'$'}f"; fi || { echo VDOK; exit 0; }
             done
             echo VDFAIL
@@ -288,8 +304,11 @@ object AttReader {
             DgFlow(a.substringBefore('/'), b, h)
         }.distinctBy { it.flow }
 
-    private suspend fun loadApps(): List<AttApp> {
-        val tsXml = Root.text("$VENDING/integrity_service_sharedprefs_timestamp_of_last_call.xml") ?: return emptyList()
+    private suspend fun loadApps(): List<AttApp>? {
+        val tsFile = "$VENDING/integrity_service_sharedprefs_timestamp_of_last_call.xml"
+        val tsXml = Root.text(tsFile) ?: return emptyList<AttApp>().takeIf {
+            RootRepo.exec("[ -d '$VENDING' ] && [ ! -e '$tsFile' ] && echo VDNONE")?.contains("VDNONE") == true
+        }
         val cntXml = Root.text("$VENDING/integrity_service_sharedprefs_number_of_calls_in_throttling_window.xml")
         val calls = HashMap<String, String>()
         cntXml?.let {
@@ -300,7 +319,7 @@ object AttReader {
         Regex("<long name=\"([^\"]+)\" value=\"(\\d+)\"").findAll(tsXml).forEach { m ->
             val pkg = m.groupValues[1]
             val ts = m.groupValues[2].toLongOrNull() ?: return@forEach
-            out.add(AttApp(pkg = pkg, apkPath = apks[pkg], lastCallMs = ts, calls = calls[pkg] ?: "1"))
+            out.add(AttApp(pkg = pkg, apkPath = apks[pkg], lastCallMs = ts, calls = calls[pkg] ?: "-"))
         }
         out.sortByDescending { it.lastCallMs }
         return out

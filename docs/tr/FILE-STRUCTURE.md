@@ -97,7 +97,7 @@ Cihazda, WebUI modülü durumunu `/data/adb/vdgoogle/` altında tutar:
 
 - `.job-*`: tek bir arka plan okumasının kısa ömürlü geçici çalışma alanı: çıktısı ve bir sorgunun canlı dosyaya asla dokunmaması için kenara alınan veritabanı kopyaları. Her okuma kendininkini siler ve kesintiye uğramış bir çalıştırmadan kalan her şey sonraki bir okumada temizlenir. Burada hiçbir şey saklanmaz.
 - `actions.jsonl`: eylemlerin (Google Wallet / Google Pay önbellek temizleme ve her dışa aktarma) yerel günlüğü, her biri bir JSON satırı, son 200 girdiyle sınırlı. Cihazdan asla çıkmaz.
-- `vdlu/`: kendi kendini güncelleme ayarları ve durumu. Modülün dışında dururlar, bu yüzden modülü yeniden kurmak onları sıfırlamaz.
+- `vdlu/`: kendi kendini güncelleme ayarları ve durumu, ayrıca indirilmesi gerektiyse indirme aracı. Modülün dışında dururlar, bu yüzden modülü yeniden kurmak onları sıfırlamaz.
 
 Uygulama ise aynı kısa ömürlü scratch kopyalarını kendi özel önbelleğinde tutar ve eylem
 günlüğünü kendi özel dosyalar dizininin içine yazar.

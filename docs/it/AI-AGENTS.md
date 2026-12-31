@@ -50,10 +50,10 @@ L'export è un unico oggetto JSON con queste chiavi di primo livello:
 - `rcsConnected`, `walletAttested`, `paymentAllowlisted`: i verdetti principali come semplice true o false, oppure null quando il dispositivo non dà risposta, così un agente legge la risposta senza ricavarla dal dettaglio sottostante.
 - `device`: produttore, modello, versione di Android e livello SDK.
 - `rcs`: disponibilità, stato, versione della configurazione, contatti compatibili, abilitazione dell'operatore, presenza (UCE) e i timestamp correlati.
-- `wallet`: quale app di pagamento è installata (Google Wallet e Google Pay), l'attestazione di pagamento, il riepilogo dell'elenco consentito per i pagamenti (quante app che hanno richiesto a Google un verdetto di pagamento su questo dispositivo sono state autorizzate), l'hardware NFC, lo stato del pagamento contactless, accettazione del blocco schermo e se è mai stata aggiunta una carta.
+- `wallet`: quale app di pagamento è installata (Google Wallet e Google Pay), l'attestazione di pagamento, il riepilogo dell'elenco consentito per i pagamenti (quante app che hanno richiesto a Google un verdetto di pagamento su questo dispositivo sono state autorizzate), l'hardware NFC, lo stato del pagamento contactless, accettazione del blocco schermo e se è mai stata aggiunta una carta. Mostra anche il motivo che Google Pay ha salvato se ha bloccato il dispositivo.
 - `diagnostics`: una sezione di autodiagnosi, pensata per le segnalazioni di bug.
 
-L'export non contiene **nessun dato personale**: nessun numero di telefono, nessuna credenziale, nessun contenuto di messaggi, nessun nome di contatto. Ogni valore è la lettura onesta, un negativo reale resta negativo, una cache obsoleta è etichettata come in cache, un valore mancante è Sconosciuto.
+L'export non contiene **nessun dato personale**: nessun numero di telefono, nessuna credenziale, nessun contenuto di messaggi, nessun nome di contatto. Ogni valore è la lettura onesta: un negativo reale resta `false` e un valore mancante è `null`. `available`, `state` e `featureEnabled` sono flag che Google tiene in cache e possono essere in ritardo, quindi fidati di `rcsConnected`.
 
 ## Sola lettura, con un'azione registrata
 
@@ -61,7 +61,7 @@ VD Google legge. L'unica eccezione è un'azione di sanificazione (cancellare il 
 
 ## Un file, non un servizio di rete
 
-VD Google non espone alcuna API di rete né socket per i tuoi dati: l'app non dichiara alcun permesso, e la WebUI accede alla rete solo per i propri aggiornamenti firmati. Un agente consuma il **file di export**, non chiama un servizio. Questa è la garanzia di privacy, mantenuta anche per l'automazione.
+VD Google non espone alcuna API di rete né socket per i tuoi dati: l'app non dichiara alcun permesso, e la WebUI accede alla rete solo per i propri aggiornamenti firmati e, su un dispositivo senza `curl`, una copia firmata di questo strumento di download. Un agente consuma il **file di export**, non chiama un servizio. Questa è la garanzia di privacy, mantenuta anche per l'automazione.
 
 <!-- doc-footer -->
 

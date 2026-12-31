@@ -111,7 +111,9 @@ jobs:
 
       # A flashable zip must carry no orphan .sha256 (would abort the on-device flash).
       - name: Check flashable zip for orphan .sha256
-        run: sh .github/scripts/zip-orphan-check.sh dist/*.zip
+        run: |
+          sh .github/scripts/zip-orphan-check.sh dist/*.zip
+          python3 .github/scripts/release-check.py dist/*.zip --update VDGoogle/webui/update.json --changelog CHANGELOG.md
 
       - name: Collect + verify
         run: |
@@ -157,7 +159,7 @@ jobs:
           [ -n "$ver" ] || { echo "::error::could not read version from VDGoogle/webui/module.prop"; exit 1; }
           VER="${ver#v}"
           awk -v h="## [$VER]" 'index($0,h)==1{f=1;next} f&&/^## \[/{exit} f{print}' CHANGELOG.md > body.md
-          if [ ! -s body.md ]; then echo "See the commit history for the changes in this version." > body.md; fi
+          if ! grep -q '[^[:space:]]' body.md; then echo "::error::CHANGELOG.md has no notes for $VER"; exit 1; fi
           printf '\n---\n\n📣 **Join the channel for updates:** @Priv8_VD https://t.me/Priv8_VD\n' >> body.md
           echo "VDG_VER=$ver" >> "$GITHUB_ENV"
           cat body.md

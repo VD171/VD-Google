@@ -70,7 +70,7 @@ VD Google n'usurpe, ne masque ni ne falsifie non plus quoi que ce soit. Il lit l
 
 - **Android 8.0 (API 26) ou plus récent.**
 - **Root.** Les données que lit VD Google résident dans des zones protégées d'Android, réservées au système, accessibles uniquement avec le root. Toute solution de root moderne convient : KernelSU, KernelSU Next, APatch ou Magisk.
-- **Zéro télémétrie.** L'application ne déclare aucune permission. La WebUI n'accède au réseau que pour récupérer ses propres mises à jour signées, jamais pour envoyer vos données.
+- **Zéro télémétrie.** L'application ne déclare aucune permission. La WebUI n'accède au réseau que pour récupérer ses propres mises à jour signées et, sur un appareil sans `curl`, une copie signée de cet outil de téléchargement, jamais pour envoyer vos données.
 
 ## 4. Application ou WebUI
 
@@ -85,7 +85,7 @@ Choisissez celle que vous préférez. Les écrans, les formulations et le rappor
 
 **Application :** installez l'APK et ouvrez-la. La première fois, accordez le root lorsque votre gestionnaire de root le demande. Si vous refusez ou ignorez le root, VD Google affiche un écran expliquant pourquoi le root est nécessaire et propose de réessayer.
 
-**WebUI :** flashez le ZIP comme module dans votre gestionnaire de root, puis ouvrez la WebUI du module depuis le gestionnaire. Il lit dès qu'il s'ouvre.
+**WebUI :** flashez le ZIP comme module dans votre gestionnaire de root, puis ouvrez la WebUI du module depuis le gestionnaire. Chaque onglet lit ses données lorsque vous l'ouvrez.
 
 Dans l'application, vous pouvez choisir votre langue à la première ouverture et la changer plus tard depuis l'icône d'engrenage en haut. La WebUI suit la langue de votre système, et vous pouvez la changer dans son onglet À propos.
 
@@ -104,21 +104,23 @@ C'est l'onglet le plus riche. Les horodatages sont toujours affichés dans le fu
 - **Connexion**: l'unique ligne qui dit la vérité. Elle est calculée à partir de la configuration de chat réelle et du moteur de provisionnement, de sorte qu'elle indique Connecté lorsque le RCS fonctionne réellement sur votre ligne, même sur les versions plus récentes d'Android où les anciens indicateurs mentent. **En cas de doute, fiez-vous à cette ligne.**
 - **Opérateur**: l'opérateur mobile de votre ligne (nom et MCC/MNC), pris sur votre SIM de données sur les téléphones à double SIM.
 - **Indicateur de disponibilité (en cache)**: un indicateur mis en cache que l'application de messagerie conserve pour votre propre numéro. Il peut rester obsolète après que le RCS fonctionne déjà, donc un « Non » ici ne signifie pas que le RCS est désactivé. Fiez-vous à la ligne Connexion ci-dessus.
-- **Votre numéro RCS**: le numéro enregistré pour le RCS, masqué par défaut. Touchez l'œil pour le révéler.
+- **Votre numéro RCS**: le numéro enregistré pour le RCS, masqué par défaut. Touchez l'œil (**Afficher** dans la WebUI) pour le voir.
 - **État de provisionnement (en cache)** et **Version de la configuration**: des valeurs internes que l'application de messagerie conserve. Elles peuvent afficher 0 alors même que le RCS fonctionne. Voyez la note sur l'opérateur vs le backend de Google ci-dessous.
 - **Contacts compatibles RCS**: combien de vos contacts sont actuellement connus pour prendre en charge le chat RCS.
 - **Indicateur de fonction (en cache)**: si l'application de messagerie a la fonctionnalité RCS activée. L'indicateur est mis en cache, il peut donc être en retard.
-- **Autorisation opérateur**, **Présence (UCE)**, **Service IMS présent**: ceux-ci décrivent le chemin RCS de l'*opérateur* (le réseau IMS de l'opérateur). Un « Non » ou « 0 » ici est normal lorsque votre RCS passe par le backend de Google au lieu de votre opérateur. Voir ci-dessous.
+- **Autorisation opérateur**, **Présence (UCE)**, **Service IMS présent**: ceux-ci décrivent le chemin RCS de l'*opérateur* (le réseau IMS de l'opérateur). Un « Non » ici est normal lorsque votre RCS passe par le backend de Google au lieu de votre opérateur. Voir ci-dessous.
 - **Gemini**: si Gemini dans Google Messages est prêt : **Magic Compose** (l'aide à la rédaction de Gemini), **AICore** (le moteur sur l'appareil qui exécute Gemini Nano), et **Chat Gemini**, qui est acheminé via le RCS et nécessite donc une connexion RCS.
 - **Horodatages**: provisionnement, synchronisation, dernier message, expiration du jeton, et plus encore.
 
-**RCS de l'opérateur vs backend de Google.** Il y a deux façons dont le RCS parvient à votre téléphone. L'une est le RCS de votre *opérateur* sur son réseau IMS, l'autre est le *backend de Google* (Jibe), qui fonctionne par-dessus, indépendamment de l'opérateur. Si votre RCS passe par le backend de Google, comme c'est le cas pour la plupart des gens, alors les lignes côté opérateur (éligibilité opérateur, présence/UCE, service IMS, version de configuration) sont véritablement « Non » ou « 0 », et c'est correct, non pas un cache périmé. Votre RCS a pu fonctionner ainsi pendant des années. La ligne Connexion est ce qui vous dit qu'il fonctionne.
+**RCS de l'opérateur vs backend de Google.** Il y a deux façons dont le RCS parvient à votre téléphone. L'une est le RCS de votre *opérateur* sur son réseau IMS, l'autre est le *backend de Google* (Jibe), qui fonctionne par-dessus, indépendamment de l'opérateur. Si votre RCS passe par le backend de Google, comme c'est le cas pour la plupart des gens, alors les lignes côté opérateur (autorisation opérateur, présence/UCE, service IMS, version de configuration) sont véritablement « Non » ou « 0 », et c'est correct, non pas un cache périmé. Votre RCS a pu fonctionner ainsi pendant des années. La ligne Connexion est ce qui vous dit qu'il fonctionne.
 
 ### 6.3 Wallet
 
 - **Appareil attesté**: si Google a jugé cet appareil authentique et suffisamment sûr pour héberger des cartes de paiement. C'est le dernier résultat que Google a enregistré sur cet appareil, il peut donc être en retard sur l'application Wallet jusqu'à ce que Google revérifie. Si le résultat enregistré est absent, VD Google affiche **Inconnu** plutôt qu'un « Non » trompeur.
 - **Dernière vérification**: quand ce contrôle de sécurité s'est terminé pour la dernière fois.
 - **Google Wallet installé**, **Google Pay installé**: quelle application de paiement vous avez. Google répartit les paiements entre Google Wallet et Google Pay selon le pays, vous pouvez donc avoir l'une, l'autre, ou les deux.
+- **Google Pay bloqué**: la raison enregistrée par Google Pay lorsqu'il a bloqué cet appareil. `ROOTED_DEVICE` signifie qu'il considère l'appareil comme rooté. Un "-" signifie qu'aucun blocage n'est enregistré, pas que l'appareil a été approuvé.
+- **Google Pay bloqué le**: Le moment où Google Pay a enregistré le blocage. Il peut revenir directement à l'écran de blocage sans revérifier, donc une correction ultérieure peut ne pas se voir. Effacer les données de Google Pay le fait revérifier, mais vous en déconnecte. Cette vérification est distincte de celle de Wallet : l'appareil peut être attesté et rester bloqué.
 - **Portefeuille d'accès rapide**: si le raccourci de portefeuille propre à Android, celui de l'écran de verrouillage et du menu d'alimentation, est présent. Il est distinct des deux applications ci-dessus.
 - **Autorisé pour les paiements**: si Google autorise actuellement cet appareil à ajouter ou utiliser des cartes de paiement, avec le nombre d'applications ayant demandé qui ont été autorisées. C'est dérivé des verdicts de paiement par application que Google a mis en cache sur cet appareil, c'est donc **Inconnu** jusqu'à ce qu'une application le demande.
 - **Matériel NFC**, **Service Wallet**, **Paiement sans contact**, **Verrouillage d'écran accepté**, **Carte déjà ajoutée**: les éléments qui rendent le paiement sans contact possible.
@@ -130,15 +132,15 @@ C'est l'onglet le plus riche. Les horodatages sont toujours affichés dans le fu
 
 ### 6.5 Attestations
 
-L'historique des applications qui ont demandé Play Integrity sur votre appareil : icône, nom, date de la dernière demande, et nombre de fois. Cela vous permet de savoir si une application donnée vérifie l'intégrité ou non. Utilisez le champ de recherche pour filtrer par nom d'application ou par paquet.
+L'historique des applications qui ont demandé Play Integrity sur votre appareil : icône, nom, date de la dernière demande, et nombre de demandes dans la fenêtre actuelle. Cela vous permet de savoir si une application donnée vérifie l'intégrité ou non. Utilisez le champ de recherche pour filtrer par nom d'application ou par paquet.
 
 ### 6.6 Mises à jour
 
-*Module WebUI uniquement.* VD Google maintient le module à jour depuis son onglet Mises à jour. Il recherche une nouvelle version signée et l'applique sur place, de façon incrémentale, en ne récupérant que les fichiers qui ont changé et en affichant une progression que vous pouvez annuler. Les mises à jour automatiques sont activées par défaut : le module les recherche au démarrage de l'appareil et à l'ouverture de la WebUI, puis applique ce qu'il trouve. Vous pouvez désactiver l'une ou l'autre dans cet onglet. C'est la seule partie de VD Google qui utilise le réseau, et elle ne reçoit jamais que ses propres mises à jour signées, elle n'envoie jamais rien à votre sujet. L'application (APK) n'a pas un tel onglet, vous la mettez donc à jour comme toute application installée.
+*Module WebUI uniquement.* VD Google maintient le module à jour depuis son onglet Mises à jour. Il recherche une nouvelle version signée et l'applique sur place, de façon incrémentale, en ne récupérant que les fichiers qui ont changé et en affichant une progression que vous pouvez annuler. Les mises à jour automatiques sont activées par défaut : le module les recherche au démarrage de l'appareil et à l'ouverture de la WebUI, puis applique ce qu'il trouve. Vous pouvez désactiver l'une ou l'autre dans cet onglet. C'est la seule partie de VD Google qui utilise le réseau, et elle ne reçoit jamais que ses propres mises à jour signées (et, sur un appareil sans `curl`, une copie signée de cet outil de téléchargement), elle n'envoie jamais rien à votre sujet. L'application (APK) n'a pas un tel onglet, vous la mettez donc à jour comme toute application installée.
 
 ## 7. Exporter votre rapport
 
-L'export écrit un rapport **JSON** contenant l'état de votre appareil, du RCS, de Wallet et des attestations. Dans l'application, l'icône d'enregistrement l'écrit dans un fichier que vous choisissez et l'icône de partage l'envoie à une autre application. Dans la WebUI, l'icône d'export l'enregistre dans `Download/VDGoogle/`. Le rapport ne contient **aucun numéro de téléphone, aucun identifiant et aucun contenu personnel** : il est assaini avant d'être écrit. Il inclut aussi une section facultative de **diagnostics** (noms de schémas, décomptes, versions et indicateurs de fonctionnalité RCS, jamais vos données) qui aide à résoudre les problèmes propres à un appareil. L'application et la WebUI écrivent le même rapport.
+L'export écrit un rapport **JSON** contenant l'état de votre appareil, du RCS et de Wallet, y compris le résultat de l'attestation de Wallet. Les applications de l'onglet Attestations et la certification Play Protect n'y figurent pas. Dans l'application, l'icône d'enregistrement l'écrit dans un fichier que vous choisissez et l'icône de partage l'envoie à une autre application. Dans la WebUI, l'icône d'export l'enregistre dans `Download/VDGoogle/`. Le rapport ne contient **aucun numéro de téléphone, aucun identifiant et aucun contenu personnel** : il est assaini avant d'être écrit. Il inclut aussi une section de **diagnostics** (noms de schémas, décomptes, versions et indicateurs de fonctionnalité RCS, jamais vos données) qui aide à résoudre les problèmes propres à un appareil. L'application et la WebUI écrivent le même rapport.
 
 ## 8. Les actions qui modifient l'état
 

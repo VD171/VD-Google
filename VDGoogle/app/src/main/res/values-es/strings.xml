@@ -69,7 +69,7 @@
     <string name="rcs_flag_unavailable">Marcado como no disponible</string>
     <string name="rcs_flag_unavailable_m">Si el backend ha marcado RCS como no disponible para esta línea.</string>
     <string name="rcs_entitlement">Autorización del operador</string>
-    <string name="rcs_entitlement_m">Si el servicio de autorización del operador que habilita RCS está activado. Un valor de 0 aquí es normal cuando tu RCS pasa por el backend propio de Google en vez de tu operador.</string>
+    <string name="rcs_entitlement_m">Si el servicio de autorización del operador que habilita RCS está activado. Un No aquí es normal cuando tu RCS pasa por el backend propio de Google en vez de tu operador.</string>
     <string name="rcs_uce">Presencia (UCE)</string>
     <string name="rcs_uce_m">User Capability Exchange, que permite a tu línea anunciar y descubrir capacidades RCS. Un valor de No aquí es normal cuando tu RCS pasa por el backend propio de Google en vez de tu operador.</string>
     <string name="rcs_ims_pkg">Servicio IMS presente</string>
@@ -113,6 +113,10 @@
     <string name="wallet_pkg_m">Si la app Google Wallet está instalada en este dispositivo.</string>
     <string name="wallet_pay_pkg">Google Pay instalada</string>
     <string name="wallet_pay_pkg_m">Si la app Google Pay está instalada en este dispositivo. Google reparte los pagos entre Google Wallet y Google Pay según el país, así que puedes tener una, la otra o ambas.</string>
+    <string name="wallet_pay_block">Google Pay bloqueada</string>
+    <string name="wallet_pay_block_m">El motivo que Google Pay guardó al bloquear este dispositivo. ROOTED_DEVICE significa que considera que el dispositivo tiene root. Un \"-\" significa que no hay ningún bloqueo guardado, no que el dispositivo haya sido aprobado.</string>
+    <string name="wallet_pay_block_time">Google Pay bloqueada el</string>
+    <string name="wallet_pay_block_time_m">Cuándo guardó Google Pay el bloqueo. Puede volver directamente a la pantalla de bloqueo sin comprobarlo de nuevo, así que una corrección posterior puede no notarse. Borrar los datos de Google Pay hace que lo compruebe de nuevo, pero cierra tu sesión en la app. Esta comprobación es independiente de la de la Cartera: el dispositivo puede estar atestado y aun así bloqueado.</string>
     <string name="wallet_quick_pkg">Cartera de acceso rápido</string>
     <string name="wallet_quick_pkg_m">Si este dispositivo tiene la Cartera de acceso rápido integrada, la cartera de la pantalla de bloqueo y del menú de encendido que forma parte de la interfaz del sistema de Android. Está en la mayoría de los dispositivos y es independiente de las apps Google Wallet y Google Pay.</string>
     <string name="wallet_allowlist">En la lista de permitidos para pagos</string>
@@ -157,20 +161,20 @@
     <string name="about_project">Proyecto</string>
     <string name="about_see_also">Ver también</string>
     <string name="about_seealso_vdinfos_desc">Un depurador de métodos de dispositivo que lee cada elemento con todos los métodos que pueden leerlo y los compara uno al lado del otro.</string>
-    <string name="about_seealso_vdbackup_desc">Copia de seguridad y restauración completa de apps y datos con root, controlada por completo desde una WebUI.</string>
+    <string name="about_seealso_vdbackup_desc">Copia de seguridad y restauración completas de apps y datos con root, controladas por completo desde una WebUI.</string>
     <string name="about_seealso_copgvd_desc">Falsificación global de la huella del dispositivo, en todo el dispositivo con alcance por app y una WebUI.</string>
     <string name="about_seealso_vddropbear_desc">Un demonio SSH con root independiente (Dropbear).</string>
     <string name="about_seealso_vdinstaller_desc">Un instalador de carga lateral con root sin fricciones para APKs únicos, por lotes y divididos, con un interruptor del verificador de Play Protect y falsificación del origen de instalación.</string>
     <string name="about_seealso_vdliveupdate_desc">Un motor de autoactualización incremental y sin flasheo, integrado en los módulos de KernelSU, APatch y Magisk.</string>
     <string name="about_seealso_vdmodules_desc">El hogar y catálogo del ecosistema Android de VD171.</string>
-    <string name="about_seealso_buildprop_desc">Un conjunto de datos de huellas build.prop de Pixel.</string>
+    <string name="about_seealso_buildprop_desc">Un conjunto de datos de huellas build.prop de Pixel (fork de @T3SL4).</string>
     <string name="about_seealso_mtprotostore_desc">Usa Telegram como almacén de objetos desde una pequeña CLI de Go.</string>
     <string name="about_developer">Desarrollador</string>
     <string name="about_source">Código fuente</string>
     <string name="about_license">Licencia</string>
     <string name="about_contacts">Contactos</string>
     <string name="about_support">Soporte</string>
-    <string name="about_trademarks">VD Google es un proyecto independiente y no oficial, no afiliado a Google LLC ni respaldado o patrocinado por esta. Google, Google Wallet, Google Play, Play Integrity y Android son marcas comerciales de Google LLC.</string>
+    <string name="about_trademarks">VD Google es un proyecto independiente y no oficial, no afiliado a Google LLC ni respaldado o patrocinado por esta. Google, Google Wallet, Google Pay, Google Play, Play Integrity y Android son marcas comerciales de Google LLC.</string>
 
     <string name="action_close">Cerrar</string>
     <string name="action_language">Idioma</string>
@@ -183,6 +187,7 @@
     <string name="action_info">Info</string>
     <string name="action_export">Exportar</string>
     <string name="export_warning">El informe contiene los datos de tu dispositivo (operador, modelo, RCS, Wallet y estado de atestación). Solo va a donde tú lo guardes o lo compartas. Cualquier app con acceso al almacenamiento puede leer una copia guardada, así que elimínala cuando termines.</string>
+    <string name="export_failed">No se pudo guardar ni compartir el informe.</string>
     <string name="action_save">Guardar</string>
     <string name="rcs_carrier">Operador</string>
     <string name="rcs_carrier_m">El operador móvil de tu línea (nombre y MCC/MNC).</string>

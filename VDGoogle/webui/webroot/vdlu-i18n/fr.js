@@ -26,7 +26,8 @@ window.VDLU_I18N_FR = {
   bootstrapping: 'Préparation du programme de mise à jour…', bootstrapSub: 'téléchargement unique du récupérateur', bootstrapFail: 'Impossible de préparer le programme de mise à jour',
   searching: 'Recherche…', upToDate: 'À jour', nothingNew: 'rien de nouveau',
   ahead: 'Plus récent que le flux', aheadSub: 'votre version est plus récente que la mise à jour publiée', silentUpdate: 'Mise à jour silencieuse', silentUpdateSub: 'Applique les mises à jour en arrière-plan sans afficher la barre de redémarrage.',
-  deferred: 'Téléchargement différé', deferredSub: 'en attente du réseau autorisé, reprend à la prochaine vérification', deferredBusy: 'le module est occupé, reprend à la prochaine vérification',
+  deferred: 'Téléchargement différé', deferredSub: 'en attente du réseau autorisé, reprend à la prochaine vérification', deferredBusy: 'le module est occupé, reprend à la prochaine vérification', deferredZip: 'un .zip de ce module attend le redémarrage, redémarrez d’abord',
+  oldEngine: 'L’outil de mise à jour de ce module est plus ancien que cet écran, et seul le .zip en apporte un nouveau. Installez une fois le .zip actuel et redémarrez.',
   updateAvail: 'Mise à jour disponible', install: 'installer', fileOne: 'fichier', fileFew: 'fichiers', fileMany: 'fichiers',
   requiresReboot: 'nécessite un redémarrage', checkFail: 'Échec de la vérification', offline: 'Hors ligne', busy: 'Une vérification est déjà en cours', ksuUnavailable: 'API KSU indisponible',
   pendingUpdate: 'Mise à jour en attente', notNow: 'Pas maintenant', srcPlaceholder: 'https://…/<module>'

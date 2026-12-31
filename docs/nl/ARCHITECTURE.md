@@ -38,7 +38,7 @@ naar een handleiding voor iemand die dezelfde waarden wil vervalsen.
 
 1. **Lees de waarheid.** Toon wat Googles eigen apps al hebben vastgelegd, leg het uit, en
    verzin nooit een waarde. Als het toestel geen antwoord heeft, zeg Onbekend.
-2. **Geen telemetrie.** De app declareert helemaal geen permissies, en niets van wat je leest wordt ooit ergens naartoe gestuurd. De WebUI-module benadert het netwerk alleen om zijn eigen ondertekende updates op te halen. Zijn Content-Security-Policy staat alleen die oorsprong toe en blokkeert alle andere.
+2. **Geen telemetrie.** De app declareert helemaal geen permissies, en niets van wat je leest wordt ooit ergens naartoe gestuurd. De WebUI-module benadert het netwerk alleen om zijn eigen ondertekende updates en, op een toestel zonder `curl`, een ondertekende kopie van dat downloadprogramma op te halen. Zijn Content-Security-Policy staat alleen die oorsprong toe en blokkeert alle andere.
 3. **Eén gedrag, twee gezichten.** De app en de WebUI-module worden gelijk
    gehouden: dezelfde signalen, dezelfde bewoordingen, hetzelfde geëxporteerde rapport.
 4. **Eerlijk boven vleiend.** Een echte negatief wordt als negatief getoond, een verouderde
@@ -52,7 +52,7 @@ naar een handleiding voor iemand die dezelfde waarden wil vervalsen.
   bevoorrechte service.
 - **De WebUI-module** is een kleine HTML/JS-webroot die door je root-manager (KernelSU,
   APatch of Magisk) wordt geserveerd. Ze voert dezelfde leesbewerkingen uit via de
-  root-brug van de manager. Een strikt Content-Security-Policy staat alleen de oorsprong van de update-feed toe en blokkeert alle andere, zodat de pagina niet met je gegevens naar huis kan bellen.
+  root-brug van de manager. Een strikt Content-Security-Policy staat alleen de oorsprong van de update-feed toe en blokkeert alle andere, zodat de pagina je gegevens niet naar buiten kan sturen.
 
 Beide bevatten dezelfde strings in 22 talen, gespiegeld tussen de app en de WebUI, zodat een label op beide gezichten hetzelfde luidt.
 
@@ -87,13 +87,13 @@ te misleiden. Zie de [gebruikershandleiding](USER-GUIDE.md) voor wat elke regel 
 
 De export is een opgeschoonde JSON-momentopname. Een opschoner draait voordat er iets wordt
 weggeschreven: hij verwijdert sleutels en waarden die op inloggegevens lijken, maskeert lange cijferreeksen, en zendt nooit je telefoonnummer, berichtinhoud, contactnamen of ruwe
-capability-blobs uit. De optionele diagnostiek-sectie bevat alleen schemanamen, aantallen,
+capability-blobs uit. De diagnostiek-sectie bevat alleen schemanamen, aantallen,
 groottes, versies en RCS-featureflags, en zelfs daar wordt elke per-identiteit-vingerafdruk die in een naam
 is ingebed, weggevouwen. De app en de WebUI produceren hetzelfde schema.
 
 ## Wat VD Google nooit doet
 
-- De app declareert nooit een netwerkpermissie. De WebUI benadert het netwerk alleen om zijn eigen ondertekende updates op te halen, nooit om je gegevens te versturen.
+- De app declareert nooit een netwerkpermissie. De WebUI benadert het netwerk alleen om zijn eigen ondertekende updates en, op een toestel zonder `curl`, een ondertekende kopie van dat downloadprogramma op te halen, nooit om je gegevens te versturen.
 - Ze verzint, spooft of verbergt nooit een waarde.
 - Ze rapporteert nooit een Play Integrity-oordeel, omdat dat oordeel niet op het toestel
   staat.

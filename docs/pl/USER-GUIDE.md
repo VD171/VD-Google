@@ -87,7 +87,7 @@ dlaczego prawda tak wygląda.
 - **Root.** Dane, które czyta VD Google, żyją w chronionych, wyłącznie systemowych
   obszarach Androida, osiągalnych tylko z rootem. Działa każde nowoczesne rozwiązanie
   roota: KernelSU, KernelSU Next, APatch lub Magisk.
-- **Zero telemetrii.** Aplikacja nie deklaruje żadnych uprawnień. WebUI łączy się z siecią tylko po to, by pobrać własne podpisane aktualizacje, nigdy po to, by wysłać twoje dane.
+- **Zero telemetrii.** Aplikacja nie deklaruje żadnych uprawnień. WebUI łączy się z siecią tylko po to, by pobrać własne podpisane aktualizacje, a na urządzeniu bez `curl` także podpisaną kopię tego narzędzia do pobierania, nigdy po to, by wysłać twoje dane.
 
 ## 4. Aplikacja czy WebUI
 
@@ -111,7 +111,7 @@ poprosi twój menedżer roota. Jeśli odmówisz lub odrzucisz roota, VD Google p
 wyjaśniający, dlaczego root jest wymagany, i oferuje ponowną próbę.
 
 **WebUI:** zainstaluj ZIP jako moduł w swoim menedżerze roota, a następnie otwórz WebUI
-modułu z menedżera. Czyta, gdy tylko się otworzy.
+modułu z menedżera. Każda karta odczytuje swoje dane, gdy ją otworzysz.
 
 W aplikacji możesz wybrać swój język przy pierwszym otwarciu i zmienić go później z ikony koła zębatego u góry. WebUI używa języka systemu, a zmienić go możesz na karcie O aplikacji.
 
@@ -141,17 +141,17 @@ urządzenia, z oznaczoną strefą.
   utrzymuje dla twojego własnego numeru. Może pozostać nieaktualna po tym, jak RCS już
   działa, więc "Nie" tutaj nie oznacza, że RCS jest wyłączony. Ufaj linii Połączenie
   powyżej.
-- **Twój numer RCS**: numer zarejestrowany dla RCS, domyślnie zamaskowany. Dotknij oka,
-  aby go odsłonić.
+- **Twój numer RCS**: numer zarejestrowany dla RCS, domyślnie zamaskowany. Dotknij oka
+  (**Pokaż** w WebUI), aby go zobaczyć.
 - **Stan provisioningu (w pamięci podręcznej)** i **Wersja konfiguracji**: wartości wewnętrzne,
-  które utrzymuje aplikacja do wiadomości. Mogą czytać się jako 0, nawet gdy RCS działa.
+  które utrzymuje aplikacja do wiadomości. Mogą pokazywać 0, nawet gdy RCS działa.
   Zobacz uwagę o operatorze a zapleczu Google poniżej.
 - **Kontakty obsługujące RCS**: ilu z twoich kontaktów jest obecnie znanych jako
   obsługujący czat RCS.
 - **Flaga funkcji (w pamięci podręcznej)**: czy aplikacja do wiadomości ma włączoną funkcję RCS.
   Flaga jest zbuforowana, więc może być opóźniona.
 - **Uprawnienie operatora**, **Obecność (UCE)**, **Usługa IMS obecna**: opisują one
-  ścieżkę RCS *operatora* (sieć IMS operatora). "Nie" lub "0" tutaj jest normalne, gdy
+  ścieżkę RCS *operatora* (sieć IMS operatora). "Nie" tutaj jest normalne, gdy
   twój RCS działa przez własne zaplecze Google zamiast przez operatora. Zobacz poniżej.
 - **Gemini**: czy Gemini w Google Messages jest gotowy: **Magic Compose** (pomoc w
   pisaniu od Gemini), **AICore** (silnik na urządzeniu uruchamiający Gemini Nano) oraz
@@ -178,6 +178,10 @@ Połączenie jest tym, co mówi ci, że działa.
 - **Portfel Google zainstalowany**, **Google Pay zainstalowane**: którą aplikację płatniczą
   masz. Google dzieli płatności między Google Wallet i Google Pay w zależności od kraju, więc
   możesz mieć jedną, drugą albo obie.
+- **Blokada Google Pay**: powód zapisany przez Google Pay podczas blokowania tego
+  urządzenia. `ROOTED_DEVICE` oznacza, że aplikacja uważa urządzenie za zrootowane. "-"
+  oznacza, że nie zapisano żadnej blokady, a nie że urządzenie zostało zatwierdzone.
+- **Data blokady Google Pay**: Kiedy Google Pay zapisał blokadę. Aplikacja może od razu wrócić do ekranu blokady bez ponownego sprawdzania, więc późniejsza poprawka może nie być widoczna. Wyczyszczenie danych Google Pay powoduje ponowne sprawdzenie, ale wylogowuje z aplikacji. To sprawdzenie jest niezależne od sprawdzenia Portfela: urządzenie może mieć pozytywny wynik atestacji i nadal być zablokowane.
 - **Portfel szybkiego dostępu**: czy obecny jest własny skrót portfela Androida, ten na ekranie blokady i w menu zasilania. Jest odrębny od dwóch powyższych aplikacji.
 - **Dozwolone do płatności**: czy Google obecnie zezwala temu urządzeniu na dodawanie lub
   używanie kart płatniczych, wraz z liczbą aplikacji, które o to poprosiły i uzyskały zgodę.
@@ -198,7 +202,7 @@ Połączenie jest tym, co mówi ci, że działa.
 ### 6.5 Atestacje
 
 Historia tego, które aplikacje żądały Play Integrity na twoim urządzeniu: ikona, nazwa,
-kiedy ostatnio pytały i ile razy. Pozwala to stwierdzić, czy dana aplikacja sprawdza
+kiedy ostatnio pytały i ile żądań wysłały w bieżącym oknie. Pozwala to stwierdzić, czy dana aplikacja sprawdza
 integralność, czy nie. Użyj pola wyszukiwania, aby filtrować po nazwie aplikacji lub
 pakiecie.
 
@@ -207,15 +211,15 @@ pakiecie.
 *Tylko moduł WebUI.* VD Google utrzymuje moduł w aktualności z karty Aktualizacje. Sprawdza,
 czy jest nowa podpisana wersja, i stosuje ją w miejscu, przyrostowo, pobierając tylko te
 pliki, które się zmieniły, i pokazując postęp, który możesz anulować. Automatyczne aktualizacje są domyślnie włączone: moduł szuka ich przy uruchamianiu urządzenia i przy otwieraniu WebUI, a znalezione stosuje. Jedno i drugie możesz wyłączyć w tej karcie. To jedyna część VD Google, która korzysta z sieci, i
-odbiera ona wyłącznie własne podpisane aktualizacje, nigdy nie wysyła niczego o tobie.
+odbiera ona wyłącznie własne podpisane aktualizacje (a na urządzeniu bez `curl` także podpisaną kopię tego narzędzia do pobierania), nigdy nie wysyła niczego o tobie.
 Aplikacja (APK) nie ma takiej karty, więc aktualizujesz ją jak każdą zainstalowaną aplikację.
 
 ## 7. Wyeksportuj swój raport
 
-Eksport zapisuje raport **JSON** ze stanem twojego urządzenia, RCS, Wallet i
-atestacji. W aplikacji ikona zapisu zapisuje go do wybranego przez ciebie pliku, a ikona udostępniania wysyła go do innej aplikacji. W WebUI ikona eksportu zapisuje go w `Download/VDGoogle/`. Raport nie zawiera **żadnego numeru
+Eksport zapisuje raport **JSON** ze stanem twojego urządzenia, RCS i Wallet,
+w tym z wynikiem atestacji Wallet. Nie obejmuje on aplikacji z karty Atestacje ani certyfikacji Play Protect. W aplikacji ikona zapisu zapisuje go do wybranego przez ciebie pliku, a ikona udostępniania wysyła go do innej aplikacji. W WebUI ikona eksportu zapisuje go w `Download/VDGoogle/`. Raport nie zawiera **żadnego numeru
 telefonu, żadnych danych uwierzytelniających ani żadnych treści osobistych**: jest
-oczyszczany przed zapisaniem. Zawiera też opcjonalną sekcję **diagnostyczną** (nazwy
+oczyszczany przed zapisaniem. Zawiera też sekcję **diagnostyczną** (nazwy
 schematów, liczby, wersje i flagi funkcji RCS, nigdy twoje dane), która pomaga rozwiązywać problemy specyficzne
 dla urządzenia. Aplikacja i WebUI zapisują ten sam raport.
 

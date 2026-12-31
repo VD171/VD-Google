@@ -87,7 +87,7 @@ looks wrong to you, the goal of this guide is to explain why the truth looks tha
   reachable only with root. Any modern root solution works: KernelSU, KernelSU Next,
   APatch or Magisk.
 - **Zero telemetry.** The app declares no permissions at all, and the WebUI reaches the
-  network only to fetch its own signed updates, never to send your data.
+  network only to fetch its own signed updates and, when the device has no `curl`, a signed copy of that tool, never to send your data.
 
 ## 4. App or WebUI
 
@@ -111,7 +111,7 @@ manager asks. If you deny or dismiss root, VD Google shows a screen explaining w
 root is required and offers to try again.
 
 **WebUI:** flash the ZIP as a module in your root manager, then open the module's
-WebUI from the manager. It reads as soon as it opens.
+WebUI from the manager. Each tab reads its data when you open it.
 
 In the app, you can pick your language on the first open and change it later from the
 gear icon at the top. The WebUI follows your system language, and you can change it in
@@ -142,16 +142,16 @@ the zone labelled.
   number. It can stay out of date after RCS is already working, so a "No" here does not
   mean RCS is off. Trust the Connection line above.
 - **Your RCS number**: the number registered for RCS, masked by default. Tap the eye
-  to reveal it.
+  (**Reveal** in the WebUI) to show it.
 - **Provisioning state (cached)** and **Configuration version**: internal values the
-  messaging app keeps. They can read 0 even while RCS works. See the note on carrier vs
+  messaging app keeps. They can show 0 even while RCS works. See the note on carrier vs
   Google's backend below.
 - **RCS-capable contacts**: how many of your contacts are currently known to support
   RCS chat.
 - **Feature flag (cached)**: whether the messaging app has the RCS feature switched on. The
   flag is cached, so it can lag.
 - **Carrier entitlement**, **Presence (UCE)**, **IMS service present**: these describe
-  the *carrier's* RCS path (the operator's IMS network). A "No" or "0" here is normal
+  the *carrier's* RCS path (the operator's IMS network). A "No" here is normal
   when your RCS runs through Google's own backend instead of your carrier. See below.
 - **Gemini**: whether Gemini in Google Messages is ready: **Magic Compose** (Gemini's
   writing help), **AICore** (the on-device engine that runs Gemini Nano), and **Gemini
@@ -176,6 +176,10 @@ line is what tells you it is working.
 - **Google Wallet installed**, **Google Pay installed**: which payment app you have.
   Google splits payments between Google Wallet and Google Pay by country, so you may
   have one, the other, or both.
+- **Google Pay blocked**: the reason Google Pay saved when it blocked this device.
+  `ROOTED_DEVICE` means it considers the device rooted. A "-" means no block is saved, not
+  that the device was approved.
+- **Google Pay blocked on**: When Google Pay saved the block. It can go straight back to the block screen without checking again, so a later fix may not show. Clearing Google Pay's data makes it check again, but signs you out of it. This check is separate from the Wallet one: the device can be attested and still be blocked.
 - **Quick Access Wallet**: whether Android's own wallet shortcut, the one on the lock
   screen and in the power menu, is present. It is separate from the two apps above.
 - **Allowlisted for payments**: whether Google currently allows this device to add or
@@ -195,7 +199,7 @@ line is what tells you it is working.
 ### 6.5 Attestations
 
 The history of which apps requested Play Integrity on your device: icon, name, when they
-last asked, and how many times. This lets you tell whether a given app checks for
+last asked, and how many requests they made in the current window. This lets you tell whether a given app checks for
 integrity or not. Use the search box to filter by app name or package.
 
 ### 6.6 Updates
@@ -203,16 +207,16 @@ integrity or not. Use the search box to filter by app name or package.
 *WebUI module only.* VD Google keeps the module current from its Updates tab. It checks for
 a new signed version and applies it in place, incrementally, fetching only the files that
 changed and showing progress you can cancel. Automatic updates are on by default: the module checks when the device starts and when you open the WebUI, and applies what it finds. You can turn either one off in this tab. This is the only part of VD
-Google that uses the network, and it only ever receives its own signed updates, it never
+Google that uses the network, and it only ever receives its own signed updates (and, on a device without `curl`, a signed copy of that download tool), it never
 sends anything about you. The app (APK) has no such tab, so you update it like any installed app.
 
 ## 7. Export your report
 
-The export writes a **JSON** report with your device, RCS, Wallet and attestation
-state. In the app, the save icon writes it to a file you choose and the share icon sends
+The export writes a **JSON** report with your device, RCS and Wallet
+state, including the Wallet attestation result. The apps in the Attestations tab and the Play Protect certification are not in it. In the app, the save icon writes it to a file you choose and the share icon sends
 it to another app. In the WebUI, the export icon saves it to `Download/VDGoogle/`. The report contains **no phone number, no
 credentials and no personal content**: it is sanitized before it is written. It also
-includes an optional **diagnostics** section (schema names, counts, versions and RCS
+includes a **diagnostics** section (schema names, counts, versions and RCS
 feature flags, never your data) that helps troubleshoot device-specific issues. The app and WebUI write the
 same report.
 

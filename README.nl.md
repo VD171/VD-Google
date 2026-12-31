@@ -80,7 +80,7 @@ In beide gevallen is root vereist.
 Of RCS beschikbaar is voor je lijn, je RCS-nummer, de RCS-status, de configuratieversie, hoeveel van je contacten RCS ondersteunen, de providerrechten, de aanwezigheid (UCE) en de bijbehorende tijdstempels (provisioning, synchronisatie, laatste bericht, tokenverval en meer). Toont ook of Gemini in Google Messages klaar is: Magic Compose (Gemini's schrijfhulp), de AI-engine op het toestel (AICore, waarop Gemini Nano draait) en de Gemini-chat, die via RCS wordt geleverd.
 
 ### Google Wallet en Google Pay
-Welke betaalapp is geïnstalleerd, Google Wallet of Google Pay (Google verdeelt betalingen per land over de twee), of je toestel geattesteerd en op de toelatingslijst staat voor betalingen, of het NFC-hardware heeft, de status van de betaaldienst en van tikken om te betalen, of je schermvergrendeling geaccepteerd is, en of er ooit een kaart is toegevoegd.
+Welke betaalapp is geïnstalleerd, Google Wallet of Google Pay (Google verdeelt betalingen per land over de twee), of je toestel geattesteerd en op de toelatingslijst staat voor betalingen, of het NFC-hardware heeft, de status van de betaaldienst en van tikken om te betalen, of je schermvergrendeling geaccepteerd is, en of er ooit een kaart is toegevoegd. Ook de reden die Google Pay heeft opgeslagen als het het apparaat heeft geblokkeerd, wordt getoond.
 
 ### DroidGuard
 Of Google Play dit apparaat als gecertificeerd herkent. Dit is de Play Protect-certificering die in de Play Store wordt getoond. Attestaties die dit apparaat in de cache heeft voor Play Integrity en DroidGuard. De getoonde tijd is wanneer elk verloopt.
@@ -92,7 +92,7 @@ Elk item bevat een korte uitleg in gewone taal van wat het echt betekent.
 
 ## Privacy: geen telemetrie
 
-De VD Google-app vraagt **helemaal geen toestemmingen**, zelfs geen internettoegang, en niets van wat het leest verlaat ooit je toestel: geen telemetrie, geen analyse. Je kunt dit controleren in het manifest en in de broncode. De WebUI-module kan zijn eigen ondertekende updates via het netwerk ophalen. Het enige dat het ooit verstuurt is een verzoek om zijn eigen nieuwe versie.
+De VD Google-app vraagt **helemaal geen toestemmingen**, zelfs geen internettoegang, en niets van wat het leest verlaat ooit je toestel: geen telemetrie, geen analyse. Je kunt dit controleren in het manifest en in de broncode. De WebUI-module kan zijn eigen ondertekende updates via het netwerk ophalen en, op een toestel zonder `curl`, een ondertekende kopie van dat downloadprogramma. Verzoeken om die bestanden zijn het enige dat hij ooit verstuurt.
 
 ## Vereisten
 

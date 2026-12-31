@@ -92,6 +92,9 @@ if [ "${1:-}" = "--self-test" ]; then
 	d="$st/libok/bin/x86"; bins "$d/lib"; mv "$d/lib/a" "$d/a"; printf '{"files":[{"path":"a","sha256":"%s"},{"path":"lib/b","sha256":"%s"}]}\n' "$_ha" "$_hb" > "$d/PROVENANCE.json"
 	mkdir -p "$st/zybad/zygisk" "$st/zyok/zygisk"; printf 'ELF-z\n' | tee "$st/zybad/zygisk/x86.so" > "$st/zyok/zygisk/x86.so"
 	printf '{"binaries":[{"file":"x86.so","sha256":"%s"}]}\n' "$(_sha256 "$st/zyok/zygisk/x86.so")" > "$st/zyok/zygisk/PROVENANCE.json"
+	for _s in elfbad elfok; do mkdir -p "$st/$_s/assets"; printf '\177ELF\002\001\001x\n' > "$st/$_s/assets/tool"; done; printf 'text about ELF\n' > "$st/elfok/assets/note"
+	printf '{"binaries":[{"file":"tool","sha256":"%s"}]}\n' "$(_sha256 "$st/elfok/assets/tool")" > "$st/elfok/assets/PROVENANCE.json"
+	want elfbad 1; want elfok 0
 	want libbad 1; want libok 0; want zybad 1; want zyok 0; want okmap 0; want okabi 0
 	if [ -n "$(_sha256 "$0")" ]; then want nosha 1; want xarr 1; want xmap 1; want xabi 1; fi
 	if command -v git >/dev/null 2>&1; then
@@ -207,6 +210,10 @@ for root; do
 		done
 		find "$root" \( -name .git -o -name build -o -name .cxx -o -name .gradle -o -name node_modules \) -prune \
 			-o -type f -path '*/zygisk/*.so' -print 2>/dev/null
+		# an executable or library kept anywhere else (assets/, a tool beside its script), by what it is and not by its place
+		find "$root" \( -name .git -o -name build -o -name .cxx -o -name .gradle -o -name node_modules \) -prune \
+			-o -type f -size +3c ! -name '*.md' ! -name '*.json' ! -name '*.html' ! -name '*.zip' ! -name '*.apk' -exec grep -laP '\A\x7fELF[\x01\x02][\x01\x02]\x01' {} + 2>/dev/null \
+			| while IFS= read -r _e; do git -C "${_e%/*}" check-ignore -q "${_e##*/}" 2>/dev/null || printf '%s\n' "$_e"; done
 	} | sort -u > "$tmp"
 	# all PROVENANCE.json under root, and every hash they record
 	find "$root" \( -name .git -o -name build -o -name .cxx -o -name .gradle -o -name node_modules \) -prune \

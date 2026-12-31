@@ -90,7 +90,7 @@ Di perangkat, modul WebUI menyimpan statusnya di bawah `/data/adb/vdgoogle/`:
 
 - `.job-*`: ruang kerja sementara dari satu pembacaan di latar belakang: keluarannya dan salinan basis data yang disisihkan agar sebuah kueri tidak pernah menyentuh berkas yang sedang dipakai. Setiap pembacaan menghapus miliknya sendiri, dan sisa apa pun dari proses yang terhenti akan dibersihkan oleh pembacaan berikutnya. Tidak ada yang disimpan di sini.
 - `actions.jsonl`: log lokal tindakan (penghapusan cache Google Wallet / Google Pay dan setiap ekspor), masing-masing satu baris JSON, dibatasi hingga 200 entri terakhir. Ia tidak pernah meninggalkan perangkat.
-- `vdlu/`: pengaturan dan status pembaruan-mandiri. Keduanya berada di luar modul, sehingga memasang ulang modul tidak menyetel ulang keduanya.
+- `vdlu/`: pengaturan dan status pembaruan-mandiri, ditambah alat pengunduh jika perlu diambil. Semuanya berada di luar modul, sehingga memasang ulang modul tidak menyetel ulang semuanya.
 
 Sebagai gantinya, aplikasi menyimpan salinan scratch berumur-pendek yang sama di cache privatnya sendiri, dan menulis log tindakannya di dalam direktori berkas privatnya sendiri.
 

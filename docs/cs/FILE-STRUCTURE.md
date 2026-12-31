@@ -97,7 +97,7 @@ Na zařízení si modul WebUI drží svůj stav pod `/data/adb/vdgoogle/`:
 - `.job-*`: krátkodobý pracovní prostor jednoho čtení na pozadí: jeho výstup a kopie databáze odložené stranou, aby se dotaz nikdy nedotkl živého souboru. Každé čtení ten svůj smaže a jakýkoli zbytek z přerušeného běhu vyčistí některé pozdější čtení. Nic se zde neuchovává.
 - `actions.jsonl`: lokální log akcí (vymazání mezipaměti Google Wallet / Google Pay a každý export),
   každá na jednom řádku JSON, omezeno na posledních 200 záznamů. Nikdy neopouští zařízení.
-- `vdlu/`: nastavení a stav vlastní aktualizace. Leží mimo modul, takže je jeho přeinstalování neresetuje.
+- `vdlu/`: nastavení a stav vlastní aktualizace a také nástroj pro stahování, pokud jej bylo nutné stáhnout. Leží mimo modul, takže je jeho přeinstalování neresetuje.
 
 Aplikace si drží stejné krátkodobé scratch kopie místo toho ve své vlastní soukromé
 mezipaměti a svůj log akcí zapisuje do svého vlastního soukromého adresáře souborů.

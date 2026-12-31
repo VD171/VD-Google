@@ -24,6 +24,11 @@
  */
 package ru.vd171.vdgoogle.ui.components
 
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -60,6 +65,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import ru.vd171.vdgoogle.R
 import ru.vd171.vdgoogle.data.Tone
@@ -84,7 +90,7 @@ fun SectionTitle(text: String) {
         style = MaterialTheme.typography.titleSmall,
         fontWeight = FontWeight.Bold,
         color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.padding(start = 4.dp, top = 18.dp, bottom = 8.dp),
+        modifier = Modifier.padding(start = 4.dp, top = 18.dp, bottom = 8.dp).semantics { heading() },
     )
 }
 
@@ -100,11 +106,15 @@ fun InfoCard(content: @Composable () -> Unit) {
     }
 }
 
+private fun spoken(label: String, value: String, meaning: String?): String =
+    listOfNotNull("$label: $value", meaning).joinToString(". ")
+
 @Composable
 fun InfoRow(label: String, value: String?, tone: Tone = Tone.NEUTRAL, meaning: String? = null) {
     Row(
         Modifier
             .fillMaxWidth()
+            .clearAndSetSemantics { contentDescription = spoken(label, value ?: "-", meaning) }
             .padding(horizontal = 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.Top,
     ) {
@@ -139,7 +149,8 @@ fun RevealRow(label: String, value: String, meaning: String? = null) {
             .padding(start = 16.dp, end = 4.dp, top = 10.dp, bottom = 10.dp),
         verticalAlignment = Alignment.Top,
     ) {
-        Column(Modifier.weight(1f)) {
+        val number = if (shown) value else Fmt.maskNumber(value)
+        Column(Modifier.weight(1f).clearAndSetSemantics { contentDescription = spoken(label, number, meaning) }) {
             Text(label, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
             if (meaning != null) {
                 Text(
@@ -150,8 +161,8 @@ fun RevealRow(label: String, value: String, meaning: String? = null) {
                 )
             }
             Text(
-                if (shown) value else Fmt.maskNumber(value),
-                style = MaterialTheme.typography.bodyMedium,
+                number,
+                style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Ltr),
                 fontWeight = FontWeight.SemiBold,
                 fontFamily = FontFamily.Monospace,
                 color = MaterialTheme.colorScheme.onSurface,
@@ -179,8 +190,16 @@ fun StatusStrip(chips: List<Pair<String, Tone>>) {
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         for ((label, tone) in chips) {
+            val spoken = stringResource(
+                when (tone) {
+                    Tone.GOOD -> R.string.v_yes
+                    Tone.NEUTRAL -> R.string.v_unknown
+                    else -> R.string.v_no
+                },
+            )
             Row(
                 Modifier
+                    .semantics(mergeDescendants = true) { stateDescription = spoken }
                     .clip(RoundedCornerShape(50))
                     .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
                     .padding(horizontal = 12.dp, vertical = 7.dp),

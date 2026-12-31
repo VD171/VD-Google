@@ -36,7 +36,7 @@ qué hace y qué no hace la app con tus datos, en términos claros que puedes ve
 
 - **No se otorga ningún permiso de internet.** El manifiesto de la app no declara ningún permiso en
   absoluto: ni internet, ni almacenamiento, ni contactos, nada. No hay nada que permitir.
-- **Nada de lo que lees se almacena, envía ni transmite** fuera de tu dispositivo. El módulo WebUI puede descargar sus propias actualizaciones firmadas, pero no envía nada sobre ti.
+- **Nada de lo que lees se almacena, envía ni transmite** fuera de tu dispositivo. El módulo WebUI puede descargar sus propias actualizaciones firmadas y, en un dispositivo sin `curl`, una copia firmada de esa herramienta de descarga, pero no envía nada sobre ti.
 - Cada lectura ocurre **localmente, a través de root**, y permanece en el dispositivo.
 
 ## Por qué necesita root en lugar de permisos

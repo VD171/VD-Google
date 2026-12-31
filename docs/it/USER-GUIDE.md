@@ -87,7 +87,7 @@ sembra sbagliato, l'obiettivo di questa guida è spiegare perché la verità app
 - **Root.** I dati che VD Google legge vivono in aree protette di Android riservate al
   sistema, raggiungibili solo con root. Qualsiasi soluzione di root moderna va bene:
   KernelSU, KernelSU Next, APatch o Magisk.
-- **Zero telemetria.** L'app non dichiara alcun permesso. La WebUI accede alla rete solo per scaricare i propri aggiornamenti firmati, mai per inviare i tuoi dati.
+- **Zero telemetria.** L'app non dichiara alcun permesso. La WebUI accede alla rete solo per scaricare i propri aggiornamenti firmati e, su un dispositivo senza `curl`, una copia firmata di questo strumento di download, mai per inviare i tuoi dati.
 
 ## 4. App o WebUI
 
@@ -111,7 +111,7 @@ root lo chiede. Se neghi o ignori il root, VD Google mostra una schermata che sp
 il root è necessario e offre di riprovare.
 
 **WebUI:** installa lo ZIP come modulo nel tuo gestore di root, poi apri la WebUI del modulo
-dal gestore. Legge non appena si apre.
+dal gestore. Ogni scheda legge i suoi dati quando la apri.
 
 Nell'app, puoi scegliere la tua lingua alla prima apertura e cambiarla in seguito dall'icona
 dell'ingranaggio in alto. La WebUI segue la lingua del tuo sistema, e puoi cambiarla nella sua scheda Info.
@@ -142,7 +142,7 @@ dispositivo, con il fuso etichettato.
   per il tuo stesso numero. Può restare non aggiornato dopo che l'RCS funziona già, quindi
   un "No" qui non significa che l'RCS sia spento. Fidati della riga Connessione qui sopra.
 - **Il tuo numero RCS**: il numero registrato per l'RCS, mascherato per impostazione
-  predefinita. Tocca l'occhio per rivelarlo.
+  predefinita. Tocca l'occhio (**Mostra** nella WebUI) per vederlo.
 - **Stato di provisioning (in cache)** e **Versione della configurazione**: valori interni
   che l'app di messaggistica tiene. Possono risultare 0 anche mentre l'RCS funziona. Vedi la
   nota su operatore vs backend di Google qui sotto.
@@ -151,7 +151,7 @@ dispositivo, con il fuso etichettato.
 - **Flag di funzione (in cache)**: se l'app di messaggistica ha la funzionalità RCS
   attivata. Il flag è in cache, quindi può essere in ritardo.
 - **Abilitazione dell'operatore**, **Presenza (UCE)**, **Servizio IMS presente**: questi
-  descrivono il percorso RCS *dell'operatore* (la rete IMS dell'operatore). Un "No" o "0"
+  descrivono il percorso RCS *dell'operatore* (la rete IMS dell'operatore). Un "No"
   qui è normale quando il tuo RCS gira attraverso il backend di Google anziché il tuo
   operatore. Vedi sotto.
 - **Gemini**: se Gemini in Google Messages è pronto: **Magic Compose** (l'aiuto alla
@@ -180,6 +180,10 @@ cache obsoleta. Il tuo RCS può aver funzionato per anni in questo modo. La riga
 - **Google Wallet installato**, **Google Pay installato**: quale app di pagamento hai. Google
   suddivide i pagamenti tra Google Wallet e Google Pay in base al paese, quindi puoi averne
   una, l'altra o entrambe.
+- **Google Pay bloccato**: il motivo che Google Pay ha salvato quando ha bloccato questo
+  dispositivo. `ROOTED_DEVICE` significa che considera il dispositivo rootato. Un "-"
+  significa che non è salvato alcun blocco, non che il dispositivo sia stato approvato.
+- **Google Pay bloccato il**: Quando Google Pay ha salvato il blocco. Può tornare direttamente alla schermata di blocco senza ricontrollare, quindi una correzione successiva potrebbe non vedersi. Cancellare i dati di Google Pay lo fa ricontrollare, ma ti disconnette dall'app. Questo controllo è separato da quello di Wallet: il dispositivo può essere attestato e restare comunque bloccato.
 - **Wallet ad accesso rapido**: se è presente la scorciatoia al wallet propria di Android, quella nella schermata di blocco e nel menu di accensione. È separata dalle due app qui sopra.
 - **In lista consentiti per i pagamenti**: se Google al momento consente a questo dispositivo di
   aggiungere o usare carte di pagamento, con il conteggio di quante app che l'hanno richiesto
@@ -199,7 +203,7 @@ cache obsoleta. Il tuo RCS può aver funzionato per anni in questo modo. La riga
 ### 6.5 Attestazioni
 
 La cronologia di quali app hanno richiesto Play Integrity sul tuo dispositivo: icona, nome,
-quando hanno chiesto l'ultima volta e quante volte. Questo ti permette di capire se una data
+quando hanno chiesto l'ultima volta e quante richieste hanno fatto nella finestra attuale. Questo ti permette di capire se una data
 app verifica l'integrità o no. Usa la casella di ricerca per filtrare per nome dell'app o
 package.
 
@@ -209,16 +213,15 @@ package.
 Verifica la presenza di una nuova versione firmata e la applica sul posto, in modo
 incrementale, scaricando solo i file che sono cambiati e mostrando un avanzamento che puoi
 annullare. Gli aggiornamenti automatici sono attivi per impostazione predefinita: il modulo li cerca all'avvio del dispositivo e all'apertura della WebUI, e applica ciò che trova. Puoi disattivare l'uno o l'altro in questa scheda. Questa è l'unica parte di
-VD Google che usa la rete, e riceve sempre e solo i propri aggiornamenti firmati, non invia
+VD Google che usa la rete, e riceve sempre e solo i propri aggiornamenti firmati (e, su un dispositivo senza `curl`, una copia firmata di questo strumento di download), non invia
 mai nulla che ti riguardi. L'app (APK) non ha una scheda del genere, quindi la aggiorni come
 qualsiasi app installata.
 
 ## 7. Esporta il tuo report
 
-L'esportazione scrive un report **JSON** con lo stato del tuo dispositivo, RCS, Wallet
-e attestazioni. Nell'app, l'icona di salvataggio lo scrive in un file che scegli tu e l'icona di condivisione lo invia a un'altra app. Nella WebUI, l'icona di esportazione lo salva in `Download/VDGoogle/`. Il report non contiene **alcun
+L'esportazione scrive un report **JSON** con lo stato del tuo dispositivo, di RCS e di Wallet, compreso il risultato dell'attestazione di Wallet. Le app della scheda Attestazioni e la certificazione Play Protect non vi compaiono. Nell'app, l'icona di salvataggio lo scrive in un file che scegli tu e l'icona di condivisione lo invia a un'altra app. Nella WebUI, l'icona di esportazione lo salva in `Download/VDGoogle/`. Il report non contiene **alcun
 numero di telefono, alcuna credenziale e alcun contenuto personale**: viene sanificato
-prima di essere scritto. Include anche una sezione **diagnostica** opzionale (nomi di
+prima di essere scritto. Include anche una sezione **diagnostica** (nomi di
 schema, conteggi, versioni e flag delle funzionalità RCS, mai i tuoi dati) che aiuta a risolvere problemi specifici del
 dispositivo. L'app e la WebUI scrivono lo stesso report.
 

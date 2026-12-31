@@ -26,7 +26,8 @@ window.VDLU_I18N_VI = {
   bootstrapping: 'Đang chuẩn bị trình cập nhật…', bootstrapSub: 'tải xuống một lần trình tìm nạp', bootstrapFail: 'Không thể chuẩn bị trình cập nhật',
   searching: 'Đang tìm…', upToDate: 'Đã mới nhất', nothingNew: 'không có gì mới',
   ahead: 'Mới hơn nguồn cấp', aheadSub: 'phiên bản của bạn mới hơn bản cập nhật đã phát hành', silentUpdate: 'Cập nhật im lặng', silentUpdateSub: 'Áp dụng bản cập nhật ở chế độ nền mà không hiển thị thanh khởi động lại.',
-  deferred: 'Đã hoãn tải xuống', deferredSub: 'đang chờ mạng được phép, tiếp tục ở lần kiểm tra sau', deferredBusy: 'mô-đun đang bận, tiếp tục ở lần kiểm tra sau',
+  deferred: 'Đã hoãn tải xuống', deferredSub: 'đang chờ mạng được phép, tiếp tục ở lần kiểm tra sau', deferredBusy: 'mô-đun đang bận, tiếp tục ở lần kiểm tra sau', deferredZip: 'một tệp .zip của mô-đun này đang chờ khởi động lại, hãy khởi động lại trước',
+  oldEngine: 'Trình cập nhật của mô-đun này cũ hơn màn hình này, và chỉ tệp .zip mới mang đến bản mới. Hãy cài tệp .zip hiện tại một lần rồi khởi động lại.',
   updateAvail: 'Có bản cập nhật', install: 'cài đặt', fileOne: 'tệp', fileFew: 'tệp', fileMany: 'tệp',
   requiresReboot: 'cần khởi động lại', checkFail: 'Kiểm tra thất bại', offline: 'Ngoại tuyến', busy: 'Đã có một lượt kiểm tra đang chạy', ksuUnavailable: 'API KSU không khả dụng',
   pendingUpdate: 'Cập nhật đang chờ', notNow: 'Để sau', srcPlaceholder: 'https://…/<mô-đun>'

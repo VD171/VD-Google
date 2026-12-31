@@ -39,7 +39,7 @@ scivolare in un manuale per chi vuole falsificare gli stessi valori.
 1. **Leggere la verità.** Mostrare ciò che le app di Google hanno già registrato,
    spiegarlo e non inventare mai un valore. Quando il dispositivo non ha una risposta,
    dire Sconosciuto.
-2. **Zero telemetria.** L'app non dichiara alcun permesso, e niente di ciò che legge viene mai inviato da nessuna parte. Il modulo WebUI accede alla rete solo per scaricare i propri aggiornamenti firmati. La sua Content-Security-Policy consente solo quell'origine e blocca tutte le altre.
+2. **Zero telemetria.** L'app non dichiara alcun permesso, e niente di ciò che legge viene mai inviato da nessuna parte. Il modulo WebUI accede alla rete solo per scaricare i propri aggiornamenti firmati e, su un dispositivo senza `curl`, una copia firmata di questo strumento di download. La sua Content-Security-Policy consente solo quell'origine e blocca tutte le altre.
 3. **Un comportamento, due volti.** L'app e il modulo WebUI sono mantenuti allineati:
    stessi segnali, stessa formulazione, stesso report esportato.
 4. **Onesti più che lusinghieri.** Un vero esito negativo è mostrato come negativo, una
@@ -53,7 +53,7 @@ scivolare in un manuale per chi vuole falsificare gli stessi valori.
   all'interno di quel servizio privilegiato.
 - **Il modulo WebUI** è una piccola web root in HTML/JS servita dal tuo gestore di root
   (KernelSU, APatch o Magisk). Esegue le stesse letture attraverso il ponte root del
-  gestore. Una rigida Content-Security-Policy consente solo l'origine del feed di aggiornamento e blocca tutte le altre, così la pagina non può telefonare a casa con i tuoi dati.
+  gestore. Una rigida Content-Security-Policy consente solo l'origine del feed di aggiornamento e blocca tutte le altre, così la pagina non può inviare i tuoi dati all'esterno.
 
 Entrambi contengono le stesse stringhe in 22 lingue, rispecchiate tra l'app e la WebUI, così un'etichetta si legge allo stesso modo su entrambi i volti.
 
@@ -89,13 +89,13 @@ memorizzati in cache, così informano senza ingannare. Vedi la
 L'esportazione è un'istantanea JSON sanificata. Un sanificatore viene eseguito prima che
 qualsiasi cosa venga scritta: scarta chiavi e valori che somigliano a credenziali, oscura
 le lunghe sequenze di cifre e non emette mai il tuo numero di telefono, il contenuto dei
-messaggi, i nomi dei contatti o i blob grezzi di capacità. La sezione diagnostica opzionale contiene solo nomi di schema, conteggi, dimensioni, versioni e flag delle funzionalità RCS, e anche lì, qualsiasi
+messaggi, i nomi dei contatti o i blob grezzi di capacità. La sezione diagnostica contiene solo nomi di schema, conteggi, dimensioni, versioni e flag delle funzionalità RCS, e anche lì, qualsiasi
 impronta per-identità incorporata in un nome viene compattata ed eliminata. L'app e la WebUI
 producono lo stesso schema.
 
 ## Cosa VD Google non fa mai
 
-- L'app non dichiara mai un permesso di rete. La WebUI contatta la rete solo per scaricare i propri aggiornamenti firmati, mai per inviare i tuoi dati.
+- L'app non dichiara mai un permesso di rete. La WebUI contatta la rete solo per scaricare i propri aggiornamenti firmati e, su un dispositivo senza `curl`, una copia firmata di questo strumento di download, mai per inviare i tuoi dati.
 - Non fabbrica, falsifica o nasconde mai un valore.
 - Non riporta mai un verdetto Play Integrity, perché quel verdetto non è sul dispositivo.
 - Cambia lo stato solo tramite un'azione esplicita, confermata e registrata localmente.

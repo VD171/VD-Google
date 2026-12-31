@@ -80,7 +80,7 @@ De qualquer forma, é necessário root.
 Se o RCS está disponível para a sua linha, o seu número RCS, o estado do RCS, a versão da configuração, quantos dos seus contatos têm RCS, a autorização da operadora, a presença (UCE) e os horários relacionados (provisionamento, sincronização, última mensagem, expiração do token e mais). Também mostra se o Gemini no Google Messages está pronto: o Magic Compose (a ajuda de escrita do Gemini), o modelo no aparelho (AICore, que roda o Gemini Nano) e o chat com o Gemini, que é entregue via RCS.
 
 ### Google Wallet e Google Pay
-Qual aplicativo de pagamento está instalado, Google Wallet ou Google Pay (o Google divide os pagamentos entre os dois conforme o país), se o seu aparelho está atestado e autorizado para pagamentos, se tem hardware NFC, o estado do serviço de pagamento e do pagamento por aproximação, se o seu bloqueio de tela é aceito e se algum cartão já foi adicionado.
+Qual aplicativo de pagamento está instalado, Google Wallet ou Google Pay (o Google divide os pagamentos entre os dois conforme o país), se o seu aparelho está atestado e autorizado para pagamentos, se tem hardware NFC, o estado do serviço de pagamento e do pagamento por aproximação, se o seu bloqueio de tela é aceito e se algum cartão já foi adicionado. Também mostra o motivo que o Google Pay salvou, se ele bloqueou o aparelho.
 
 ### DroidGuard
 Se o Google Play reconhece este aparelho como certificado. É a certificação do Play Protect exibida na Play Store. Atestações que este aparelho tem em cache para o Play Integrity e o DroidGuard. O horário mostrado é quando cada uma expira.
@@ -92,7 +92,7 @@ Cada item traz uma explicação curta, em linguagem simples, do que ele realment
 
 ## Privacidade: zero telemetria
 
-O app VD Google não declara **nenhuma permissão**, nem mesmo acesso à internet, e nada do que ele lê sai do seu aparelho: sem telemetria, sem analytics. Você pode conferir isso no manifesto e no código-fonte. O módulo WebUI pode buscar as próprias atualizações assinadas pela rede, a única coisa que ele chega a enviar é um pedido da própria versão nova.
+O app VD Google não declara **nenhuma permissão**, nem mesmo acesso à internet, e nada do que ele lê sai do seu aparelho: sem telemetria, sem analytics. Você pode conferir isso no manifesto e no código-fonte. O módulo WebUI pode buscar as próprias atualizações assinadas pela rede e, em um aparelho sem `curl`, uma cópia assinada dessa ferramenta de download. Os pedidos desses arquivos são a única coisa que ele chega a enviar.
 
 ## Requisitos
 
@@ -114,7 +114,7 @@ Sempre release, nunca debug. O app Android é compilado a partir de `VDGoogle/` 
 
 ## Atualizações incrementais (VDLU)
 
-O VD Google embarca o motor **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** (vendorizado em `webui/vdlu/`): o módulo WebUI se atualiza buscando só os arquivos que mudaram (blobs endereçados por conteúdo e um `manifest.json` assinado), em vez de rebaixar o `.zip` inteiro. O perfil **hardened** torna a assinatura ed25519 obrigatória e bloqueia downgrades, e o `.zip` completo continua válido como alternativa. O app `.apk` não é afetado e mantém as leituras no aparelho, sem permissão nenhuma.
+O VD Google embarca o motor **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** (vendorizado em `webui/vdlu/`): o módulo WebUI se atualiza buscando só os arquivos que mudaram (blobs endereçados por conteúdo e um `manifest.json` assinado), em vez de baixar de novo o `.zip` inteiro. O perfil **hardened** torna a assinatura ed25519 obrigatória e bloqueia downgrades, e o `.zip` completo continua válido como alternativa. O app `.apk` não é afetado e mantém as leituras no aparelho, sem permissão nenhuma.
 
 - **Ao vivo, sem novo flash**: uma atualização é aplicada na hora quando você abre a WebUI ou pela aba Atualizações, e o `service.sh` também verifica em segundo plano no boot. Sem nenhum feed acessível, ele não faz nada.
 - **O estado** vive em `/data/adb/vdgoogle/vdlu/`, fora do módulo, então sobrevive a um reflash.
@@ -138,8 +138,8 @@ O VD Google embarca o motor **[VDLiveUpdate](https://github.com/VD171/VDLiveUpda
 - **[VDBackup](https://github.com/VD171/VD-Backup)**: backup e restauração completos de apps e dados como root, tudo por uma WebUI.
 - **[VDdropbear](https://github.com/VD171/VD-dropbear)**: um daemon SSH independente com root (Dropbear).
 - **[VDInstaller](https://github.com/VD171/VD-Installer)**: um instalador root de sideload sem fricção para APKs únicos, em lote e split, com interruptor do verificador do Play Protect e spoofing da fonte de instalação.
-- **[VDInfos](https://github.com/VD171/VD-Infos)**: um depurador de métodos do aparelho que lê cada item por todos os métodos que conseguem lê-lo e compara lado a lado.
-- **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)**: um motor de autoatualização sem flash e incremental embarcado em módulos KernelSU, APatch e Magisk.
+- **[VDInfos](https://github.com/VD171/VD-Infos)**: um depurador de métodos do aparelho que lê cada item por todos os métodos que conseguem lê-lo e os compara lado a lado.
+- **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)**: um motor de autoatualização sem flash e incremental, embarcado em módulos KernelSU, APatch e Magisk.
 - **[VDModules](https://github.com/VD171/VD-Modules)**: o lar e catálogo do ecossistema Android do VD171.
 - **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: um conjunto de dados de fingerprints de `build.prop` de Pixel (fork de [@T3SL4](https://github.com/0x11DFE)).
 - **[@VictorGabriel7Dev/mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: use o Telegram como object store a partir de um CLI Go pequeno.

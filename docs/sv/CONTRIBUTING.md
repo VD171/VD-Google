@@ -38,8 +38,7 @@ dokumentation och kod.
   verkligt negativt resultat förblir negativt, en inaktuell cache märks som cachad, ett
   saknat värde är Okänt. Mjuka inte upp en avläsning för att få den att se snyggare ut.
 - **Integritet är absolut.** Appen deklarerar inga behörigheter och läser enbart på enheten.
-  WebUI når nätverket för en enda sak, att hämta sina egna signerade uppdateringar, som den
-  tar emot och aldrig skickar. Håll det så: lägg aldrig till en behörighet till appen, lägg
+  WebUI når nätverket för en enda sak, att hämta sina egna signerade uppdateringar och, på en enhet utan `curl`, en signerad kopia av det nedladdningsverktyget. Håll det så: lägg aldrig till en behörighet till appen, lägg
   aldrig till telemetri och skicka aldrig något om användaren bort från enheten.
 - **Appen och WebUI är identiska.** Varje ändring av vad som visas, eller av den
   exporterade rapporten, måste landa i båda, med samma formuleringar. De får aldrig glida

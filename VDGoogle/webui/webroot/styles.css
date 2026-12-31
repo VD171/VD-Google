@@ -60,9 +60,9 @@ body {
 }
 .wrap { max-width: 680px; margin: 0 auto; padding: 0 16px 36px; }
 
-.appbar { display: flex; align-items: center; gap: 14px; padding: 16px 2px 6px; }
+.appbar { display: flex; align-items: center; padding: 16px 2px 6px; }
 .appbar img { width: 48px; height: 48px; border-radius: 14px; }
-.appbar .title { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.appbar .title { display: flex; flex-direction: column; align-items: flex-start; }
 .appbar .title h1 { font-size: 22px; font-weight: 600; margin: 0; }
 .appbar .ver {
     font-size: 12px; font-weight: 600; color: var(--primary);
@@ -78,7 +78,7 @@ body {
 
 .tabs {
     position: sticky; top: var(--window-inset-top, 0px); z-index: 20;
-    display: flex; gap: 6px; padding: 10px 0; background: var(--bg);
+    display: flex; padding: 10px 0; background: var(--bg);
     overflow-x: auto; scrollbar-width: none;
 }
 .tabs::-webkit-scrollbar { display: none; }
@@ -90,9 +90,9 @@ body {
 }
 .tab.active { background: var(--primary); color: var(--on-primary); }
 
-.strip { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 2px; }
+.strip { display: flex; flex-wrap: wrap; margin: 6px 0 2px; }
 .chip {
-    display: inline-flex; align-items: center; gap: 7px;
+    display: inline-flex; align-items: center;
     background: var(--surface-variant); border-radius: 999px;
     padding: 6px 13px 6px 11px; font-size: 13px; font-weight: 500;
 }
@@ -101,9 +101,9 @@ body {
 .dot.bad { background: var(--bad); }
 .dot.warn { background: var(--warn); }
 
-.toprow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0 2px; }
+.toprow { display: flex; flex-wrap: wrap; align-items: center; margin: 6px 0 2px; }
 .toprow .strip { flex: 1 1 0; min-width: min-content; margin: 0; }
-.toprow .acts { display: flex; align-items: center; gap: 6px; margin-inline-start: auto; }
+.toprow .acts { display: flex; align-items: center; margin-inline-start: auto; }
 
 .seclabel {
     text-transform: uppercase; letter-spacing: 0.06em;
@@ -116,13 +116,14 @@ body {
     background: var(--card); border-radius: 16px; padding: 4px 6px;
     box-shadow: 0 1px 2px var(--shadow);
 }
-.row { display: flex; align-items: flex-start; gap: 12px; padding: 11px 10px; }
+.row { position: relative; display: flex; align-items: flex-start; padding: 11px 10px; }
+.said { position: absolute; top: 0; right: 0; bottom: 0; left: 0; margin: 0; overflow: hidden; opacity: 0; pointer-events: none; -webkit-user-select: none; user-select: none; }
 .row + .row { border-top: 1px solid var(--outline); }
 @supports (color: color-mix(in srgb, red 40%, transparent)) {
     .row + .row { border-top-color: color-mix(in srgb, var(--outline) 40%, transparent); }
 }
 .row .k { flex: 1 1 auto; min-width: 0; }
-.row .label { font-size: 14px; color: var(--on-surface); }
+.row .label { font-size: 14px; color: var(--on-surface); word-break: break-word; overflow-wrap: anywhere; }
 .row .meaning { font-size: 12px; color: var(--on-variant); margin-top: 2px; }
 .row .v {
     flex: 0 0 auto; min-width: 0; max-width: 52%; text-align: right; font-weight: 600;
@@ -136,14 +137,14 @@ body {
     font-family: inherit; font-size: 13px; font-weight: 600; padding: 2px 0; }
 
 .callout {
-    display: flex; gap: 10px; align-items: flex-start;
+    display: flex; align-items: flex-start;
     border-radius: 14px; padding: 12px 14px; margin: 10px 0; font-size: 13px;
     background: var(--bad-bg); color: var(--on-surface);
     border-left: 4px solid var(--bad);
 }
 
 .btn {
-    display: inline-flex; align-items: center; gap: 6px; border: none; cursor: pointer;
+    display: inline-flex; align-items: center; border: none; cursor: pointer;
     background: var(--primary); color: var(--on-primary);
     font-family: inherit; font-size: 14px; font-weight: 600;
     padding: 9px 16px; border-radius: 999px; white-space: nowrap;
@@ -171,7 +172,7 @@ body {
 .search svg { width: 20px; height: 20px; display: block; }
 
 .appcard {
-    display: flex; gap: 14px; align-items: center;
+    display: flex; align-items: center;
     background: var(--card); border-radius: 16px; padding: 14px; margin-bottom: 8px;
 }
 .appcard .glyph {
@@ -184,7 +185,7 @@ body {
 .appcard .meta { font-size: 12px; color: var(--on-variant); margin-top: 4px; }
 
 .aboutrow {
-    display: flex; gap: 14px; align-items: center; padding: 10px; border-radius: 10px;
+    display: flex; align-items: center; padding: 10px; border-radius: 10px;
     text-decoration: none; color: inherit;
 }
 .aboutrow.link { cursor: pointer; }
@@ -208,7 +209,7 @@ body {
 }
 .dialog h3 { margin: 0 0 10px; font-size: 18px; font-weight: 600; }
 .dialog p { margin: 0 0 18px; font-size: 14px; color: var(--on-variant); }
-.dialog .actions { display: flex; justify-content: flex-end; gap: 8px; }
+.dialog .actions { display: flex; justify-content: flex-end; }
 .dialog .actions button {
     border: none; background: none; cursor: pointer; color: var(--primary);
     font-family: inherit; font-size: 14px; font-weight: 600; padding: 9px 14px; border-radius: 999px;
@@ -235,3 +236,19 @@ body {
 .hidden { display: none !important; }
 .cs-langtrig { max-width: 100%; background: var(--surface-variant); color: var(--on-surface); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; font-size: 14px; cursor: pointer; }
 .row .v input[type="range"] { max-width: 100%; }
+
+.appbar > * + *, .appcard > * + *, .aboutrow > * + * { margin-inline-start: 14px; }
+.row > * + * { margin-inline-start: 12px; }
+.row > .said + * { margin-inline-start: 0; }
+.callout > * + * { margin-inline-start: 10px; }
+.dialog .actions > * + * { margin-inline-start: 8px; }
+.tabs > * + *, .toprow .acts > * + * { margin-inline-start: 6px; }
+.btn > svg { margin-inline-end: 6px; }
+.chip > .dot { margin-inline-end: 7px; }
+.appbar .title > * + * { margin-top: 2px; }
+.strip { margin: 2px -4px -4px; }
+.toprow { margin: 3px 0 -3px; }
+.toprow > .strip { margin: -1px -4px; }
+.toprow > .acts { margin-block-start: 3px; margin-block-end: 3px; }
+.strip > .chip { margin: 4px; }
+.dialog { max-height: 100%; overflow-y: auto; }

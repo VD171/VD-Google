@@ -26,7 +26,8 @@ window.VDLU_I18N_CS = {
   bootstrapping: 'Příprava aktualizátoru…', bootstrapSub: 'jednorázové stažení stahovače', bootstrapFail: 'Aktualizátor se nepodařilo připravit',
   searching: 'Hledání…', upToDate: 'Aktuální', nothingNew: 'nic nového',
   ahead: 'Novější než kanál', aheadSub: 'vaše verze je novější než zveřejněná aktualizace', silentUpdate: 'Tichá aktualizace', silentUpdateSub: 'Použije aktualizace na pozadí bez zobrazení lišty restartu.',
-  deferred: 'Stahování odloženo', deferredSub: 'čeká na povolenou síť, obnoví se při příští kontrole', deferredBusy: 'modul je zaneprázdněn, obnoví se při příští kontrole',
+  deferred: 'Stahování odloženo', deferredSub: 'čeká na povolenou síť, obnoví se při příští kontrole', deferredBusy: 'modul je zaneprázdněn, obnoví se při příští kontrole', deferredZip: 'soubor .zip tohoto modulu čeká na restart, nejprve restartujte',
+  oldEngine: 'Aktualizátor tohoto modulu je starší než tato obrazovka a nový přináší jen .zip. Nainstalujte jednou aktuální .zip a restartujte.',
   updateAvail: 'Dostupná aktualizace', install: 'instalovat', fileOne: 'soubor', fileFew: 'soubory', fileMany: 'souborů',
   requiresReboot: 'vyžaduje restart', checkFail: 'Kontrola selhala', offline: 'Offline', busy: 'Kontrola již probíhá', ksuUnavailable: 'API KSU nedostupné',
   pendingUpdate: 'Čekající aktualizace', notNow: 'Teď ne', srcPlaceholder: 'https://…/<modul>'

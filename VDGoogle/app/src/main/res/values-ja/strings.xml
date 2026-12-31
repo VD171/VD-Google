@@ -69,7 +69,7 @@
     <string name="rcs_flag_unavailable">利用不可と表示</string>
     <string name="rcs_flag_unavailable_m">バックエンドがこの回線の RCS を利用不可として表示しているかどうか。</string>
     <string name="rcs_entitlement">事業者の権限</string>
-    <string name="rcs_entitlement_m">RCS を許可する通信事業者の権限サービスが有効かどうか。RCS が通信事業者ではなく Google 独自のバックエンドを経由している場合、ここの値が 0 なのは正常です。</string>
+    <string name="rcs_entitlement_m">RCS を許可する通信事業者の権限サービスが有効かどうか。RCS が通信事業者ではなく Google 独自のバックエンドを経由している場合、ここが「いいえ」になるのは正常です。</string>
     <string name="rcs_uce">プレゼンス (UCE)</string>
     <string name="rcs_uce_m">User Capability Exchange。回線が RCS の機能を通知し、検出できるようにします。RCS が通信事業者ではなく Google 独自のバックエンドを経由している場合、ここの値が「いいえ」なのは正常です。</string>
     <string name="rcs_ims_pkg">IMS サービスあり</string>
@@ -113,6 +113,10 @@
     <string name="wallet_pkg_m">この端末に Google ウォレットアプリがインストールされているかどうか。</string>
     <string name="wallet_pay_pkg">Google Pay をインストール済み</string>
     <string name="wallet_pay_pkg_m">この端末に Google Pay アプリがインストールされているかどうか。Google は国に応じて決済を Google ウォレットと Google Pay に分けているため、どちらか一方、または両方が入っていることがあります。</string>
+    <string name="wallet_pay_block">Google Pay のブロック</string>
+    <string name="wallet_pay_block_m">Google Pay がこのデバイスをブロックしたときに保存した理由。ROOTED_DEVICE は、デバイスが root 化されていると判断されたことを意味します。\"-\" はブロックが保存されていないという意味で、デバイスが承認されたという意味ではありません。</string>
+    <string name="wallet_pay_block_time">Google Pay のブロック日時</string>
+    <string name="wallet_pay_block_time_m">Google Pay がブロックを保存した日時。再確認せずにそのままブロック画面に戻ることがあるため、後から修正しても反映されない場合があります。Google Pay のデータを消去すると再確認されますが、アプリからログアウトされます。この確認はウォレットの確認とは別のものです。デバイスが認証済みでもブロックされることがあります。</string>
     <string name="wallet_quick_pkg">クイックアクセスウォレット</string>
     <string name="wallet_quick_pkg_m">この端末に組み込みのクイックアクセスウォレットがあるかどうか。これは Android のシステム UI の一部で、ロック画面と電源メニューに表示されるウォレットです。ほとんどの端末にあり、Google ウォレットや Google Pay アプリとは別物です。</string>
     <string name="wallet_allowlist">決済を許可済み</string>
@@ -122,7 +126,7 @@
 
     <string name="wallet_sec_att">認証</string>
     <string name="wallet_attested">端末が認証済み</string>
-    <string name="wallet_attested_m">Google がこの端末を正規かつ決済カードを保持できるほど安全と判断したかどうか。いいえの場合、タッチ決済は通常機能しません。これは Google がこの端末に保存した最後の結果です。そのため、Google が再確認するまで ウォレットアプリより古いことがあります。</string>
+    <string name="wallet_attested_m">Google がこの端末を正規かつ決済カードを保持できるほど安全と判断したかどうか。いいえの場合、タッチ決済は通常機能しません。これは Google がこの端末に保存した最後の結果です。そのため、Google が再確認するまでウォレットアプリより古いことがあります。</string>
     <string name="wallet_attested_time">最終確認</string>
     <string name="wallet_attested_time_m">端末がこのセキュリティ確認を最後に完了した日時。</string>
     <string name="wallet_service">ウォレットサービス</string>
@@ -162,15 +166,15 @@
     <string name="about_seealso_vddropbear_desc">単体で動作する root 権限の SSH デーモン (Dropbear)。</string>
     <string name="about_seealso_vdinstaller_desc">Play Protect 検証の切り替えとインストール元の偽装を備えた、単体・一括・分割 APK 向けの摩擦のない root サイドロードインストーラー。</string>
     <string name="about_seealso_vdliveupdate_desc">KernelSU・APatch・Magisk モジュールに組み込む、フラッシュ不要の差分自己更新エンジン。</string>
-    <string name="about_seealso_vdmodules_desc">VD171 の Android エコシステムの拠点でありカタログ。</string>
-    <string name="about_seealso_buildprop_desc">Pixel の build.prop フィンガープリントのデータセット。</string>
+    <string name="about_seealso_vdmodules_desc">VD171のAndroidエコシステムの拠点でありカタログ。</string>
+    <string name="about_seealso_buildprop_desc">Pixel の build.prop フィンガープリントのデータセット（@T3SL4 のフォーク）。</string>
     <string name="about_seealso_mtprotostore_desc">小さな Go CLI から Telegram をオブジェクトストアとして使えます。</string>
     <string name="about_developer">開発者</string>
     <string name="about_source">ソースコード</string>
     <string name="about_license">ライセンス</string>
     <string name="about_contacts">連絡先</string>
     <string name="about_support">サポート</string>
-    <string name="about_trademarks">VD Google は独立した非公式のプロジェクトであり、Google LLC と提携しておらず、Google LLC によって承認または後援されているものではありません。Google、Google Wallet、Google Play、Play Integrity、および Android は、Google LLC の商標です。</string>
+    <string name="about_trademarks">VD Google は独立した非公式のプロジェクトであり、Google LLC と提携しておらず、Google LLC によって承認または後援されているものではありません。Google、Google Wallet、Google Pay、Google Play、Play Integrity、および Android は、Google LLC の商標です。</string>
 
     <string name="action_close">閉じる</string>
     <string name="action_language">言語</string>
@@ -183,6 +187,7 @@
     <string name="action_info">情報</string>
     <string name="action_export">エクスポート</string>
     <string name="export_warning">レポートには端末の情報（通信事業者、モデル、RCS、ウォレット、認証状態）が含まれます。あなたが保存または共有した場所以外に渡ることはありません。保存したコピーはストレージにアクセスできるアプリなら読み取れるため、作業が終わったら削除してください。</string>
+    <string name="export_failed">レポートを保存または共有できませんでした。</string>
     <string name="action_save">保存</string>
     <string name="rcs_carrier">通信事業者</string>
     <string name="rcs_carrier_m">回線の通信事業者 (名前と MCC/MNC)。</string>

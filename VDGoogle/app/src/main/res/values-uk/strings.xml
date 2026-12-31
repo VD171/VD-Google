@@ -43,6 +43,7 @@
     <string name="action_save">Зберегти</string>
     <string name="action_export">Експортувати</string>
     <string name="export_warning">Звіт містить дані вашого пристрою (оператор, модель, RCS, Гаманець і стан атестації). Він потрапляє лише туди, куди ви його збережете або надішлете. Збережену копію може прочитати будь-який додаток із доступом до сховища, тож видаліть її, щойно закінчите.</string>
+    <string name="export_failed">Не вдалося зберегти або надіслати звіт.</string>
     <string name="action_language">Мова</string>
     <string name="lang_title">Виберіть мову</string>
     <string name="lang_system">Типова мова системи</string>
@@ -63,7 +64,7 @@
     <string name="rcs_available">Прапорець доступності (кешовано)</string>
     <string name="rcs_available_m">Кешований прапорець, у якому додаток Повідомлення зберігає відомості про доступність RCS для вашого номера. Він може застаріти навіть тоді, коли RCS вже працює. Тому орієнтуйтеся на стан підключення вище.</string>
     <string name="rcs_connected">Підключення</string>
-    <string name="rcs_connected_m">Чи налаштовано і працює RCS для цієї SIM-картки згідно з конфігурацією чатів і механізмом активації служби. Це надійний показник. Наведений нижче показник доступності зберігається в кеші окремо для кожного контакту й може оновлюватися із затримкою.</string>
+    <string name="rcs_connected_m">Чи налаштовано і працює RCS для цієї SIM-картки згідно з конфігурацією чатів і механізмом активації служби. Це надійний показник. Наведений нижче прапорець доступності зберігається в кеші окремо для кожного контакту й може оновлюватися із затримкою.</string>
     <string name="rcs_st_connected">Підключено</string>
     <string name="rcs_st_setup">Не підключено</string>
     <string name="rcs_st_off">Вимкнено</string>
@@ -80,7 +81,7 @@
     <string name="rcs_flag_unavailable">Позначено як недоступне</string>
     <string name="rcs_flag_unavailable_m">Чи позначив бекенд цю SIM-картку як таку, для якої RCS недоступний.</string>
     <string name="rcs_entitlement">Авторизація оператора</string>
-    <string name="rcs_entitlement_m">Чи активна служба авторизації оператора, яка надає дозвіл на використання RCS. Значення 0 тут нормальне, коли ваш RCS працює через власний бекенд Google, а не через оператора.</string>
+    <string name="rcs_entitlement_m">Чи активна служба авторизації оператора, яка надає дозвіл на використання RCS. Значення «Ні» тут нормальне, коли ваш RCS працює через власний бекенд Google, а не через оператора.</string>
     <string name="rcs_uce">Присутність (UCE)</string>
     <string name="rcs_uce_m">User Capability Exchange є механізмом, за допомогою якого ваша SIM-картка повідомляє про підтримувані можливості RCS та виявляє такі можливості в інших абонентів. Значення «Ні» тут нормальне, коли ваш RCS працює через власний бекенд Google, а не через оператора.</string>
     <string name="rcs_ims_pkg">Службу IMS встановлено</string>
@@ -124,6 +125,10 @@
     <string name="wallet_pkg_m">Чи встановлено на цьому пристрої додаток Google Гаманець.</string>
     <string name="wallet_pay_pkg">Google Pay установлено</string>
     <string name="wallet_pay_pkg_m">Чи встановлено на цьому пристрої додаток Google Pay. Google розподіляє платежі між Google Гаманцем і Google Pay залежно від країни, тож ви можете мати один із них або обидва.</string>
+    <string name="wallet_pay_block">Google Pay заблоковано</string>
+    <string name="wallet_pay_block_m">Причина, яку Google Pay зберіг, коли заблокував цей пристрій. ROOTED_DEVICE означає, що він вважає пристрій рутованим. \"-\" означає, що збереженого блокування немає, а не що пристрій схвалено.</string>
+    <string name="wallet_pay_block_time">Дата блокування Google Pay</string>
+    <string name="wallet_pay_block_time_m">Коли Google Pay зберіг блокування. Він може одразу повернутися на екран блокування без нової перевірки, тому пізніше виправлення може бути непомітним. Очищення даних Google Pay змусить його перевірити знову, але ви вийдете з облікового запису в ньому. Ця перевірка відокремлена від перевірки Гаманця: пристрій може пройти атестацію і все одно бути заблокованим.</string>
     <string name="wallet_quick_pkg">Гаманець швидкого доступу</string>
     <string name="wallet_quick_pkg_m">Чи має цей пристрій вбудований Гаманець швидкого доступу, гаманець на екрані блокування та в меню живлення, що є частиною системного інтерфейсу Android. Він є на більшості пристроїв і відокремлений від додатків Google Гаманець і Google Pay.</string>
     <string name="wallet_allowlist">У списку дозволених для платежів</string>
@@ -169,20 +174,20 @@
     <string name="about_project">Проєкт</string>
     <string name="about_see_also">Дивіться також</string>
     <string name="about_seealso_vdinfos_desc">Налагоджувач методів пристрою, який зчитує кожен елемент усіма методами, здатними його зчитати, і порівнює їх поряд.</string>
-    <string name="about_seealso_vdbackup_desc">Повне резервне копіювання та відновлення додатків і даних з root-правами, повністю кероване з WebUI.</string>
-    <string name="about_seealso_copgvd_desc">Глобальна підміна відбитка пристрою, для всього пристрою з охопленням за додатками і з WebUI.</string>
+    <string name="about_seealso_vdbackup_desc">Повне резервне копіювання та відновлення застосунків і даних з root-правами, повністю кероване з WebUI.</string>
+    <string name="about_seealso_copgvd_desc">Глобальна підміна відбитка пристрою, для всього пристрою з охопленням за застосунками і з WebUI.</string>
     <string name="about_seealso_vddropbear_desc">Автономний демон SSH з root-правами (Dropbear).</string>
     <string name="about_seealso_vdinstaller_desc">Безпроблемний інсталятор з root-правами для окремих, пакетних і розділених APK в обхід магазину, з перемикачем перевірки Play Protect і підміною джерела встановлення.</string>
     <string name="about_seealso_vdliveupdate_desc">Інкрементний рушій самооновлення без прошивки, вбудований у модулі KernelSU, APatch і Magisk.</string>
     <string name="about_seealso_vdmodules_desc">Дім і каталог Android-екосистеми VD171.</string>
-    <string name="about_seealso_buildprop_desc">Набір даних відбитків build.prop пристроїв Pixel.</string>
+    <string name="about_seealso_buildprop_desc">Набір даних відбитків build.prop пристроїв Pixel (форк @T3SL4).</string>
     <string name="about_seealso_mtprotostore_desc">Використовуйте Telegram як сховище об\'єктів із крихітного Go CLI.</string>
     <string name="about_developer">Розробник</string>
     <string name="about_source">Вихідний код</string>
     <string name="about_license">Ліцензія</string>
     <string name="about_contacts">Контакти</string>
     <string name="about_support">Підтримка</string>
-    <string name="about_trademarks">VD Google є незалежним, неофіційним проєктом, не пов\'язаним із Google LLC, не схваленим і не спонсорованим нею. Google, Google Wallet, Google Play, Play Integrity та Android є торговими марками Google LLC.</string>
+    <string name="about_trademarks">VD Google є незалежним, неофіційним проєктом, не пов\'язаним із Google LLC, не схваленим і не спонсорованим нею. Google, Google Wallet, Google Pay, Google Play, Play Integrity та Android є торговими марками Google LLC.</string>
 
     <string name="rcs_carrier">Мобільний оператор</string>
     <string name="rcs_carrier_m">Мобільний оператор, який обслуговує вашу SIM-картку (назва та коди MCC/MNC).</string>

@@ -38,8 +38,8 @@ dokumentace a kód.
   Skutečné záporné zjištění zůstává záporné, zastaralá mezipaměť je označena jako uložená
   v mezipaměti, chybějící hodnota je Neznámé. Nezměkčujte čtení, aby vypadalo hezčeji.
 - **Soukromí je absolutní.** Aplikace nedeklaruje žádná oprávnění a čte jen na zařízení.
-  WebUI sahá na síť kvůli jediné věci, aby stáhlo vlastní podepsané aktualizace, které
-  přijímá a nikdy neodesílá. Ať to tak zůstane: nikdy nepřidávejte oprávnění do aplikace,
+  WebUI sahá na síť kvůli jediné věci, aby stáhlo vlastní podepsané aktualizace
+  a na zařízení bez `curl` také podepsanou kopii tohoto nástroje. Ať to tak zůstane: nikdy nepřidávejte oprávnění do aplikace,
   nikdy nepřidávejte telemetrii a nikdy neodesílejte nic o uživateli mimo zařízení.
 - **Aplikace a WebUI jsou identické.** Jakákoli změna toho, co se zobrazuje, nebo
   exportovaného reportu musí dopadnout do obou, se stejným zněním. Nesmějí se nikdy

@@ -50,10 +50,10 @@ La exportación es un único objeto JSON con estas claves de nivel superior:
 - `rcsConnected`, `walletAttested`, `paymentAllowlisted`: los veredictos principales como un simple true o false, o null cuando el dispositivo no da respuesta, para que un agente lea la respuesta sin deducirla del detalle de abajo.
 - `device`: fabricante, modelo, versión de Android y nivel de SDK.
 - `rcs`: disponibilidad, estado, versión de la configuración, contactos compatibles, autorización del operador, presencia (UCE) y las marcas de tiempo relacionadas.
-- `wallet`: qué aplicación de pago está instalada (Google Wallet y Google Pay), la atestación de pago, el resumen de la lista de permitidos para pagos (cuántas apps que pidieron a Google un veredicto de pago en este dispositivo fueron permitidas), hardware NFC, el estado del pago sin contacto, aceptación del bloqueo de pantalla y si alguna vez se añadió una tarjeta.
+- `wallet`: qué aplicación de pago está instalada (Google Wallet y Google Pay), la atestación de pago, el resumen de la lista de permitidos para pagos (cuántas apps que pidieron a Google un veredicto de pago en este dispositivo fueron permitidas), hardware NFC, el estado del pago sin contacto, aceptación del bloqueo de pantalla y si alguna vez se añadió una tarjeta. También muestra el motivo que Google Pay guardó si bloqueó el dispositivo.
 - `diagnostics`: una sección de autocomprobación, pensada para los informes de errores.
 
-La exportación no contiene **ningún dato personal**: ni número de teléfono, ni credencial, ni contenido de mensajes, ni nombre de contacto. Cada valor es la lectura honesta, un negativo real sigue siendo negativo, una caché obsoleta se etiqueta como en caché, un valor ausente es Desconocido.
+La exportación no contiene **ningún dato personal**: ni número de teléfono, ni credencial, ni contenido de mensajes, ni nombre de contacto. Cada valor es la lectura honesta: un negativo real sigue siendo `false` y un valor ausente es `null`. `available`, `state` y `featureEnabled` son indicadores que Google guarda en caché y pueden ir con retraso, así que confía en `rcsConnected`.
 
 ## Solo lectura, con una acción registrada
 
@@ -61,7 +61,7 @@ VD Google lee. La única excepción es una acción de saneamiento (borrar el res
 
 ## Un archivo, no un servicio de red
 
-VD Google no expone ninguna API de red ni socket para tus datos: la app no declara ningún permiso, y la WebUI accede a la red solo para sus propias actualizaciones firmadas. Un agente consume el **archivo de exportación**, no llama a ningún servicio. Esa es la garantía de privacidad, mantenida incluso en la automatización.
+VD Google no expone ninguna API de red ni socket para tus datos: la app no declara ningún permiso, y la WebUI accede a la red solo para sus propias actualizaciones firmadas y, en un dispositivo sin `curl`, una copia firmada de esa herramienta de descarga. Un agente consume el **archivo de exportación**, no llama a ningún servicio. Esa es la garantía de privacidad, mantenida incluso en la automatización.
 
 <!-- doc-footer -->
 

@@ -31,27 +31,27 @@ import java.util.TimeZone
 
 object Fmt {
 
-    private fun formatter(): SimpleDateFormat =
-        SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).apply { timeZone = TimeZone.getDefault() }
+    private fun formatter(locale: Locale): SimpleDateFormat =
+        SimpleDateFormat("yyyy-MM-dd HH:mm:ss", locale).apply { timeZone = TimeZone.getDefault() }
 
-    fun tsMs(ms: Long?): String? = ms?.takeIf { it > 0L }?.let { formatter().format(Date(it)) }
+    fun tsMs(ms: Long?, locale: Locale = Locale.getDefault()): String? = ms?.takeIf { it > 0L }?.let { formatter(locale).format(Date(it)) }
 
-    fun tsSecs(s: Long?): String? = tsMs(s?.takeIf { it in 1 until Long.MAX_VALUE / 1000L }?.let { it * 1000L })
+    fun tsSecs(s: Long?, locale: Locale = Locale.getDefault()): String? = tsMs(s?.takeIf { it in 1 until Long.MAX_VALUE / 1000L }?.let { it * 1000L }, locale)
 
     fun exportFileName(): String {
         val ts = SimpleDateFormat("yyyyMMdd-HHmm", Locale.US).format(Date())
         return "vdgoogle-$ts.json"
     }
 
-    fun timezoneLabel(): String {
+    fun timezoneLabel(locale: Locale = Locale.getDefault()): String {
         val tz = TimeZone.getDefault()
         val off = tz.getOffset(System.currentTimeMillis())
         val sign = if (off >= 0) "+" else "-"
         val abs = Math.abs(off)
         val hh = abs / 3_600_000
         val mm = (abs / 60_000) % 60
-        val gmt = "GMT%s%02d:%02d".format(sign, hh, mm)
-        val abbr = tz.getDisplayName(tz.inDaylightTime(Date()), TimeZone.SHORT, Locale.getDefault())
+        val gmt = "GMT%s%02d:%02d".format(locale, sign, hh, mm)
+        val abbr = tz.getDisplayName(tz.inDaylightTime(Date()), TimeZone.SHORT, locale)
         return if (abbr.isBlank() || abbr == gmt || abbr.startsWith("GMT")) gmt else "$gmt ($abbr)"
     }
 

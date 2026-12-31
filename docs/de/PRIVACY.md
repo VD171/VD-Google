@@ -37,7 +37,7 @@ die App mit deinen Daten tut und was nicht, in klaren Worten, die du überprüfe
 - **Keine Internetberechtigung wird erteilt.** Das Manifest der App deklariert überhaupt keine
   Berechtigungen: kein Internet, keinen Speicher, keine Kontakte, nichts. Es gibt nichts zu
   erlauben.
-- **Nichts, was du liest, wird gespeichert, gesendet oder übertragen** außerhalb deines Geräts. Das WebUI-Modul kann seine eigenen signierten Updates abrufen, sendet aber nichts über dich.
+- **Nichts, was du liest, wird gespeichert, gesendet oder übertragen** außerhalb deines Geräts. Das WebUI-Modul kann seine eigenen signierten Updates abrufen und auf einem Gerät ohne `curl` auch eine signierte Kopie dieses Download-Werkzeugs, sendet aber nichts über dich.
 - Jeder Lesevorgang geschieht **lokal, über Root**, und bleibt auf dem Gerät.
 
 ## Warum es Root statt Berechtigungen braucht

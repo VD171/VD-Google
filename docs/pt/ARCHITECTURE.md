@@ -41,7 +41,7 @@ desviem para um passo a passo útil a quem quer forjar os mesmos valores.
    Desconhecido.
 2. **Zero telemetria.** O aplicativo não declara permissão alguma, e nada do que você lê é
    enviado a lugar nenhum. O módulo WebUI acessa a rede apenas para buscar as próprias
-   atualizações assinadas. Sua Content-Security-Policy libera só essa origem e bloqueia as outras.
+   atualizações assinadas e, em um aparelho sem `curl`, uma cópia assinada dessa ferramenta de download. Sua Content-Security-Policy libera só essa origem e bloqueia as outras.
 3. **Um comportamento, duas faces.** O aplicativo e o módulo WebUI são mantidos
    em sincronia: mesmos sinais, mesma redação, mesmo relatório exportado.
 4. **Honesto, não bajulador.** Um negativo real é mostrado como negativo, um cache
@@ -56,7 +56,7 @@ desviem para um passo a passo útil a quem quer forjar os mesmos valores.
 - **O módulo WebUI** é uma pequena web root em HTML/JS servida pelo seu gerenciador de
   root (KernelSU, APatch ou Magisk). Ele realiza as mesmas leituras pela ponte de root do
   gerenciador. Uma Content-Security-Policy estrita libera só a origem do feed de atualização e bloqueia
-  todas as outras, então a página não pode ligar para casa com os seus dados.
+  todas as outras, então a página não tem como enviar os seus dados para fora.
 
 Ambos carregam os mesmos textos em 22 idiomas, espelhados entre o aplicativo e a WebUI, de modo que um rótulo se lê igual em qualquer uma das faces.
 
@@ -92,15 +92,15 @@ cada linha significa.
 
 A exportação é um instantâneo JSON higienizado. Um higienizador roda antes de qualquer
 coisa ser gravada: ele descarta chaves e valores que parecem credenciais, oculta longas sequências de dígitos e nunca emite seu número de telefone, conteúdo de mensagens, nomes
-de contatos ou blobs brutos de capacidade. A seção opcional de diagnóstico carrega apenas
+de contatos ou blobs brutos de capacidade. A seção de diagnóstico carrega apenas
 nomes de esquema, contagens, tamanhos, versões e flags de recurso do RCS, e mesmo ali, qualquer impressão digital
 ligada a uma identidade embutida num nome é removida. O aplicativo e a WebUI produzem o
 mesmo esquema.
 
 ## O que o VD Google nunca faz
 
-- O aplicativo nunca declara uma permissão de rede. A WebUI acessa a rede apenas para buscar as próprias atualizações assinadas, nunca para enviar os seus dados.
-- Ele nunca fabrica, falsifica ou oculta um valor.
+- O aplicativo nunca declara uma permissão de rede. A WebUI acessa a rede apenas para buscar as próprias atualizações assinadas e, em um aparelho sem `curl`, uma cópia assinada dessa ferramenta de download, nunca para enviar os seus dados.
+- Ele nunca inventa um valor, nem faz spoof dele, nem o oculta.
 - Ele nunca relata um veredito do Play Integrity, porque esse veredito não está no
   dispositivo.
 - Ele só altera o estado por meio de uma ação explícita, confirmada e registrada

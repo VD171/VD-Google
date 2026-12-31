@@ -40,7 +40,7 @@ błędów, dokumentacja i kod.
   wyglądał ładniej.
 - **Prywatność jest absolutna.** Aplikacja nie deklaruje żadnych uprawnień i czyta wyłącznie
   na urządzeniu. WebUI sięga do sieci tylko po jedno, aby pobrać własne podpisane
-  aktualizacje, które odbiera i nigdy nie wysyła. Niech tak zostanie: nigdy nie dodawaj
+  aktualizacje, a na urządzeniu bez `curl` także podpisaną kopię tego narzędzia do pobierania. Niech tak zostanie: nigdy nie dodawaj
   uprawnienia do aplikacji, nigdy nie dodawaj telemetrii i nigdy nie wysyłaj niczego o
   użytkowniku poza urządzenie.
 - **Aplikacja i WebUI są identyczne.** Każda zmiana tego, co jest pokazywane, lub

@@ -80,7 +80,7 @@ Dans les deux cas, le root est requis.
 Si le RCS est disponible pour votre ligne, votre numéro RCS, l'état du RCS, la version de la configuration, combien de vos contacts prennent en charge le RCS, l'autorisation de l'opérateur, la présence (UCE) et les horodatages associés (provisionnement, synchronisation, dernier message, expiration du jeton, etc.). Indique aussi si Gemini dans Google Messages est prêt : Magic Compose (l'aide à la rédaction de Gemini), le modèle sur l'appareil (AICore, qui exécute Gemini Nano) et le chat Gemini, qui passe par le RCS.
 
 ### Google Wallet et Google Pay
-Quelle application de paiement est installée, Google Wallet ou Google Pay (Google répartit les paiements entre les deux selon le pays), si votre appareil est attesté et autorisé pour les paiements, s'il dispose du matériel NFC, l'état du service de paiement et du paiement sans contact, si votre verrouillage d'écran est accepté, et si une carte a déjà été ajoutée.
+Quelle application de paiement est installée, Google Wallet ou Google Pay (Google répartit les paiements entre les deux selon le pays), si votre appareil est attesté et autorisé pour les paiements, s'il dispose du matériel NFC, l'état du service de paiement et du paiement sans contact, si votre verrouillage d'écran est accepté, et si une carte a déjà été ajoutée. La raison enregistrée par Google Pay s'il a bloqué l'appareil est aussi affichée.
 
 ### DroidGuard
 Si Google Play reconnaît cet appareil comme certifié. C'est la certification Play Protect affichée dans le Play Store. Attestations que cet appareil a mises en cache pour Play Integrity et DroidGuard. L'heure indiquée est celle de leur expiration.
@@ -92,7 +92,7 @@ Chaque élément est accompagné d'une brève explication, en langage clair, de 
 
 ## Confidentialité : aucune télémétrie
 
-L'application VD Google ne déclare **aucune autorisation**, pas même l'accès à Internet, et rien de ce qu'elle lit ne quitte jamais votre appareil : aucune télémétrie, aucune analyse. Vous pouvez le vérifier dans le manifeste et dans le code source. Le module WebUI peut récupérer ses propres mises à jour signées via le réseau, la seule chose qu'il envoie est une demande de sa propre nouvelle version.
+L'application VD Google ne déclare **aucune autorisation**, pas même l'accès à Internet, et rien de ce qu'elle lit ne quitte jamais votre appareil : aucune télémétrie, aucune analyse. Vous pouvez le vérifier dans le manifeste et dans le code source. Le module WebUI peut récupérer ses propres mises à jour signées via le réseau et, sur un appareil sans `curl`, une copie signée de cet outil de téléchargement. Les requêtes pour ces fichiers sont la seule chose qu'il envoie.
 
 ## Prérequis
 

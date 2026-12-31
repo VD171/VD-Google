@@ -144,8 +144,7 @@ i flag e la toolchain registrati e confronta il risultato con il binario distrib
 Il modulo WebUI verifica sé stesso durante l'installazione. Ogni file incluso è distribuito
 accanto a un compagno `.sha256`, e `customize.sh` ne verifica ciascuno prima di toccare il sistema. Se un file è stato corrotto o lo `.zip` è stato troncato durante il trasferimento,
 l'installazione viene interrotta con un messaggio chiaro invece di installare un payload
-danneggiato. Il controllo viene saltato in modo sicuro sul raro dispositivo la cui shell
-non dispone di un `sha256sum` che comprenda `-c`.
+danneggiato. Se il `sha256sum` del dispositivo non comprende `-c`, questo controllo viene saltato con un avviso, e il `sqlite3` incluso viene comunque verificato con il suo SHA-256 registrato.
 
 ## A cosa serve
 
@@ -153,6 +152,8 @@ non dispone di un `sha256sum` che comprenda `-c`.
 puramente per **leggere**. Non viene mai usato per scrivere su alcun database di Google. Il
 suo unico compito è permettere a VD Google di leggere gli stessi valori su ogni dispositivo.
 L'unico altro binario incluso è il verificatore `ed25519-mini` descritto sopra. Il modulo WebUI contiene anche `etc/vdgoogle_helper.dex`, un piccolo helper compilato da `VDGoogle/dex/` in questo repository quando viene costruita la release, usato solo per mostrare i nomi e le icone delle app nell'elenco Attestazioni. L'app contiene anche due piccole librerie aggiunte durante la build dell'APK: `libksusu.so`, compilata da `ksusu.c` in questo repository, e `libandroidx.graphics.path.so`, parte di AndroidX di Google.
+
+Su un dispositivo senza `curl`, il modulo WebUI ne scarica uno dalla stessa origine degli aggiornamenti la prima volta che li cerca. Il suo manifest firmato e il suo SHA-256 vengono verificati prima dell'uso, e viene conservato in `/data/adb/vdgoogle/vdlu/tools/`.
 
 <!-- doc-footer -->
 

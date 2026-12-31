@@ -80,7 +80,7 @@ Dù bằng cách nào, vẫn cần quyền root.
 RCS có khả dụng cho số máy của bạn hay không, số RCS của bạn, trạng thái RCS, phiên bản cấu hình, bao nhiêu liên hệ của bạn hỗ trợ RCS, quyền của nhà mạng, hiện diện (UCE) và các dấu thời gian liên quan (cấp phép, đồng bộ, tin nhắn gần nhất, hết hạn token và hơn thế). Cũng cho biết Gemini trong Google Messages đã sẵn sàng hay chưa: Magic Compose (trợ giúp viết của Gemini), công cụ AI trên thiết bị (AICore, chạy Gemini Nano) và trò chuyện Gemini, được cung cấp qua RCS.
 
 ### Google Wallet và Google Pay
-Ứng dụng thanh toán nào được cài đặt, Google Wallet hay Google Pay (Google phân chia thanh toán giữa hai ứng dụng này theo quốc gia), thiết bị của bạn có được chứng thực và có nằm trong danh sách cho phép thanh toán hay không, có phần cứng NFC hay không, trạng thái dịch vụ thanh toán và chạm để thanh toán, khóa màn hình của bạn có được chấp nhận hay không, và đã từng thêm thẻ nào chưa.
+Ứng dụng thanh toán nào được cài đặt, Google Wallet hay Google Pay (Google phân chia thanh toán giữa hai ứng dụng này theo quốc gia), thiết bị của bạn có được chứng thực và có nằm trong danh sách cho phép thanh toán hay không, có phần cứng NFC hay không, trạng thái dịch vụ thanh toán và chạm để thanh toán, khóa màn hình của bạn có được chấp nhận hay không, và đã từng thêm thẻ nào chưa. Lý do Google Pay đã lưu nếu chặn thiết bị cũng được hiển thị.
 
 ### DroidGuard
 Liệu Google Play có công nhận thiết bị này là đã chứng nhận hay không. Đây là chứng nhận Play Protect hiển thị trong Cửa hàng Play. Các chứng thực mà thiết bị này đã lưu vào bộ nhớ đệm cho Play Integrity và DroidGuard. Thời gian hiển thị là khi mỗi chứng thực hết hạn.
@@ -92,7 +92,7 @@ Mỗi mục đều kèm một lời giải thích ngắn gọn, bằng ngôn ng�
 
 ## Quyền riêng tư: không thu thập dữ liệu sử dụng
 
-Ứng dụng VD Google không khai báo **bất kỳ quyền nào**, kể cả quyền truy cập internet, và không điều gì nó đọc được rời khỏi thiết bị của bạn: không thu thập dữ liệu sử dụng, không phân tích. Bạn có thể xác nhận điều này trong manifest và trong mã nguồn. Mô-đun WebUI có thể tải các bản cập nhật đã ký của chính nó qua mạng, thứ duy nhất nó gửi đi là một yêu cầu cho phiên bản mới của chính nó.
+Ứng dụng VD Google không khai báo **bất kỳ quyền nào**, kể cả quyền truy cập internet, và không điều gì nó đọc được rời khỏi thiết bị của bạn: không thu thập dữ liệu sử dụng, không phân tích. Bạn có thể xác nhận điều này trong manifest và trong mã nguồn. Mô-đun WebUI có thể tải các bản cập nhật đã ký của chính nó qua mạng và, trên thiết bị không có `curl`, một bản sao đã ký của công cụ tải xuống đó. Yêu cầu tải các tệp này là thứ duy nhất nó gửi đi.
 
 ## Yêu cầu
 

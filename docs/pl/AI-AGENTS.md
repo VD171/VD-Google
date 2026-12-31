@@ -50,10 +50,10 @@ Eksport to jeden obiekt JSON z następującymi kluczami najwyższego poziomu:
 - `rcsConnected`, `walletAttested`, `paymentAllowlisted`: główne werdykty jako zwykłe true lub false albo null, gdy urządzenie nie udziela odpowiedzi, dzięki czemu agent odczytuje odpowiedź bez wyprowadzania jej ze szczegółów poniżej.
 - `device`: producent, model, wersja Androida i poziom SDK.
 - `rcs`: dostępność, stan, wersja konfiguracji, zgodne kontakty, autoryzacja operatora, obecność (UCE) i powiązane znaczniki czasu.
-- `wallet`: która aplikacja płatnicza jest zainstalowana (Google Wallet i Google Pay), atestacja płatności, podsumowanie listy dozwolonych płatności (ile aplikacji, które poprosiły Google o werdykt płatności na tym urządzeniu, zostało dopuszczonych), sprzęt NFC, stan płatności zbliżeniowych, akceptacja blokady ekranu oraz czy kiedykolwiek dodano kartę.
+- `wallet`: która aplikacja płatnicza jest zainstalowana (Google Wallet i Google Pay), atestacja płatności, podsumowanie listy dozwolonych płatności (ile aplikacji, które poprosiły Google o werdykt płatności na tym urządzeniu, zostało dopuszczonych), sprzęt NFC, stan płatności zbliżeniowych, akceptacja blokady ekranu oraz czy kiedykolwiek dodano kartę. Pokazuje też powód zapisany przez Google Pay, jeśli zablokowało urządzenie.
 - `diagnostics`: sekcja autodiagnostyki, stworzona do zgłoszeń błędów.
 
-Eksport nie zawiera **żadnych danych osobowych**: żadnego numeru telefonu, żadnych poświadczeń, żadnej treści wiadomości, żadnej nazwy kontaktu. Każda wartość to uczciwy odczyt, prawdziwe nie pozostaje nie, nieaktualna pamięć podręczna jest oznaczana jako z pamięci podręcznej, brakująca wartość to Nieznane.
+Eksport nie zawiera **żadnych danych osobowych**: żadnego numeru telefonu, żadnych poświadczeń, żadnej treści wiadomości, żadnej nazwy kontaktu. Każda wartość to uczciwy odczyt: prawdziwy wynik negatywny pozostaje `false`, a brakująca wartość to `null`. `available`, `state` i `featureEnabled` to flagi, które Google przechowuje w pamięci podręcznej i które mogą być opóźnione, więc ufaj `rcsConnected`.
 
 ## Tylko do odczytu, z jedną rejestrowaną akcją
 
@@ -61,7 +61,7 @@ VD Google czyta. Jedynym wyjątkiem jest akcja sanityzacji (wyczyszczenie zapisa
 
 ## Plik, a nie usługa sieciowa
 
-VD Google nie udostępnia żadnego API sieciowego ani gniazda dla twoich danych: aplikacja nie deklaruje żadnych uprawnień, a WebUI łączy się z siecią tylko po to, by pobrać własne podpisane aktualizacje. Agent korzysta z **pliku eksportu**, nie wywołuje usługi. To jest gwarancja prywatności, zachowana nawet przy automatyzacji.
+VD Google nie udostępnia żadnego API sieciowego ani gniazda dla twoich danych: aplikacja nie deklaruje żadnych uprawnień, a WebUI łączy się z siecią tylko po to, by pobrać własne podpisane aktualizacje, a na urządzeniu bez `curl` także podpisaną kopię tego narzędzia do pobierania. Agent korzysta z **pliku eksportu**, nie wywołuje usługi. To jest gwarancja prywatności, zachowana nawet przy automatyzacji.
 
 <!-- doc-footer -->
 

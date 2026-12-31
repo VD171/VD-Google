@@ -53,8 +53,9 @@
   var shown = "en";   // the language on screen
   var reqSeq = 0;   // language-switch sequence: only the latest-REQUESTED locale may paint, not the latest to RESOLVE
 
-  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  var mem = {};   // storage can be blocked or full: the choice still holds until the page closes
+  function lsGet(k) { try { return k in mem ? mem[k] : localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { mem[k] = String(v); try { localStorage.setItem(k, v); } catch (e) {} }
 
   function t(key, vars) {
     var s = (strings[key] != null && strings[key] !== "") ? strings[key]
@@ -95,7 +96,7 @@
   }
 
   function systemLang() {
-    var n = (navigator.language || "en").slice(0, 2).toLowerCase();
+    var n = (navigator.language || "en").split(/[-_]/)[0].toLowerCase();   // the whole code: "kok" is not "ko"
     if (n === "in") n = "id";
     if (n === "iw") n = "he";
     return AVAILABLE.indexOf(n) >= 0 ? n : "en";

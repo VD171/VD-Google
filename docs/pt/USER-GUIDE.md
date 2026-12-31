@@ -79,7 +79,7 @@ então nenhum leitor honesto pode mostrá-lo. Ferramentas que afirmam exibir o s
 do Play Integrity" localmente estão mostrando a você um palpite em cache ou uma requisição
 que elas mesmas fizeram, não a resposta real.
 
-O VD Google também não falsifica, oculta nem forja nada. Ele lê a verdade. Se um valor
+O VD Google também não faz spoof de nada, nem oculta ou forja. Ele lê a verdade. Se um valor
 parecer errado para você, o objetivo deste guia é explicar por que a verdade parece assim.
 
 ## 3. Requisitos
@@ -89,7 +89,7 @@ parecer errado para você, o objetivo deste guia é explicar por que a verdade p
   do Android, alcançáveis apenas com root. Qualquer solução de root moderna funciona:
   KernelSU, KernelSU Next, APatch ou Magisk.
 - **Zero telemetria.** O aplicativo não declara permissão alguma. A WebUI acessa a rede
-  apenas para buscar as próprias atualizações assinadas, nunca para enviar os seus dados.
+  apenas para buscar as próprias atualizações assinadas e, em um aparelho sem `curl`, uma cópia assinada dessa ferramenta de download, nunca para enviar os seus dados.
 
 ## 4. Aplicativo ou WebUI
 
@@ -113,7 +113,7 @@ gerenciador de root pedir. Se você negar ou dispensar o root, o VD Google mostr
 explicando por que o root é necessário e oferece tentar de novo.
 
 **WebUI:** instale o ZIP como módulo no seu gerenciador de root e, em seguida, abra a
-WebUI do módulo pelo gerenciador. Ele lê assim que abre.
+WebUI do módulo pelo gerenciador. Cada aba lê os seus dados quando você a abre.
 
 No aplicativo, você pode escolher o seu idioma na primeira abertura e mudá-lo depois pelo ícone
 de engrenagem no topo. A WebUI segue o idioma do seu sistema, e você pode mudá-lo na aba Sobre dela.
@@ -143,8 +143,7 @@ dispositivo, com o fuso rotulado.
 - **Sinalizador de disponibilidade (cache)**: um sinalizador em cache que o aplicativo de mensagens mantém para o seu próprio número. Ele pode ficar desatualizado depois que o RCS já está
   funcionando, então um "Não" aqui não significa que o RCS está desligado. Confie na linha
   Conexão acima.
-- **Seu número RCS**: o número registrado para RCS, mascarado por padrão. Toque no
-  olho para revelá-lo.
+- **Seu número RCS**: o número registrado para RCS, mascarado por padrão. Toque no olho (**Mostrar** na WebUI) para exibi-lo.
 - **Estado de provisionamento (cache)** e **Versão da configuração**: valores internos
   que o aplicativo de mensagens mantém. Eles podem aparecer como 0 mesmo com o RCS
   funcionando. Veja a nota sobre operadora x backend do Google abaixo.
@@ -152,7 +151,7 @@ dispositivo, com o fuso rotulado.
 - **Sinalizador de recurso (cache)**: se o aplicativo de mensagens tem o recurso RCS ligado.
   O sinalizador fica em cache, então pode atrasar.
 - **Autorização da operadora**, **Presença (UCE)**, **Serviço IMS presente**: estes descrevem
-  o caminho de RCS *da operadora* (a rede IMS da operadora). Um "Não" ou "0" aqui é normal
+  o caminho de RCS *da operadora* (a rede IMS da operadora). Um "Não" aqui é normal
   quando o seu RCS roda pelo próprio backend do Google em vez da operadora. Veja abaixo.
 - **Gemini**: se o Gemini no Google Messages está pronto: **Magic Compose** (a ajuda de
   escrita do Gemini), **AICore** (o motor no dispositivo que roda o Gemini Nano) e **Chat com o Gemini**, que é entregue por RCS e, portanto, precisa do RCS conectado.
@@ -180,6 +179,10 @@ funcionando.
 - **Carteira do Google instalada**, **Google Pay instalado**: qual aplicativo de pagamento você
   tem. O Google divide os pagamentos entre a Carteira do Google (Google Wallet) e o Google Pay conforme o país,
   então você pode ter um, o outro ou ambos.
+- **Google Pay bloqueado**: o motivo que o Google Pay salvou ao bloquear este aparelho.
+  `ROOTED_DEVICE` significa que ele considera o aparelho rooteado. Um "-" significa que não
+  há bloqueio salvo, não que o aparelho foi aprovado.
+- **Google Pay bloqueado em**: Quando o Google Pay salvou o bloqueio. Ele pode voltar direto à tela de bloqueio sem verificar de novo, então uma correção posterior pode não aparecer. Limpar os dados do Google Pay faz ele verificar de novo, mas encerra a sua sessão nele. Essa verificação é separada da verificação da Carteira: o aparelho pode estar atestado e mesmo assim bloqueado.
 - **Carteira de acesso rápido**: se o atalho de carteira do próprio Android, aquele da tela de bloqueio e do menu de energia, está presente. Ele é separado dos dois aplicativos acima.
 - **Autorizado para pagamentos**: se o Google permite atualmente que este dispositivo adicione
   ou use cartões de pagamento, com a contagem de quantos aplicativos que pediram foram
@@ -198,7 +201,7 @@ funcionando.
 ### 6.5 Atestações
 
 O histórico de quais aplicativos solicitaram o Play Integrity no seu dispositivo: ícone,
-nome, quando pediram pela última vez e quantas vezes. Isso permite que você saiba se um
+nome, quando pediram pela última vez e quantos pedidos fizeram na janela atual. Isso permite que você saiba se um
 determinado aplicativo verifica integridade ou não. Use a caixa de busca para filtrar por
 nome do aplicativo ou pacote.
 
@@ -207,15 +210,14 @@ nome do aplicativo ou pacote.
 *Apenas módulo WebUI.* O VD Google mantém o módulo em dia pela aba Atualizações. Ele
 verifica se há uma nova versão assinada e a aplica no lugar, de forma incremental, buscando
 apenas os arquivos que mudaram e mostrando um progresso que você pode cancelar. As atualizações automáticas vêm ligadas por padrão: o módulo procura por elas quando o aparelho inicia e quando você abre a WebUI, e aplica o que encontrar. Você pode desligar qualquer uma das duas nesta aba. Esta é a única parte do VD Google que usa a rede, e ela só
-recebe as próprias atualizações assinadas, nunca envia nada sobre você. O aplicativo (APK)
+recebe as próprias atualizações assinadas (e, em um aparelho sem `curl`, uma cópia assinada dessa ferramenta de download), nunca envia nada sobre você. O aplicativo (APK)
 não tem essa aba, então você o atualiza como qualquer aplicativo instalado.
 
 ## 7. Exporte seu relatório
 
-A exportação grava um relatório **JSON** com o estado do seu dispositivo, RCS,
-Wallet e atestação. No aplicativo, o ícone de salvar o grava em um arquivo que você escolhe e o ícone de compartilhar o envia para outro aplicativo. Na WebUI, o ícone de exportar o salva em `Download/VDGoogle/`. O relatório não
+A exportação grava um relatório **JSON** com o estado do seu dispositivo, do RCS e da Wallet, incluindo o resultado da atestação da Wallet. Os aplicativos da aba Atestações e a certificação do Play Protect não entram nele. No aplicativo, o ícone de salvar o grava em um arquivo que você escolhe e o ícone de compartilhar o envia para outro aplicativo. Na WebUI, o ícone de exportar o salva em `Download/VDGoogle/`. O relatório não
 contém **nenhum número de telefone, nenhuma credencial e nenhum conteúdo pessoal**: ele é
-higienizado antes de ser gravado. Ele também inclui uma seção opcional de **diagnóstico**
+higienizado antes de ser gravado. Ele também inclui uma seção de **diagnóstico**
 (nomes de esquema, contagens, versões e flags de recurso do RCS, nunca os seus dados) que ajuda a resolver problemas
 específicos do dispositivo. O aplicativo e a WebUI gravam o mesmo relatório.
 

@@ -52,7 +52,7 @@
     <string name="rcs_available">Flaga dostępności (w pamięci podręcznej)</string>
     <string name="rcs_available_m">Zapisany w pamięci podręcznej wskaźnik, który aplikacja do wiadomości przechowuje dla Twojego numeru. Może pozostać nieaktualny, mimo że RCS już działa, więc kieruj się wierszem Połączenie powyżej.</string>
     <string name="rcs_connected">Połączenie</string>
-    <string name="rcs_connected_m">Czy RCS jest naprawdę skonfigurowany i działa na tej linii, na podstawie konfiguracji czatu i mechanizmu provisioningu. To jest wiarygodny sygnał. Wskaźnik dostępności poniżej to pamięć podręczna dla każdego kontaktu i może być opóźniony.</string>
+    <string name="rcs_connected_m">Czy RCS jest naprawdę skonfigurowany i działa na tej linii, na podstawie konfiguracji czatu i mechanizmu provisioningu. To jest wiarygodny sygnał. Flaga dostępności poniżej to pamięć podręczna dla każdego kontaktu i może być opóźniona.</string>
     <string name="rcs_st_connected">Połączono</string>
     <string name="rcs_st_setup">Nie połączono</string>
     <string name="rcs_st_off">Wyłączone</string>
@@ -69,7 +69,7 @@
     <string name="rcs_flag_unavailable">Oznaczone jako niedostępne</string>
     <string name="rcs_flag_unavailable_m">Czy backend oznaczył RCS jako niedostępny dla tej linii.</string>
     <string name="rcs_entitlement">Uprawnienie operatora</string>
-    <string name="rcs_entitlement_m">Czy usługa uprawnień operatora autoryzująca RCS jest włączona. Wartość 0 jest tu normalna, gdy Twój RCS działa przez własny backend Google zamiast przez operatora.</string>
+    <string name="rcs_entitlement_m">Czy usługa uprawnień operatora autoryzująca RCS jest włączona. Wartość Nie jest tu normalna, gdy Twój RCS działa przez własny backend Google zamiast przez operatora.</string>
     <string name="rcs_uce">Obecność (UCE)</string>
     <string name="rcs_uce_m">User Capability Exchange, który pozwala Twojej linii ogłaszać i wykrywać możliwości RCS. Wartość Nie jest tu normalna, gdy Twój RCS działa przez własny backend Google zamiast przez operatora.</string>
     <string name="rcs_ims_pkg">Usługa IMS obecna</string>
@@ -113,6 +113,10 @@
     <string name="wallet_pkg_m">Czy aplikacja Portfel Google jest zainstalowana na tym urządzeniu.</string>
     <string name="wallet_pay_pkg">Google Pay zainstalowane</string>
     <string name="wallet_pay_pkg_m">Czy aplikacja Google Pay jest zainstalowana na tym urządzeniu. Google dzieli płatności między Portfel Google i Google Pay w zależności od kraju, więc możesz mieć jedną, drugą albo obie.</string>
+    <string name="wallet_pay_block">Blokada Google Pay</string>
+    <string name="wallet_pay_block_m">Powód zapisany przez Google Pay podczas blokowania tego urządzenia. ROOTED_DEVICE oznacza, że aplikacja uważa urządzenie za zrootowane. \"-\" oznacza, że nie zapisano żadnej blokady, a nie że urządzenie zostało zatwierdzone.</string>
+    <string name="wallet_pay_block_time">Data blokady Google Pay</string>
+    <string name="wallet_pay_block_time_m">Kiedy Google Pay zapisał blokadę. Aplikacja może od razu wrócić do ekranu blokady bez ponownego sprawdzania, więc późniejsza poprawka może nie być widoczna. Wyczyszczenie danych Google Pay powoduje ponowne sprawdzenie, ale wylogowuje z aplikacji. To sprawdzenie jest niezależne od sprawdzenia Portfela: urządzenie może mieć pozytywny wynik atestacji i nadal być zablokowane.</string>
     <string name="wallet_quick_pkg">Portfel szybkiego dostępu</string>
     <string name="wallet_quick_pkg_m">Czy to urządzenie ma wbudowany Portfel szybkiego dostępu, czyli portfel na ekranie blokady i w menu zasilania, który jest częścią interfejsu systemowego Androida. Jest na większości urządzeń i jest odrębny od aplikacji Portfel Google i Google Pay.</string>
     <string name="wallet_allowlist">Dozwolone do płatności</string>
@@ -163,14 +167,14 @@
     <string name="about_seealso_vdinstaller_desc">Bezproblemowy instalator sideload z uprawnieniami root dla pojedynczych, wsadowych i dzielonych APK, z przełącznikiem weryfikatora Play Protect i fałszowaniem źródła instalacji.</string>
     <string name="about_seealso_vdliveupdate_desc">Przyrostowy silnik samoaktualizacji bez flashowania, wbudowany w moduły KernelSU, APatch i Magisk.</string>
     <string name="about_seealso_vdmodules_desc">Dom i katalog ekosystemu Androida VD171.</string>
-    <string name="about_seealso_buildprop_desc">Zbiór danych odcisków build.prop urządzeń Pixel.</string>
+    <string name="about_seealso_buildprop_desc">Zbiór danych odcisków build.prop urządzeń Pixel (fork od @T3SL4).</string>
     <string name="about_seealso_mtprotostore_desc">Używaj Telegrama jako magazynu obiektów z małego Go CLI.</string>
     <string name="about_developer">Deweloper</string>
     <string name="about_source">Kod źródłowy</string>
     <string name="about_license">Licencja</string>
     <string name="about_contacts">Kontakty</string>
     <string name="about_support">Wsparcie</string>
-    <string name="about_trademarks">VD Google to niezależny, nieoficjalny projekt, który nie jest powiązany z Google LLC ani przez nią wspierany lub sponsorowany. Google, Google Wallet, Google Play, Play Integrity i Android są znakami towarowymi Google LLC.</string>
+    <string name="about_trademarks">VD Google to niezależny, nieoficjalny projekt, który nie jest powiązany z Google LLC ani przez nią wspierany lub sponsorowany. Google, Google Wallet, Google Pay, Google Play, Play Integrity i Android są znakami towarowymi Google LLC.</string>
 
     <string name="action_close">Zamknij</string>
     <string name="action_language">Język</string>
@@ -183,6 +187,7 @@
     <string name="action_info">Info</string>
     <string name="action_export">Eksportuj</string>
     <string name="export_warning">Raport zawiera dane Twojego urządzenia (operator, model, RCS, Portfel i stan atestacji). Trafia tylko tam, gdzie go zapiszesz lub komu go udostępnisz. Zapisaną kopię może odczytać każda aplikacja z dostępem do pamięci, więc usuń ją po zakończeniu.</string>
+    <string name="export_failed">Nie udało się zapisać ani udostępnić raportu.</string>
     <string name="action_save">Zapisz</string>
     <string name="rcs_carrier">Operator</string>
     <string name="rcs_carrier_m">Operator komórkowy Twojej linii (nazwa i MCC/MNC).</string>

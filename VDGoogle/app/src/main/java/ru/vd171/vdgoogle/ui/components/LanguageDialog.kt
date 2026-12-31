@@ -24,7 +24,8 @@
  */
 package ru.vd171.vdgoogle.ui.components
 
-import androidx.compose.foundation.clickable
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -68,7 +69,7 @@ fun LanguageDialog(current: String, onPick: (String) -> Unit, onDismiss: () -> U
                     Row(
                         Modifier
                             .fillMaxWidth()
-                            .clickable { onPick(code) }
+                            .selectable(selected, role = Role.RadioButton) { onPick(code) }
                             .padding(horizontal = 8.dp, vertical = 14.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {

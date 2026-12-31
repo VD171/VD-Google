@@ -142,9 +142,7 @@ de herramientas registrados, y compara el resultado con el binario que se distri
 El módulo WebUI se verifica a sí mismo mientras se instala. Cada archivo incluido se
 distribuye junto a un acompañante `.sha256`, y `customize.sh` verifica cada uno antes de
 tocar el sistema. Si un archivo se corrompió o el `.zip` se truncó en el camino, la
-instalación se aborta con un mensaje claro en lugar de instalar una carga útil dañada. La
-comprobación se omite de forma segura en el raro dispositivo cuya shell carece de un
-`sha256sum` que entienda `-c`.
+instalación se aborta con un mensaje claro en lugar de instalar una carga útil dañada. Si el `sha256sum` del dispositivo no entiende `-c`, esta comprobación se omite con un aviso, y el `sqlite3` incluido se sigue comprobando con su SHA-256 registrado.
 
 ## Para qué se usa
 
@@ -152,6 +150,8 @@ comprobación se omite de forma segura en el raro dispositivo cuya shell carece 
 **leer**. Nunca se usa para escribir en ninguna de las bases de datos de Google. Su única función es
 permitir que VD Google lea los mismos valores en todos los dispositivos. El único otro binario
 incluido es el verificador `ed25519-mini` descrito arriba. El módulo WebUI lleva además `etc/vdgoogle_helper.dex`, un pequeño auxiliar compilado desde `VDGoogle/dex/` en este repositorio cuando se construye la versión, que solo se usa para mostrar los nombres y los iconos de las apps en la lista de Atestaciones. La app lleva además dos bibliotecas pequeñas que se añaden al compilar el APK: `libksusu.so`, compilada desde `ksusu.c` en este repositorio, y `libandroidx.graphics.path.so`, parte de AndroidX de Google.
+
+En un dispositivo sin `curl`, el módulo WebUI descarga uno desde el mismo origen de las actualizaciones la primera vez que las busca. Su manifiesto firmado y su SHA-256 se verifican antes de usarlo, y se guarda en `/data/adb/vdgoogle/vdlu/tools/`.
 
 <!-- doc-footer -->
 

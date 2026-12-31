@@ -26,7 +26,8 @@ window.VDLU_I18N_PL = {
   bootstrapping: 'Przygotowywanie aktualizatora…', bootstrapSub: 'jednorazowe pobranie pobieracza', bootstrapFail: 'Nie udało się przygotować aktualizatora',
   searching: 'Szukanie…', upToDate: 'Aktualne', nothingNew: 'nic nowego',
   ahead: 'Nowsza niż kanał', aheadSub: 'twoja wersja jest nowsza niż opublikowana aktualizacja', silentUpdate: 'Cicha aktualizacja', silentUpdateSub: 'Stosuje aktualizacje w tle bez pokazywania paska ponownego uruchomienia.',
-  deferred: 'Pobieranie odroczone', deferredSub: 'oczekiwanie na dozwoloną sieć, wznowi się przy następnym sprawdzeniu', deferredBusy: 'moduł jest zajęty, wznowi się przy następnym sprawdzeniu',
+  deferred: 'Pobieranie odroczone', deferredSub: 'oczekiwanie na dozwoloną sieć, wznowi się przy następnym sprawdzeniu', deferredBusy: 'moduł jest zajęty, wznowi się przy następnym sprawdzeniu', deferredZip: 'plik .zip tego modułu czeka na ponowne uruchomienie, najpierw uruchom ponownie',
+  oldEngine: 'Aktualizator tego modułu jest starszy niż ten ekran, a nowy przynosi tylko .zip. Zainstaluj raz bieżący .zip i uruchom ponownie.',
   updateAvail: 'Dostępna aktualizacja', install: 'zainstaluj', fileOne: 'plik', fileFew: 'pliki', fileMany: 'plików',
   requiresReboot: 'wymaga restartu', checkFail: 'Sprawdzanie nie powiodło się', offline: 'Offline', busy: 'Sprawdzanie już trwa', ksuUnavailable: 'API KSU niedostępne',
   pendingUpdate: 'Oczekująca aktualizacja', notNow: 'Nie teraz', srcPlaceholder: 'https://…/<moduł>'

@@ -80,7 +80,7 @@ Either way, root is required.
 Whether RCS is available for your line, your RCS number, the RCS state, the configuration version, how many of your contacts support RCS, the carrier entitlement, presence (UCE), and the related timestamps (provisioning, sync, last message, token expiry, and more). It also shows whether Gemini in Google Messages is ready: Magic Compose (Gemini's writing help), the on-device AI engine (AICore, which runs Gemini Nano), and Gemini chat, which is delivered over RCS.
 
 ### Google Wallet and Google Pay
-Which payment app is installed, Google Wallet or Google Pay (Google splits payments between the two by country), whether your device is attested and allowlisted for payments, whether it has NFC hardware, the payment service and tap-to-pay state, whether your screen lock is accepted, and whether a card has ever been added.
+Which payment app is installed, Google Wallet or Google Pay (Google splits payments between the two by country), whether your device is attested and allowlisted for payments, whether it has NFC hardware, the payment service and tap-to-pay state, whether your screen lock is accepted, and whether a card has ever been added. It also shows the reason Google Pay saved if it blocked the device.
 
 ### DroidGuard
 Whether Google Play recognizes this device as certified. This is the Play Protect certification shown in the Play Store. Attestations this device has cached for Play Integrity and DroidGuard. The time shown is when each one expires.
@@ -92,7 +92,7 @@ Every item carries a short, plain-language explanation of what it really means.
 
 ## Privacy: zero telemetry
 
-The VD Google app declares **no permissions at all**, not even internet access, and nothing it reads ever leaves your device: no telemetry, no analytics. You can confirm this in the manifest and in the source. The WebUI module can fetch its own signed updates over the network, the only thing it ever sends out being a request for its own new version.
+The VD Google app declares **no permissions at all**, not even internet access, and nothing it reads ever leaves your device: no telemetry, no analytics. You can confirm this in the manifest and in the source. The WebUI module can fetch its own signed updates over the network and, on a device without `curl`, a signed copy of that download tool. Requests for those files are the only thing it ever sends out.
 
 ## Requirements
 

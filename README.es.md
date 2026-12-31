@@ -80,7 +80,7 @@ En cualquier caso, se requiere root.
 Si RCS está disponible para tu línea, tu número RCS, el estado de RCS, la versión de la configuración, cuántos de tus contactos admiten RCS, la autorización del operador, la presencia (UCE) y las marcas de tiempo relacionadas (aprovisionamiento, sincronización, último mensaje, caducidad del token y más). También muestra si Gemini en Google Messages está listo: Magic Compose (la ayuda de escritura de Gemini), el motor de IA en el dispositivo (AICore, que ejecuta Gemini Nano) y el chat de Gemini, que se entrega por RCS.
 
 ### Google Wallet y Google Pay
-Qué aplicación de pago está instalada, Google Wallet o Google Pay (Google reparte los pagos entre ambas según el país), si tu dispositivo está atestado e incluido en la lista de permitidos para pagos, si tiene hardware NFC, el estado del servicio de pago y del pago sin contacto, si tu bloqueo de pantalla se acepta y si alguna vez se ha añadido una tarjeta.
+Qué aplicación de pago está instalada, Google Wallet o Google Pay (Google reparte los pagos entre ambas según el país), si tu dispositivo está atestado e incluido en la lista de permitidos para pagos, si tiene hardware NFC, el estado del servicio de pago y del pago sin contacto, si tu bloqueo de pantalla se acepta y si alguna vez se ha añadido una tarjeta. También muestra el motivo que Google Pay guardó si bloqueó el dispositivo.
 
 ### DroidGuard
 Si Google Play reconoce este dispositivo como certificado. Es la certificación de Play Protect que se muestra en Play Store. Atestaciones que este dispositivo tiene en caché para Play Integrity y DroidGuard. La hora mostrada es cuando cada una caduca.
@@ -92,7 +92,7 @@ Cada dato incluye una explicación breve, en lenguaje sencillo, de lo que realme
 
 ## Privacidad: sin telemetría
 
-La app VD Google no declara **ningún permiso**, ni siquiera acceso a internet, y nada de lo que lee sale jamás de tu dispositivo: sin telemetría, sin analíticas. Puedes comprobarlo en el manifiesto y en el código fuente. El módulo WebUI puede descargar sus propias actualizaciones firmadas por la red, lo único que llega a enviar es una petición de su propia versión nueva.
+La app VD Google no declara **ningún permiso**, ni siquiera acceso a internet, y nada de lo que lee sale jamás de tu dispositivo: sin telemetría, sin analíticas. Puedes comprobarlo en el manifiesto y en el código fuente. El módulo WebUI puede descargar sus propias actualizaciones firmadas por la red y, en un dispositivo sin `curl`, una copia firmada de esa herramienta de descarga. Las peticiones de esos archivos son lo único que llega a enviar.
 
 ## Requisitos
 
@@ -135,7 +135,7 @@ VD Google incluye el motor **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdat
 ## Ver también
 
 - **[COPG-VD](https://github.com/VD171/COPG-VD)**: falsificación global de la huella del dispositivo, en todo el dispositivo con alcance por app y una WebUI.
-- **[VDBackup](https://github.com/VD171/VD-Backup)**: copia de seguridad y restauración completa de apps y datos con root, controlada por completo desde una WebUI.
+- **[VDBackup](https://github.com/VD171/VD-Backup)**: copia de seguridad y restauración completas de apps y datos con root, controladas por completo desde una WebUI.
 - **[VDdropbear](https://github.com/VD171/VD-dropbear)**: un demonio SSH con root independiente (Dropbear).
 - **[VDInstaller](https://github.com/VD171/VD-Installer)**: un instalador de carga lateral con root sin fricciones para APKs únicos, por lotes y divididos, con un interruptor del verificador de Play Protect y falsificación del origen de instalación.
 - **[VDInfos](https://github.com/VD171/VD-Infos)**: un depurador de métodos de dispositivo que lee cada elemento con todos los métodos que pueden leerlo y los compara uno al lado del otro.

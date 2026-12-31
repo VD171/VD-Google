@@ -149,8 +149,8 @@ Moduł WebUI sprawdza samego siebie w trakcie instalacji. Każdy dołączony pli
 dostarczany obok towarzysza `.sha256`, a `customize.sh` weryfikuje każdy z nich przed
 dotknięciem systemu. Jeśli plik został uszkodzony lub `.zip` został obcięty w trakcie
 przesyłania, flashowanie zostaje przerwane z czytelnym komunikatem zamiast zainstalowania
-uszkodzonego ładunku. Sprawdzenie jest bezpiecznie pomijane na rzadkim urządzeniu, którego
-powłoka nie ma `sha256sum` rozumiejącego `-c`.
+uszkodzonego ładunku. Jeśli `sha256sum` na urządzeniu nie rozumie `-c`, to sprawdzenie jest
+pomijane z komunikatem, a dołączony `sqlite3` i tak jest porównywany z zapisanym dla niego SHA-256.
 
 ## Do czego służy
 
@@ -159,6 +159,8 @@ to, by **czytać**. Nigdy nie jest używany do zapisu w żadnej z baz danych Goo
 jedynym zadaniem jest umożliwienie VD Google czytania tych samych wartości na każdym
 urządzeniu. Jedynym innym dołączanym plikiem binarnym jest weryfikator `ed25519-mini`
 opisany powyżej. Moduł WebUI zawiera też `etc/vdgoogle_helper.dex`, mały program pomocniczy kompilowany z `VDGoogle/dex/` w tym repozytorium podczas budowania wydania, używany wyłącznie do pokazywania nazw i ikon aplikacji na liście Atestacje. Aplikacja zawiera też dwie małe biblioteki dołączane podczas budowania APK: `libksusu.so`, kompilowaną z `ksusu.c` w tym repozytorium, oraz `libandroidx.graphics.path.so`, część AndroidX od Google.
+
+Na urządzeniu bez `curl` moduł WebUI pobiera go z tego samego źródła aktualizacji, gdy po raz pierwszy sprawdza aktualizacje. Jego podpisany manifest i SHA-256 są weryfikowane przed użyciem, a sam plik jest przechowywany w `/data/adb/vdgoogle/vdlu/tools/`.
 
 <!-- doc-footer -->
 

@@ -475,7 +475,7 @@ def _rewrite(pref):
 # the repo on GitHub (tree for a directory, blob for a file). DOC/screenshot links are first.
 def _repo(mm):
     path = re.sub(r"^(?:\.\./)+", "", mm.group(1))
-    kind = "tree" if path.endswith("/") else "blob"
+    kind = "tree" if path.split("#")[0].endswith("/") else "blob"
     return "](" + REPO + "/" + kind + "/" + BRANCH + "/" + path + ")"
 for fn in os.listdir(wiki):
     if not fn.endswith(".md"):
@@ -487,10 +487,10 @@ for fn in os.listdir(wiki):
     nt = rx.sub(_rewrite(pref), t)
     # flatten screenshot image paths (../screenshots, docs/screenshots -> screenshots).
     nt = re.sub(r"\]\((?:\.\./|docs/)*screenshots/", "](screenshots/", nt)
-    nt = re.sub(r"\]\(((?:\.\./)+[^):#]+)\)", _repo, nt)
+    nt = re.sub(r"\]\(((?:\.\./)+[^):#]+(?:#[^)]*)?)\)", _repo, nt)
     # Bare repo-root paths (.gitignore, .github/..., ...); a wiki page never starts with a dot.
     if DOTPATHS:
-        nt = re.sub(r"\]\((\.[^):#]+)\)", _repo, nt)
+        nt = re.sub(r"\]\((\.[^):#]+(?:#[^)]*)?)\)", _repo, nt)
     nt = re.sub(r"\]\(LICENSE\)", "](" + REPO + "/blob/" + BRANCH + "/LICENSE)", nt)
     # A bare ](CHANGELOG.md) when CHANGELOG is NOT published as a wiki page (WIKI_EXTRA_DOCS unset): send it
     # to the GitHub blob, mirroring LICENSE. Else it dies in the flat wiki namespace on the EN page, while

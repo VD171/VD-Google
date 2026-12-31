@@ -25,14 +25,19 @@
  */
 :root {
   --vdlu-accent: #38bdf8;
+  --vdlu-accent-text: var(--vdlu-accent);   /* the accent used as text */
   --vdlu-radius: 12px;
   --vdlu-radius-sm: 8px;
 }
+html[data-theme="light"] { --vdlu-accent-text: #0b6bb0; }   /* the sky blue is 2:1 on white */
+@media (prefers-color-scheme: light) { html[data-theme="auto"] { --vdlu-accent-text: #0b6bb0; } }
+/* Spaces between flex items are margins, not `gap`: WebViews before Chromium 84 ignore it there. */
+.vdlu-panel code, .vdlu-toast code, .vdlu-banner code { direction: ltr; unicode-bidi: isolate; }   /* paths and keys keep their order in RTL */
 
 /* ---- persistent banner (pending reboot) -------------------------------------------------------- */
 .vdlu-banner {
   position: sticky; top: 0; z-index: 90;
-  display: flex; align-items: center; gap: 10px;
+  display: flex; align-items: center;
   margin: 0 0 12px; padding: 11px 14px;
   padding-top: calc(var(--window-inset-top, env(safe-area-inset-top, 0px)) + 11px);
   background: var(--orange-dim, rgba(245, 158, 11, 0.15));
@@ -41,8 +46,8 @@
   color: var(--orange, #f59e0b); font-size: 0.82rem; font-weight: 600; line-height: 1.4;
 }
 .vdlu-banner[hidden] { display: none; }
-.vdlu-banner-ic { font-size: 1rem; flex: 0 0 auto; }
-.vdlu-banner-tx { min-width: 0; overflow-wrap: anywhere; }
+.vdlu-banner-ic { font-size: 1rem; flex: 0 0 auto; margin-inline-end: 10px; }
+.vdlu-banner-tx { min-width: 0; overflow-wrap: anywhere; margin-inline-end: 10px; }
 .vdlu-banner code { color: var(--fg, #e2e8f0); background: rgba(0, 0, 0, 0.25); padding: 1px 5px; border-radius: 5px; }
 .vdlu-banner-x {
   margin-inline-start: auto; flex: 0 0 auto; width: 24px; height: 24px; border-radius: 50%;
@@ -73,8 +78,8 @@
 .vdlu-toast.info .vdlu-bar i { background: var(--blue, #3b82f6); }
 .vdlu-toast.info .vdlu-toast-ln b { color: var(--blue, #3b82f6); }
 
-.vdlu-toast-hd { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; }
-.vdlu-toast-ttl { font-size: 0.84rem; font-weight: 700; min-width: 0; overflow-wrap: anywhere; }
+.vdlu-toast-hd { display: flex; align-items: center; margin-bottom: 9px; }
+.vdlu-toast-ttl { margin-inline-end: 8px; font-size: 0.84rem; font-weight: 700; min-width: 0; overflow-wrap: anywhere; }
 .vdlu-toast-x {
   margin-inline-start: auto; flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%;
   border: none; background: transparent; color: var(--fg2, #94a3b8);
@@ -103,14 +108,15 @@
 
 .vdlu-toast-ln { font-size: 0.76rem; color: var(--fg2, #94a3b8); line-height: 1.45; overflow-wrap: anywhere; }
 .vdlu-toast-ln b { color: var(--fg, #e2e8f0); font-weight: 600; }
-.vdlu-toast-ln code { color: var(--vdlu-accent); }
+.vdlu-toast-ln code { color: var(--vdlu-accent-text); }
 .vdlu-toast.err .vdlu-toast-ln b { color: var(--red, #ef4444); }
-.vdlu-toast-ft { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
+.vdlu-toast-ft { display: flex; flex-wrap: wrap; margin: 8px -3px -3px; }
+.vdlu-toast-ft > * { margin: 3px; }
 .vdlu-toast-ft:empty { display: none; }
 
 /* ---- buttons (reused in the toast and the panel) ----------------------------------------------- */
 .vdlu-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  display: inline-flex; align-items: center; justify-content: center;
   padding: 8px 15px; border-radius: 20px; font-size: 0.76rem; font-weight: 600;
   cursor: pointer; border: 1px solid var(--border, #2a3240);
   background: var(--surface, #181d24); color: var(--fg2, #94a3b8);
@@ -127,10 +133,11 @@
   border-radius: var(--vdlu-radius); padding: 14px; margin-bottom: 12px;
 }
 .vdlu-sec-ttl {
-  font-size: 0.68rem; font-weight: 700; color: var(--fg3, #64748b);
+  font-size: 0.68rem; font-weight: 700; color: var(--fg3, #8291a7);
   text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 10px;
 }
-.vdlu-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.vdlu-row { display: flex; flex-wrap: wrap; margin: -4px; }
+.vdlu-row > * { margin: 4px; }
 .vdlu-actions .vdlu-btn { flex: 1 1 auto; }
 
 .vdlu-result {
@@ -143,7 +150,8 @@
 .vdlu-result.ok { border-color: rgba(34, 197, 94, 0.4); }
 .vdlu-result.ok b { color: var(--green, #22c55e); }
 .vdlu-result.upd { border-color: var(--vdlu-accent); }
-.vdlu-result.upd b { color: var(--vdlu-accent); }
+.vdlu-result.upd b { color: var(--vdlu-accent-text); }
+.vdlu-result.warn { border-color: var(--orange, #f59e0b); }
 .vdlu-result.err { border-color: rgba(239, 68, 68, 0.4); }
 .vdlu-result.err b { color: var(--red, #ef4444); }
 .vdlu-tag {
@@ -151,16 +159,16 @@
   background: var(--orange-dim, rgba(245, 158, 11, 0.15)); color: var(--orange, #f59e0b);
 }
 
-.vdlu-tg { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--border, #2a3240); }
+.vdlu-tg { display: flex; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--border, #2a3240); }
 .vdlu-tg:last-child { border-bottom: none; }
-.vdlu-tg-tx { min-width: 0; flex: 1 1 auto; }
+.vdlu-tg-tx { min-width: 0; flex: 1 1 auto; margin-inline-end: 12px; }
 .vdlu-tg-tx b { font-size: 0.82rem; font-weight: 600; color: var(--fg, #e2e8f0); }
-.vdlu-tg-tx small { display: block; font-size: 0.68rem; color: var(--fg3, #64748b); margin-top: 2px; line-height: 1.45; }
-.vdlu-tg-tx code { color: var(--vdlu-accent); }
+.vdlu-tg-tx small { display: block; font-size: 0.68rem; color: var(--fg3, #8291a7); margin-top: 2px; line-height: 1.45; }
+.vdlu-tg-tx code { color: var(--vdlu-accent-text); }
 
 .vdlu-sw {
   position: relative; width: 46px; height: 26px; border-radius: 13px; flex: 0 0 auto;
-  cursor: pointer; transition: background 0.2s; background: var(--fg3, #64748b);
+  cursor: pointer; transition: background 0.2s; background: var(--fg3, #8291a7);
   -webkit-tap-highlight-color: transparent;
 }
 .vdlu-sw.on { background: var(--green, #22c55e); }
@@ -172,8 +180,9 @@
 .vdlu-sw:active { transform: scale(0.95); }
 .vdlu-sw:focus-visible { outline: 2px solid var(--vdlu-accent); outline-offset: 2px; }
 
-.vdlu-fld { display: flex; align-items: center; gap: 10px; margin-bottom: 9px; }
-.vdlu-fld > span { flex: 0 0 64px; font-size: 0.7rem; color: var(--fg3, #64748b); font-family: monospace; }
+.vdlu-fld { display: flex; align-items: center; margin-bottom: 9px; }
+.vdlu-tg + .vdlu-fld { margin-top: 12px; }
+.vdlu-fld > span { flex: 0 0 64px; margin-inline-end: 10px; font-size: 0.7rem; color: var(--fg3, #8291a7); font-family: monospace; }
 .vdlu-inp, .vdlu-sel, .vdlu-num {
   flex: 1 1 auto; min-width: 0; width: 100%; padding: 8px 10px;
   border: 1px solid var(--border, #2a3240); border-radius: var(--vdlu-radius-sm);

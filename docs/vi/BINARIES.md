@@ -140,8 +140,8 @@ các cờ và chuỗi công cụ đã ghi lại, và so sánh kết quả với 
 
 Module WebUI tự kiểm tra chính nó trong khi cài đặt. Mỗi tệp đi kèm đều có một tệp `.sha256`
 đồng hành bên cạnh, và `customize.sh` xác minh từng tệp trước khi chạm vào hệ thống. Nếu một tệp bị hỏng hoặc `.zip` bị cắt cụt trong khi truyền, việc nạp sẽ bị hủy kèm một thông báo rõ
-ràng thay vì cài đặt một phần tải bị hỏng. Việc kiểm tra được bỏ qua một cách an toàn trên
-những thiết bị hiếm hoi mà shell thiếu một `sha256sum` hiểu được `-c`.
+ràng thay vì cài đặt một phần tải bị hỏng. Nếu `sha256sum` của thiết bị không
+hiểu `-c`, bước kiểm tra này được bỏ qua kèm một thông báo, và `sqlite3` đi kèm vẫn được đối chiếu với SHA-256 đã ghi lại của nó.
 
 ## Nó được dùng để làm gì
 
@@ -150,6 +150,8 @@ toàn chỉ để **đọc**. Nó không bao giờ được dùng để ghi vào
 Google. Công việc duy nhất của nó là để VD Google đọc cùng những giá trị trên mọi thiết bị.
 Tệp nhị phân đi kèm duy nhất còn lại là trình xác minh `ed25519-mini` được mô tả ở trên.
 Module WebUI còn mang theo `etc/vdgoogle_helper.dex`, một trình trợ giúp nhỏ được biên dịch từ `VDGoogle/dex/` trong kho này khi bản phát hành được dựng, chỉ dùng để hiển thị tên và biểu tượng ứng dụng trong danh sách Chứng thực. Ứng dụng còn mang theo hai thư viện nhỏ được thêm vào khi dựng APK: `libksusu.so`, biên dịch từ `ksusu.c` trong kho này, và `libandroidx.graphics.path.so`, một phần của AndroidX của Google.
+
+Trên thiết bị không có `curl`, module WebUI tải công cụ này từ cùng nguồn gốc cập nhật vào lần đầu tiên nó kiểm tra bản cập nhật. Manifest đã ký và SHA-256 của công cụ được xác minh trước khi sử dụng, và công cụ được giữ trong `/data/adb/vdgoogle/vdlu/tools/`.
 
 <!-- doc-footer -->
 

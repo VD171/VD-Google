@@ -88,7 +88,7 @@ uitziet.
 - **Root.** De gegevens die VD Google leest, leven in beschermde, systeem-only delen van
   Android, alleen bereikbaar met root. Elke moderne root-oplossing werkt: KernelSU, KernelSU
   Next, APatch of Magisk.
-- **Geen telemetrie.** De app declareert helemaal geen permissies. De WebUI benadert het netwerk alleen om zijn eigen ondertekende updates op te halen, nooit om je gegevens te versturen.
+- **Geen telemetrie.** De app declareert helemaal geen permissies. De WebUI benadert het netwerk alleen om zijn eigen ondertekende updates en, op een toestel zonder `curl`, een ondertekende kopie van dat downloadprogramma op te halen, nooit om je gegevens te versturen.
 
 ## 4. App of WebUI
 
@@ -112,7 +112,7 @@ erom vraagt. Als je root weigert of wegklikt, toont VD Google een scherm dat uit
 root vereist is en biedt aan het opnieuw te proberen.
 
 **WebUI:** flash de ZIP als een module in je root-manager, en open dan de WebUI van de module
-vanuit de manager. Het leest zodra het opent.
+vanuit de manager. Elk tabblad leest zijn gegevens wanneer je het opent.
 
 In de app kun je bij het eerste openen je taal kiezen en die later wijzigen via het tandwielicoon
 bovenaan. De WebUI volgt je systeemtaal, en je kunt die wijzigen in het tabblad Over.
@@ -140,8 +140,7 @@ toestel, met de zone gelabeld.
   op dual-SIM-telefoons.
 - **Beschikbaarheidsvlag (in cache)**: een gecachete vlag die de berichten-app bijhoudt voor je
   eigen nummer. Ze kan verouderd blijven nadat RCS al werkt, dus een "Nee" hier betekent niet dat RCS uit staat. Vertrouw op de regel Verbinding hierboven.
-- **Je RCS-nummer**: het voor RCS geregistreerde nummer, standaard gemaskeerd. Tik op het
-  oog om het te onthullen.
+- **Je RCS-nummer**: het voor RCS geregistreerde nummer, standaard gemaskeerd. Tik op het oog (**Tonen** in de WebUI) om het te zien.
 - **Provisioningstatus (in cache)** en **Configuratieversie**: interne waarden die de
   berichten-app bijhoudt. Ze kunnen 0 aangeven terwijl RCS werkt. Zie de opmerking over
   provider versus Googles backend hieronder.
@@ -149,7 +148,7 @@ toestel, met de zone gelabeld.
 - **Functievlag (in cache)**: of de berichten-app de RCS-functie heeft ingeschakeld.
   De vlag is gecachet, dus ze kan achterlopen.
 - **Providerrechten**, **Aanwezigheid (UCE)**, **IMS-dienst aanwezig**: deze beschrijven het
-  RCS-pad van de *provider* (het IMS-netwerk van de operator). Een "Nee" of "0" hier is normaal
+  RCS-pad van de *provider* (het IMS-netwerk van de operator). Een "Nee" hier is normaal
   wanneer je RCS via Googles eigen backend loopt in plaats van via je provider. Zie hieronder.
 - **Gemini**: of Gemini in Google Messages klaar is: **Magic Compose** (Gemini's schrijfhulp),
   **AICore** (de on-device engine die Gemini Nano draait), en **Gemini-chat**, die over RCS
@@ -172,6 +171,10 @@ correct, geen verouderde cache. Je RCS kan op deze manier jarenlang hebben gewer
 - **Google Wallet geïnstalleerd**, **Google Pay geïnstalleerd**: welke betaalapp je hebt. Google
   verdeelt betalingen per land over Google Wallet en Google Pay, dus je kunt de ene, de andere
   of beide hebben.
+- **Google Pay geblokkeerd**: de reden die Google Pay heeft opgeslagen toen het dit apparaat
+  blokkeerde. `ROOTED_DEVICE` betekent dat het apparaat als geroot wordt beschouwd. Een "-"
+  betekent dat er geen blokkering is opgeslagen, niet dat het apparaat is goedgekeurd.
+- **Google Pay geblokkeerd op**: Wanneer Google Pay de blokkering heeft opgeslagen. De app kan zonder nieuwe controle direct teruggaan naar het blokkeringsscherm, dus een latere oplossing is mogelijk niet zichtbaar. Als je de gegevens van Google Pay wist, controleert de app opnieuw, maar word je er uitgelogd. Deze controle staat los van die van Wallet: het apparaat kan geattesteerd zijn en toch geblokkeerd.
 - **Portemonnee voor snelle toegang**: of Androids eigen portemonnee-snelkoppeling, die op het vergrendelscherm en in het aan/uitmenu, aanwezig is. Die staat los van de twee apps hierboven.
 - **Toegelaten voor betalingen**: of Google dit toestel momenteel toestaat betaalkaarten toe te
   voegen of te gebruiken, met een telling van hoeveel apps die het vroegen werden toegestaan.
@@ -190,7 +193,7 @@ correct, geen verouderde cache. Je RCS kan op deze manier jarenlang hebben gewer
 ### 6.5 Attestaties
 
 De geschiedenis van welke apps Play Integrity op je toestel hebben aangevraagd: icoon, naam,
-wanneer ze het laatst vroegen, en hoe vaak. Zo kun je zien of een bepaalde app op integriteit
+wanneer ze het laatst vroegen, en hoeveel verzoeken ze in het huidige venster hebben gedaan. Zo kun je zien of een bepaalde app op integriteit
 controleert of niet. Gebruik het zoekvak om te filteren op app-naam of pakket.
 
 ### 6.6 Updates
@@ -199,15 +202,14 @@ controleert of niet. Gebruik het zoekvak om te filteren op app-naam of pakket.
 controleert op een nieuwe ondertekende versie en past die ter plaatse toe, incrementeel,
 waarbij het alleen de gewijzigde bestanden ophaalt en voortgang toont die je kunt annuleren.
 Automatische updates staan standaard aan: de module zoekt ernaar wanneer het toestel opstart en wanneer je de WebUI opent, en past toe wat hij vindt. Je kunt beide in dit tabblad uitzetten. Dit is het enige deel van VD Google dat het netwerk gebruikt,
-en het ontvangt alleen ooit zijn eigen ondertekende updates, het verstuurt nooit iets over
+en het ontvangt alleen ooit zijn eigen ondertekende updates (en, op een toestel zonder `curl`, een ondertekende kopie van dat downloadprogramma), het verstuurt nooit iets over
 jou. De app (APK) heeft zo'n tabblad niet, dus je werkt hem bij zoals elke geïnstalleerde app.
 
 ## 7. Je rapport exporteren
 
-De export schrijft een **JSON**-rapport met je toestel-, RCS-, Wallet- en
-attestatiestatus. In de app schrijft het opslaan-icoon het naar een bestand dat je kiest en stuurt het deel-icoon het naar een andere app. In de WebUI slaat het export-icoon het op in `Download/VDGoogle/`. Het rapport bevat **geen
+De export schrijft een **JSON**-rapport met je toestel-, RCS- en Wallet-status, inclusief het attestatieresultaat van Wallet. De apps in het tabblad Attestaties en de Play Protect-certificering staan er niet in. In de app schrijft het opslaan-icoon het naar een bestand dat je kiest en stuurt het deel-icoon het naar een andere app. In de WebUI slaat het export-icoon het op in `Download/VDGoogle/`. Het rapport bevat **geen
 telefoonnummer, geen inloggegevens en geen persoonlijke inhoud**: het wordt opgeschoond
-voordat het wordt geschreven. Het bevat ook een optionele **diagnostiek**-sectie (schemanamen,
+voordat het wordt geschreven. Het bevat ook een **diagnostiek**-sectie (schemanamen,
 aantallen, versies en RCS-featureflags, nooit je gegevens) die helpt bij het oplossen van toestelspecifieke
 problemen. De app en de WebUI schrijven hetzelfde rapport.
 

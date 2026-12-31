@@ -39,7 +39,7 @@ relatórios de bugs, documentação e código.
   valor ausente é Desconhecido. Não suavize uma leitura para fazê-la parecer mais bonita.
 - **A privacidade é absoluta.** O aplicativo não declara permissões e lê apenas no
   dispositivo. A WebUI acessa a rede para uma única coisa, buscar as suas próprias atualizações
-  assinadas, que ela recebe e nunca envia. Mantenha assim: nunca adicione uma permissão ao
+  assinadas e, em um aparelho sem `curl`, uma cópia assinada dessa ferramenta de download. Mantenha assim: nunca adicione uma permissão ao
   aplicativo, nunca adicione telemetria e nunca envie nada sobre o usuário para fora do
   dispositivo.
 - **O aplicativo e a WebUI são idênticos.** Qualquer mudança no que é mostrado, ou no

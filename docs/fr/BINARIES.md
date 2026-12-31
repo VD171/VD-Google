@@ -106,11 +106,13 @@ Chaque empreinte doit correspondre à la liste ci-dessus, et les copies de `sqli
 
 ## Intégrité au flashage
 
-Le module WebUI se vérifie lui-même pendant qu'il s'installe. Chaque fichier livré est distribué à côté d'un compagnon `.sha256`, et `customize.sh` vérifie chacun d'eux avant de toucher au système. Si un fichier a été corrompu ou si le `.zip` a été tronqué en chemin, le flashage est interrompu avec un message clair au lieu d'installer une charge utile endommagée. La vérification est ignorée sans danger sur le rare appareil dont le shell n'a pas de `sha256sum` comprenant `-c`.
+Le module WebUI se vérifie lui-même pendant qu'il s'installe. Chaque fichier livré est distribué à côté d'un compagnon `.sha256`, et `customize.sh` vérifie chacun d'eux avant de toucher au système. Si un fichier a été corrompu ou si le `.zip` a été tronqué en chemin, le flashage est interrompu avec un message clair au lieu d'installer une charge utile endommagée. Si le `sha256sum` de l'appareil ne comprend pas `-c`, cette vérification est ignorée avec un avertissement, et le `sqlite3` fourni est tout de même contrôlé avec son SHA-256 enregistré.
 
 ## À quoi il sert
 
 `sqlite3` est exécuté en root, sur une copie d'une base de données prise à part, uniquement pour **lire**. Il n'est jamais utilisé pour écrire dans une quelconque base de données de Google. Son seul rôle est de permettre à VD Google de lire les mêmes valeurs sur tous les appareils. Le seul autre binaire embarqué est le vérificateur `ed25519-mini` décrit ci-dessus. Le module WebUI contient aussi `etc/vdgoogle_helper.dex`, un petit assistant compilé depuis `VDGoogle/dex/` dans ce dépôt lors de la construction de la version, utilisé uniquement pour afficher les noms et les icônes des applications dans la liste Attestations. L'application contient aussi deux petites bibliothèques ajoutées à la compilation de l'APK : `libksusu.so`, compilée depuis `ksusu.c` dans ce dépôt, et `libandroidx.graphics.path.so`, qui fait partie d'AndroidX de Google.
+
+Sur un appareil sans `curl`, le module WebUI en télécharge un depuis la même origine que les mises à jour, la première fois qu'il en recherche. Son manifeste signé et son SHA-256 sont vérifiés avant toute utilisation, et il est conservé dans `/data/adb/vdgoogle/vdlu/tools/`.
 
 <!-- doc-footer -->
 

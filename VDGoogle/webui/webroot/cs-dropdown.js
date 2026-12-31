@@ -175,6 +175,10 @@ function csOpen(sel, trig) {
         const v = a === 'aria-label' ? sel.getAttribute(a) : (trig.getAttribute(a) || '').replace(trig.id, '').trim();
         if (v) panel.setAttribute(a, v);
     });
+    if (!panel.hasAttribute('aria-labelledby') && !panel.hasAttribute('aria-label')) {   // a <label> wrapped around the select
+        const lb = sel.closest('label'), nm = lb && lb.querySelector('span');
+        if (nm && nm.textContent.trim()) panel.setAttribute('aria-label', nm.textContent.trim());
+    }
     panel.addEventListener('click', (e) => e.stopPropagation());
     const opts = [];
     Array.from(sel.options).forEach((o, i) => {
@@ -204,8 +208,14 @@ function csOpen(sel, trig) {
 }
 document.addEventListener('click', () => csClose());   // pointer-dismiss: no refocus (would steal focus from wherever the user clicked)
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && csPanel) { e.stopImmediatePropagation(); csClose(); } });  // fallback (pointer-opened); consume Esc ONLY while a dropdown is open, so a parent dialog's Esc closes it on the SECOND Esc, not alongside the dropdown (nested-Esc)
-window.addEventListener('scroll', (e) => { if (csPanel && csPanel.panel.contains(e.target)) return; csClose(); }, true);
-window.addEventListener('resize', () => csClose());    // resize-dismiss: no refocus (only keyboard close refocuses the trigger)
+// A resize (the on-screen keyboard closing, a rotation) and the scroll it causes move the panel along; any other scroll dismisses it.
+let csResized = 0;
+window.addEventListener('scroll', (e) => {
+    if (!csPanel || csPanel.panel.contains(e.target)) return;
+    if (e.target && e.target.contains && !e.target.contains(csPanel.trig)) return;   // something else moved (a tab strip still gliding), not the field
+    if (Date.now() - csResized < 300) csPlace(csPanel.panel, csPanel.trig); else csClose();
+}, true);
+window.addEventListener('resize', () => { csResized = Date.now(); if (csPanel) csPlace(csPanel.panel, csPanel.trig); });
 
 // Canonical auto-enhance: enhance every static <select data-cs> on load, so a module CANNOT ship an
 // unenhanced themed select by forgetting to wire csEnhance (a native <select> breaks the theme).

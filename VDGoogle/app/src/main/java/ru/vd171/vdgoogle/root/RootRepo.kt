@@ -24,6 +24,8 @@
  */
 package ru.vd171.vdgoogle.root
 
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.sync.Mutex
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -43,6 +45,7 @@ object RootRepo {
 
     @Volatile private var ipc: IRootIpc? = null
     @Volatile private var pending: CompletableDeferred<Boolean>? = null
+    private val binding = Mutex()
 
     val connected: Boolean get() = ipc != null
 
@@ -56,7 +59,9 @@ object RootRepo {
         override fun onNullBinding(name: ComponentName?) { ipc = null; pending?.complete(false) }
     }
 
-    suspend fun bind(ctx: Context): Boolean = withContext(Dispatchers.IO) {
+    suspend fun bind(ctx: Context): Boolean = binding.withLock { connect(ctx) }
+
+    private suspend fun connect(ctx: Context): Boolean = withContext(Dispatchers.IO) {
         if (ipc != null) return@withContext true
         runCatching { Shell.getCachedShell()?.takeIf { !it.isRoot }?.close() }
         if (!runCatching { Shell.getShell().isRoot }.getOrDefault(false)) return@withContext false

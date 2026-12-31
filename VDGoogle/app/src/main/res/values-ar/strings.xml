@@ -52,7 +52,7 @@
     <string name="rcs_available">علامة التوفر (مخزَّنة مؤقتًا)</string>
     <string name="rcs_available_m">مؤشر مخزّن مؤقتًا يحتفظ به تطبيق الرسائل لرقمك. قد يبقى قديمًا بعد أن يعمل RCS فعلًا، لذا اعتمد على سطر الاتصال أعلاه.</string>
     <string name="rcs_connected">الاتصال</string>
-    <string name="rcs_connected_m">ما إذا كان RCS مُعدًّا ويعمل فعليًا على هذا الخط، استنادًا إلى إعدادات الدردشة ومحرّك التزويد. هذه هي الإشارة الموثوقة. أما مؤشر التوفّر أدناه فهو ذاكرة مؤقتة لكل جهة اتصال وقد يتأخّر.</string>
+    <string name="rcs_connected_m">ما إذا كان RCS مُعدًّا ويعمل فعليًا على هذا الخط، استنادًا إلى إعدادات الدردشة ومحرّك التهيئة. هذه هي الإشارة الموثوقة. أما علامة التوفر أدناه فهي ذاكرة مؤقتة لكل جهة اتصال وقد تتأخّر.</string>
     <string name="rcs_st_connected">متصل</string>
     <string name="rcs_st_setup">غير متصل</string>
     <string name="rcs_st_off">مُعطَّل</string>
@@ -69,7 +69,7 @@
     <string name="rcs_flag_unavailable">مُعلَّم كغير متاح</string>
     <string name="rcs_flag_unavailable_m">ما إذا كان الخادم قد وضع علامة على RCS كغير متاح لهذا الخط.</string>
     <string name="rcs_entitlement">تخويل المشغّل</string>
-    <string name="rcs_entitlement_m">ما إذا كانت خدمة تخويل المشغّل التي تصرّح بـ RCS مفعَّلة. وجود القيمة 0 هنا أمر طبيعي عندما يعمل RCS لديك عبر خادم Google نفسه بدلًا من مشغّل شبكتك.</string>
+    <string name="rcs_entitlement_m">ما إذا كانت خدمة تخويل المشغّل التي تصرّح بـ RCS مفعَّلة. وظهور \"لا\" هنا أمر طبيعي عندما يعمل RCS لديك عبر خادم Google نفسه بدلًا من مشغّل شبكتك.</string>
     <string name="rcs_uce">الحضور (UCE)</string>
     <string name="rcs_uce_m">User Capability Exchange، الذي يتيح لخطك الإعلان عن قدرات RCS واكتشافها. وجود القيمة «لا» هنا أمر طبيعي عندما يعمل RCS لديك عبر خادم Google نفسه بدلًا من مشغّل شبكتك.</string>
     <string name="rcs_ims_pkg">خدمة IMS موجودة</string>
@@ -113,6 +113,10 @@
     <string name="wallet_pkg_m">ما إذا كان تطبيق محفظة Google مثبَّتًا على هذا الجهاز.</string>
     <string name="wallet_pay_pkg">Google Pay مثبَّت</string>
     <string name="wallet_pay_pkg_m">ما إذا كان تطبيق Google Pay مثبَّتًا على هذا الجهاز. يوزّع Google المدفوعات بين محفظة Google و Google Pay حسب البلد، لذا قد يكون لديك أحدهما أو الآخر أو كلاهما.</string>
+    <string name="wallet_pay_block">حظر Google Pay</string>
+    <string name="wallet_pay_block_m">السبب الذي حفظه Google Pay عندما حظر هذا الجهاز. تعني ROOTED_DEVICE أنه يعدّ الجهاز مزوّدًا بصلاحيات الروت. وتعني \"-\" أنه لا يوجد حظر محفوظ، لا أن الجهاز قد اعتُمد.</string>
+    <string name="wallet_pay_block_time">تاريخ حظر Google Pay</string>
+    <string name="wallet_pay_block_time_m">الوقت الذي حفظ فيه Google Pay الحظر. قد يعود مباشرة إلى شاشة الحظر دون التحقق مجددًا، لذا قد لا يظهر أثر أي إصلاح لاحق. يؤدي مسح بيانات Google Pay إلى التحقق مجددًا، لكنه يسجّل خروجك منه. هذا التحقق منفصل عن تحقق المحفظة: قد يكون الجهاز موثَّقًا ويبقى محظورًا.</string>
     <string name="wallet_quick_pkg">محفظة الوصول السريع</string>
     <string name="wallet_quick_pkg_m">ما إذا كان هذا الجهاز يحتوي على محفظة الوصول السريع المدمجة، وهي المحفظة الموجودة على شاشة القفل وقائمة التشغيل كجزء من واجهة نظام Android. وهي موجودة على معظم الأجهزة ومنفصلة عن تطبيقَي محفظة Google و Google Pay.</string>
     <string name="wallet_allowlist">مُدرَج في قائمة السماح للمدفوعات</string>
@@ -161,16 +165,16 @@
     <string name="about_seealso_copgvd_desc">انتحال شامل لبصمة الجهاز، للجهاز بأكمله مع نطاق لكل تطبيق و WebUI.</string>
     <string name="about_seealso_vddropbear_desc">خادم SSH مستقل يعمل بصلاحية root (Dropbear).</string>
     <string name="about_seealso_vdinstaller_desc">مثبّت تثبيت جانبي سلس بصلاحية root لملفات APK المفردة والمجمّعة والمقسّمة، مع مفتاح لمدقّق Play Protect وانتحال مصدر التثبيت.</string>
-    <string name="about_seealso_vdliveupdate_desc">محرّك تحديث ذاتي تدريجي بلا فلاش، مدمج في وحدات KernelSU و APatch و Magisk.</string>
+    <string name="about_seealso_vdliveupdate_desc">محرّك تحديث ذاتي تزايدي بلا فلاش، مدمج في وحدات KernelSU و APatch و Magisk.</string>
     <string name="about_seealso_vdmodules_desc">موطن وفهرس نظام VD171 البيئي لأندرويد.</string>
-    <string name="about_seealso_buildprop_desc">مجموعة بيانات من بصمات build.prop لأجهزة Pixel.</string>
+    <string name="about_seealso_buildprop_desc">مجموعة بيانات من بصمات build.prop لأجهزة Pixel (مشتق من @T3SL4).</string>
     <string name="about_seealso_mtprotostore_desc">استخدم Telegram كمخزن كائنات من خلال أداة Go CLI صغيرة.</string>
     <string name="about_developer">المطوّر</string>
     <string name="about_source">الكود المصدري</string>
     <string name="about_license">الترخيص</string>
     <string name="about_contacts">جهات الاتصال</string>
     <string name="about_support">الدعم</string>
-    <string name="about_trademarks">VD Google هو مشروع مستقل وغير رسمي، وغير مرتبط بشركة Google LLC أو معتمد منها أو برعايتها. إن Google و Google Wallet و Google Play و Play Integrity و Android هي علامات تجارية لشركة Google LLC.</string>
+    <string name="about_trademarks">VD Google هو مشروع مستقل وغير رسمي، وغير مرتبط بشركة Google LLC أو معتمد منها أو برعايتها. إن Google و Google Wallet و Google Pay و Google Play و Play Integrity و Android هي علامات تجارية لشركة Google LLC.</string>
 
     <string name="action_close">إغلاق</string>
     <string name="action_language">اللغة</string>
@@ -183,6 +187,7 @@
     <string name="action_info">معلومات</string>
     <string name="action_export">تصدير</string>
     <string name="export_warning">يحتوي التقرير على تفاصيل جهازك (المشغّل والطراز و RCS والمحفظة وحالة الإثبات). ولا يذهب إلا إلى المكان الذي تحفظه فيه أو تشاركه معه. ويمكن لأي تطبيق لديه صلاحية الوصول إلى مساحة التخزين قراءة النسخة المحفوظة، لذا احذفها بمجرد الانتهاء.</string>
+    <string name="export_failed">تعذّر حفظ التقرير أو مشاركته.</string>
     <string name="action_save">حفظ</string>
     <string name="rcs_carrier">المشغّل</string>
     <string name="rcs_carrier_m">مشغّل الهاتف المحمول لخطك (الاسم و MCC/MNC).</string>

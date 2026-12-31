@@ -38,7 +38,7 @@ bruksanvisning för någon som vill förfalska samma värden.
 
 1. **Läs sanningen.** Visa det som Googles egna appar redan har registrerat, förklara det
    och hitta aldrig på ett värde. När enheten inte har något svar, säg Okänt.
-2. **Noll telemetri.** Appen deklarerar inga behörigheter alls, och ingenting du läser skickas någonsin någonstans. WebUI-modulen når nätverket bara för att hämta sina egna signerade uppdateringar. Dess Content-Security-Policy tillåter bara den källan och blockerar alla andra.
+2. **Noll telemetri.** Appen deklarerar inga behörigheter alls, och ingenting du läser skickas någonsin någonstans. WebUI-modulen når nätverket bara för att hämta sina egna signerade uppdateringar och, på en enhet utan `curl`, en signerad kopia av det nedladdningsverktyget. Dess Content-Security-Policy tillåter bara den källan och blockerar alla andra.
 3. **Ett beteende, två ansikten.** Appen och WebUI-modulen hålls i takt med varandra: samma
    signaler, samma formuleringar, samma exporterade rapport.
 4. **Ärlig framför smickrande.** Ett verkligt negativt resultat visas som negativt, en
@@ -51,7 +51,7 @@ bruksanvisning för någon som vill förfalska samma värden.
   tjänsten.
 - **WebUI-modulen** är en liten HTML/JS-webbrot som serveras av din root-hanterare
   (KernelSU, APatch eller Magisk). Den utför samma läsningar via hanterarens root-brygga.
-  En strikt Content-Security-Policy tillåter bara uppdateringsflödets källa och blockerar alla andra, så sidan kan inte ringa hem med dina data.
+  En strikt Content-Security-Policy tillåter bara uppdateringsflödets källa och blockerar alla andra, så sidan kan inte skicka ut dina data.
 
 Båda innehåller samma strängar på 22 språk, speglade mellan appen och WebUI, så en etikett lyder likadant på båda ansiktena.
 
@@ -83,13 +83,13 @@ att vilseleda. Se [användarguiden](USER-GUIDE.md) för vad varje rad betyder.
 ## Exporten
 
 Exporten är en sanerad JSON-ögonblicksbild. En sanerare körs innan något skrivs: den tar bort nycklar och värden som ser ut som autentiseringsuppgifter, maskerar långa sifferföljder och lämnar aldrig ut ditt telefonnummer, meddelandeinnehåll, kontaktnamn
-eller råa kapacitetsblobbar. Det valfria diagnostikavsnittet innehåller endast schemanamn,
+eller råa kapacitetsblobbar. Diagnostikavsnittet innehåller endast schemanamn,
 antal, storlekar, versioner och RCS-funktionsflaggor, och även där kollapsas varje per-identitet-fingeravtryck
 inbäddat i ett namn bort. Appen och WebUI producerar samma schema.
 
 ## Vad VD Google aldrig gör
 
-- Appen deklarerar aldrig en nätverksbehörighet. WebUI kontaktar nätverket bara för att hämta sina egna signerade uppdateringar, aldrig för att skicka dina data.
+- Appen deklarerar aldrig en nätverksbehörighet. WebUI kontaktar nätverket bara för att hämta sina egna signerade uppdateringar och, på en enhet utan `curl`, en signerad kopia av det nedladdningsverktyget, aldrig för att skicka dina data.
 - Den fabricerar, förfalskar eller döljer aldrig ett värde.
 - Den rapporterar aldrig ett Play Integrity-utlåtande, eftersom det utlåtandet inte finns
   på enheten.

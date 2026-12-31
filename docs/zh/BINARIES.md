@@ -106,11 +106,13 @@ sha256sum VDGoogle/app/src/main/assets/bin/*/sqlite3 VDGoogle/webui/bin/*/sqlite
 
 ## 刷入时的完整性
 
-WebUI 模块在安装时会自我校验。每个随附文件都附带一个 `.sha256` 伴随文件，`customize.sh` 会在触及系统之前逐一校验它们。如果某个文件已损坏，或 `.zip` 在传输途中被截断，刷入会以清晰的提示中止，而不会安装受损的有效载荷。在少数 shell 缺少能理解 `-c` 的 `sha256sum` 的设备上，该校验会被安全地跳过。
+WebUI 模块在安装时会自我校验。每个随附文件都附带一个 `.sha256` 伴随文件，`customize.sh` 会在触及系统之前逐一校验它们。如果某个文件已损坏，或 `.zip` 在传输途中被截断，刷入会以清晰的提示中止，而不会安装受损的有效载荷。如果设备的 `sha256sum` 不支持 `-c`，该校验会在给出提示后跳过，而随附的 `sqlite3` 仍会与其记录的 SHA-256 进行比对。
 
 ## 它用来做什么
 
 `sqlite3` 以 root 身份运行，针对旁置的数据库副本，纯粹用于**读取**。它绝不会被用于写入 Google 的任何数据库。它唯一的职责是让 VD Google 在每台设备上读取相同的数值。唯一另外内置的二进制文件是上文所述的 `ed25519-mini` 验证器。WebUI 模块还带有 `etc/vdgoogle_helper.dex`，一个在构建发布版本时由本仓库中的 `VDGoogle/dex/` 编译而成的小型辅助程序，仅用于在认证列表中显示应用名称和图标。应用还包含两个在构建 APK 时加入的小型库：由本仓库中的 `ksusu.c` 编译而成的 `libksusu.so`，以及属于 Google AndroidX 的 `libandroidx.graphics.path.so`。
+
+在没有 `curl` 的设备上，WebUI 模块会在首次检查更新时从同一更新来源下载一个。使用之前会验证其已签名的清单和 SHA-256，并将其保存在 `/data/adb/vdgoogle/vdlu/tools/` 中。
 
 <!-- doc-footer -->
 

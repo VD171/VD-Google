@@ -52,7 +52,7 @@
     <string name="rcs_available">Tillgänglighetsflagga (cachad)</string>
     <string name="rcs_available_m">En cachad flagga som meddelandeappen håller för ditt eget nummer. Den kan förbli inaktuell även när RCS redan fungerar, så lita på raden Anslutning ovan.</string>
     <string name="rcs_connected">Anslutning</string>
-    <string name="rcs_connected_m">Om RCS verkligen är konfigurerat och fungerar på den här linjen, utifrån chattkonfigurationen och etableringsmotorn. Det här är den tillförlitliga signalen. Tillgänglighetsflaggan nedan är en cache per kontakt och kan ligga efter.</string>
+    <string name="rcs_connected_m">Om RCS verkligen är konfigurerat och fungerar på den här linjen, utifrån chattkonfigurationen och provisioneringsmotorn. Det här är den tillförlitliga signalen. Tillgänglighetsflaggan nedan är en cache per kontakt och kan ligga efter.</string>
     <string name="rcs_st_connected">Ansluten</string>
     <string name="rcs_st_setup">Inte ansluten</string>
     <string name="rcs_st_off">Avstängd</string>
@@ -69,7 +69,7 @@
     <string name="rcs_flag_unavailable">Markerad som otillgänglig</string>
     <string name="rcs_flag_unavailable_m">Om backendet har markerat RCS som otillgängligt för den här linjen.</string>
     <string name="rcs_entitlement">Operatörsbehörighet</string>
-    <string name="rcs_entitlement_m">Om operatörens behörighetstjänst som godkänner RCS är aktiverad. Värdet 0 är normalt här när din RCS går via Googles eget backend i stället för via din operatör.</string>
+    <string name="rcs_entitlement_m">Om operatörens behörighetstjänst som godkänner RCS är aktiverad. Ett Nej är normalt här när din RCS går via Googles eget backend i stället för via din operatör.</string>
     <string name="rcs_uce">Närvaro (UCE)</string>
     <string name="rcs_uce_m">User Capability Exchange, som låter din linje annonsera och upptäcka RCS-förmågor. Värdet Nej är normalt här när din RCS går via Googles eget backend i stället för via din operatör.</string>
     <string name="rcs_ims_pkg">IMS-tjänst finns</string>
@@ -113,6 +113,10 @@
     <string name="wallet_pkg_m">Om appen Google Wallet är installerad på den här enheten.</string>
     <string name="wallet_pay_pkg">Google Pay installerat</string>
     <string name="wallet_pay_pkg_m">Om appen Google Pay är installerad på den här enheten. Google delar upp betalningar mellan Google Wallet och Google Pay beroende på land, så du kan ha den ena, den andra eller båda.</string>
+    <string name="wallet_pay_block">Google Pay blockerat</string>
+    <string name="wallet_pay_block_m">Orsaken som Google Pay sparade när appen blockerade den här enheten. ROOTED_DEVICE betyder att den anser att enheten är rotad. Ett \"-\" betyder att ingen blockering är sparad, inte att enheten har godkänts.</string>
+    <string name="wallet_pay_block_time">Google Pay blockerat den</string>
+    <string name="wallet_pay_block_time_m">När Google Pay sparade blockeringen. Appen kan gå direkt tillbaka till blockeringsskärmen utan att kontrollera igen, så en senare åtgärd kanske inte märks. Om du rensar data för Google Pay kontrollerar appen igen, men du loggas ut från den. Den här kontrollen är skild från Wallets: enheten kan vara attesterad och ändå blockerad.</string>
     <string name="wallet_quick_pkg">Plånbok för snabbåtkomst</string>
     <string name="wallet_quick_pkg_m">Om den här enheten har den inbyggda Plånboken för snabbåtkomst, alltså plånboken på låsskärmen och i strömmenyn som är en del av Androids systemgränssnitt. Den finns på de flesta enheter och är skild från apparna Google Wallet och Google Pay.</string>
     <string name="wallet_allowlist">Tillåten för betalningar</string>
@@ -163,14 +167,14 @@
     <string name="about_seealso_vdinstaller_desc">En friktionsfri root-sideload-installerare för enstaka, batch- och delade APK:er, med en växel för Play Protect-verifieraren och spoofing av installationskällan.</string>
     <string name="about_seealso_vdliveupdate_desc">En flashlös, inkrementell självuppdateringsmotor inbäddad i KernelSU-, APatch- och Magisk-moduler.</string>
     <string name="about_seealso_vdmodules_desc">Hemmet och katalogen för VD171:s Android-ekosystem.</string>
-    <string name="about_seealso_buildprop_desc">En datauppsättning med Pixel-build.prop-fingeravtryck.</string>
+    <string name="about_seealso_buildprop_desc">En datauppsättning med Pixel-build.prop-fingeravtryck (fork av @T3SL4).</string>
     <string name="about_seealso_mtprotostore_desc">Använd Telegram som ett objektlager från ett litet Go-CLI.</string>
     <string name="about_developer">Utvecklare</string>
     <string name="about_source">Källkod</string>
     <string name="about_license">Licens</string>
     <string name="about_contacts">Kontakter</string>
     <string name="about_support">Support</string>
-    <string name="about_trademarks">VD Google är ett oberoende, inofficiellt projekt som inte är anslutet till, godkänt av eller sponsrat av Google LLC. Google, Google Wallet, Google Play, Play Integrity och Android är varumärken som tillhör Google LLC.</string>
+    <string name="about_trademarks">VD Google är ett oberoende, inofficiellt projekt som inte är anslutet till, godkänt av eller sponsrat av Google LLC. Google, Google Wallet, Google Pay, Google Play, Play Integrity och Android är varumärken som tillhör Google LLC.</string>
 
     <string name="action_close">Stäng</string>
     <string name="action_language">Språk</string>
@@ -183,6 +187,7 @@
     <string name="action_info">Info</string>
     <string name="action_export">Exportera</string>
     <string name="export_warning">Rapporten innehåller uppgifter om din enhet (operatör, modell, RCS, Wallet och attesteringsstatus). Den hamnar bara där du sparar eller delar den. Vilken app som helst med lagringsåtkomst kan läsa en sparad kopia, så radera den när du är klar.</string>
+    <string name="export_failed">Rapporten kunde inte sparas eller delas.</string>
     <string name="action_save">Spara</string>
     <string name="rcs_carrier">Operatör</string>
     <string name="rcs_carrier_m">Mobiloperatören för din linje (namn och MCC/MNC).</string>

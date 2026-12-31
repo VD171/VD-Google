@@ -98,7 +98,7 @@ Na urządzeniu moduł WebUI przechowuje swój stan pod `/data/adb/vdgoogle/`:
 - `actions.jsonl`: lokalny log działań (wyczyszczenie pamięci
   podręcznej Google Wallet / Google Pay i każdy eksport), po jednej linii JSON każde, ograniczony do ostatnich 200
   wpisów. Nigdy nie opuszcza urządzenia.
-- `vdlu/`: ustawienia i stan samoaktualizacji. Znajdują się poza modułem, więc jego ponowna instalacja ich nie resetuje.
+- `vdlu/`: ustawienia i stan samoaktualizacji oraz narzędzie do pobierania, jeśli trzeba było je pobrać. Znajdują się poza modułem, więc jego ponowna instalacja ich nie resetuje.
 
 Aplikacja przechowuje te same krótkotrwałe kopie scratch we własnej prywatnej pamięci
 podręcznej, a swój log działań zapisuje wewnątrz własnego prywatnego katalogu plików.

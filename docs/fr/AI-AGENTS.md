@@ -50,10 +50,10 @@ L'export est un unique objet JSON avec ces clés de premier niveau :
 - `rcsConnected`, `walletAttested`, `paymentAllowlisted` : les verdicts principaux sous forme d'un simple true ou false, ou null quand l'appareil ne donne pas de réponse, pour qu'un agent lise la réponse sans la déduire du détail ci-dessous.
 - `device` : fabricant, modèle, version d'Android et niveau de SDK.
 - `rcs` : disponibilité, état, version de la configuration, contacts compatibles, autorisation de l'opérateur, présence (UCE) et les horodatages associés.
-- `wallet` : quelle application de paiement est installée (Google Wallet et Google Pay), l'attestation de paiement, le résumé de la liste d'autorisation de paiement (combien d'applications ayant demandé à Google un verdict de paiement sur cet appareil ont été autorisées), le matériel NFC, l'état du paiement sans contact, l'acceptation du verrouillage d'écran et si une carte a déjà été ajoutée.
+- `wallet` : quelle application de paiement est installée (Google Wallet et Google Pay), l'attestation de paiement, le résumé de la liste d'autorisation de paiement (combien d'applications ayant demandé à Google un verdict de paiement sur cet appareil ont été autorisées), le matériel NFC, l'état du paiement sans contact, l'acceptation du verrouillage d'écran et si une carte a déjà été ajoutée. La raison enregistrée par Google Pay s'il a bloqué l'appareil est aussi affichée.
 - `diagnostics` : une section d'auto-vérification, conçue pour les rapports de bug.
 
-L'export ne contient **aucune donnée personnelle** : pas de numéro de téléphone, pas d'identifiant, pas de contenu de message, pas de nom de contact. Chaque valeur est la lecture honnête, un vrai négatif reste négatif, un cache périmé est étiqueté comme en cache, une valeur absente est Inconnu.
+L'export ne contient **aucune donnée personnelle** : pas de numéro de téléphone, pas d'identifiant, pas de contenu de message, pas de nom de contact. Chaque valeur est la lecture honnête : un vrai négatif reste `false` et une valeur absente est `null`. `available`, `state` et `featureEnabled` sont des indicateurs que Google met en cache et qui peuvent être en retard, fiez-vous donc à `rcsConnected`.
 
 ## Lecture seule, avec une action journalisée
 
@@ -61,7 +61,7 @@ VD Google lit. La seule exception est une action d'assainissement (effacer le r�
 
 ## Un fichier, pas un service réseau
 
-VD Google n'expose aucune API réseau ni socket pour vos données : l'application ne déclare aucune permission, et la WebUI n'accède au réseau que pour ses propres mises à jour signées. Un agent consomme le **fichier d'export**, il n'appelle aucun service. C'est la garantie de confidentialité, maintenue même pour l'automatisation.
+VD Google n'expose aucune API réseau ni socket pour vos données : l'application ne déclare aucune permission, et la WebUI n'accède au réseau que pour ses propres mises à jour signées et, sur un appareil sans `curl`, une copie signée de cet outil de téléchargement. Un agent consomme le **fichier d'export**, il n'appelle aucun service. C'est la garantie de confidentialité, maintenue même pour l'automatisation.
 
 <!-- doc-footer -->
 

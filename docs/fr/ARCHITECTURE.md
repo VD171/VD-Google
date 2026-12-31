@@ -34,14 +34,14 @@ Comment VD Google est conçu, et pourquoi. Cette page explique la conception et 
 ## Objectifs de conception
 
 1. **Lire la vérité.** Montrer ce que les applications de Google elles-mêmes ont déjà enregistré, l'expliquer, et ne jamais inventer de valeur. Lorsque l'appareil ne détient aucune réponse, afficher Inconnu.
-2. **Zéro télémétrie.** L'application ne déclare aucune permission, et rien de ce qu'elle lit n'est jamais envoyé où que ce soit. Le module WebUI n'accède au réseau que pour récupérer ses propres mises à jour signées. Sa Content-Security-Policy n'autorise que cette origine et bloque toutes les autres.
+2. **Zéro télémétrie.** L'application ne déclare aucune permission, et rien de ce qu'elle lit n'est jamais envoyé où que ce soit. Le module WebUI n'accède au réseau que pour récupérer ses propres mises à jour signées et, sur un appareil sans `curl`, une copie signée de cet outil de téléchargement. Sa Content-Security-Policy n'autorise que cette origine et bloque toutes les autres.
 3. **Un seul comportement, deux visages.** L'application et le module WebUI avancent du même pas : mêmes signaux, mêmes formulations, même rapport exporté.
 4. **Honnête plutôt que flatteur.** Un vrai négatif est affiché comme négatif, un cache périmé est signalé comme mis en cache, une valeur absente est Inconnu. La détection n'est jamais adoucie pour faire plus joli.
 
 ## Les deux visages
 
 - **L'application** est écrite en Kotlin avec Jetpack Compose (Material 3). Elle obtient le root via le `RootService` de libsu, démarré par un petit assistant natif qui interroge directement KernelSU et, sinon, utilise le `su` de votre gestionnaire de root, et elle effectue ses lectures à l'intérieur de ce service privilégié.
-- **Le module WebUI** est un petit web root HTML/JS servi par votre gestionnaire de root (KernelSU, APatch ou Magisk). Il effectue les mêmes lectures via le pont root du gestionnaire. Une Content-Security-Policy stricte n'autorise que l'origine du flux de mise à jour et bloque toutes les autres, de sorte que la page ne peut pas appeler l'extérieur avec vos données.
+- **Le module WebUI** est un petit web root HTML/JS servi par votre gestionnaire de root (KernelSU, APatch ou Magisk). Il effectue les mêmes lectures via le pont root du gestionnaire. Une Content-Security-Policy stricte n'autorise que l'origine du flux de mise à jour et bloque toutes les autres, de sorte que la page ne peut pas envoyer vos données à l'extérieur.
 
 Les deux embarquent les mêmes chaînes en 22 langues, en miroir entre l'application et la WebUI, de sorte qu'un libellé se lit de la même façon sur l'un comme sur l'autre visage.
 
@@ -57,11 +57,11 @@ Le plus difficile, pour lire le RCS honnêtement, c'est que les indicateurs évi
 
 ## L'export
 
-L'export est un instantané JSON assaini. Un assainisseur s'exécute avant toute écriture : il supprime les clés et valeurs qui ressemblent à des identifiants, masque les longues suites de chiffres, et n'émet jamais votre numéro de téléphone, le contenu des messages, les noms de contacts ou les blobs de capacités bruts. La section facultative de diagnostics ne contient que des noms de schémas, des décomptes, des tailles, des versions et des indicateurs de fonctionnalité RCS, et même là, toute empreinte propre à une identité intégrée dans un nom est réduite à néant. L'application et la WebUI produisent le même schéma.
+L'export est un instantané JSON assaini. Un assainisseur s'exécute avant toute écriture : il supprime les clés et valeurs qui ressemblent à des identifiants, masque les longues suites de chiffres, et n'émet jamais votre numéro de téléphone, le contenu des messages, les noms de contacts ou les blobs de capacités bruts. La section de diagnostics ne contient que des noms de schémas, des décomptes, des tailles, des versions et des indicateurs de fonctionnalité RCS, et même là, toute empreinte propre à une identité intégrée dans un nom est réduite à néant. L'application et la WebUI produisent le même schéma.
 
 ## Ce que VD Google ne fait jamais
 
-- L'application ne déclare jamais de permission réseau. La WebUI ne contacte le réseau que pour récupérer ses propres mises à jour signées, jamais pour envoyer vos données.
+- L'application ne déclare jamais de permission réseau. La WebUI ne contacte le réseau que pour récupérer ses propres mises à jour signées et, sur un appareil sans `curl`, une copie signée de cet outil de téléchargement, jamais pour envoyer vos données.
 - Il ne fabrique, n'usurpe ni ne masque jamais une valeur.
 - Il ne rapporte jamais de verdict Play Integrity, car ce verdict ne se trouve pas sur l'appareil.
 - Il ne modifie l'état qu'au travers d'une action explicite, confirmée et consignée localement.

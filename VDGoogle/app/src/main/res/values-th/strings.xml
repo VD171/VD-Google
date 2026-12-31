@@ -69,7 +69,7 @@
     <string name="rcs_flag_unavailable">ถูกทำเครื่องหมายว่าไม่พร้อมใช้งาน</string>
     <string name="rcs_flag_unavailable_m">ว่าแบ็กเอนด์ได้ทำเครื่องหมาย RCS ว่าไม่พร้อมใช้งานสำหรับเลขหมายนี้หรือไม่</string>
     <string name="rcs_entitlement">สิทธิ์จากผู้ให้บริการ</string>
-    <string name="rcs_entitlement_m">ว่าบริการสิทธิ์ของผู้ให้บริการที่อนุญาต RCS เปิดใช้งานอยู่หรือไม่ ค่า 0 ตรงนี้เป็นเรื่องปกติเมื่อ RCS ของคุณทำงานผ่านแบ็กเอนด์ของ Google เองแทนที่จะเป็นผู้ให้บริการของคุณ</string>
+    <string name="rcs_entitlement_m">ว่าบริการสิทธิ์ของผู้ให้บริการที่อนุญาต RCS เปิดใช้งานอยู่หรือไม่ คำว่า \"ไม่\" ตรงนี้เป็นเรื่องปกติเมื่อ RCS ของคุณทำงานผ่านแบ็กเอนด์ของ Google เองแทนที่จะเป็นผู้ให้บริการของคุณ</string>
     <string name="rcs_uce">การแสดงตน (UCE)</string>
     <string name="rcs_uce_m">User Capability Exchange ซึ่งให้เลขหมายของคุณประกาศและค้นพบความสามารถ RCS ได้ ค่า ไม่ ตรงนี้เป็นเรื่องปกติเมื่อ RCS ของคุณทำงานผ่านแบ็กเอนด์ของ Google เองแทนที่จะเป็นผู้ให้บริการของคุณ</string>
     <string name="rcs_ims_pkg">มีบริการ IMS</string>
@@ -113,6 +113,10 @@
     <string name="wallet_pkg_m">ว่าแอป Google Wallet ติดตั้งอยู่บนอุปกรณ์นี้หรือไม่</string>
     <string name="wallet_pay_pkg">ติดตั้ง Google Pay แล้ว</string>
     <string name="wallet_pay_pkg_m">ว่าแอป Google Pay ติดตั้งอยู่บนอุปกรณ์นี้หรือไม่ Google แบ่งการชำระเงินระหว่าง Google Wallet และ Google Pay ตามประเทศ ดังนั้นคุณอาจมีอย่างใดอย่างหนึ่ง หรือทั้งสองอย่าง</string>
+    <string name="wallet_pay_block">Google Pay ถูกบล็อก</string>
+    <string name="wallet_pay_block_m">เหตุผลที่ Google Pay บันทึกไว้เมื่อบล็อกอุปกรณ์นี้ ROOTED_DEVICE หมายความว่าแอปถือว่าอุปกรณ์ถูกรูท ส่วน \"-\" หมายความว่าไม่มีการบล็อกที่บันทึกไว้ ไม่ได้หมายความว่าอุปกรณ์ผ่านการอนุมัติ</string>
+    <string name="wallet_pay_block_time">Google Pay ถูกบล็อกเมื่อ</string>
+    <string name="wallet_pay_block_time_m">เวลาที่ Google Pay บันทึกการบล็อก แอปอาจกลับไปที่หน้าจอการบล็อกทันทีโดยไม่ตรวจสอบใหม่ การแก้ไขภายหลังจึงอาจไม่แสดงผล การล้างข้อมูลของ Google Pay จะทำให้แอปตรวจสอบใหม่ แต่จะออกจากระบบของคุณในแอปนั้น การตรวจสอบนี้แยกจากของ Wallet อุปกรณ์อาจผ่านการรับรองแล้วแต่ยังถูกบล็อกอยู่</string>
     <string name="wallet_quick_pkg">วอลเล็ตเข้าถึงด่วน</string>
     <string name="wallet_quick_pkg_m">ว่าอุปกรณ์นี้มีวอลเล็ตเข้าถึงด่วนในตัวหรือไม่ ซึ่งเป็นวอลเล็ตบนหน้าจอล็อกและเมนูปุ่มเปิด/ปิดที่เป็นส่วนหนึ่งของระบบ UI ของ Android มีอยู่ในอุปกรณ์ส่วนใหญ่และแยกจากแอป Google Wallet และ Google Pay</string>
     <string name="wallet_allowlist">อยู่ในรายการที่อนุญาตให้ชำระเงิน</string>
@@ -163,14 +167,14 @@
     <string name="about_seealso_vdinstaller_desc">ตัวติดตั้งแบบไซด์โหลดด้วย root ที่ราบรื่น สำหรับ APK แบบเดี่ยว แบบชุด และแบบแยก พร้อมสวิตช์ตัวตรวจสอบ Play Protect และการปลอมแหล่งที่มาของการติดตั้ง</string>
     <string name="about_seealso_vdliveupdate_desc">เอนจินอัปเดตตัวเองแบบเพิ่มทีละส่วนโดยไม่ต้องแฟลช ฝังอยู่ในโมดูล KernelSU, APatch และ Magisk</string>
     <string name="about_seealso_vdmodules_desc">บ้านและแคตตาล็อกของระบบนิเวศ Android ของ VD171</string>
-    <string name="about_seealso_buildprop_desc">ชุดข้อมูลลายนิ้วมือ build.prop ของ Pixel</string>
+    <string name="about_seealso_buildprop_desc">ชุดข้อมูลลายนิ้วมือ build.prop ของ Pixel (fork ของ @T3SL4)</string>
     <string name="about_seealso_mtprotostore_desc">ใช้ Telegram เป็นที่เก็บอ็อบเจกต์จาก Go CLI ขนาดเล็ก</string>
     <string name="about_developer">ผู้พัฒนา</string>
     <string name="about_source">ซอร์สโค้ด</string>
     <string name="about_license">สัญญาอนุญาต</string>
     <string name="about_contacts">ช่องทางติดต่อ</string>
     <string name="about_support">การสนับสนุน</string>
-    <string name="about_trademarks">VD Google เป็นโครงการอิสระที่ไม่เป็นทางการ ซึ่งไม่ได้มีส่วนเกี่ยวข้อง ได้รับการรับรอง หรือได้รับการสนับสนุนจาก Google LLC แต่อย่างใด Google, Google Wallet, Google Play, Play Integrity และ Android เป็นเครื่องหมายการค้าของ Google LLC</string>
+    <string name="about_trademarks">VD Google เป็นโครงการอิสระที่ไม่เป็นทางการ ซึ่งไม่ได้มีส่วนเกี่ยวข้อง ได้รับการรับรอง หรือได้รับการสนับสนุนจาก Google LLC แต่อย่างใด Google, Google Wallet, Google Pay, Google Play, Play Integrity และ Android เป็นเครื่องหมายการค้าของ Google LLC</string>
 
     <string name="action_close">ปิด</string>
     <string name="action_language">ภาษา</string>
@@ -183,6 +187,7 @@
     <string name="action_info">ข้อมูล</string>
     <string name="action_export">ส่งออก</string>
     <string name="export_warning">รายงานมีรายละเอียดอุปกรณ์ของคุณ (ผู้ให้บริการ รุ่น RCS Wallet และสถานะการรับรอง) และจะไปเฉพาะที่ที่คุณบันทึกหรือแชร์เท่านั้น แอปใดก็ตามที่เข้าถึงพื้นที่จัดเก็บได้สามารถอ่านสำเนาที่บันทึกไว้ได้ ดังนั้นโปรดลบออกเมื่อเสร็จแล้ว</string>
+    <string name="export_failed">บันทึกหรือแชร์รายงานไม่สำเร็จ</string>
     <string name="action_save">บันทึก</string>
     <string name="rcs_carrier">ผู้ให้บริการ</string>
     <string name="rcs_carrier_m">ผู้ให้บริการมือถือของเลขหมายคุณ (ชื่อและ MCC/MNC)</string>

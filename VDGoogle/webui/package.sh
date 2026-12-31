@@ -34,7 +34,7 @@ rm -f "$ZIP"
 cd "$HERE"
 STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
-[ -f etc/vdgoogle_helper.dex ] || bash "$HERE/../dex/build.sh" >/dev/null 2>&1 || echo "::warning::helper dex not built (WebUI app labels/icons fall back to the package id)"
+[ -f etc/vdgoogle_helper.dex ] || bash "$HERE/../dex/build.sh"
 cp -a module.prop customize.sh service.sh uninstall.sh update.json META-INF bin webroot vdlu .vd "$STAGE/"
 [ -d etc ] && cp -a etc "$STAGE/" || true
 find "$STAGE" -name '.git*' -exec rm -rf {} + 2>/dev/null || true
@@ -45,11 +45,12 @@ VCODE="$(sed -n 's/^versionCode=//p' "$HERE/module.prop" | head -1)"
 if python3 "$HERE/../../.github/scripts/vdlu-pack" "$STAGE" "$BL" vdgoogle "$VCODE" --version-name "$VERSION" --channel stable >/dev/null 2>&1 && [ -f "$BL/manifest.json" ]; then
   cp "$BL/manifest.json" "$STAGE/vdlu/baseline.json"
 else
-  echo "::warning::vdlu baseline seed failed, shipping without baseline (engine will from:0)"
+  echo "::error::vdlu baseline seed failed" >&2
+  exit 1
 fi
 rm -rf "$BL"
 sh "$HERE/../../.github/scripts/gen-sha256.sh" "$STAGE" >/dev/null
-( cd "$STAGE" && zip -r9 -X "$ZIP" . -x './.git*' >/dev/null )
+( cd "$STAGE" && find . -name '*.sha256' | LC_ALL=C sort | { printf '%s\n' customize.sh .vd/sha256-gate.sh; cat; } | zip -q9 -X "$ZIP" -@ && zip -qr9 -X "$ZIP" . )
 
 echo "built $ZIP"
 unzip -l "$ZIP" | tail -n 1

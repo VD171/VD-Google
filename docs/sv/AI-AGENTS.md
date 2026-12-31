@@ -50,18 +50,18 @@ Exporten är ett enda JSON-objekt med dessa nycklar på översta nivån:
 - `rcsConnected`, `walletAttested`, `paymentAllowlisted`: de huvudsakliga utslagen som ett enkelt true eller false, eller null när enheten inte ger något svar, så att en agent läser svaret utan att härleda det från detaljerna nedan.
 - `device`: tillverkare, modell, Android-version och SDK-nivå.
 - `rcs`: tillgänglighet, tillstånd, konfigurationsversion, kompatibla kontakter, operatörsbehörighet, närvaro (UCE) och de relaterade tidsstämplarna.
-- `wallet`: vilken betalapp som är installerad (Google Wallet och Google Pay), betalningsattestering, sammanfattningen av betalningstillåtelselistan (hur många appar som bad Google om ett betalningsutslag på den här enheten som tilläts), NFC-hårdvara, tap-to-pay-tillståndet, godkännande av skärmlås och om ett kort någonsin har lagts till.
+- `wallet`: vilken betalapp som är installerad (Google Wallet och Google Pay), betalningsattestering, sammanfattningen av betalningstillåtelselistan (hur många appar som bad Google om ett betalningsutslag på den här enheten som tilläts), NFC-hårdvara, tap-to-pay-tillståndet, godkännande av skärmlås och om ett kort någonsin har lagts till. Orsaken som Google Pay sparade om appen blockerade enheten visas också.
 - `diagnostics`: en självtestsektion, byggd för felrapporter.
 
-Exporten innehåller **inga personuppgifter**: inget telefonnummer, inga autentiseringsuppgifter, inget meddelandeinnehåll, inget kontaktnamn. Varje värde är den ärliga avläsningen, ett verkligt nej förblir nej, en inaktuell cache märks som cachad, ett saknat värde är Okänt.
+Exporten innehåller **inga personuppgifter**: inget telefonnummer, inga autentiseringsuppgifter, inget meddelandeinnehåll, inget kontaktnamn. Varje värde är den ärliga avläsningen: ett verkligt nej förblir `false` och ett saknat värde är `null`. `available`, `state` och `featureEnabled` är flaggor som Google cachar och som kan släpa efter, så lita på `rcsConnected`.
 
-## Skrivskyddad, med en loggad åtgärd
+## Endast läsning, med en loggad åtgärd
 
 VD Google läser. Det enda undantaget är en saneringsåtgärd (att rensa Google Wallet / Google Pays cachade attesteringsresultat för att tvinga fram en ny kontroll). Varje åtgärd som ändrar tillstånd ber om en bekräftelse på enheten och skrivs till en lokal JSON-åtgärdslogg. En agent som styr WebUI ser samma bekräftelse och samma logg, det finns ingen dold, ologgad väg.
 
 ## En fil, inte en nätverkstjänst
 
-VD Google exponerar inget nätverks-API och ingen socket för dina data: appen deklarerar inga behörigheter alls, och WebUI når nätverket bara för sina egna signerade uppdateringar. En agent använder **exportfilen**, den anropar ingen tjänst. Det är integritetsgarantin, bevarad även vid automatisering.
+VD Google exponerar inget nätverks-API och ingen socket för dina data: appen deklarerar inga behörigheter alls, och WebUI når nätverket bara för sina egna signerade uppdateringar och, på en enhet utan `curl`, en signerad kopia av det nedladdningsverktyget. En agent använder **exportfilen**, den anropar ingen tjänst. Det är integritetsgarantin, bevarad även vid automatisering.
 
 <!-- doc-footer -->
 

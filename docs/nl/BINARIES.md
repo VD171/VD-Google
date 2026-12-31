@@ -148,8 +148,7 @@ De WebUI-module controleert zichzelf terwijl ze wordt geïnstalleerd. Elk meegel
 wordt geleverd naast een `.sha256`-metgezel, en `customize.sh` verifieert elk daarvan voordat
 het systeem wordt aangeraakt. Als een bestand beschadigd was of de `.zip` onderweg werd
 afgekapt, wordt het flashen afgebroken met een duidelijke melding in plaats van een
-beschadigde payload te installeren. De controle wordt veilig overgeslagen op het zeldzame
-toestel waarvan de shell geen `sha256sum` heeft die `-c` begrijpt.
+beschadigde payload te installeren. Als de `sha256sum` van het toestel `-c` niet begrijpt, wordt deze controle met een melding overgeslagen, en wordt de meegeleverde `sqlite3` nog steeds gecontroleerd aan de hand van zijn vastgelegde SHA-256.
 
 ## Waarvoor het wordt gebruikt
 
@@ -157,6 +156,8 @@ toestel waarvan de shell geen `sha256sum` heeft die `-c` begrijpt.
 te **lezen**. Het wordt nooit gebruikt om naar een van Googles databases te schrijven. De
 enige taak ervan is VD Google op elk toestel dezelfde waarden te laten lezen. De enige andere
 meegeleverde binary is de hierboven beschreven `ed25519-mini`-verificateur. De WebUI-module bevat ook `etc/vdgoogle_helper.dex`, een kleine helper die bij het bouwen van de release wordt gecompileerd uit `VDGoogle/dex/` in deze repository en alleen wordt gebruikt om app-namen en pictogrammen te tonen in de lijst Attestaties. De app bevat ook twee kleine bibliotheken die bij het bouwen van de APK worden toegevoegd: `libksusu.so`, gecompileerd uit `ksusu.c` in deze repository, en `libandroidx.graphics.path.so`, onderdeel van Googles AndroidX.
+
+Op een toestel zonder `curl` downloadt de WebUI-module er een van dezelfde updatebron wanneer hij voor het eerst naar updates zoekt. Het ondertekende manifest en de SHA-256 ervan worden vóór gebruik geverifieerd, en hij wordt bewaard in `/data/adb/vdgoogle/vdlu/tools/`.
 
 <!-- doc-footer -->
 

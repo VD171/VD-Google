@@ -141,8 +141,8 @@ bayraklar ve araç zinciriyle yeniden derleyin ve sonucu gönderilen ikiliyle ka
 WebUI modülü kurulurken kendini denetler. Paketlenen her dosya, yanında bir `.sha256`
 eşlikçisiyle gelir ve `customize.sh` sisteme dokunmadan önce her birini doğrular. Bir dosya
 bozulduysa ya da `.zip` aktarım sırasında kesildiyse, hasarlı bir yük kurmak yerine flaşlama
-açık bir mesajla iptal edilir. Bu denetim, kabuğunda `-c` anlayan bir `sha256sum`
-bulunmayan nadir cihazlarda güvenle atlanır.
+açık bir mesajla iptal edilir. Cihazın `sha256sum` aracı `-c` seçeneğini anlamıyorsa bu denetim
+bir bildirimle atlanır, paketlenen `sqlite3` ise yine de kayıtlı SHA-256 değeriyle karşılaştırılır.
 
 ## Ne için kullanılır
 
@@ -150,6 +150,8 @@ bulunmayan nadir cihazlarda güvenle atlanır.
 olarak çalıştırılır. Google'ın hiçbir veritabanına yazmak için asla kullanılmaz. Tek işi,
 VD Google'ın her cihazda aynı değerleri okumasını sağlamaktır. Paketlenen tek diğer ikili,
 yukarıda açıklanan `ed25519-mini` doğrulayıcısıdır. WebUI modülü ayrıca, sürüm derlenirken bu depodaki `VDGoogle/dex/` dizininden derlenen ve yalnızca Tasdikler listesinde uygulama adlarını ve simgelerini göstermek için kullanılan küçük bir yardımcı olan `etc/vdgoogle_helper.dex` dosyasını taşır. Uygulama ayrıca APK derlenirken eklenen iki küçük kitaplık taşır: bu depodaki `ksusu.c` dosyasından derlenen `libksusu.so` ve Google'ın AndroidX'inin parçası olan `libandroidx.graphics.path.so`.
+
+`curl` bulunmayan bir cihazda WebUI modülü, güncellemeleri ilk kez denetlediğinde aynı güncelleme kaynağından bir tane indirir. İmzalı manifesti ve SHA-256 değeri kullanılmadan önce doğrulanır ve `/data/adb/vdgoogle/vdlu/tools/` içinde tutulur.
 
 <!-- doc-footer -->
 

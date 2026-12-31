@@ -50,7 +50,7 @@
   /* dark palette (default) */
   --bg:#0b1220; --bg-2:#0e1727; --surface:#141f33; --surface-2:#1a273e;
   --line:#243249; --line-strong:#32425d;
-  --text:#eaf1fb; --muted:#94a3b8; --faint:#64748b;
+  --text:#eaf1fb; --muted:#94a3b8; --faint:#8291a7;   /* WCAG AA on every dark surface; #64748b was 3.3:1 */
   --accent:#34d399; --accent-ink:#04150e; --danger:#f87171; --danger-ink:#1a0606;
   --ok:var(--accent); --info:#60a5fa; --warn:#fbbf24; --err:var(--danger);
   --silver:#cdd4df;

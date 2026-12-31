@@ -52,7 +52,7 @@
     <string name="rcs_available">Příznak dostupnosti (v mezipaměti)</string>
     <string name="rcs_available_m">Uložený příznak, který aplikace pro zprávy udržuje pro vaše vlastní číslo. Může zůstat neaktuální i poté, co RCS už funguje, proto se řiďte řádkem Připojení výše.</string>
     <string name="rcs_connected">Připojení</string>
-    <string name="rcs_connected_m">Zda je RCS na této lince skutečně nastavené a funkční, podle konfigurace chatu a zřizovacího enginu. Toto je spolehlivý ukazatel. Příznak dostupnosti níže je mezipaměť pro jednotlivé kontakty a může se zpožďovat.</string>
+    <string name="rcs_connected_m">Zda je RCS na této lince skutečně nastavené a funkční, podle konfigurace chatu a provisioningového enginu. Toto je spolehlivý ukazatel. Příznak dostupnosti níže je mezipaměť pro jednotlivé kontakty a může se zpožďovat.</string>
     <string name="rcs_st_connected">Připojeno</string>
     <string name="rcs_st_setup">Nepřipojeno</string>
     <string name="rcs_st_off">Vypnuto</string>
@@ -69,7 +69,7 @@
     <string name="rcs_flag_unavailable">Označeno jako nedostupné</string>
     <string name="rcs_flag_unavailable_m">Zda backend označil RCS pro tuto linku jako nedostupné.</string>
     <string name="rcs_entitlement">Oprávnění operátora</string>
-    <string name="rcs_entitlement_m">Zda je zapnuta služba oprávnění operátora, která autorizuje RCS. Hodnota 0 je zde normální, když vaše RCS běží přes vlastní backend Googlu místo přes operátora.</string>
+    <string name="rcs_entitlement_m">Zda je zapnuta služba oprávnění operátora, která autorizuje RCS. Hodnota Ne je zde normální, když vaše RCS běží přes vlastní backend Googlu místo přes operátora.</string>
     <string name="rcs_uce">Přítomnost (UCE)</string>
     <string name="rcs_uce_m">User Capability Exchange, který umožňuje vaší lince oznamovat a zjišťovat možnosti RCS. Hodnota Ne je zde normální, když vaše RCS běží přes vlastní backend Googlu místo přes operátora.</string>
     <string name="rcs_ims_pkg">Služba IMS přítomna</string>
@@ -113,6 +113,10 @@
     <string name="wallet_pkg_m">Zda je v tomto zařízení nainstalována aplikace Peněženka Google.</string>
     <string name="wallet_pay_pkg">Google Pay nainstalováno</string>
     <string name="wallet_pay_pkg_m">Zda je v tomto zařízení nainstalována aplikace Google Pay. Google rozděluje platby mezi Peněženku Google a Google Pay podle země, takže můžete mít jednu, druhou, nebo obě.</string>
+    <string name="wallet_pay_block">Blokace Google Pay</string>
+    <string name="wallet_pay_block_m">Důvod, který aplikace Google Pay uložila, když toto zařízení zablokovala. ROOTED_DEVICE znamená, že zařízení považuje za rootnuté. \"-\" znamená, že není uložena žádná blokace, ne že zařízení bylo schváleno.</string>
+    <string name="wallet_pay_block_time">Datum blokace Google Pay</string>
+    <string name="wallet_pay_block_time_m">Kdy aplikace Google Pay blokaci uložila. Může se bez nové kontroly vrátit rovnou na obrazovku blokace, takže pozdější oprava se nemusí projevit. Vymazání dat Google Pay vyvolá novou kontrolu, ale odhlásí vás z aplikace. Tato kontrola je oddělená od kontroly Peněženky: zařízení může mít platnou atestaci a přesto být zablokované.</string>
     <string name="wallet_quick_pkg">Peněženka s rychlým přístupem</string>
     <string name="wallet_quick_pkg_m">Zda má toto zařízení vestavěnou Peněženku s rychlým přístupem, tedy peněženku na zámku obrazovky a v nabídce napájení, která je součástí systémového rozhraní Androidu. Je na většině zařízení a je oddělená od aplikací Peněženka Google a Google Pay.</string>
     <string name="wallet_allowlist">Na seznamu povolených pro platby</string>
@@ -163,14 +167,14 @@
     <string name="about_seealso_vdinstaller_desc">Bezproblémový rootový instalátor pro sideload jednotlivých, dávkových a rozdělených APK, s přepínačem ověřování Play Protect a falšováním zdroje instalace.</string>
     <string name="about_seealso_vdliveupdate_desc">Přírůstkový engine pro samoaktualizaci bez flashování, vložený do modulů KernelSU, APatch a Magisk.</string>
     <string name="about_seealso_vdmodules_desc">Domov a katalog ekosystému Androidu od VD171.</string>
-    <string name="about_seealso_buildprop_desc">Datová sada otisků build.prop z Pixelu.</string>
+    <string name="about_seealso_buildprop_desc">Datová sada otisků build.prop z Pixelu (fork od @T3SL4).</string>
     <string name="about_seealso_mtprotostore_desc">Použijte Telegram jako úložiště objektů z drobného Go CLI.</string>
     <string name="about_developer">Vývojář</string>
     <string name="about_source">Zdrojový kód</string>
     <string name="about_license">Licence</string>
     <string name="about_contacts">Kontakty</string>
     <string name="about_support">Podpora</string>
-    <string name="about_trademarks">VD Google je nezávislý, neoficiální projekt, který není spojen se společností Google LLC, není jí schválen ani sponzorován. Google, Google Wallet, Google Play, Play Integrity a Android jsou ochranné známky společnosti Google LLC.</string>
+    <string name="about_trademarks">VD Google je nezávislý, neoficiální projekt, který není spojen se společností Google LLC, není jí schválen ani sponzorován. Google, Google Wallet, Google Pay, Google Play, Play Integrity a Android jsou ochranné známky společnosti Google LLC.</string>
 
     <string name="action_close">Zavřít</string>
     <string name="action_language">Jazyk</string>
@@ -183,6 +187,7 @@
     <string name="action_info">Info</string>
     <string name="action_export">Exportovat</string>
     <string name="export_warning">Zpráva obsahuje údaje o vašem zařízení (operátor, model, RCS, Peněženka a stav atestace). Dostane se jen tam, kam ji uložíte nebo komu ji nasdílíte. Uloženou kopii může přečíst jakákoli aplikace s přístupem k úložišti, takže ji po dokončení smažte.</string>
+    <string name="export_failed">Zprávu se nepodařilo uložit ani sdílet.</string>
     <string name="action_save">Uložit</string>
     <string name="rcs_carrier">Operátor</string>
     <string name="rcs_carrier_m">Mobilní operátor vaší linky (název a MCC/MNC).</string>

@@ -66,13 +66,15 @@
     bootstrapping: 'Preparing updater…', bootstrapSub: 'one-time download of the fetcher', bootstrapFail: 'Could not prepare the updater',
     searching: 'Searching…', upToDate: 'Up to date', nothingNew: 'nothing new',
       ahead: 'Newer than the feed', aheadSub: 'your version is ahead of the published update',
-      deferred: 'Download deferred', deferredSub: 'waiting for the allowed network, resumes at the next check', deferredBusy: 'the module is busy, resumes at the next check',
+      deferred: 'Download deferred', deferredSub: 'waiting for the allowed network, resumes at the next check', deferredBusy: 'the module is busy, resumes at the next check', deferredZip: 'a .zip of this module is waiting for the reboot, reboot first',
+      oldEngine: 'The updater of this module is older than this screen, and only the .zip brings a new one. Install the current .zip once and reboot.',
     updateAvail: 'Update available', install: 'install', fileOne: 'file', fileFew: 'files', fileMany: 'files',
     requiresReboot: 'requires reboot', checkFail: 'Check failed', offline: 'Offline', busy: 'A check is already running', ksuUnavailable: 'KSU API unavailable',
     pendingUpdate: 'Pending update', notNow: 'Not now', srcPlaceholder: 'https://…/<module>'
   };
   var I = {};
   for (var _k in DEFAULT_I18N) I[_k] = DEFAULT_I18N[_k];
+  var ENGINE = 16, engineSeen = 0;   // the engine this widget ships with (tools/doc-version-check.sh keeps the two equal)
   function T(k) { return I[k] != null ? I[k] : (DEFAULT_I18N[k] != null ? DEFAULT_I18N[k] : k); }
   function phaseLabel(p) { return I['ph_' + p] || DEFAULT_I18N['ph_' + p]; }
   function stateLabel(s) { return I['st_' + s] || DEFAULT_I18N['st_' + s]; }
@@ -245,7 +247,7 @@
   function refreshBanner() {
     return readJournal().then(function (j) {
       if (j && j.state === 'PENDING_REBOOT') showBanner(j.target);
-      else hideBanner();
+      else if (j !== undefined) hideBanner();
       return j;
     });
   }
@@ -389,7 +391,7 @@
   }
 
   // the engine writes its reason in English: the two it has are said in the user's language, any other as it came
-  function deferredWhy(c) { return !c || /^waiting for \w+ network$/.test(c) ? T('deferredSub') : c === 'module busy' ? T('deferredBusy') : c; }
+  function deferredWhy(c) { return !c || /^waiting for \w+ network$/.test(c) ? T('deferredSub') : c === 'module busy' ? T('deferredBusy') : c === 'zip waiting for the reboot' ? T('deferredZip') : c; }
   function isTerminal(st) { return st === 'DONE' || st === 'ERROR' || st === 'PENDING_REBOOT' || st === 'DEFERRED'; }
 
   function tick() {
@@ -451,9 +453,14 @@
       return engineRunning().then(function (alive) {
         if (!live()) return;
         if (alive) { staleTicks = 0; return; }
+        var seen = lastRaw;                   // gone: read again, its verdict may have landed after this read
+        return readJournal().then(function (last) {
+        if (!live()) return;
+        if (lastRaw !== seen) { staleTicks = 0; return onJournal(last, live); }
         if (j.state === 'DIFFING') { stopPoll(); return explainDiff(); }
         stopPoll(); running = false; cancelRequested = false;
         renderToast(j, { kind: 'err', line: function () { return '<b>' + esc(T('error')) + '</b> · ' + esc(T('engineFail')); }, buttons: [{ id: 'resume', cls: 'pri', on: function () { resume(); } }, { id: 'close', cls: 'ghost', on: hideToast }] });
+        });
       });
     }
     if (cancelRequested) return;              // keep the "Cancelling" toast: the journal says `cancelled` once the engine stops
@@ -498,6 +505,8 @@
   function prepare(go) {
     var g = ++prepGen; preparing = true;
     return ensureToolchain().then(function () {
+      return checkFlight ? checkFlight.then(function () {}, function () {}) : null;   // a check holds the engine's lock: launched now, the run would only answer "busy"
+    }).then(function () {
       if (g !== prepGen) return;
       preparing = false; return go();
     }, function (err) {
@@ -681,13 +690,22 @@
     });
   }
 
+  // A screen updated over the feed can sit on an engine that did not change: vdlu/ travels only in the .zip.
+  function warnOldEngine() {
+    var box = panelEl.querySelector('[data-a=old]');
+    var show = function (n) { if (box && n > 0 && n < ENGINE) { box.textContent = T('oldEngine'); box.hidden = false; } };
+    if (engineSeen) { show(engineSeen); return; }
+    ex("sed -n 's/^ENGINE_VERSION=\\([0-9]*\\).*/\\1/p' " + q(C.moduleDir + '/vdlu/update.sh') + ' 2>/dev/null').then(function (out) { engineSeen = parseInt(String(out).trim(), 10) || 0; show(engineSeen); }, function () {});
+  }
+
   // ---- "Updates" tab/panel -----------------------------------------------------------------------
   function mountUpdatesPanel(el) {
     panelEl = typeof el === 'string' ? document.getElementById(el) : el;
     if (!panelEl) return;
     panelEl.classList.add('vdlu-panel');
     panelEl.innerHTML =
-      '<div class="vdlu-sec">'
+      '<div class="vdlu-result warn" data-a="old" style="margin:0 0 12px" hidden></div>'
+      + '<div class="vdlu-sec">'
       + '  <div class="vdlu-row vdlu-actions">'
       + '    <button class="vdlu-btn pri" type="button" data-a="check">' + esc(T('checkBtn')) + '</button>'
       + '    <button class="vdlu-btn" type="button" data-a="run">' + esc(T('updateNow')) + '</button>'
@@ -708,7 +726,7 @@
       + '</div>'
       + '<div class="vdlu-sec">'
       + '  <div class="vdlu-sec-ttl">' + esc(T('source')) + '</div>'
-      + '  <label class="vdlu-fld"><span>source</span><input class="vdlu-inp" data-cfg="source" type="text" inputmode="url" spellcheck="false" placeholder="' + esc(T('srcPlaceholder')) + '"></label>'
+      + '  <label class="vdlu-fld"><span>source</span><input class="vdlu-inp" data-cfg="source" dir="ltr" type="text" inputmode="url" spellcheck="false" placeholder="' + esc(T('srcPlaceholder')) + '"></label>'
       + '  <label class="vdlu-fld"><span>channel</span><select class="vdlu-sel" data-cs data-cfg="channel"><option value="stable">stable</option><option value="canary">canary</option></select></label>'
       + '  <label class="vdlu-fld"><span>profile</span><select class="vdlu-sel" data-cs data-cfg="profile"><option value="hardened">hardened</option></select></label>'
       + '  <label class="vdlu-fld"><span>' + esc(T('netPolicy')) + '</span><select class="vdlu-sel" data-cs data-cfg="net_policy"><option value="any">' + esc(T('netAny')) + '</option><option value="wifi">' + esc(T('netWifi')) + '</option><option value="mobile">' + esc(T('netMobile')) + '</option></select></label>'
@@ -731,7 +749,7 @@
     };
     [].forEach.call(panelEl.querySelectorAll('.vdlu-sw'), function (sw) {
       sw.addEventListener('click', function () { swToggle(sw); });
-      sw.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); swToggle(sw); } });
+      sw.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) swToggle(sw); } });
     });
     [].forEach.call(panelEl.querySelectorAll('.vdlu-fld [data-cfg]:not(.vdlu-num)'), function (f) {
       var markDirty = function () { srcEdits[f.getAttribute('data-cfg')] = f.value; panelEl.querySelector('[data-a=save]').hidden = false; panelEl.querySelector('[data-a=saved]').hidden = true; };
@@ -749,6 +767,7 @@
       });
     });
 
+    warnOldEngine();
     if (checking) showSearching(); else if (lastCheck) renderCheckResult(lastCheck.r, lastCheck.err);
     if (cfgCache) fillPanelFromConfig(cfgCache);          // a remount (language switch) shows the known values at once
     return cfgQueue.then(readConfig).then(fillPanelFromConfig);   // after any write still on its way
@@ -778,6 +797,7 @@
     });
     [].forEach.call(panelEl.querySelectorAll('.vdlu-fld [data-cfg]'), function (f) {
       var k = f.getAttribute('data-cfg'), v = k in srcEdits ? srcEdits[k] : m[k];
+      if (f === document.activeElement && f.classList.contains('vdlu-num')) return;   // being typed
       if (v == null) v = f.getAttribute('data-def');      // what the engine assumes when the key is absent
       if (v == null) return;
       if (f.tagName === 'SELECT' && v && ![].some.call(f.options, function (o) { return o.value === v; })) {
@@ -814,10 +834,10 @@
     if (!r.update) { box.classList.add('ok'); box.innerHTML = '<b>' + esc(T('upToDate')) + '</b> · ' + esc(T('nothingNew')) + (r.from != null ? ' (v' + esc(r.from) + ')' : ''); return; }
     box.classList.add('upd');
     box.innerHTML = '<b>' + esc(T('updateAvail')) + '</b><br>'
-      + (r.from != null ? 'v' + esc(r.from) + ' → ' : esc(T('install')) + ' → ') + 'v' + esc(r.to)
+      + '<bdi>' + (r.from != null ? 'v' + esc(r.from) + ' → ' : esc(T('install')) + ' → ') + 'v' + esc(r.to) + '</bdi>'
       + ' · ' + esc(r.fetch) + ' ' + esc(T(fileKey(Number(r.fetch))))
       + (r.reboot ? ' · <span class="vdlu-tag">' + esc(T('requiresReboot')) + '</span>' : '')
-      + '<div class="vdlu-row" style="margin-top:10px"><button class="vdlu-btn pri" type="button" data-a="run2">' + esc(T('updateNow')) + '</button></div>';
+      + '<div class="vdlu-row" style="margin-top:6px"><button class="vdlu-btn pri" type="button" data-a="run2">' + esc(T('updateNow')) + '</button></div>';
     var b = box.querySelector('[data-a=run2]'); if (b) b.addEventListener('click', function () { startUpdate(); });
   }
   function showSearching() {
@@ -879,6 +899,7 @@
         lastJournal = (j && !stale) ? j : null;
         if (j && !isTerminal(j.state)) {
           return engineRunning().then(function (alive) {
+            if (running) return j;
             if (!alive) { offerResume(j, stale, cfg); return j; }
             running = true; startPoll(); return j;        // a boot/previous-session run is still working: follow it
           });

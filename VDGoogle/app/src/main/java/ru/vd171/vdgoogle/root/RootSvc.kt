@@ -89,7 +89,7 @@ private class RootIpc(private val ctx: Context) : IRootIpc.Stub() {
 
     @Synchronized
     override fun queryDb(dbPath: String, sql: String): List<String> {
-        val sq = sqlite3Bin ?: return emptyList()
+        val sq = sqlite3Bin() ?: return emptyList()
         return runCatching {
             val copy = cachedCopy(dbPath, withWal = true) ?: return emptyList()
             runQuery(sq, copy, sql)
@@ -155,8 +155,11 @@ private class RootIpc(private val ctx: Context) : IRootIpc.Stub() {
         return if (rows.isNotEmpty() && rows.last().isEmpty()) rows.dropLast(1) else rows
     }
 
-    private val sqlite3Bin: File? by lazy {
-        runCatching {
+    private var sqlite3Copy: File? = null
+
+    private fun sqlite3Bin(): File? {
+        sqlite3Copy?.takeIf { it.canExecute() }?.let { return it }
+        return runCatching {
             val abi = Build.SUPPORTED_ABIS.firstOrNull {
                 it == "arm64-v8a" || it == "armeabi-v7a" || it == "x86_64" || it == "x86"
             } ?: return@runCatching null
@@ -165,7 +168,7 @@ private class RootIpc(private val ctx: Context) : IRootIpc.Stub() {
             ctx.assets.open("bin/$abi/sqlite3").use { i -> dst.outputStream().use { o -> i.copyTo(o) } }
             dst.setExecutable(true, false)
             dst
-        }.getOrNull()
+        }.getOrNull().also { sqlite3Copy = it }
     }
 
     private fun copyIfExists(from: File, to: File) {

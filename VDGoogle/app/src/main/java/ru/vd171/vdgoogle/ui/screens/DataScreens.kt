@@ -24,6 +24,7 @@
  */
 package ru.vd171.vdgoogle.ui.screens
 
+import androidx.compose.runtime.saveable.rememberSaveable
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.drawable.BitmapDrawable
@@ -166,16 +167,26 @@ fun RcsScreen(data: RcsData?, failed: Boolean, onRetry: () -> Unit, modifier: Mo
         val (healthWord, healthTone) = when (data.health) {
             RcsHealth.CONNECTED -> R.string.rcs_st_connected to Tone.GOOD
             RcsHealth.OFF -> R.string.rcs_st_off to Tone.BAD
-            else -> R.string.rcs_st_setup to Tone.WARN
+            RcsHealth.SETUP -> R.string.rcs_st_setup to Tone.WARN
+            RcsHealth.UNKNOWN -> R.string.v_unknown to Tone.NEUTRAL
         }
         val connected = data.health == RcsHealth.CONNECTED
-        val magicOk = truthy(data.magicCompose) == true
+        val (geminiWord, geminiTone) = when (data.health) {
+            RcsHealth.CONNECTED -> R.string.v_yes to Tone.GOOD
+            RcsHealth.UNKNOWN -> R.string.v_unknown to Tone.NEUTRAL
+            else -> R.string.v_no to Tone.WARN
+        }
+        fun chipTone(ok: Boolean?) = when (ok) {
+            true -> Tone.GOOD
+            false -> Tone.WARN
+            null -> Tone.NEUTRAL
+        }
         StatusStrip(
             listOf(
                 stringResource(R.string.rcs_chip_active) to healthTone,
-                stringResource(R.string.rcs_chip_backend) to (if (data.imsPkgPresent == true || connected) Tone.GOOD else Tone.WARN),
-                stringResource(R.string.rcs_chip_gemini) to (if (connected) Tone.GOOD else Tone.WARN),
-                stringResource(R.string.rcs_chip_magic) to (if (magicOk) Tone.GOOD else Tone.WARN),
+                stringResource(R.string.rcs_chip_backend) to chipTone(if (connected) true else data.imsPkgPresent),
+                stringResource(R.string.rcs_chip_gemini) to geminiTone,
+                stringResource(R.string.rcs_chip_magic) to chipTone(truthy(data.magicCompose)),
             ),
         )
 
@@ -217,7 +228,7 @@ fun RcsScreen(data: RcsData?, failed: Boolean, onRetry: () -> Unit, modifier: Mo
             if (data.health != RcsHealth.CONNECTED) {
                 boolRow(stringResource(R.string.rcs_flag_unavailable), data.flagUnavailable, stringResource(R.string.rcs_flag_unavailable_m), trueGood = false)
             }
-            InfoRow(stringResource(R.string.rcs_entitlement), data.entitlement, Tone.NEUTRAL, stringResource(R.string.rcs_entitlement_m))
+            imsRow(stringResource(R.string.rcs_entitlement), data.entitlement, stringResource(R.string.rcs_entitlement_m), true)
             imsRow(stringResource(R.string.rcs_uce), data.uce, stringResource(R.string.rcs_uce_m), connected)
             imsRow(stringResource(R.string.rcs_ims_pkg), data.imsPkgPresent?.toString(), stringResource(R.string.rcs_ims_pkg_m), connected)
         }
@@ -228,8 +239,8 @@ fun RcsScreen(data: RcsData?, failed: Boolean, onRetry: () -> Unit, modifier: Mo
             boolRow(stringResource(R.string.rcs_aicore), data.aicorePresent?.toString(), stringResource(R.string.rcs_aicore_m))
             InfoRow(
                 stringResource(R.string.rcs_gemini_chat),
-                stringResource(if (connected) R.string.v_yes else R.string.v_no),
-                if (connected) Tone.GOOD else Tone.WARN,
+                stringResource(geminiWord),
+                geminiTone,
                 stringResource(R.string.rcs_gemini_chat_m),
             )
         }
@@ -256,8 +267,8 @@ fun WalletScreen(data: WalletData?, failed: Boolean, onRetry: () -> Unit, onRese
     if (data == null) {
         Pending(failed, onRetry); return
     }
-    var confirmReset by remember { mutableStateOf(false) }
-    var showInfo by remember { mutableStateOf(false) }
+    var confirmReset by rememberSaveable { mutableStateOf(false) }
+    var showInfo by rememberSaveable { mutableStateOf(false) }
     Column(modifier.then(pageModifier()).verticalScroll(rememberScrollState())) {
         val attTone = when (truthy(data.attested)) {
             true -> Tone.GOOD
@@ -267,7 +278,8 @@ fun WalletScreen(data: WalletData?, failed: Boolean, onRetry: () -> Unit, onRese
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.weight(1f)) {
                 StatusStrip(
-                    listOf(
+                    listOfNotNull(
+                        data.payBlock?.let { "Google Pay" to Tone.BAD },
                         stringResource(R.string.wallet_chip_attested) to attTone,
                         stringResource(R.string.wallet_chip_nfc) to (if (data.hasNfc) Tone.GOOD else Tone.WARN),
                     ),
@@ -326,6 +338,10 @@ fun WalletScreen(data: WalletData?, failed: Boolean, onRetry: () -> Unit, onRese
 
         SectionTitle(stringResource(R.string.wallet_sec_att))
         InfoCard {
+            InfoRow(stringResource(R.string.wallet_pay_block), data.payBlock, if (data.payBlock != null) Tone.BAD else Tone.NEUTRAL, stringResource(R.string.wallet_pay_block_m))
+            if (data.payBlock != null) {
+                InfoRow(stringResource(R.string.wallet_pay_block_time), Fmt.tsSecs(data.payBlockTimeSecs), Tone.NEUTRAL, stringResource(R.string.wallet_pay_block_time_m))
+            }
             boolRow(stringResource(R.string.wallet_attested), data.attested, stringResource(R.string.wallet_attested_m))
             InfoRow(stringResource(R.string.wallet_attested_time), Fmt.tsMs(data.attestedTimeMs), Tone.NEUTRAL, stringResource(R.string.wallet_attested_time_m))
             boolRow(stringResource(R.string.wallet_service), data.serviceEnabled, stringResource(R.string.wallet_service_m))
@@ -352,16 +368,15 @@ fun WalletScreen(data: WalletData?, failed: Boolean, onRetry: () -> Unit, onRese
 private class AppMeta(val label: String?, val icon: ImageBitmap?)
 
 @Composable
-fun AttScreen(data: AttData?, failed: Boolean, onReload: () -> Unit, modifier: Modifier = Modifier) {
+fun AttScreen(data: AttData?, failed: Boolean, query: String, onQuery: (String) -> Unit, onReload: () -> Unit, modifier: Modifier = Modifier) {
     if (data == null) {
         Pending(failed, onReload); return
     }
-    val apps = data.apps
+    val apps = data.apps.orEmpty()
     val ctx = LocalContext.current
     val meta by produceState(emptyMap<String, AppMeta>(), apps) {
         value = withContext(Dispatchers.IO) { apps.associate { it.pkg to resolveMeta(ctx, it) } }
     }
-    var query by remember { mutableStateOf("") }
     Column(modifier.then(pageModifier()).verticalScroll(rememberScrollState())) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.weight(1f)) { SectionTitle(stringResource(R.string.att_sec_apps)) }
@@ -370,17 +385,17 @@ fun AttScreen(data: AttData?, failed: Boolean, onReload: () -> Unit, modifier: M
             }
         }
         if (apps.isEmpty()) {
-            NoteText(stringResource(R.string.att_empty))
+            NoteText(stringResource(if (data.apps == null) R.string.v_unknown else R.string.att_empty))
         } else {
             NoteText(stringResource(R.string.att_intro))
             OutlinedTextField(
                 value = query,
-                onValueChange = { query = it },
+                onValueChange = onQuery,
                 singleLine = true,
                 leadingIcon = { Icon(Icons.Outlined.Search, null) },
                 trailingIcon = {
                     if (query.isNotEmpty()) {
-                        IconButton(onClick = { query = "" }) {
+                        IconButton(onClick = { onQuery("") }) {
                             Icon(Icons.Outlined.Close, stringResource(R.string.action_close))
                         }
                     }

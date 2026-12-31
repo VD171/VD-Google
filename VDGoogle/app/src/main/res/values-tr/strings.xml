@@ -69,7 +69,7 @@
     <string name="rcs_flag_unavailable">Kullanılamaz olarak işaretli</string>
     <string name="rcs_flag_unavailable_m">Arka ucun bu hat için RCS\'yi kullanılamaz olarak işaretleyip işaretlemediği.</string>
     <string name="rcs_entitlement">Operatör yetkisi</string>
-    <string name="rcs_entitlement_m">RCS\'yi yetkilendiren operatör yetkilendirme hizmetinin etkin olup olmadığı. RCS\'niz operatörünüz yerine Google\'ın kendi arka ucu üzerinden çalışıyorsa buradaki 0 değeri normaldir.</string>
+    <string name="rcs_entitlement_m">RCS\'yi yetkilendiren operatör yetkilendirme hizmetinin etkin olup olmadığı. RCS\'niz operatörünüz yerine Google\'ın kendi arka ucu üzerinden çalışıyorsa burada Hayır görünmesi normaldir.</string>
     <string name="rcs_uce">Mevcudiyet (UCE)</string>
     <string name="rcs_uce_m">Hattınızın RCS yeteneklerini duyurmasını ve keşfetmesini sağlayan User Capability Exchange. RCS\'niz operatörünüz yerine Google\'ın kendi arka ucu üzerinden çalışıyorsa buradaki Hayır değeri normaldir.</string>
     <string name="rcs_ims_pkg">IMS hizmeti mevcut</string>
@@ -113,6 +113,10 @@
     <string name="wallet_pkg_m">Bu cihazda Google Cüzdan uygulamasının yüklü olup olmadığı.</string>
     <string name="wallet_pay_pkg">Google Pay yüklü</string>
     <string name="wallet_pay_pkg_m">Bu cihazda Google Pay uygulamasının yüklü olup olmadığı. Google, ödemeleri ülkeye göre Google Cüzdan ve Google Pay arasında bölüştürür, bu nedenle birine, diğerine veya her ikisine sahip olabilirsiniz.</string>
+    <string name="wallet_pay_block">Google Pay engellendi</string>
+    <string name="wallet_pay_block_m">Google Pay\'in bu cihazı engellerken kaydettiği neden. ROOTED_DEVICE, cihazı root\'lu saydığı anlamına gelir. \"-\" kayıtlı bir engel olmadığı anlamına gelir, cihazın onaylandığı anlamına gelmez.</string>
+    <string name="wallet_pay_block_time">Google Pay engellenme tarihi</string>
+    <string name="wallet_pay_block_time_m">Google Pay\'in engeli kaydettiği zaman. Yeniden denetlemeden doğrudan engel ekranına dönebilir, bu yüzden sonradan yapılan bir düzeltme görünmeyebilir. Google Pay verilerini temizlemek yeniden denetlemesini sağlar, ancak uygulamadaki oturumunuzu kapatır. Bu denetim Cüzdan denetiminden ayrıdır: cihaz onaylanmış olsa bile engellenmiş olabilir.</string>
     <string name="wallet_quick_pkg">Hızlı Erişim Cüzdanı</string>
     <string name="wallet_quick_pkg_m">Bu cihazda yerleşik Hızlı Erişim Cüzdanı\'nın olup olmadığı. Bu, Android\'in sistem arayüzünün parçası olan, kilit ekranındaki ve güç menüsündeki cüzdandır. Çoğu cihazda bulunur ve Google Cüzdan ile Google Pay uygulamalarından ayrıdır.</string>
     <string name="wallet_allowlist">Ödemeler için izin listesinde</string>
@@ -160,17 +164,17 @@
     <string name="about_seealso_vdbackup_desc">root ile tam uygulama ve veri yedekleme ve geri yükleme, tamamen bir WebUI üzerinden yönetilir.</string>
     <string name="about_seealso_copgvd_desc">Tüm cihaz çapında, uygulama başına kapsam ve WebUI ile genel cihaz parmak izi sahteleme.</string>
     <string name="about_seealso_vddropbear_desc">Bağımsız, root ile çalışan bir SSH arka plan hizmeti (Dropbear).</string>
-    <string name="about_seealso_vdinstaller_desc">Tekli, toplu ve bölünmüş APK\'lar için, Play Protect doğrulayıcı anahtarı ve yükleme kaynağı sahteleme içeren sorunsuz bir root yandan yükleme kurucusu.</string>
+    <string name="about_seealso_vdinstaller_desc">Tekli, toplu ve bölünmüş APK\'lar için sorunsuz bir root yandan yükleme kurucusu, Play Protect doğrulayıcı anahtarı ve yükleme kaynağı sahteleme ile.</string>
     <string name="about_seealso_vdliveupdate_desc">KernelSU, APatch ve Magisk modüllerine gömülü, flash\'sız, artımlı bir kendi kendini güncelleme motoru.</string>
     <string name="about_seealso_vdmodules_desc">VD171\'in Android ekosisteminin evi ve kataloğu.</string>
-    <string name="about_seealso_buildprop_desc">Pixel build.prop parmak izlerinden oluşan bir veri kümesi.</string>
+    <string name="about_seealso_buildprop_desc">Pixel build.prop parmak izlerinden oluşan bir veri kümesi (@T3SL4 fork\'u).</string>
     <string name="about_seealso_mtprotostore_desc">Telegram\'ı küçük bir Go CLI üzerinden nesne deposu olarak kullanın.</string>
     <string name="about_developer">Geliştirici</string>
     <string name="about_source">Kaynak kodu</string>
     <string name="about_license">Lisans</string>
     <string name="about_contacts">İletişim</string>
     <string name="about_support">Destek</string>
-    <string name="about_trademarks">VD Google, Google LLC ile bağlantısı olmayan, onun tarafından onaylanmayan veya desteklenmeyen bağımsız ve resmi olmayan bir projedir. Google, Google Wallet, Google Play, Play Integrity ve Android, Google LLC\'nin ticari markalarıdır.</string>
+    <string name="about_trademarks">VD Google, Google LLC ile bağlantısı olmayan, onun tarafından onaylanmayan veya desteklenmeyen bağımsız ve resmi olmayan bir projedir. Google, Google Wallet, Google Pay, Google Play, Play Integrity ve Android, Google LLC\'nin ticari markalarıdır.</string>
 
     <string name="action_close">Kapat</string>
     <string name="action_language">Dil</string>
@@ -183,6 +187,7 @@
     <string name="action_info">Bilgi</string>
     <string name="action_export">Dışa aktar</string>
     <string name="export_warning">Rapor, cihazınızın bilgilerini (operatör, model, RCS, Cüzdan ve tasdik durumu) içerir. Yalnızca sizin kaydettiğiniz veya paylaştığınız yere gider. Depolama erişimi olan herhangi bir uygulama kaydedilen kopyayı okuyabilir, bu yüzden işiniz bittiğinde silin.</string>
+    <string name="export_failed">Rapor kaydedilemedi veya paylaşılamadı.</string>
     <string name="action_save">Kaydet</string>
     <string name="rcs_carrier">Operatör</string>
     <string name="rcs_carrier_m">Hattınızın mobil operatörü (ad ve MCC/MNC).</string>

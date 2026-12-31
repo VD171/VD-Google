@@ -85,7 +85,7 @@ erscheint, ist das Ziel dieser Anleitung, zu erklären, warum die Wahrheit so au
 - **Root.** Die Daten, die VD Google liest, leben in geschützten, systemeigenen Bereichen von
   Android, die nur mit Root erreichbar sind. Jede moderne Root-Lösung funktioniert: KernelSU,
   KernelSU Next, APatch oder Magisk.
-- **Null Telemetrie.** Die App deklariert überhaupt keine Berechtigungen. Die WebUI greift nur auf das Netzwerk zu, um ihre eigenen signierten Updates abzurufen, niemals um deine Daten zu senden.
+- **Null Telemetrie.** Die App deklariert überhaupt keine Berechtigungen. Die WebUI greift nur auf das Netzwerk zu, um ihre eigenen signierten Updates und auf einem Gerät ohne `curl` auch eine signierte Kopie dieses Download-Werkzeugs abzurufen, niemals um deine Daten zu senden.
 
 ## 4. App oder WebUI
 
@@ -109,7 +109,7 @@ fragt. Wenn du Root verweigerst oder ablehnst, zeigt VD Google einen Bildschirm,
 Root erforderlich ist, und bietet an, es erneut zu versuchen.
 
 **WebUI:** Flashe die ZIP als Modul in deinem Root-Manager, dann öffne die WebUI des Moduls aus dem
-Manager. Es liest, sobald es sich öffnet.
+Manager. Jeder Tab liest seine Daten, wenn du ihn öffnest.
 
 In der App kannst du deine Sprache beim ersten Öffnen wählen und sie später über das Zahnradsymbol oben ändern. Die WebUI folgt deiner Systemsprache, und du kannst sie in ihrem Tab Info ändern.
 
@@ -139,8 +139,7 @@ mit gekennzeichneter Zone.
   Messaging-App für deine eigene Nummer führt. Es kann veraltet bleiben, nachdem RCS bereits
   funktioniert, sodass ein "Nein" hier nicht bedeutet, dass RCS aus ist. Vertraue der Verbindungszeile
   oben.
-- **Deine RCS-Nummer**: die für RCS registrierte Nummer, standardmäßig maskiert. Tippe auf das Auge,
-  um sie aufzudecken.
+- **Deine RCS-Nummer**: die für RCS registrierte Nummer, standardmäßig maskiert. Tippe auf das Auge (**Anzeigen** in der WebUI), um sie zu sehen.
 - **Bereitstellungszustand (im Cache)** und **Konfigurationsversion**: interne Werte,
   die die Messaging-App führt. Sie können 0 anzeigen, selbst während RCS funktioniert. Siehe die
   Anmerkung zu Mobilfunkanbieter gegenüber Googles Backend unten.
@@ -149,7 +148,7 @@ mit gekennzeichneter Zone.
 - **Funktions-Flag (im Cache)**: ob die Messaging-App das RCS-Feature eingeschaltet hat.
   Das Flag ist zwischengespeichert, also kann es hinterherhinken.
 - **Anbieter-Berechtigung**, **Präsenz (UCE)**, **IMS-Dienst vorhanden**: diese beschreiben den
-  RCS-Pfad des *Mobilfunkanbieters* (das IMS-Netz des Betreibers). Ein "Nein" oder "0" hier ist
+  RCS-Pfad des *Mobilfunkanbieters* (das IMS-Netz des Betreibers). Ein "Nein" hier ist
   normal, wenn dein RCS über Googles eigenes Backend statt über deinen Mobilfunkanbieter läuft. Siehe
   unten.
 - **Gemini**: ob Gemini in Google Messages bereit ist: **Magic Compose** (Geminis Schreibhilfe),
@@ -175,6 +174,10 @@ funktioniert haben. Die Verbindungszeile ist das, was dir sagt, dass es funktion
 - **Google Wallet installiert**, **Google Pay installiert**: welche Zahlungs-App du hast.
   Google teilt Zahlungen je nach Land zwischen Google Wallet und Google Pay auf, du kannst
   also die eine, die andere oder beide haben.
+- **Google Pay blockiert**: der Grund, den Google Pay beim Blockieren dieses Geräts
+  gespeichert hat. `ROOTED_DEVICE` bedeutet, dass es das Gerät für gerootet hält. Ein "-"
+  bedeutet, dass keine Blockierung gespeichert ist, nicht dass das Gerät zugelassen wurde.
+- **Google Pay blockiert am**: Wann Google Pay die Blockierung gespeichert hat. Es kann ohne erneute Prüfung direkt zum Sperrhinweis zurückkehren, daher zeigt sich eine spätere Korrektur eventuell nicht. Das Löschen der Google Pay-Daten löst eine neue Prüfung aus, meldet dich dort aber ab. Diese Prüfung ist von der Wallet-Prüfung getrennt: Das Gerät kann attestiert und trotzdem blockiert sein.
 - **Schnellzugriff-Wallet**: ob Androids eigene Wallet-Verknüpfung, die auf dem Sperrbildschirm und im Ein/Aus-Menü, vorhanden ist. Sie ist von den beiden Apps oben getrennt.
 - **Für Zahlungen freigegeben**: ob Google diesem Gerät derzeit erlaubt, Zahlungskarten
   hinzuzufügen oder zu verwenden, mit einer Zählung, wie viele anfragende Apps zugelassen
@@ -193,7 +196,7 @@ funktioniert haben. Die Verbindungszeile ist das, was dir sagt, dass es funktion
 ### 6.5 Attestierungen
 
 Die Historie, welche Apps Play Integrity auf deinem Gerät angefordert haben: Symbol, Name, wann sie
-zuletzt gefragt haben und wie oft. Damit kannst du erkennen, ob eine bestimmte App auf Integrität
+zuletzt gefragt haben und wie viele Anfragen sie im aktuellen Zeitfenster gestellt haben. Damit kannst du erkennen, ob eine bestimmte App auf Integrität
 prüft oder nicht. Verwende das Suchfeld, um nach App-Name oder Paket zu filtern.
 
 ### 6.6 Aktualisierungen
@@ -201,15 +204,14 @@ prüft oder nicht. Verwende das Suchfeld, um nach App-Name oder Paket zu filtern
 *Nur WebUI-Modul.* VD Google hält das Modul über seinen Aktualisierungen-Tab aktuell. Es sucht nach
 einer neuen signierten Version und wendet sie an Ort und Stelle an, inkrementell, lädt nur die
 geänderten Dateien und zeigt einen Fortschritt, den du abbrechen kannst. Automatische Aktualisierungen sind standardmäßig aktiviert: Das Modul sucht beim Start des Geräts und beim Öffnen der WebUI danach und wendet an, was es findet. Beides kannst du in diesem Tab ausschalten. Dies ist der einzige Teil von VD Google, der das Netzwerk nutzt, und er empfängt
-stets nur seine eigenen signierten Updates, er sendet niemals etwas über dich. Die App (APK) hat
+stets nur seine eigenen signierten Updates (und auf einem Gerät ohne `curl` eine signierte Kopie dieses Download-Werkzeugs), er sendet niemals etwas über dich. Die App (APK) hat
 keinen solchen Tab, daher aktualisierst du sie wie jede installierte App.
 
 ## 7. Deinen Bericht exportieren
 
-Der Export schreibt einen **JSON**-Bericht mit deinem Geräte-, RCS-, Wallet- und
-Attestierungszustand. In der App schreibt das Speichern-Symbol ihn in eine Datei deiner Wahl, und das Teilen-Symbol sendet ihn an eine andere App. In der WebUI speichert das Export-Symbol ihn unter `Download/VDGoogle/`. Der Bericht enthält **keine
+Der Export schreibt einen **JSON**-Bericht mit deinem Geräte-, RCS- und Wallet-Zustand, einschließlich des Attestierungsergebnisses von Wallet. Die Apps im Tab Attestierungen und die Play-Protect-Zertifizierung sind nicht enthalten. In der App schreibt das Speichern-Symbol ihn in eine Datei deiner Wahl, und das Teilen-Symbol sendet ihn an eine andere App. In der WebUI speichert das Export-Symbol ihn unter `Download/VDGoogle/`. Der Bericht enthält **keine
 Telefonnummer, keine Anmeldedaten und keinen persönlichen Inhalt**: er wird bereinigt, bevor er
-geschrieben wird. Er enthält außerdem einen optionalen **Diagnose**-Abschnitt (Schemanamen, Zählwerte, Versionen
+geschrieben wird. Er enthält außerdem einen **Diagnose**-Abschnitt (Schemanamen, Zählwerte, Versionen
 und RCS-Feature-Flags, niemals deine Daten), der hilft, gerätespezifische Probleme zu beheben. Die App und die
 WebUI schreiben denselben Bericht.
 

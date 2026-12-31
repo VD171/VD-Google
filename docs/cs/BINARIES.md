@@ -142,8 +142,9 @@ zaznamenanými flagy a toolchainem a porovnejte výsledek s dodávanou binárkou
 
 Modul WebUI se během instalace kontroluje sám. Každý přibalený soubor se dodává vedle
 doprovodného souboru `.sha256` a `customize.sh` ověří každý z nich, než se dotkne systému. Pokud byl soubor poškozen nebo se `.zip` cestou ořízl, je flashování přerušeno s jasnou
-zprávou, místo aby se nainstaloval poškozený payload. Na vzácném zařízení, jehož shell
-nemá `sha256sum` rozumějící `-c`, se kontrola bezpečně přeskočí.
+zprávou, místo aby se nainstaloval poškozený payload. Pokud `sha256sum` v zařízení
+nerozumí `-c`, tato kontrola se přeskočí s upozorněním a přibalený `sqlite3` se i tak ověří
+proti svému zaznamenanému SHA-256.
 
 ## K čemu slouží
 
@@ -151,6 +152,8 @@ nemá `sha256sum` rozumějící `-c`, se kontrola bezpečně přeskočí.
 Nikdy se nepoužívá k zápisu do žádné z databází Google. Jeho jediným úkolem je nechat VD
 Google číst stejné hodnoty na každém zařízení. Jedinou další přibalenou binárkou je
 ověřovač `ed25519-mini` popsaný výše. Modul WebUI nese také `etc/vdgoogle_helper.dex`, malého pomocníka zkompilovaného z `VDGoogle/dex/` v tomto repozitáři při sestavení vydání, který slouží jen k zobrazení názvů a ikon aplikací v seznamu Atestace. Aplikace navíc nese dvě malé knihovny přibalené při sestavení APK: `libksusu.so`, zkompilovanou z `ksusu.c` v tomto repozitáři, a `libandroidx.graphics.path.so`, součást AndroidX od Googlu.
+
+Na zařízení bez `curl` si jej modul WebUI stáhne ze stejného zdroje aktualizací, když poprvé hledá aktualizace. Jeho podepsaný manifest a jeho SHA-256 se před použitím ověří a uloží se do `/data/adb/vdgoogle/vdlu/tools/`.
 
 <!-- doc-footer -->
 

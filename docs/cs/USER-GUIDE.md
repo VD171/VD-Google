@@ -84,7 +84,7 @@ vypadá.
 - **Root.** Data, která VD Google čte, žijí v chráněných, systémových oblastech Androidu,
   dosažitelných jen rootem. Funguje jakékoli moderní rootovací řešení: KernelSU, KernelSU
   Next, APatch nebo Magisk.
-- **Nulová telemetrie.** Aplikace nedeklaruje vůbec žádná oprávnění. WebUI přistupuje k síti jen pro stažení vlastních podepsaných aktualizací, nikdy pro odeslání vašich dat.
+- **Nulová telemetrie.** Aplikace nedeklaruje vůbec žádná oprávnění. WebUI přistupuje k síti jen pro stažení vlastních podepsaných aktualizací a na zařízení bez `curl` také podepsané kopie tohoto nástroje, nikdy pro odeslání vašich dat.
 
 ## 4. Aplikace nebo WebUI
 
@@ -108,7 +108,7 @@ váš správce root požádá. Pokud root odmítnete nebo zavřete, VD Google zo
 vysvětlující, proč je root potřeba, a nabídne nový pokus.
 
 **WebUI:** nainstalujte ZIP jako modul ve svém správci root a pak otevřete WebUI modulu
-ze správce. Čte hned, jakmile se otevře.
+ze správce. Každá záložka načte svá data, když ji otevřete.
 
 V aplikaci si můžete jazyk vybrat při prvním otevření a později jej změnit pomocí ikony ozubeného kola nahoře. WebUI se řídí jazykem systému a změnit jej můžete na záložce O aplikaci.
 
@@ -137,8 +137,8 @@ zařízení, s označeným pásmem.
 - **Příznak dostupnosti (v mezipaměti)**: příznak uložený v mezipaměti, který si
   aplikace pro zprávy drží pro vaše vlastní číslo. Může zůstat zastaralý i poté, co už RCS
   funguje, takže "Ne" zde neznamená, že je RCS vypnuté. Věřte řádku Připojení výše.
-- **Vaše číslo RCS**: číslo registrované pro RCS, ve výchozím stavu maskované. Klepnutím
-  na oko jej odhalíte.
+- **Vaše číslo RCS**: číslo registrované pro RCS, ve výchozím stavu maskované. Zobrazíte
+  jej klepnutím na oko (**Zobrazit** ve WebUI).
 - **Stav provisioningu (v mezipaměti)** a **Verze konfigurace**: interní hodnoty, které
   si aplikace pro zprávy drží. Mohou ukazovat 0, i když RCS funguje. Viz poznámka o
   operátorovi vs. backendu Google níže.
@@ -147,7 +147,7 @@ zařízení, s označeným pásmem.
 - **Příznak funkce (v mezipaměti)**: zda má aplikace pro zprávy zapnutou funkci RCS.
   Příznak je uložen v mezipaměti, takže se může zpožďovat.
 - **Oprávnění operátora**, **Přítomnost (UCE)**, **Služba IMS přítomna**: tyto
-  popisují cestu RCS *operátora* (síť IMS operátora). "Ne" nebo "0" zde je normální, když
+  popisují cestu RCS *operátora* (síť IMS operátora). "Ne" zde je normální, když
   vaše RCS běží přes vlastní backend Google místo přes operátora. Viz níže.
 - **Gemini**: zda je Gemini v Google Messages připraveno: **Magic Compose** (pomoc s
   psaním od Gemini), **AICore** (engine na zařízení, který pohání Gemini Nano) a **Chat
@@ -158,7 +158,7 @@ zařízení, s označeným pásmem.
 **RCS operátora vs. backend Google.** RCS se k vašemu telefonu dostává dvěma cestami.
 Jednou je RCS vašeho *operátora* přes jeho síť IMS, druhou je *vlastní backend Google*
 (Jibe), který funguje nad sítí, nezávisle na operátorovi. Pokud vaše RCS běží přes backend
-Google, jako u většiny lidí, pak jsou řádky na straně operátora (nárok operátora,
+Google, jako u většiny lidí, pak jsou řádky na straně operátora (oprávnění operátora,
 přítomnost/UCE, služba IMS, verze konfigurace) skutečně "Ne" nebo "0", a to je správně, ne
 zastaralá mezipaměť. Vaše RCS mohlo takto fungovat celé roky. Že funguje, vám říká řádek
 Připojení.
@@ -174,6 +174,10 @@ Připojení.
 - **Peněženka Google nainstalována**, **Google Pay nainstalováno**: kterou platební aplikaci
   máte. Google rozděluje platby mezi Google Wallet a Google Pay podle země, takže můžete
   mít jednu, druhou, nebo obě.
+- **Blokace Google Pay**: důvod, který aplikace Google Pay uložila, když toto zařízení
+  zablokovala. `ROOTED_DEVICE` znamená, že zařízení považuje za rootnuté. "-" znamená, že
+  není uložena žádná blokace, ne že zařízení bylo schváleno.
+- **Datum blokace Google Pay**: Kdy aplikace Google Pay blokaci uložila. Může se bez nové kontroly vrátit rovnou na obrazovku blokace, takže pozdější oprava se nemusí projevit. Vymazání dat Google Pay vyvolá novou kontrolu, ale odhlásí vás z aplikace. Tato kontrola je oddělená od kontroly Peněženky: zařízení může mít platnou atestaci a přesto být zablokované.
 - **Peněženka s rychlým přístupem**: zda je k dispozici vlastní zkratka peněženky Androidu, ta na zamykací obrazovce a v nabídce vypínače. Je oddělená od obou aplikací výše.
 - **Na seznamu povolených pro platby**: zda Google tomuto zařízení aktuálně
   umožňuje přidávat nebo používat platební karty, s počtem aplikací, které o to požádaly a
@@ -192,7 +196,7 @@ Připojení.
 ### 6.5 Atestace
 
 Historie toho, které aplikace na vašem zařízení vyžádaly Play Integrity: ikona, název,
-kdy se ptaly naposledy a kolikrát. To vám umožní poznat, zda daná aplikace kontroluje
+kdy se ptaly naposledy a kolik žádostí odeslaly v aktuálním okně. To vám umožní poznat, zda daná aplikace kontroluje
 integritu, nebo ne. Vyhledávacím polem filtrujte podle názvu aplikace nebo balíčku.
 
 ### 6.6 Aktualizace
@@ -200,16 +204,16 @@ integritu, nebo ne. Vyhledávacím polem filtrujte podle názvu aplikace nebo ba
 *Pouze modul WebUI.* VD Google udržuje modul aktuální ze své záložky Aktualizace. Hledá
 novou podepsanou verzi a aplikuje ji na místě, přírůstkově, stahuje jen soubory, které se
 změnily, a ukazuje průběh, který lze zrušit. Automatické aktualizace jsou ve výchozím stavu zapnuté: modul je hledá při startu zařízení a při otevření WebUI a nalezené použije. Obojí můžete v této záložce vypnout. Toto je jediná
-část VD Google, která používá síť, a vždy jen přijímá své vlastní podepsané aktualizace,
+část VD Google, která používá síť, a vždy jen přijímá své vlastní podepsané aktualizace (a na zařízení bez `curl` také podepsanou kopii tohoto nástroje pro stahování),
 nikdy o vás nic neodesílá. Aplikace (APK) žádnou takovou záložku nemá, takže ji aktualizujete
 jako každou nainstalovanou aplikaci.
 
 ## 7. Exportujte svůj report
 
-Export zapíše report ve formátu **JSON** se stavem vašeho zařízení, RCS, Wallet a
-atestací. V aplikaci jej ikona uložení zapíše do souboru, který zvolíte, a ikona sdílení jej odešle jiné aplikaci. Ve WebUI jej ikona exportu uloží do `Download/VDGoogle/`. Report neobsahuje **žádné telefonní
+Export zapíše report ve formátu **JSON** se stavem vašeho zařízení, RCS a Wallet
+včetně výsledku atestace Wallet. Aplikace ze záložky Atestace a certifikace Play Protect v něm nejsou. V aplikaci jej ikona uložení zapíše do souboru, který zvolíte, a ikona sdílení jej odešle jiné aplikaci. Ve WebUI jej ikona exportu uloží do `Download/VDGoogle/`. Report neobsahuje **žádné telefonní
 číslo, žádné přihlašovací údaje a žádný osobní obsah**: před zápisem se očistí. Obsahuje
-také volitelnou sekci **diagnostiky** (názvy schémat, počty, verze a příznaky funkcí RCS, nikdy vaše data),
+také sekci **diagnostiky** (názvy schémat, počty, verze a příznaky funkcí RCS, nikdy vaše data),
 která pomáhá řešit problémy specifické pro zařízení. Aplikace a WebUI zapisují stejný
 report.
 

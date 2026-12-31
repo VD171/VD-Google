@@ -69,7 +69,7 @@
     <string name="rcs_flag_unavailable">Marqué indisponible</string>
     <string name="rcs_flag_unavailable_m">Indique si le backend a marqué le RCS comme indisponible pour cette ligne.</string>
     <string name="rcs_entitlement">Autorisation opérateur</string>
-    <string name="rcs_entitlement_m">Indique si le service d\'autorisation de l\'opérateur qui autorise le RCS est activé. Une valeur de 0 ici est normale lorsque votre RCS passe par le propre backend de Google au lieu de votre opérateur.</string>
+    <string name="rcs_entitlement_m">Indique si le service d\'autorisation de l\'opérateur qui autorise le RCS est activé. Un Non ici est normal lorsque votre RCS passe par le propre backend de Google au lieu de votre opérateur.</string>
     <string name="rcs_uce">Présence (UCE)</string>
     <string name="rcs_uce_m">User Capability Exchange, qui permet à votre ligne d\'annoncer et de découvrir les capacités RCS. Une valeur Non ici est normale lorsque votre RCS passe par le propre backend de Google au lieu de votre opérateur.</string>
     <string name="rcs_ims_pkg">Service IMS présent</string>
@@ -113,6 +113,10 @@
     <string name="wallet_pkg_m">Indique si l\'application Google Wallet est installée sur cet appareil.</string>
     <string name="wallet_pay_pkg">Google Pay installé</string>
     <string name="wallet_pay_pkg_m">Indique si l\'application Google Pay est installée sur cet appareil. Google répartit les paiements entre Google Wallet et Google Pay selon le pays, vous pouvez donc avoir l\'une, l\'autre ou les deux.</string>
+    <string name="wallet_pay_block">Google Pay bloqué</string>
+    <string name="wallet_pay_block_m">La raison enregistrée par Google Pay lorsqu\'il a bloqué cet appareil. ROOTED_DEVICE signifie qu\'il considère l\'appareil comme rooté. Un \"-\" signifie qu\'aucun blocage n\'est enregistré, pas que l\'appareil a été approuvé.</string>
+    <string name="wallet_pay_block_time">Google Pay bloqué le</string>
+    <string name="wallet_pay_block_time_m">Le moment où Google Pay a enregistré le blocage. Il peut revenir directement à l\'écran de blocage sans revérifier, donc une correction ultérieure peut ne pas se voir. Effacer les données de Google Pay le fait revérifier, mais vous en déconnecte. Cette vérification est distincte de celle de Wallet : l\'appareil peut être attesté et rester bloqué.</string>
     <string name="wallet_quick_pkg">Portefeuille d\'accès rapide</string>
     <string name="wallet_quick_pkg_m">Indique si cet appareil dispose du Portefeuille d\'accès rapide intégré, le portefeuille de l\'écran de verrouillage et du menu d\'alimentation qui fait partie de l\'interface système d\'Android. Il est présent sur la plupart des appareils et est distinct des applications Google Wallet et Google Pay.</string>
     <string name="wallet_allowlist">Autorisé pour les paiements</string>
@@ -163,14 +167,14 @@
     <string name="about_seealso_vdinstaller_desc">Un installateur root par sideload sans friction pour les APK uniques, par lots et scindés, avec un commutateur pour le vérificateur Play Protect et l\'usurpation de la source d\'installation.</string>
     <string name="about_seealso_vdliveupdate_desc">Un moteur d\'auto-mise à jour incrémentale et sans flash, intégré aux modules KernelSU, APatch et Magisk.</string>
     <string name="about_seealso_vdmodules_desc">Le foyer et le catalogue de l\'écosystème Android de VD171.</string>
-    <string name="about_seealso_buildprop_desc">Un jeu de données d\'empreintes build.prop de Pixel.</string>
+    <string name="about_seealso_buildprop_desc">Un jeu de données d\'empreintes build.prop de Pixel (fork de @T3SL4).</string>
     <string name="about_seealso_mtprotostore_desc">Utilisez Telegram comme stockage d\'objets depuis un petit CLI Go.</string>
     <string name="about_developer">Développeur</string>
     <string name="about_source">Code source</string>
     <string name="about_license">Licence</string>
     <string name="about_contacts">Contacts</string>
     <string name="about_support">Assistance</string>
-    <string name="about_trademarks">VD Google est un projet indépendant et non officiel, qui n\'est ni affilié à Google LLC, ni approuvé ou parrainé par celle-ci. Google, Google Wallet, Google Play, Play Integrity et Android sont des marques de Google LLC.</string>
+    <string name="about_trademarks">VD Google est un projet indépendant et non officiel, qui n\'est ni affilié à Google LLC, ni approuvé ou parrainé par celle-ci. Google, Google Wallet, Google Pay, Google Play, Play Integrity et Android sont des marques de Google LLC.</string>
 
     <string name="action_close">Fermer</string>
     <string name="action_language">Langue</string>
@@ -183,6 +187,7 @@
     <string name="action_info">Infos</string>
     <string name="action_export">Exporter</string>
     <string name="export_warning">Le rapport contient les informations de votre appareil (opérateur, modèle, RCS, Wallet et état d\'attestation). Il ne va que là où vous l\'enregistrez ou le partagez. Toute application ayant accès au stockage peut lire une copie enregistrée, alors supprimez-la une fois terminé.</string>
+    <string name="export_failed">Impossible d\'enregistrer ou de partager le rapport.</string>
     <string name="action_save">Enregistrer</string>
     <string name="rcs_carrier">Opérateur</string>
     <string name="rcs_carrier_m">L\'opérateur mobile de votre ligne (nom et MCC/MNC).</string>

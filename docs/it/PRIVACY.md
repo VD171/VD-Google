@@ -37,7 +37,7 @@ esattamente cosa l'app fa e non fa con i tuoi dati, in termini chiari che puoi v
 - **Nessun permesso di internet viene concesso.** Il manifest dell'app non dichiara alcun
   permesso: né internet, né archiviazione, né contatti, niente. Non c'è nulla da
   consentire.
-- **Niente di ciò che legge viene memorizzato, inviato o trasmesso** fuori dal tuo dispositivo. Il modulo WebUI può scaricare i propri aggiornamenti firmati, ma non invia nulla su di te.
+- **Niente di ciò che legge viene memorizzato, inviato o trasmesso** fuori dal tuo dispositivo. Il modulo WebUI può scaricare i propri aggiornamenti firmati e, su un dispositivo senza `curl`, una copia firmata di questo strumento di download, ma non invia nulla su di te.
 - Ogni lettura avviene **localmente, tramite root**, e resta sul dispositivo.
 
 ## Perché ha bisogno di root invece dei permessi

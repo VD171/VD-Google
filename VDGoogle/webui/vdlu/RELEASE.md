@@ -33,16 +33,16 @@ the first-install and fallback path; VDLU is additive and never replaces it. The
 and keeps its zero-permission, offline reads.
 
 The private signing key stays with the release operator, never in the repo, on a device, or in CI
-(`VDLiveUpdate/keys/vd-2026.pem`, gitignored). Only the public half is embarked, as the RAW 32-byte
+(`key_id` `vd-2026`). Only the public half is embarked, as the RAW 32-byte
 `vd-2026.pub` in `webui/vdlu/keyring/`. On-device verification uses the embedded `ed25519-mini`
-(per-ABI under `webui/vdlu/verify/`), not openssl. Contract: `VDLiveUpdate/INTERFACES.md` §3/§6;
-architecture: `MODULO_VDLU.md` §12/§13.
+(per-ABI under `webui/vdlu/verify/`), not openssl. The engine is documented in the
+[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) repository.
 
 ## Prerequisites
 
 - `python3` and `openssl` (3.x) on the build host (the producer tools, not the device).
-- The private key `VD/Sources/VDLiveUpdate/keys/vd-2026.pem` (`key_id` `vd-2026`; its public half is
-  already embarked at `webui/vdlu/keyring/vd-2026.pub`). **PC-only, off-CI** (HARD).
+- The private signing key (`key_id` `vd-2026`; its public half is already embarked at
+  `webui/vdlu/keyring/vd-2026.pub`), kept offline by the release operator.
 - The exact tree the `.zip` ships: the WebUI stage `package.sh` builds. Pack the feed from that same tree
   so every published blob reverifies against what users flash. `vdlu-pack` already skips the flash-time
   scaffolding (`.vd/`, `*.sha256`, `META-INF/`, `customize.sh`, `vdlu/baseline.json`), so an unzip of the
@@ -51,7 +51,7 @@ architecture: `MODULO_VDLU.md` §12/§13.
 ## Steps (per release, after the `.zip` is built, on the PC)
 
 ```sh
-VDLU=../../../VDLiveUpdate            # VD/Sources/VDLiveUpdate
+VDLU=../../../VDLiveUpdate            # a checkout of the VDLiveUpdate repository
 OUT=./vdlu-feed                       # manifest.json + blobs/ land here
 VER=101801                            # module.prop versionCode (monotonic; hardened blocks downgrade)
 NAME=v1.18.1                          # module.prop versionName
@@ -64,7 +64,7 @@ rm -rf _shipped && mkdir _shipped && ( cd _shipped && unzip -q ../../../dist/VDG
     [--prev ./prev-feed/manifest.json]
 
 # 2. sign the manifest in place (ed25519; key_id must match the embarked pubkey).
-"$VDLU/producer/vdlu-sign" "$OUT/manifest.json" "$VDLU/keys/vd-2026.pem" vd-2026
+"$VDLU/producer/vdlu-sign" "$OUT/manifest.json" "$SIGNING_KEY" vd-2026
 ```
 
 The install seed (`vdlu/baseline.json`) is NOT produced here: `package.sh` already stamps a keyless,
@@ -79,7 +79,7 @@ Push `manifest.json` + `blobs/` to the orphan `vdlu-feed` branch of `VD171/VD-Mo
 dispatch the VD-Modules deploy and verify the feed is live:
 
 ```sh
-gh workflow run sync_build_deploy.yml --repo VD171/VD-Modules -f run_sync=Yes   # GITHUB_AUTORIZADO=1
+gh workflow run sync_build_deploy.yml --repo VD171/VD-Modules -f run_sync=Yes
 # VD-Modules side verifies: verify-live-feed.sh VD-Google 101801   (exit 0 is the proof)
 ```
 

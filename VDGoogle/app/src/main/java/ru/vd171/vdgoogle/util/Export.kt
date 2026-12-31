@@ -36,6 +36,7 @@ import ru.vd171.vdgoogle.BuildConfig
 import ru.vd171.vdgoogle.data.RcsData
 import ru.vd171.vdgoogle.data.RcsHealth
 import ru.vd171.vdgoogle.data.WalletData
+import java.util.Locale
 
 object Export {
 
@@ -87,7 +88,7 @@ object Export {
             },
         )
         root.put("version", BuildConfig.VERSION_NAME)
-        root.put("exportedAt", js(Fmt.tsMs(System.currentTimeMillis())))
+        root.put("exportedAt", js(Fmt.tsMs(System.currentTimeMillis(), Locale.US)))
         root.put(
             "device",
             JSONObject()
@@ -96,7 +97,7 @@ object Export {
                 .put("androidRelease", Build.VERSION.RELEASE)
                 .put("sdk", Build.VERSION.SDK_INT),
         )
-        root.put("timezone", Fmt.timezoneLabel())
+        root.put("timezone", Fmt.timezoneLabel(Locale.US))
 
         rcs?.let {
             val r = JSONObject()
@@ -105,7 +106,7 @@ object Export {
             r.put("rcsEnabled", jb(it.rcsEnabled))
             r.put("engineState", js(it.engineState))
             r.put("provisioningStatusPev2", jn(it.provStatusPev2))
-            r.put("transportRegistered", it.tachyonRegistered)
+            r.put("transportRegistered", it.tachyonRegistered ?: JSONObject.NULL)
             r.put("available", jb(it.available))
             r.put("state", jn(it.rcsState))
             r.put("configVersion", jn(it.mVersion))
@@ -117,15 +118,15 @@ object Export {
             r.put("carrierEntitlement", jb(it.entitlement))
             r.put("presenceUce", jb(it.uce))
             r.put("imsServicePresent", it.imsPkgPresent ?: JSONObject.NULL)
-            r.put("configUpdated", js(Fmt.tsSecs(it.cfgUpdSecs)))
+            r.put("configUpdated", js(Fmt.tsSecs(it.cfgUpdSecs, Locale.US)))
             r.put("configValidity", js(Fmt.durationSecs(it.cfgValiditySecs)))
-            r.put("tokenExpiration", js(Fmt.tsMs(it.tokenExpMs)))
-            r.put("lastProvisioning", js(Fmt.tsSecs(it.provLastSecs)))
-            r.put("nextProvisioning", js(Fmt.tsSecs(it.provNextSecs)))
-            r.put("lastRcsMessage", js(Fmt.tsMs(it.msgLastMs)))
-            r.put("capabilitiesRefreshed", js(Fmt.tsMs(it.capRefreshMs)))
-            r.put("fullSync", js(Fmt.tsMs(it.fullSyncMs)))
-            r.put("lastSync", js(Fmt.tsMs(it.lastSyncMs)))
+            r.put("tokenExpiration", js(Fmt.tsMs(it.tokenExpMs, Locale.US)))
+            r.put("lastProvisioning", js(Fmt.tsSecs(it.provLastSecs, Locale.US)))
+            r.put("nextProvisioning", js(Fmt.tsSecs(it.provNextSecs, Locale.US)))
+            r.put("lastRcsMessage", js(Fmt.tsMs(it.msgLastMs, Locale.US)))
+            r.put("capabilitiesRefreshed", js(Fmt.tsMs(it.capRefreshMs, Locale.US)))
+            r.put("fullSync", js(Fmt.tsMs(it.fullSyncMs, Locale.US)))
+            r.put("lastSync", js(Fmt.tsMs(it.lastSyncMs, Locale.US)))
             if (it.provConfig.isNotEmpty()) {
                 val prov = JSONObject()
                 for ((k, v) in it.provConfig) prov.put(k, jauto(v))
@@ -137,10 +138,12 @@ object Export {
         wallet?.let {
             val w = JSONObject()
             w.put("deviceAttested", jb(it.attested))
-            w.put("lastChecked", js(Fmt.tsMs(it.attestedTimeMs)))
+            w.put("lastChecked", js(Fmt.tsMs(it.attestedTimeMs, Locale.US)))
             w.put("nfcHardware", it.hasNfc)
             w.put("walletInstalled", it.walletPkgPresent ?: JSONObject.NULL)
             w.put("payInstalled", it.payPkgPresent ?: JSONObject.NULL)
+            w.put("payBlocked", js(it.payBlock))
+            w.put("payBlockedAt", js(if (it.payBlock != null) Fmt.tsSecs(it.payBlockTimeSecs, Locale.US) else null))
             w.put("quickAccessWallet", it.quickWalletPresent ?: JSONObject.NULL)
             w.put("paymentAppsAllowlisted", it.paymentApps.count { it.allowlisted })
             w.put("paymentAppsChecked", it.paymentApps.size)

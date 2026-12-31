@@ -43,6 +43,7 @@
     <string name="action_save">Save</string>
     <string name="action_export">Export</string>
     <string name="export_warning">The report holds your device details (carrier, model, RCS, Wallet and attestation state). It goes only where you save or share it. Any app with storage access can read a saved copy, so delete it once you are done.</string>
+    <string name="export_failed">Could not save or share the report.</string>
     <string name="action_language">Language</string>
     <string name="lang_title">Choose language</string>
     <string name="lang_system">System default</string>
@@ -80,7 +81,7 @@
     <string name="rcs_flag_unavailable">Marked unavailable</string>
     <string name="rcs_flag_unavailable_m">Whether the backend has flagged RCS as unavailable for this line.</string>
     <string name="rcs_entitlement">Carrier entitlement</string>
-    <string name="rcs_entitlement_m">Whether the carrier entitlement service that authorizes RCS is enabled. A value of 0 here is normal when your RCS runs through Google\'s own backend instead of your carrier.</string>
+    <string name="rcs_entitlement_m">Whether the carrier entitlement service that authorizes RCS is enabled. A No here is normal when your RCS runs through Google\'s own backend instead of your carrier.</string>
     <string name="rcs_uce">Presence (UCE)</string>
     <string name="rcs_uce_m">User Capability Exchange, which lets your line advertise and discover RCS capabilities. A value of No here is normal when your RCS runs through Google\'s own backend instead of your carrier.</string>
     <string name="rcs_ims_pkg">IMS service present</string>
@@ -124,6 +125,10 @@
     <string name="wallet_pkg_m">Whether the Google Wallet app is installed on this device.</string>
     <string name="wallet_pay_pkg">Google Pay installed</string>
     <string name="wallet_pay_pkg_m">Whether the Google Pay app is installed on this device. Google splits payments between Google Wallet and Google Pay by country, so you may have one, the other, or both.</string>
+    <string name="wallet_pay_block">Google Pay blocked</string>
+    <string name="wallet_pay_block_m">The reason Google Pay saved when it blocked this device. ROOTED_DEVICE means it considers the device rooted. A \"-\" means no block is saved, not that the device was approved.</string>
+    <string name="wallet_pay_block_time">Google Pay blocked on</string>
+    <string name="wallet_pay_block_time_m">When Google Pay saved the block. It can go straight back to the block screen without checking again, so a later fix may not show. Clearing Google Pay\'s data makes it check again, but signs you out of it. This check is separate from the Wallet one: the device can be attested and still be blocked.</string>
     <string name="wallet_quick_pkg">Quick Access Wallet</string>
     <string name="wallet_quick_pkg_m">Whether this device has the built-in Quick Access Wallet, the wallet on the lock screen and power menu that is part of Android\'s system UI. It is present on most devices and is separate from the Google Wallet and Google Pay apps.</string>
 
@@ -175,14 +180,14 @@
     <string name="about_seealso_vdinstaller_desc">A frictionless root sideload installer for single, batch and split APKs, with a Play Protect verifier toggle and install-source spoofing.</string>
     <string name="about_seealso_vdliveupdate_desc">A flashless, incremental self-update engine embedded into KernelSU, APatch and Magisk modules.</string>
     <string name="about_seealso_vdmodules_desc">The home and catalog of VD171\'s Android ecosystem.</string>
-    <string name="about_seealso_buildprop_desc">A dataset of Pixel build.prop fingerprints.</string>
+    <string name="about_seealso_buildprop_desc">A dataset of Pixel build.prop fingerprints (fork of @T3SL4).</string>
     <string name="about_seealso_mtprotostore_desc">Use Telegram as an object store from a tiny Go CLI.</string>
     <string name="about_developer">Developer</string>
     <string name="about_source">Source</string>
     <string name="about_license">License</string>
     <string name="about_contacts">Contacts</string>
     <string name="about_support">Support</string>
-    <string name="about_trademarks">VD Google is an independent, unofficial project, not affiliated with, endorsed by, or sponsored by Google LLC. Google, Google Wallet, Google Play, Play Integrity and Android are trademarks of Google LLC.</string>
+    <string name="about_trademarks">VD Google is an independent, unofficial project, not affiliated with, endorsed by, or sponsored by Google LLC. Google, Google Wallet, Google Pay, Google Play, Play Integrity and Android are trademarks of Google LLC.</string>
 
     <string name="rcs_carrier">Carrier</string>
     <string name="rcs_carrier_m">The mobile carrier for your line (name and MCC/MNC).</string>

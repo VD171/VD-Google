@@ -95,7 +95,7 @@ Trên thiết bị, module WebUI giữ trạng thái của nó dưới `/data/ad
 
 - `.job-*`: vùng làm việc tạm thời của một lần đọc chạy nền: đầu ra của nó và các bản sao của một cơ sở dữ liệu, được tách riêng để một truy vấn không bao giờ chạm vào tệp đang hoạt động. Mỗi lần đọc sẽ xóa phần của chính nó, và mọi phần còn sót lại từ một lần chạy bị gián đoạn đều được một lần đọc sau đó dọn sạch. Không có gì ở đây được giữ lại.
 - `actions.jsonl`: nhật ký cục bộ của các hành động (việc xóa bộ nhớ đệm của Google Wallet / Google Pay và mỗi lần xuất), mỗi hành động một dòng JSON, giới hạn ở 200 mục gần nhất. Nó không bao giờ rời khỏi thiết bị.
-- `vdlu/`: các thiết lập và trạng thái của việc tự cập nhật. Chúng nằm ngoài module, nên việc cài lại module không đặt lại chúng.
+- `vdlu/`: các thiết lập và trạng thái của việc tự cập nhật, cùng với công cụ tải xuống nếu phải tải về. Chúng nằm ngoài module, nên việc cài lại module không đặt lại chúng.
 
 Thay vào đó, ứng dụng giữ cùng những bản sao scratch tồn tại ngắn ngủi đó trong bộ nhớ đệm
 riêng của nó, và ghi nhật ký hành động của nó bên trong thư mục tệp riêng của chính nó.

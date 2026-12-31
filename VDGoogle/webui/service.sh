@@ -27,6 +27,22 @@ umask 022
 
 d="${0%/*}"; [ "$d" = "$0" ] && d="."; MODDIR="$(cd "$d" 2>/dev/null && pwd || echo "$d")"
 STATE_DIR=/data/adb/vdgoogle
+VDLU_DIR="$STATE_DIR/vdlu"
+
+vdlu_config() {
+  if [ ! -s "$VDLU_DIR/config" ] && [ -f "$MODDIR/vdlu/config.default" ]; then
+    mkdir -p "$VDLU_DIR"
+    cp -f "$MODDIR/vdlu/config.default" "$VDLU_DIR/config"
+    chmod 600 "$VDLU_DIR/config"
+  fi
+  if [ -s "$VDLU_DIR/config" ]; then
+    [ -n "$(tail -c 1 "$VDLU_DIR/config")" ] && echo >> "$VDLU_DIR/config"
+    for kv in source=https://vd171.github.io/VD-Modules/VD-Google channel=stable boot_retry_minutes=1440; do
+      grep -q "^${kv%%=*}=" "$VDLU_DIR/config" || echo "$kv" >> "$VDLU_DIR/config"
+    done
+  fi
+}
+[ "$1" != config ] || { vdlu_config; exit 0; }
 
 until [ "$(getprop sys.boot_completed)" = "1" ]; do sleep 2; done
 sleep 5
@@ -35,19 +51,8 @@ rmdir "$STATE_DIR/scratch" "$STATE_DIR/q" 2>/dev/null
 find "$STATE_DIR" -maxdepth 1 \( -name '.job-*' -o -name '.export-*' \) -exec rm -rf {} + 2>/dev/null
 find "$STATE_DIR" "$MODDIR" \( -type f -o -type d \) -perm /022 -exec chmod go-w {} + 2>/dev/null
 
-VDLU_DIR="$STATE_DIR/vdlu"
 if [ -f "$MODDIR/vdlu/update.sh" ]; then
-  if [ ! -f "$VDLU_DIR/config" ] && [ -f "$MODDIR/vdlu/config.default" ]; then
-    mkdir -p "$VDLU_DIR"
-    cp -f "$MODDIR/vdlu/config.default" "$VDLU_DIR/config"
-    chmod 600 "$VDLU_DIR/config"
-  fi
-  if [ -f "$VDLU_DIR/config" ]; then
-    [ -n "$(tail -c 1 "$VDLU_DIR/config")" ] && echo >> "$VDLU_DIR/config"
-    for kv in source=https://vd171.github.io/VD-Modules/VD-Google channel=stable boot_retry_minutes=1440; do
-      grep -q "^${kv%%=*}=" "$VDLU_DIR/config" || echo "$kv" >> "$VDLU_DIR/config"
-    done
-  fi
+  vdlu_config
   if grep '"reboot_pending":true' "$VDLU_DIR/journal.json" 2>/dev/null | grep -qv '"state":"ERROR"' \
      || grep -q '^auto_on_reboot=1' "$VDLU_DIR/config" 2>/dev/null; then
     setsid nohup sh -c '

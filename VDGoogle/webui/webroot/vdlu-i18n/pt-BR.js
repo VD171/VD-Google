@@ -31,6 +31,7 @@ window.VDLU_I18N_PT_BR = {
   bootstrapping: 'Preparando o atualizador…', bootstrapSub: 'download único do buscador',
   bootstrapFail: 'Não foi possível preparar o atualizador',
   silentUpdate: 'Atualização silenciosa', silentUpdateSub: 'Aplica as atualizações em segundo plano sem mostrar a barra de reinício.',
-  deferred: 'Download adiado', deferredSub: 'aguardando a rede permitida, retoma na próxima verificação', deferredBusy: 'o módulo está ocupado, retoma na próxima verificação',
+  deferred: 'Download adiado', deferredSub: 'aguardando a rede permitida, retoma na próxima verificação', deferredBusy: 'o módulo está ocupado, retoma na próxima verificação', deferredZip: 'um .zip deste módulo está à espera do reboot, reinicie primeiro',
+  oldEngine: 'O atualizador deste módulo é mais antigo do que esta tela, e só o .zip traz um novo. Instale o .zip atual uma vez e reinicie.',
   netPolicy: 'Rede', netAny: 'Wi-Fi e dados móveis', netWifi: 'Somente Wi-Fi', netMobile: 'Somente dados móveis'
 };

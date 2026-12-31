@@ -70,7 +70,7 @@ VD Google juga tidak melakukan spoof, menyembunyikan, atau memalsukan apa pun. I
 
 - **Android 8.0 (API 26) atau yang lebih baru.**
 - **Root.** Data yang dibaca VD Google berada di area Android yang terlindungi dan hanya-sistem, yang hanya dapat dijangkau dengan root. Solusi root modern apa pun bisa digunakan: KernelSU, KernelSU Next, APatch, atau Magisk.
-- **Nol telemetri.** Aplikasi tidak mendeklarasikan izin apa pun. WebUI mengakses jaringan hanya untuk mengambil pembaruan bertanda tangannya sendiri, tidak pernah untuk mengirim data Anda.
+- **Nol telemetri.** Aplikasi tidak mendeklarasikan izin apa pun. WebUI mengakses jaringan hanya untuk mengambil pembaruan bertanda tangannya sendiri dan, pada perangkat tanpa `curl`, salinan bertanda tangan dari alat itu, tidak pernah untuk mengirim data Anda.
 
 ## 4. Aplikasi atau WebUI
 
@@ -85,7 +85,7 @@ Pilih mana pun yang Anda sukai. Layar, kata-kata, dan laporan ekspornya identik 
 
 **Aplikasi:** pasang APK dan buka. Pertama kali, berikan root saat pengelola root Anda meminta. Jika Anda menolak atau mengabaikan root, VD Google menampilkan layar yang menjelaskan mengapa root diperlukan dan menawarkan untuk mencoba lagi.
 
-**WebUI:** flash ZIP sebagai modul di pengelola root Anda, lalu buka WebUI modul dari pengelola. Ia langsung membaca begitu dibuka.
+**WebUI:** flash ZIP sebagai modul di pengelola root Anda, lalu buka WebUI modul dari pengelola. Setiap tab membaca datanya saat Anda membukanya.
 
 Di aplikasi, Anda bisa memilih bahasa saat pertama kali membukanya dan mengubahnya nanti dari ikon roda gigi di bagian atas. WebUI mengikuti bahasa sistem Anda, dan Anda bisa mengubahnya di tab Tentang.
 
@@ -104,11 +104,11 @@ Ini adalah tab yang paling kaya. Stempel waktu selalu ditampilkan dalam zona wak
 - **Koneksi**: satu baris yang mengatakan kebenaran. Ia dihitung dari konfigurasi obrolan yang sebenarnya dan mesin provisioning, sehingga ia mengatakan Tersambung ketika RCS benar-benar bekerja pada nomor Anda, bahkan pada Android yang lebih baru tempat flag lama berbohong. **Saat ragu, percayai baris ini.**
 - **Operator**: operator seluler untuk nomor Anda (nama dan MCC/MNC), diambil dari SIM data Anda pada ponsel dual-SIM.
 - **Flag ketersediaan (di-cache)**: sebuah flag di-cache yang disimpan aplikasi perpesanan untuk nomor Anda sendiri. Ia bisa tetap usang setelah RCS sudah bekerja, jadi "Tidak" di sini tidak berarti RCS mati. Percayai baris Koneksi di atas.
-- **Nomor RCS Anda**: nomor yang terdaftar untuk RCS, disamarkan secara default. Ketuk ikon mata untuk menampilkannya.
-- **Status provisioning (di-cache)** dan **Versi konfigurasi**: nilai internal yang dijaga aplikasi perpesanan. Keduanya bisa terbaca 0 bahkan saat RCS bekerja. Lihat catatan tentang operator vs backend Google di bawah.
+- **Nomor RCS Anda**: nomor yang terdaftar untuk RCS, disamarkan secara default. Ketuk ikon mata (**Tampilkan** di WebUI) untuk melihatnya.
+- **Status provisioning (di-cache)** dan **Versi konfigurasi**: nilai internal yang dijaga aplikasi perpesanan. Keduanya bisa menampilkan 0 bahkan saat RCS bekerja. Lihat catatan tentang operator vs backend Google di bawah.
 - **Kontak yang mendukung RCS**: berapa banyak kontak Anda yang saat ini diketahui mendukung obrolan RCS.
 - **Flag fitur (di-cache)**: apakah aplikasi perpesanan mengaktifkan fitur RCS. Flag ini di-cache, jadi bisa tertinggal.
-- **Hak operator**, **Kehadiran (UCE)**, **Layanan IMS ada**: ini menggambarkan jalur RCS *operator* (jaringan IMS operator). "Tidak" atau "0" di sini normal ketika RCS Anda berjalan melalui backend Google sendiri alih-alih operator Anda. Lihat di bawah.
+- **Hak operator**, **Kehadiran (UCE)**, **Layanan IMS ada**: ini menggambarkan jalur RCS *operator* (jaringan IMS operator). "Tidak" di sini normal ketika RCS Anda berjalan melalui backend Google sendiri alih-alih operator Anda. Lihat di bawah.
 - **Gemini**: apakah Gemini di Google Messages sudah siap: **Magic Compose** (bantuan menulis Gemini), **AICore** (mesin di perangkat yang menjalankan Gemini Nano), dan **Chat Gemini**, yang dikirim melalui RCS sehingga membutuhkan RCS yang tersambung.
 - **Stempel waktu**: provisioning, sinkronisasi, pesan terakhir, kedaluwarsa token, dan lainnya.
 
@@ -119,6 +119,8 @@ Ini adalah tab yang paling kaya. Stempel waktu selalu ditampilkan dalam zona wak
 - **Perangkat teratestasi**: apakah Google menilai perangkat ini cukup asli dan aman untuk menyimpan kartu pembayaran. Ini adalah hasil terakhir yang disimpan Google di perangkat ini, sehingga bisa tertinggal dari aplikasi Wallet hingga Google memeriksa ulang. Jika hasil tersimpan tidak ada, VD Google menampilkan **Tidak diketahui** alih-alih "Tidak" yang menyesatkan.
 - **Terakhir diperiksa**: kapan pemeriksaan keamanan itu terakhir selesai.
 - **Google Wallet terpasang**, **Google Pay terpasang**: aplikasi pembayaran mana yang Anda miliki. Google membagi pembayaran antara Google Wallet dan Google Pay menurut negara, jadi Anda bisa memiliki salah satu, yang lain, atau keduanya.
+- **Google Pay diblokir**: alasan yang disimpan Google Pay saat memblokir perangkat ini. `ROOTED_DEVICE` berarti perangkat dianggap sudah di-root. Tanda "-" berarti tidak ada pemblokiran yang tersimpan, bukan berarti perangkat telah disetujui.
+- **Google Pay diblokir pada**: Kapan Google Pay menyimpan pemblokiran. Aplikasi bisa langsung kembali ke layar pemblokiran tanpa memeriksa ulang, sehingga perbaikan setelahnya mungkin tidak terlihat. Menghapus data Google Pay membuatnya memeriksa ulang, tetapi Anda akan keluar dari akun di aplikasi itu. Pemeriksaan ini terpisah dari pemeriksaan Wallet: perangkat bisa lulus atestasi dan tetap diblokir.
 - **Dompet Akses Cepat**: apakah pintasan dompet milik Android sendiri, yang ada di layar kunci dan di menu daya, tersedia. Ia terpisah dari kedua aplikasi di atas.
 - **Diizinkan untuk pembayaran**: apakah Google saat ini mengizinkan perangkat ini menambahkan atau menggunakan kartu pembayaran, beserta jumlah aplikasi yang meminta dan diizinkan. Ini diturunkan dari putusan pembayaran per-aplikasi yang Google simpan dalam cache di perangkat ini, sehingga bernilai **Tidak diketahui** hingga sebuah aplikasi meminta.
 - **Perangkat keras NFC**, **Layanan Wallet**, **Bayar dengan menempelkan**, **Kunci layar diterima**, **Kartu pernah ditambahkan**: bagian-bagian yang memungkinkan pembayaran nirsentuh.
@@ -130,15 +132,15 @@ Ini adalah tab yang paling kaya. Stempel waktu selalu ditampilkan dalam zona wak
 
 ### 6.5 Atestasi
 
-Riwayat aplikasi mana yang meminta Play Integrity di perangkat Anda: ikon, nama, kapan terakhir meminta, dan berapa kali. Ini memungkinkan Anda mengetahui apakah suatu aplikasi memeriksa integritas atau tidak. Gunakan kotak pencarian untuk menyaring berdasarkan nama aplikasi atau paket.
+Riwayat aplikasi mana yang meminta Play Integrity di perangkat Anda: ikon, nama, kapan terakhir meminta, dan berapa banyak permintaan yang dibuatnya dalam jendela saat ini. Ini memungkinkan Anda mengetahui apakah suatu aplikasi memeriksa integritas atau tidak. Gunakan kotak pencarian untuk menyaring berdasarkan nama aplikasi atau paket.
 
 ### 6.6 Pembaruan
 
-*Hanya modul WebUI.* VD Google menjaga modul tetap mutakhir dari tab Pembaruannya. Ia memeriksa versi bertanda tangan yang baru dan menerapkannya di tempat, secara bertahap, hanya mengambil berkas yang berubah dan menampilkan progres yang bisa Anda batalkan. Pembaruan otomatis aktif secara bawaan: modul memeriksanya saat perangkat menyala dan saat Anda membuka WebUI, lalu menerapkan yang ditemukan. Anda bisa mematikan masing-masing di tab ini. Ini satu-satunya bagian VD Google yang menggunakan jaringan, dan ia hanya pernah menerima pembaruan bertanda tangannya sendiri, tidak pernah mengirim apa pun tentang Anda. Aplikasi (APK) tidak memiliki tab seperti ini, jadi Anda memperbaruinya seperti aplikasi terpasang mana pun.
+*Hanya modul WebUI.* VD Google menjaga modul tetap mutakhir dari tab Pembaruannya. Ia memeriksa versi bertanda tangan yang baru dan menerapkannya di tempat, secara bertahap, hanya mengambil berkas yang berubah dan menampilkan progres yang bisa Anda batalkan. Pembaruan otomatis aktif secara bawaan: modul memeriksanya saat perangkat menyala dan saat Anda membuka WebUI, lalu menerapkan yang ditemukan. Anda bisa mematikan masing-masing di tab ini. Ini satu-satunya bagian VD Google yang menggunakan jaringan, dan ia hanya pernah menerima pembaruan bertanda tangannya sendiri (dan, pada perangkat tanpa `curl`, salinan bertanda tangan dari alat pengunduh itu), tidak pernah mengirim apa pun tentang Anda. Aplikasi (APK) tidak memiliki tab seperti ini, jadi Anda memperbaruinya seperti aplikasi terpasang mana pun.
 
 ## 7. Ekspor laporan Anda
 
-Ekspor menulis laporan **JSON** dengan status perangkat, RCS, Wallet, dan atestasi Anda. Di aplikasi, ikon simpan menulisnya ke berkas yang Anda pilih dan ikon bagikan mengirimnya ke aplikasi lain. Di WebUI, ikon ekspor menyimpannya ke `Download/VDGoogle/`. Laporan tidak memuat **nomor telepon, kredensial, dan konten pribadi apa pun**: ia dibersihkan sebelum ditulis. Ia juga menyertakan bagian **diagnostik** opsional (nama skema, jumlah, versi, dan flag fitur RCS, tidak pernah data Anda) yang membantu memecahkan masalah khusus perangkat. Aplikasi dan WebUI menulis laporan yang sama.
+Ekspor menulis laporan **JSON** dengan status perangkat, RCS, dan Wallet Anda, termasuk hasil atestasi Wallet. Aplikasi di tab Atestasi dan sertifikasi Play Protect tidak ada di dalamnya. Di aplikasi, ikon simpan menulisnya ke berkas yang Anda pilih dan ikon bagikan mengirimnya ke aplikasi lain. Di WebUI, ikon ekspor menyimpannya ke `Download/VDGoogle/`. Laporan tidak memuat **nomor telepon, kredensial, dan konten pribadi apa pun**: ia dibersihkan sebelum ditulis. Ia juga menyertakan bagian **diagnostik** (nama skema, jumlah, versi, dan flag fitur RCS, tidak pernah data Anda) yang membantu memecahkan masalah khusus perangkat. Aplikasi dan WebUI menulis laporan yang sama.
 
 ## 8. Tindakan yang mengubah status
 

@@ -101,7 +101,7 @@ On the device, the WebUI module keeps its state under `/data/adb/vdgoogle/`:
   is kept.
 - `actions.jsonl`: the local log of actions (the Google Wallet / Google Pay cache clear and each
   export), one JSON line each, capped to the last 200 entries. It never leaves the device.
-- `vdlu/`: the self-update settings and state. They sit outside the module, so
+- `vdlu/`: the self-update settings and state, plus the download tool if one had to be fetched. They sit outside the module, so
   reinstalling it does not reset them.
 
 The app keeps the same short-lived scratch copies in its own private cache instead, and

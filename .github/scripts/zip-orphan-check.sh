@@ -40,6 +40,12 @@
 # module zip with no companion at all makes the gate a no-op. A zip that is not a module (no module.prop at
 # its root) and carries no companion has nothing to check, and the output says so.
 #
+# The companions come first in a module zip (after customize.sh, module.prop, .vd/ and META-INF/). The on-device
+# unzip stops at the first corrupt entry and no manager checks its exit code: with the companions already out, every
+# file that did not make it is an orphan and the gate aborts. Pack in two steps, an entry keeps its first position:
+#   find . -name '*.sha256' | LC_ALL=C sort | { printf '%s\n' customize.sh .vd/sha256-gate.sh; cat; } | zip -q9 -X "$ZIP" -@
+#   zip -qr9 -X "$ZIP" .
+#
 # Usage: zip-orphan-check.sh <zip> [<zip>...]
 # Exit: 0 all zips clean (or no lister available, skip-safe) · 1 an orphan or an uncovered file · 2 bad usage.
 set -eu
@@ -60,11 +66,12 @@ if [ "${1:-}" = "--self-test" ]; then
 	want() { "$0" "$st/$1.zip" >/dev/null 2>&1 && _r=0 || _r=$?; [ "$_r" = "$2" ] || wrong="$wrong $1=$_r($2)"; }
 	mkdir -p "$st/d e"; echo x > "$st/d e/my file"; echo x > "$st/d e/my file.sha256"; echo id=x > "$st/module.prop"
 	( cd "$st" && zip -qr space.zip foo foo.sha256 "d e" && zip -q spaceorphan.zip foo foo.sha256 "d e/my file.sha256" \
-		&& zip -q uncovered.zip foo foo.sha256 module.prop && zip -q nocomp.zip foo module.prop && zip -q plain.zip foo )
-	want space 0; want spaceorphan 1; want uncovered 1; want nocomp 1; want plain 0
+		&& zip -q uncovered.zip foo foo.sha256 module.prop && zip -q nocomp.zip foo module.prop && zip -q plain.zip foo \
+		&& echo x > module.prop.sha256 && zip -q late.zip module.prop foo module.prop.sha256 foo.sha256 && zip -q first.zip module.prop foo.sha256 module.prop.sha256 foo )
+	want space 0; want spaceorphan 1; want uncovered 1; want nocomp 1; want plain 0; want late 1; want first 0
 	rm -rf "$st"
 	if [ "${_ok:-9}" = 0 ] && [ "${_bad:-9}" = 1 ] && [ -z "$wrong" ]; then
-		echo "SELF-TEST OK: clean zip passes (names with spaces too), orphan .sha256, uncovered file and a module zip without companions fail"; exit 0
+		echo "SELF-TEST OK: clean zip passes (names with spaces too), orphan .sha256, uncovered file, a module zip without companions and companions after the files fail"; exit 0
 	fi
 	echo "SELF-TEST FAIL: clean=$_ok (want 0), orphan=$_bad (want 1), wrong:${wrong:- none}"; exit 1
 fi
@@ -103,9 +110,10 @@ for zip; do
 	# Every `<path>.sha256` entry needs its `<path>` in the same zip, and every `<path>` its companion.
 	report=$(printf '%s\n' "$entries" | awk '
 		$0 == "" || /\/$/ { next }
-		{ e[++n] = $0; have[$0] = 1; if ($0 ~ /\.sha256$/) comps++; if ($0 == "module.prop") mod = 1 }
+		{ e[++n] = $0; have[$0] = 1; if ($0 ~ /\.sha256$/) last = n; else if (!first && $0 !~ /^(META-INF|\.vd)\// && $0 != "customize.sh" && $0 != "module.prop") first = n; if ($0 ~ /\.sha256$/) comps++; if ($0 == "module.prop") mod = 1 }
 		END {
 			if (!comps) { print (mod ? "NOCOMP" : "PLAIN"); exit }
+			if (mod && first && first < last) print "ORDER: " e[first] " comes before a .sha256 companion: a corrupt byte stops the extraction there, file and companion go missing together and the flash gate sees nothing wrong"
 			for (i = 1; i <= n; i++) {
 				if (e[i] ~ /\.sha256$/) { t = substr(e[i], 1, length(e[i]) - 7); if (!(t in have)) print "ORPHAN .sha256: " e[i] " (target " t " absent)" }
 				else if (!((e[i] ".sha256") in have)) print "UNCOVERED: " e[i] " (no .sha256 companion, the flash gate cannot check it)"

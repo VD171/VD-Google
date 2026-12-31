@@ -69,7 +69,7 @@
     <string name="rcs_flag_unavailable">Gemarkeerd als niet beschikbaar</string>
     <string name="rcs_flag_unavailable_m">Of het backend RCS als niet beschikbaar heeft gemarkeerd voor deze lijn.</string>
     <string name="rcs_entitlement">Providerrechten</string>
-    <string name="rcs_entitlement_m">Of de rechtendienst van de provider die RCS toestaat is ingeschakeld. De waarde 0 is hier normaal wanneer je RCS via Googles eigen backend loopt in plaats van via je provider.</string>
+    <string name="rcs_entitlement_m">Of de rechtendienst van de provider die RCS toestaat is ingeschakeld. Een Nee is hier normaal wanneer je RCS via Googles eigen backend loopt in plaats van via je provider.</string>
     <string name="rcs_uce">Aanwezigheid (UCE)</string>
     <string name="rcs_uce_m">User Capability Exchange, waarmee je lijn RCS-mogelijkheden kan aankondigen en ontdekken. De waarde Nee is hier normaal wanneer je RCS via Googles eigen backend loopt in plaats van via je provider.</string>
     <string name="rcs_ims_pkg">IMS-dienst aanwezig</string>
@@ -113,6 +113,10 @@
     <string name="wallet_pkg_m">Of de Google Wallet-app op dit toestel is geïnstalleerd.</string>
     <string name="wallet_pay_pkg">Google Pay geïnstalleerd</string>
     <string name="wallet_pay_pkg_m">Of de Google Pay-app op dit toestel is geïnstalleerd. Google verdeelt betalingen per land over Google Wallet en Google Pay, dus je hebt misschien de een, de ander of allebei.</string>
+    <string name="wallet_pay_block">Google Pay geblokkeerd</string>
+    <string name="wallet_pay_block_m">De reden die Google Pay heeft opgeslagen toen het dit apparaat blokkeerde. ROOTED_DEVICE betekent dat het apparaat als geroot wordt beschouwd. Een \"-\" betekent dat er geen blokkering is opgeslagen, niet dat het apparaat is goedgekeurd.</string>
+    <string name="wallet_pay_block_time">Google Pay geblokkeerd op</string>
+    <string name="wallet_pay_block_time_m">Wanneer Google Pay de blokkering heeft opgeslagen. De app kan zonder nieuwe controle direct teruggaan naar het blokkeringsscherm, dus een latere oplossing is mogelijk niet zichtbaar. Als je de gegevens van Google Pay wist, controleert de app opnieuw, maar word je er uitgelogd. Deze controle staat los van die van Wallet: het apparaat kan geattesteerd zijn en toch geblokkeerd.</string>
     <string name="wallet_quick_pkg">Portemonnee voor snelle toegang</string>
     <string name="wallet_quick_pkg_m">Of dit toestel de ingebouwde Portemonnee voor snelle toegang heeft, de portemonnee op het vergrendelscherm en in het aan/uitmenu die deel uitmaakt van de systeem-UI van Android. Die zit op de meeste toestellen en staat los van de apps Google Wallet en Google Pay.</string>
     <string name="wallet_allowlist">Toegelaten voor betalingen</string>
@@ -163,14 +167,14 @@
     <string name="about_seealso_vdinstaller_desc">Een moeiteloze root-sideload-installer voor losse, batch- en split-APK\'s, met een schakelaar voor de Play Protect-verifier en spoofing van de installatiebron.</string>
     <string name="about_seealso_vdliveupdate_desc">Een flashloze, incrementele zelfupdate-engine, ingebed in KernelSU-, APatch- en Magisk-modules.</string>
     <string name="about_seealso_vdmodules_desc">De thuisbasis en catalogus van het Android-ecosysteem van VD171.</string>
-    <string name="about_seealso_buildprop_desc">Een dataset met Pixel-build.prop-vingerafdrukken.</string>
+    <string name="about_seealso_buildprop_desc">Een dataset met Pixel-build.prop-vingerafdrukken (fork van @T3SL4).</string>
     <string name="about_seealso_mtprotostore_desc">Gebruik Telegram als objectopslag vanuit een kleine Go-CLI.</string>
     <string name="about_developer">Ontwikkelaar</string>
     <string name="about_source">Broncode</string>
     <string name="about_license">Licentie</string>
     <string name="about_contacts">Contacten</string>
     <string name="about_support">Ondersteuning</string>
-    <string name="about_trademarks">VD Google is een onafhankelijk, niet-officieel project dat niet is gelieerd aan, onderschreven door of gesponsord door Google LLC. Google, Google Wallet, Google Play, Play Integrity en Android zijn handelsmerken van Google LLC.</string>
+    <string name="about_trademarks">VD Google is een onafhankelijk, niet-officieel project dat niet is gelieerd aan, onderschreven door of gesponsord door Google LLC. Google, Google Wallet, Google Pay, Google Play, Play Integrity en Android zijn handelsmerken van Google LLC.</string>
 
     <string name="action_close">Sluiten</string>
     <string name="action_language">Taal</string>
@@ -183,6 +187,7 @@
     <string name="action_info">Info</string>
     <string name="action_export">Exporteren</string>
     <string name="export_warning">Het rapport bevat de gegevens van je toestel (provider, model, RCS, Wallet en attestatiestatus). Het gaat alleen naar de plek waar je het opslaat of deelt. Elke app met toegang tot de opslag kan een opgeslagen kopie lezen, dus verwijder die zodra je klaar bent.</string>
+    <string name="export_failed">Het rapport kon niet worden opgeslagen of gedeeld.</string>
     <string name="action_save">Opslaan</string>
     <string name="rcs_carrier">Provider</string>
     <string name="rcs_carrier_m">De mobiele provider van je lijn (naam en MCC/MNC).</string>

@@ -106,11 +106,13 @@ Setiap hash harus cocok dengan daftar di atas, dan salinan `sqlite3` aplikasi da
 
 ## Integritas saat flash
 
-Modul WebUI memeriksa dirinya sendiri selama pemasangan. Setiap berkas yang disertakan dikirim di samping sebuah pendamping `.sha256`, dan `customize.sh` memverifikasi masing-masing sebelum menyentuh sistem. Jika sebuah berkas rusak atau `.zip`-nya terpotong saat transit, flash dibatalkan dengan pesan yang jelas alih-alih memasang payload yang rusak. Pemeriksaan ini dilewati dengan aman pada perangkat langka yang shell-nya tidak memiliki `sha256sum` yang memahami `-c`.
+Modul WebUI memeriksa dirinya sendiri selama pemasangan. Setiap berkas yang disertakan dikirim di samping sebuah pendamping `.sha256`, dan `customize.sh` memverifikasi masing-masing sebelum menyentuh sistem. Jika sebuah berkas rusak atau `.zip`-nya terpotong saat transit, flash dibatalkan dengan pesan yang jelas alih-alih memasang payload yang rusak. Jika `sha256sum` di perangkat tidak memahami `-c`, pemeriksaan ini dilewati dengan pemberitahuan, dan `sqlite3` yang disertakan tetap diperiksa terhadap SHA-256 yang tercatat untuknya.
 
 ## Untuk apa ia digunakan
 
 `sqlite3` dijalankan sebagai root, terhadap salinan basis data yang disisihkan, murni untuk **membaca**. Ia tidak pernah digunakan untuk menulis ke basis data Google mana pun. Satu-satunya tugasnya adalah membiarkan VD Google membaca nilai yang sama di setiap perangkat. Satu-satunya biner lain yang disertakan adalah pemverifikasi `ed25519-mini` yang dijelaskan di atas. Modul WebUI juga membawa `etc/vdgoogle_helper.dex`, sebuah helper kecil yang dikompilasi dari `VDGoogle/dex/` di repositori ini saat rilis dibangun, dan hanya dipakai untuk menampilkan nama dan ikon aplikasi di daftar Atestasi. Aplikasi juga membawa dua pustaka kecil yang disertakan saat APK dibangun: `libksusu.so`, dikompilasi dari `ksusu.c` di repositori ini, dan `libandroidx.graphics.path.so`, bagian dari AndroidX milik Google.
+
+Pada perangkat tanpa `curl`, modul WebUI mengunduhnya dari origin pembaruan yang sama saat pertama kali memeriksa pembaruan. Manifes bertanda tangan dan SHA-256-nya diverifikasi sebelum dipakai, dan alat itu disimpan di `/data/adb/vdgoogle/vdlu/tools/`.
 
 <!-- doc-footer -->
 

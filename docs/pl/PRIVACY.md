@@ -38,7 +38,7 @@ możesz zweryfikować.
 - **Nie jest przyznawane żadne uprawnienie internetowe.** Manifest aplikacji nie deklaruje
   żadnych uprawnień: ani internetu, ani pamięci, ani kontaktów, niczego. Nie ma czego
   zezwalać.
-- **Nic z tego, co czytasz, nie jest przechowywane, wysyłane ani przesyłane** poza twoje urządzenie. Moduł WebUI może pobierać własne podpisane aktualizacje, ale nie wysyła nic o tobie.
+- **Nic z tego, co czytasz, nie jest przechowywane, wysyłane ani przesyłane** poza twoje urządzenie. Moduł WebUI może pobierać własne podpisane aktualizacje, a na urządzeniu bez `curl` także podpisaną kopię tego narzędzia do pobierania, ale nie wysyła nic o tobie.
 - Każdy odczyt odbywa się **lokalnie, przez roota**, i pozostaje na urządzeniu.
 
 ## Dlaczego potrzebuje roota zamiast uprawnień

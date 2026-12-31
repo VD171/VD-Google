@@ -80,7 +80,7 @@ Her iki durumda da root gereklidir.
 Hattınız için RCS'nin kullanılabilir olup olmadığı, RCS numaranız, RCS durumu, yapılandırma sürümü, kişilerinizden kaçının RCS desteklediği, operatör yetkisi, mevcudiyet (UCE) ve ilgili zaman damgaları (sağlama, eşitleme, son mesaj, jeton sona ermesi ve daha fazlası). Ayrıca Google Messages'taki Gemini'nin hazır olup olmadığını da gösterir: Magic Compose (Gemini'nin yazma yardımı), cihazdaki yapay zekâ motoru (Gemini Nano'yu çalıştıran AICore) ve RCS üzerinden sunulan Gemini sohbeti.
 
 ### Google Wallet ve Google Pay
-Hangi ödeme uygulamasının yüklü olduğu, Google Wallet mı yoksa Google Pay mi (Google, ödemeleri ülkeye göre ikisi arasında paylaştırır), cihazınızın ödemeler için tasdikli ve izin listesinde olup olmadığı, NFC donanımı olup olmadığı, ödeme hizmeti ve dokunarak ödeme durumu, ekran kilidinizin kabul edilip edilmediği ve hiç kart eklenip eklenmediği.
+Hangi ödeme uygulamasının yüklü olduğu, Google Wallet mı yoksa Google Pay mi (Google, ödemeleri ülkeye göre ikisi arasında paylaştırır), cihazınızın ödemeler için tasdikli ve izin listesinde olup olmadığı, NFC donanımı olup olmadığı, ödeme hizmeti ve dokunarak ödeme durumu, ekran kilidinizin kabul edilip edilmediği ve hiç kart eklenip eklenmediği. Google Pay cihazı engellediyse kaydettiği neden de gösterilir.
 
 ### DroidGuard
 Google Play'in bu cihazı sertifikalı olarak tanıyıp tanımadığı. Play Store'da gösterilen Play Protect sertifikasıdır. Bu cihazın Play Integrity ve DroidGuard için önbelleğe aldığı tasdikler. Gösterilen saat, her birinin sona erdiği zamandır.
@@ -92,7 +92,7 @@ Her öğe, gerçekte ne anlama geldiğini sade bir dille anlatan kısa bir açı
 
 ## Gizlilik: telemetri yok
 
-VD Google uygulaması **hiçbir izin** tanımlamaz, internet erişimi bile, okuduğu hiçbir şey cihazınızdan asla çıkmaz: telemetri yok, analitik yok. Bunu manifestte ve kaynak kodunda doğrulayabilirsiniz. WebUI modülü kendi imzalı güncellemelerini ağ üzerinden indirebilir, gönderdiği tek şey kendi yeni sürümü için bir istektir.
+VD Google uygulaması **hiçbir izin** tanımlamaz, internet erişimi bile, okuduğu hiçbir şey cihazınızdan asla çıkmaz: telemetri yok, analitik yok. Bunu manifestte ve kaynak kodunda doğrulayabilirsiniz. WebUI modülü ağ üzerinden kendi imzalı güncellemelerini ve `curl` bulunmayan bir cihazda bu indirme aracının imzalı bir kopyasını indirebilir. Gönderdiği tek şey bu dosyalar için yapılan isteklerdir.
 
 ## Gereksinimler
 

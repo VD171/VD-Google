@@ -39,8 +39,8 @@ VD Google'a gösterdiğiniz ilgi için teşekkürler. Katkılar memnuniyetle kar
   etiketlenir, eksik bir değer Unknown'dır. Bir okumayı daha hoş görünsün diye
   yumuşatmayın.
 - **Gizlilik mutlaktır.** Uygulama hiçbir izin beyan etmez ve yalnızca cihaz üzerinde okur.
-  WebUI ağa tek bir şey için ulaşır, kendi imzalı güncellemelerini getirmek için, ki bunları
-  alır ve asla göndermez. Böyle tutun: uygulamaya asla bir izin eklemeyin, asla telemetri
+  WebUI ağa tek bir şey için ulaşır, kendi imzalı güncellemelerini ve
+  `curl` bulunmayan bir cihazda bu aracın imzalı bir kopyasını getirmek için. Böyle tutun: uygulamaya asla bir izin eklemeyin, asla telemetri
   eklemeyin ve kullanıcı hakkında hiçbir şeyi asla cihazdan dışarı göndermeyin.
 - **Uygulama ve WebUI aynıdır.** Gösterilen şeye ya da dışa aktarılan rapora yapılan
   herhangi bir değişiklik, aynı ifadelerle her ikisinde de yer almalıdır. Asla ayrışmamalıdırlar.

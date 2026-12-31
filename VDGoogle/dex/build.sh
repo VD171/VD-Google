@@ -29,10 +29,10 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SDK="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-$HOME/Android/Sdk}}"
-AJ="$(ls -d "$SDK"/platforms/android-*/android.jar 2>/dev/null | sort -V | tail -1)"
-D8="$(ls -d "$SDK"/build-tools/*/d8 2>/dev/null | sort -V | tail -1)"
-[ -f "$AJ" ] || { echo "android.jar not found under $SDK/platforms" >&2; exit 1; }
-[ -x "$D8" ] || { echo "d8 not found under $SDK/build-tools" >&2; exit 1; }
+AJ="$SDK/platforms/android-35/android.jar"
+D8="$SDK/build-tools/35.0.1/d8"
+[ -f "$AJ" ] || { echo "platforms;android-35 not found under $SDK" >&2; exit 1; }
+[ -x "$D8" ] || { echo "build-tools;35.0.1 not found under $SDK" >&2; exit 1; }
 
 OUT="$ROOT/dex/out"; rm -rf "$OUT"; mkdir -p "$OUT" "$ROOT/webui/etc"
 # shellcheck disable=SC2046

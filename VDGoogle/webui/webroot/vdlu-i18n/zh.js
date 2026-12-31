@@ -25,8 +25,9 @@ window.VDLU_I18N_ZH = {
   savedToast: '已保存', saveFail: '保存失败', sourceSaved: '来源已保存',
   bootstrapping: '正在准备更新程序…', bootstrapSub: '一次性下载所需的下载工具', bootstrapFail: '无法准备更新程序',
   searching: '正在搜索…', upToDate: '已是最新', nothingNew: '没有新内容',
-  ahead: '比订阅源更新', aheadSub: '你的版本比已发布的更新更新', silentUpdate: '静默更新', silentUpdateSub: '在后台应用更新，不显示重启栏。',
-  deferred: '已推迟下载', deferredSub: '正在等待允许的网络，将在下次检查时恢复', deferredBusy: '模块正忙，将在下次检查时恢复',
+  ahead: '已领先于订阅源', aheadSub: '你的版本高于已发布的版本', silentUpdate: '静默更新', silentUpdateSub: '在后台应用更新，不显示重启栏。',
+  deferred: '已推迟下载', deferredSub: '正在等待允许的网络，将在下次检查时恢复', deferredBusy: '模块正忙，将在下次检查时恢复', deferredZip: '此模块的一个 .zip 正在等待重启，请先重启',
+  oldEngine: '此模块的更新程序比此界面旧，只有 .zip 才会带来新版本。请安装一次当前的 .zip 并重启。',
   updateAvail: '有可用更新', install: '安装', fileOne: '个文件', fileFew: '个文件', fileMany: '个文件',
   requiresReboot: '需要重启', checkFail: '检查失败', offline: '离线', busy: '检查已在进行中', ksuUnavailable: 'KSU API 不可用',
   pendingUpdate: '待处理的更新', notNow: '暂不', srcPlaceholder: 'https://…/<模块>'

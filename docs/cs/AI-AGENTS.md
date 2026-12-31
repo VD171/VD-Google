@@ -50,10 +50,10 @@ Export je jediný objekt JSON s těmito klíči nejvyšší úrovně:
 - `rcsConnected`, `walletAttested`, `paymentAllowlisted`: hlavní verdikty jako prosté true nebo false, nebo null, když zařízení nedává odpověď, aby agent přečetl odpověď, aniž by ji odvozoval z detailů níže.
 - `device`: výrobce, model, verze Androidu a úroveň SDK.
 - `rcs`: dostupnost, stav, verze konfigurace, kompatibilní kontakty, oprávnění operátora, přítomnost (UCE) a související časové značky.
-- `wallet`: která platební aplikace je nainstalována (Google Wallet a Google Pay), atestace plateb, souhrn seznamu povolených pro platby (kolik aplikací, které požádaly Google o platební verdikt na tomto zařízení, bylo povoleno), hardware NFC, stav bezkontaktní platby, přijetí zámku obrazovky a zda byla někdy přidána karta.
+- `wallet`: která platební aplikace je nainstalována (Google Wallet a Google Pay), atestace plateb, souhrn seznamu povolených pro platby (kolik aplikací, které požádaly Google o platební verdikt na tomto zařízení, bylo povoleno), hardware NFC, stav bezkontaktní platby, přijetí zámku obrazovky a zda byla někdy přidána karta. Ukazuje také důvod, který aplikace Google Pay uložila, pokud zařízení zablokovala.
 - `diagnostics`: sekce vlastní kontroly, určená pro hlášení chyb.
 
-Export neobsahuje **žádné osobní údaje**: žádné telefonní číslo, žádné přihlašovací údaje, žádný obsah zpráv, žádné jméno kontaktu. Každá hodnota je poctivé čtení, skutečné ne zůstává ne, zastaralá mezipaměť je označena jako z mezipaměti, chybějící hodnota je Neznámá.
+Export neobsahuje **žádné osobní údaje**: žádné telefonní číslo, žádné přihlašovací údaje, žádný obsah zpráv, žádné jméno kontaktu. Každá hodnota je poctivé čtení: skutečná záporná hodnota zůstává `false` a chybějící hodnota je `null`. `available`, `state` a `featureEnabled` jsou příznaky, které Google ukládá do mezipaměti a které se mohou zpožďovat, proto věřte `rcsConnected`.
 
 ## Jen pro čtení, s jednou zaznamenanou akcí
 
@@ -61,7 +61,7 @@ VD Google čte. Jedinou výjimkou je sanitizační akce (vymazání výsledku at
 
 ## Soubor, nikoli síťová služba
 
-VD Google nevystavuje žádné síťové API ani socket pro vaše data: aplikace nedeklaruje vůbec žádná oprávnění a WebUI přistupuje k síti jen pro vlastní podepsané aktualizace. Agent konzumuje **soubor exportu**, nevolá žádnou službu. To je záruka soukromí, zachovaná i při automatizaci.
+VD Google nevystavuje žádné síťové API ani socket pro vaše data: aplikace nedeklaruje vůbec žádná oprávnění a WebUI přistupuje k síti jen pro vlastní podepsané aktualizace a na zařízení bez `curl` také pro podepsanou kopii tohoto nástroje. Agent konzumuje **soubor exportu**, nevolá žádnou službu. To je záruka soukromí, zachovaná i při automatizaci.
 
 <!-- doc-footer -->
 

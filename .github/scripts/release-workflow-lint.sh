@@ -108,8 +108,19 @@ if [ "${1:-}" = "--self-test" ]; then
 	mk cmtjobs "on:   # triggers\n  schedule:\n    - cron: '0 0 * * *'\njobs:   # all of them\n  release:   # nightly\n${_pub}"
 	mk crlf    "on:\r\n  schedule:\r\n    - cron: '0 0 * * *'\r\njobs:\r\n  release:\r\n    runs-on: ubuntu-latest\r\n    steps:\r\n      - uses: softprops/action-gh-release@v2\r\n"
 	mk tagpush "on:\n  push:\n    tags: ['v*']\njobs:\n  release:\n${_pub}"
+	mk notdisp "on:\n  push:\n    branches: [main]\n  workflow_dispatch:\njobs:\n  release:\n    if: github.event_name != 'workflow_dispatch'\n${_pub}"
+	mk isdisp  "on:\n  push:\n    branches: [main]\n  workflow_dispatch:\njobs:\n  release:\n    if: github.event_name == 'workflow_dispatch'\n${_pub}"
+	mk cmtseed "on:\n  workflow_dispatch:\njobs:\n  release:\n    # baseline.json is seeded somewhere else\n${_pub}"; mkdir -p "$_st/cmtseed/module/vdlu"
+	mk tagstep "on:\n  workflow_dispatch:\njobs:\n  release:\n    runs-on: ubuntu-latest\n    steps:\n      - run: |\n          git add module.prop\n          git commit -m v1\n          git push origin HEAD:refs/tags/v1\n      - uses: softprops/action-gh-release@v2\n        with:\n          body_path: s.md\n"
+	mk tagboth "on:\n  workflow_dispatch:\njobs:\n  release:\n    runs-on: ubuntu-latest\n    steps:\n      - run: |\n          git add module.prop\n          git commit -m v1\n          git push origin HEAD:main HEAD:refs/tags/v1\n      - uses: softprops/action-gh-release@v2\n        with:\n          body_path: s.md\n"
+	mk tagand "on:\n  workflow_dispatch:\njobs:\n  release:\n    runs-on: ubuntu-latest\n    steps:\n      - run: |\n          git add module.prop\n          git commit -m v1\n          git push origin HEAD:main && git push origin HEAD:refs/tags/v1\n      - uses: softprops/action-gh-release@v2\n        with:\n          body_path: s.md\n"
+	mk mypat   "on:\n  workflow_dispatch:\njobs:\n  release:\n${_pub}          token: \${{ secrets.MY_PAT }}\n"
 	_alt=""
-	for _k in qdraft qnotes barepush cmtjobs crlf; do "$0" "$_st/$_k" >/dev/null 2>&1 && _alt="$_alt $_k"; done
+	"$0" "$_st/mypat" 2>&1 | grep -q '^WARN.*non-GITHUB_TOKEN' || _alt="$_alt mypat"
+	"$0" "$_st/isdisp" >/dev/null 2>&1 || _alt="$_alt isdisp"
+	"$0" "$_st/tagstep" >/dev/null 2>&1 || _alt="$_alt tagstep"
+	for _t in tagboth tagand; do "$0" "$_st/$_t" >/dev/null 2>&1 && _alt="$_alt $_t"; done
+	for _k in notdisp cmtseed qdraft qnotes barepush cmtjobs crlf; do "$0" "$_st/$_k" >/dev/null 2>&1 && _alt="$_alt $_k"; done
 	"$0" "$_st/tagpush" >/dev/null 2>&1 || _alt="$_alt tagpush"
 	"$0" "$_st/ok"    >/dev/null 2>&1; _ok=$?
 	"$0" "$_st/notes" >/dev/null 2>&1; _notes=$?
@@ -156,7 +167,7 @@ wf_seeds_baseline() {
     case " $_seen " in *" $_f "*) continue ;; esac
     _seen="$_seen $_f"
     [ -f "$_f" ] || continue
-    grep -qiE 'baseline\.json|seed_baseline' "$_f" && return 0
+    grep -vE '^[[:space:]]*#' "$_f" | sed 's/[[:space:]]#.*$//' | grep -qiE 'baseline\.json|seed_baseline' && return 0    # a comment seeds nothing
     for _s in $(grep -oE '[._/A-Za-z0-9-]+\.sh' "$_f" 2>/dev/null | sort -u); do
       for _cand in "$root/$_s" "$(dirname "$_f")/$_s" "$_s"; do
         [ -f "$_cand" ] && { _queue=$(printf '%s\n%s' "$_queue" "$_cand"); break; }
@@ -212,7 +223,7 @@ for wf in "$wfdir"/*.y*ml; do
   fi
 
   # -- non-GITHUB_TOKEN as a token (keep) --
-  if grep -niE 'token:[[:space:]]*\$\{\{[[:space:]]*secrets\.(GH_|PAT|TOKEN_)' "$wf" >/dev/null 2>&1; then
+  if grep -vE '^[[:space:]]*#' "$wf" | grep -iE 'token"?:[[:space:]]*["'"'"']?\$\{\{[[:space:]]*secrets\.' | grep -qvE 'secrets\.GITHUB_TOKEN[^A-Za-z0-9_]'; then
     echo "WARN $base: a non-GITHUB_TOKEN secret appears as a token -- verify the release step uses \${{ secrets.GITHUB_TOKEN }} so author=github-actions[bot]"
   fi
 
@@ -261,13 +272,29 @@ for wf in "$wfdir"/*.y*ml; do
 
   # -- checks A and B: walk jobs/steps in order --
   findings=$(awk -v wf="$base" -v ongate="$on_gate" -v allowauto="$allowauto" '
+    # does any git push here move a branch? One whose every refspec is a tag does not
+    function moves_branch(b,   n, i, k, m, t, s, w, pos, tags, other) {
+      gsub(/\\\n/, " ", b); n = split(b, s, /\n|&&|\|\||;/)
+      for (i = 1; i <= n; i++) {
+        if (s[i] !~ /git[ \t]+push/) continue
+        t = s[i]; sub(/.*git[ \t]+push/, "", t); gsub(/["\047]/, "", t); m = split(t, w, /[ \t]+/); pos = tags = other = 0
+        for (k = 1; k <= m; k++) {
+          if (w[k] == "" || w[k] ~ /^-/) continue
+          if (w[k] ~ /^([0-9]*[<>|#])/) break
+          if (++pos == 1) continue                    # the remote
+          if (w[k] ~ /refs\/tags\//) tags++; else other++
+        }
+        if (!tags || other) return 1
+      }
+      return 0
+    }
     function flush(   isPub, isCP, isBump, gated) {
       if (!have) return
       isPub = 0
       if (buf ~ /gh[ \t]+release[ \t]+(create|edit)/) isPub = 1
       if (buf ~ /action-gh-release/)                  isPub = 1
       if (buf ~ /ncipollo\/release-action/)           isPub = 1
-      isCP = (buf ~ /git[ \t]+commit/) && (buf ~ /git[ \t]+push/)
+      isCP = (buf ~ /git[ \t]+commit/) && moves_branch(buf)    # a tag on the version commit moves no branch
       isBump = 0
       if (buf ~ /module\.prop/) isBump = 1            # version source / bump signals
       if (buf ~ /version\.sh/)  isBump = 1
@@ -285,6 +312,7 @@ for wf in "$wfdir"/*.y*ml; do
         }
         gated = (ongate == "yes")
         if (sif ~ /inputs\./ || jif ~ /inputs\./) gated = 1          # input-conditioned publish
+        gsub(/!=[ \t]*.workflow_dispatch/, "", sif); gsub(/!=[ \t]*.workflow_dispatch/, "", jif)    # "any event but the dispatch" is no gate
         if (sif ~ /refs\/tags|ref_type|workflow_dispatch/) gated = 1 # tag/dispatch-conditioned step
         if (jif ~ /refs\/tags|ref_type|workflow_dispatch/) gated = 1 # or at the job level
         if (!gated && allowauto != "1") {

@@ -39,8 +39,8 @@ how-to for someone who wants to fake the same values.
 1. **Read the truth.** Show what Google's own apps already recorded, explain it, and
    never invent a value. When the device holds no answer, say Unknown.
 2. **Zero telemetry.** The app declares no permissions at all, and nothing you read is
-   ever sent anywhere. The WebUI module reaches the network only to fetch its own signed
-   updates, and its Content-Security-Policy allows that one origin and blocks all others.
+   ever sent anywhere. The WebUI module reaches the network only to fetch its own signed updates and, when the device has no `curl`, a signed copy of that tool,
+   and its Content-Security-Policy allows that one origin and blocks all others.
 3. **One behaviour, two faces.** The app and the WebUI module are kept in step: same
    signals, same wording, same exported report.
 4. **Honest over flattering.** A real negative is shown as negative, a stale cache is
@@ -90,14 +90,14 @@ the lying flags clearly labelled as cached so they inform without misleading. Se
 The export is a sanitized JSON snapshot. A sanitizer runs before anything is written: it
 drops keys and values that look like credentials, redacts long digit runs, and never
 emits your phone number, message content, contact names or raw capability blobs. The
-optional diagnostics section carries only schema names, counts, sizes, versions and RCS
+diagnostics section carries only schema names, counts, sizes, versions and RCS
 feature flags, and
 even there, any per-identity fingerprint embedded in a name is collapsed away. The app
 and the WebUI produce the same schema.
 
 ## What VD Google never does
 
-- The app never declares a network permission, and the WebUI contacts the network only to fetch its own signed updates, never to send your data.
+- The app never declares a network permission, and the WebUI contacts the network only to fetch its own signed updates and, when the device has no `curl`, a signed copy of that tool, never to send your data.
 - It never fabricates, spoofs or hides a value.
 - It never reports a Play Integrity verdict, because that verdict is not on the device.
 - It changes state only through an explicit, confirmed, locally logged action.

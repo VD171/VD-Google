@@ -25,4 +25,4 @@ cmake_minimum_required(VERSION 3.22.1)
 project(vdgoogle C)
 
 add_executable(libksusu.so ksusu.c)
-target_link_options(libksusu.so PRIVATE "-s")
+target_link_options(libksusu.so PRIVATE "-s" "-Wl,-z,max-page-size=16384")

@@ -39,8 +39,7 @@ segnalazioni di bug, documentazione e codice.
   memorizzata in cache, un valore mancante è Sconosciuto. Non ammorbidire una lettura per
   farla apparire più gradevole.
 - **La privacy è assoluta.** L'app non dichiara alcun permesso e legge solo sul dispositivo.
-  La WebUI raggiunge la rete per una cosa soltanto, recuperare i propri aggiornamenti firmati,
-  che riceve e non invia mai. Mantienila così: non aggiungere mai un permesso all'app, non
+  La WebUI raggiunge la rete per una cosa soltanto, recuperare i propri aggiornamenti firmati e, su un dispositivo senza `curl`, una copia firmata di questo strumento di download. Mantienila così: non aggiungere mai un permesso all'app, non
   aggiungere mai telemetria e non inviare mai nulla sull'utente fuori dal dispositivo.
 - **L'app e la WebUI sono identiche.** Qualsiasi modifica a ciò che viene mostrato, o al
   report esportato, deve approdare in entrambe, con la stessa formulazione. Non devono mai

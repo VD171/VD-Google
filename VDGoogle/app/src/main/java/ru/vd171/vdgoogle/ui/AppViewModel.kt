@@ -24,6 +24,7 @@
  */
 package ru.vd171.vdgoogle.ui
 
+import kotlinx.coroutines.cancelAndJoin
 import android.app.Application
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -95,6 +96,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun refresh() {
         refreshJob?.cancel()
         refreshJob = viewModelScope.launch {
+            resetJob?.join()
             if (!rootReady()) return@launch
             _state.value = _state.value.copy(loading = true)
             Root.invalidatePkgCache()
@@ -124,29 +126,37 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun resetWalletCheck(onDone: (Boolean) -> Unit) {
         if (resetJob?.isActive == true) return
         resetJob = viewModelScope.launch {
+            val interrupted = refreshJob?.isActive == true
+            refreshJob?.cancelAndJoin()
             if (!rootReady()) return@launch
             _state.value = _state.value.copy(loading = true)
             val ok = attempt { WalletReader.resetAttestation() } ?: false
             ActionLog.record(getApplication(), "clear_wallet_last_checked", ok)
             onDone(ok)
+            if (interrupted) {
+                refresh()
+                return@launch
+            }
             val wallet = attempt { WalletReader.load(hasNfc) }
             RootRepo.dropCopies()
             _state.value = _state.value.copy(loading = false, wallet = wallet, walletFailed = wallet == null)
         }
     }
 
-    fun saveReport(uri: Uri) {
+    fun saveReport(uri: Uri, onDone: (Boolean) -> Unit) {
         viewModelScope.launch {
             val text = report()
             val ok = text != null && withContext(Dispatchers.IO) { Export.writeTo(getApplication(), uri, text) }
             ActionLog.record(getApplication(), "export_json", ok)
+            onDone(ok)
         }
     }
 
-    fun withReport(use: (String) -> Boolean) {
+    fun withReport(use: (String) -> Boolean, onDone: (Boolean) -> Unit) {
         viewModelScope.launch {
             val ok = report()?.let(use) ?: false
             ActionLog.record(getApplication(), "export_json", ok)
+            onDone(ok)
         }
     }
 

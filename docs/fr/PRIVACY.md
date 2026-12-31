@@ -34,7 +34,7 @@ La confidentialité n'est pas une fonctionnalité de VD Google : c'est toute sa 
 ## La promesse
 
 - **Aucune permission internet n'est accordée.** Le manifeste de l'application ne déclare aucune permission : ni internet, ni stockage, ni contacts, rien. Il n'y a rien à autoriser.
-- **Rien de ce qu'elle lit n'est stocké, envoyé ou transmis** en dehors de votre appareil. Le module WebUI peut récupérer ses propres mises à jour signées, mais il n'envoie rien à votre sujet.
+- **Rien de ce qu'elle lit n'est stocké, envoyé ou transmis** en dehors de votre appareil. Le module WebUI peut récupérer ses propres mises à jour signées et, sur un appareil sans `curl`, une copie signée de cet outil de téléchargement, mais il n'envoie rien à votre sujet.
 - Chaque lecture se produit **localement, via le root**, et reste sur l'appareil.
 
 ## Pourquoi il a besoin du root plutôt que de permissions

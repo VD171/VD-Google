@@ -52,7 +52,7 @@
     <string name="rcs_available">پرچم دردسترس‌بودن (کش‌شده)</string>
     <string name="rcs_available_m">نشانگری کش‌شده که اپ پیام‌رسان برای شمارهٔ خودتان نگه می‌دارد. ممکن است پس از کارکردن RCS همچنان قدیمی بماند، پس به خط اتصال بالا اعتماد کنید.</string>
     <string name="rcs_connected">اتصال</string>
-    <string name="rcs_connected_m">اینکه آیا RCS واقعاً روی این خط تنظیم شده و کار می‌کند، بر اساس پیکربندی گفت‌وگو و موتور تدارک. این نشانهٔ قابل‌اعتماد است. نشانگر دسترس‌پذیری پایین یک حافظهٔ موقت برای هر مخاطب است و ممکن است عقب بماند.</string>
+    <string name="rcs_connected_m">اینکه آیا RCS واقعاً روی این خط تنظیم شده و کار می‌کند، بر اساس پیکربندی گفت‌وگو و موتور تدارک. این نشانهٔ قابل‌اعتماد است. پرچم دردسترس‌بودن در پایین یک حافظهٔ موقت برای هر مخاطب است و ممکن است عقب بماند.</string>
     <string name="rcs_st_connected">متصل</string>
     <string name="rcs_st_setup">متصل نیست</string>
     <string name="rcs_st_off">خاموش</string>
@@ -69,7 +69,7 @@
     <string name="rcs_flag_unavailable">علامت‌خورده به‌عنوان در دسترس نبودن</string>
     <string name="rcs_flag_unavailable_m">اینکه آیا بک‌اند، RCS را برای این خط به‌عنوان در دسترس نبودن علامت زده است.</string>
     <string name="rcs_entitlement">اجازه اپراتور</string>
-    <string name="rcs_entitlement_m">اینکه آیا سرویس اجازه اپراتور که RCS را مجاز می‌کند فعال است. مقدار ۰ در اینجا طبیعی است وقتی RCS شما به‌جای اپراتور از بک‌اند خود Google عبور می‌کند.</string>
+    <string name="rcs_entitlement_m">اینکه آیا سرویس اجازه اپراتور که RCS را مجاز می‌کند فعال است. «خیر» در اینجا طبیعی است وقتی RCS شما به‌جای اپراتور از بک‌اند خود Google عبور می‌کند.</string>
     <string name="rcs_uce">حضور (UCE)</string>
     <string name="rcs_uce_m">User Capability Exchange، که به خط شما اجازه می‌دهد قابلیت‌های RCS را اعلام و کشف کند. مقدار «خیر» در اینجا طبیعی است وقتی RCS شما به‌جای اپراتور از بک‌اند خود Google عبور می‌کند.</string>
     <string name="rcs_ims_pkg">سرویس IMS موجود</string>
@@ -113,6 +113,10 @@
     <string name="wallet_pkg_m">اینکه آیا اپ کیف پول Google روی این دستگاه نصب است.</string>
     <string name="wallet_pay_pkg">Google Pay نصب‌شده</string>
     <string name="wallet_pay_pkg_m">اینکه آیا اپ Google Pay روی این دستگاه نصب است. Google پرداخت‌ها را بسته به کشور بین کیف پول Google و Google Pay تقسیم می‌کند، بنابراین ممکن است یکی از آن‌ها یا هر دو را داشته باشید.</string>
+    <string name="wallet_pay_block">مسدود شدن Google Pay</string>
+    <string name="wallet_pay_block_m">دلیلی که Google Pay هنگام مسدود کردن این دستگاه ذخیره کرده است. ROOTED_DEVICE یعنی دستگاه را روت‌شده می‌داند. \"-\" یعنی هیچ مسدودسازی‌ای ذخیره نشده است، نه اینکه دستگاه تأیید شده باشد.</string>
+    <string name="wallet_pay_block_time">زمان مسدود شدن Google Pay</string>
+    <string name="wallet_pay_block_time_m">زمانی که Google Pay مسدودسازی را ذخیره کرد. ممکن است بدون بررسی دوباره مستقیم به صفحهٔ مسدودسازی برگردد، پس شاید اثر اصلاح بعدی دیده نشود. پاک کردن داده‌های Google Pay باعث بررسی دوباره می‌شود، اما شما را از حسابتان در آن خارج می‌کند. این بررسی از بررسی کیف پول جداست: دستگاه می‌تواند تأیید شده باشد و همچنان مسدود بماند.</string>
     <string name="wallet_quick_pkg">کیف پول دسترسی سریع</string>
     <string name="wallet_quick_pkg_m">اینکه آیا این دستگاه کیف پول دسترسی سریع داخلی را دارد، همان کیف پولی که روی صفحه قفل و منوی روشن/خاموش است و بخشی از رابط سیستم Android محسوب می‌شود. این قابلیت در بیشتر دستگاه‌ها هست و از اپ‌های کیف پول Google و Google Pay جداست.</string>
     <string name="wallet_allowlist">مجاز برای پرداخت‌ها</string>
@@ -156,21 +160,21 @@
     <string name="about_no_internet">این اپ همه‌چیز را فقط روی دستگاه می‌خواند، بدون هیچ‌گونه تله‌متری. هیچ‌چیزی از آنچه اینجا می‌بینید هرگز از دستگاه شما خارج نمی‌شود.</string>
     <string name="about_project">پروژه</string>
     <string name="about_see_also">همچنین ببینید</string>
-    <string name="about_seealso_vdinfos_desc">دیباگر روش‌های دستگاه که هر مورد را از طریق هر روشی که می‌تواند آن را بخواند می‌خواند و آن‌ها را کنار هم مقایسه می‌کند.</string>
+    <string name="about_seealso_vdinfos_desc">دیباگر روش‌های دستگاه که هر مورد را با همه‌ی روش‌های ممکن می‌خواند و نتایج را کنار هم مقایسه می‌کند.</string>
     <string name="about_seealso_vdbackup_desc">پشتیبان‌گیری و بازیابی کامل اپ و داده با root، که به‌طور کامل از یک WebUI اداره می‌شود.</string>
-    <string name="about_seealso_copgvd_desc">جعل سراسری اثرانگشت دستگاه، برای کل دستگاه با دامنهٔ هر اپ و یک WebUI.</string>
+    <string name="about_seealso_copgvd_desc">جعل سراسری اثرانگشت دستگاه، برای کل دستگاه با دامنهٔ جداگانه برای هر اپ و یک WebUI.</string>
     <string name="about_seealso_vddropbear_desc">یک دیمون SSH مستقل با root (Dropbear).</string>
     <string name="about_seealso_vdinstaller_desc">نصب‌کنندهٔ نصب جانبی روان با root برای APKهای تکی، دسته‌ای و تکه‌تکه، با کلید فعال‌سازی بررسی‌کنندهٔ Play Protect و جعل منبع نصب.</string>
-    <string name="about_seealso_vdliveupdate_desc">موتور به‌روزرسانی خودکار تدریجی و بدون فلش، تعبیه‌شده در ماژول‌های KernelSU، APatch و Magisk.</string>
+    <string name="about_seealso_vdliveupdate_desc">موتور به‌روزرسانی خودکار افزایشی و بدون فلش، تعبیه‌شده در ماژول‌های KernelSU، APatch و Magisk.</string>
     <string name="about_seealso_vdmodules_desc">خانه و فهرست اکوسیستم اندروید VD171.</string>
-    <string name="about_seealso_buildprop_desc">مجموعه‌داده‌ای از اثرانگشت‌های build.prop دستگاه‌های Pixel.</string>
+    <string name="about_seealso_buildprop_desc">مجموعه‌داده‌ای از اثرانگشت‌های build.prop دستگاه‌های Pixel (فورک از @T3SL4).</string>
     <string name="about_seealso_mtprotostore_desc">از Telegram به‌عنوان یک انباره اشیا از طریق یک Go CLI کوچک استفاده کنید.</string>
     <string name="about_developer">توسعه‌دهنده</string>
     <string name="about_source">کد منبع</string>
     <string name="about_license">مجوز</string>
     <string name="about_contacts">راه‌های ارتباط</string>
     <string name="about_support">پشتیبانی</string>
-    <string name="about_trademarks">VD Google یک پروژه مستقل و غیررسمی است که با شرکت Google LLC وابستگی ندارد و مورد تأیید یا حمایت مالی آن نیست. Google، Google Wallet، Google Play، Play Integrity و Android علائم تجاری شرکت Google LLC هستند.</string>
+    <string name="about_trademarks">VD Google یک پروژه مستقل و غیررسمی است که با شرکت Google LLC وابستگی ندارد و مورد تأیید یا حمایت مالی آن نیست. Google، Google Wallet، Google Pay، Google Play، Play Integrity و Android علائم تجاری شرکت Google LLC هستند.</string>
 
     <string name="action_close">بستن</string>
     <string name="action_language">زبان</string>
@@ -183,6 +187,7 @@
     <string name="action_info">اطلاعات</string>
     <string name="action_export">برون‌بری</string>
     <string name="export_warning">گزارش جزئیات دستگاه شما (اپراتور، مدل، RCS، کیف پول و وضعیت گواهی) را در بر دارد. تنها به جایی می‌رود که خودتان ذخیره یا هم‌رسانی کنید. هر اپی که به حافظه دسترسی داشته باشد می‌تواند نسخهٔ ذخیره‌شده را بخواند، پس پس از پایان کار آن را حذف کنید.</string>
+    <string name="export_failed">ذخیره یا هم‌رسانی گزارش ممکن نشد.</string>
     <string name="action_save">ذخیره</string>
     <string name="rcs_carrier">اپراتور</string>
     <string name="rcs_carrier_m">اپراتور تلفن همراه خط شما (نام و MCC/MNC).</string>

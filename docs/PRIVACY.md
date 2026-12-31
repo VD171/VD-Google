@@ -36,7 +36,7 @@ what the app does and does not do with your data, in plain terms you can verify.
 
 - **No internet permission is given.** The app's manifest declares no permissions at
   all: not internet, not storage, not contacts, nothing. There is nothing to allow.
-- **Nothing you read is stored, sent or transmitted** to any file or server off your device. The WebUI module can fetch its own signed updates, but it sends nothing about you.
+- **Nothing you read is stored, sent or transmitted** to any file or server off your device. The WebUI module can fetch its own signed updates and, on a device without `curl`, a signed copy of that download tool, but it sends nothing about you.
 - Every read happens **locally, through root**, and stays on the device.
 
 ## Why it needs root instead of permissions

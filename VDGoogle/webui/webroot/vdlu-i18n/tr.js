@@ -26,7 +26,8 @@ window.VDLU_I18N_TR = {
   bootstrapping: 'Güncelleyici hazırlanıyor…', bootstrapSub: 'getiricinin tek seferlik indirmesi', bootstrapFail: 'Güncelleyici hazırlanamadı',
   searching: 'Aranıyor…', upToDate: 'Güncel', nothingNew: 'yeni bir şey yok',
   ahead: 'Beslemeden daha yeni', aheadSub: 'sürümünüz yayımlanan güncellemeden daha yeni', silentUpdate: 'Sessiz güncelleme', silentUpdateSub: 'Güncellemeleri yeniden başlatma çubuğunu göstermeden arka planda uygular.',
-  deferred: 'İndirme ertelendi', deferredSub: 'izin verilen ağ bekleniyor, sonraki denetimde sürdürülecek', deferredBusy: 'modül meşgul, sonraki denetimde sürdürülecek',
+  deferred: 'İndirme ertelendi', deferredSub: 'izin verilen ağ bekleniyor, sonraki denetimde sürdürülecek', deferredBusy: 'modül meşgul, sonraki denetimde sürdürülecek', deferredZip: 'bu modülün bir .zip dosyası yeniden başlatmayı bekliyor, önce yeniden başlatın',
+  oldEngine: 'Bu modülün güncelleyicisi bu ekrandan daha eski ve yenisi yalnızca .zip ile gelir. Güncel .zip dosyasını bir kez yükleyin ve yeniden başlatın.',
   updateAvail: 'Güncelleme mevcut', install: 'yükle', fileOne: 'dosya', fileFew: 'dosya', fileMany: 'dosya',
   requiresReboot: 'yeniden başlatma gerektirir', checkFail: 'Denetim başarısız', offline: 'Çevrimdışı', busy: 'Bir denetim zaten çalışıyor', ksuUnavailable: 'KSU API kullanılamıyor',
   pendingUpdate: 'Bekleyen güncelleme', notNow: 'Şimdi değil', srcPlaceholder: 'https://…/<modül>'

@@ -36,7 +36,7 @@ vad appen gör och inte gör med dina data, i klara ordalag som du kan verifiera
 
 - **Ingen internetbehörighet ges.** Appens manifest deklarerar inga behörigheter alls:
   inte internet, inte lagring, inte kontakter, ingenting. Det finns inget att tillåta.
-- **Ingenting du läser lagras, skickas eller överförs** utanför din enhet. WebUI-modulen kan hämta sina egna signerade uppdateringar, men skickar inget om dig.
+- **Ingenting du läser lagras, skickas eller överförs** utanför din enhet. WebUI-modulen kan hämta sina egna signerade uppdateringar och, på en enhet utan `curl`, en signerad kopia av det nedladdningsverktyget, men skickar inget om dig.
 - Varje läsning sker **lokalt, via root**, och stannar på enheten.
 
 ## Varför det behöver root i stället för behörigheter

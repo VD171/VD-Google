@@ -40,8 +40,9 @@
 (function (w) {
   "use strict";
   var NS = w.__WEBUI_NS || "webui";
-  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  var mem = {};   // storage can be blocked or full: the choice still holds until the page closes
+  function lsGet(k) { try { return k in mem ? mem[k] : localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { mem[k] = String(v); try { localStorage.setItem(k, v); } catch (e) {} }
 
   var THEME_ORDER = ["auto", "dark", "light"];
   function getTheme() { return lsGet(NS + "_theme") || "dark"; }

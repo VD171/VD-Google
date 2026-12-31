@@ -148,8 +148,7 @@ recompile-a com as flags e a toolchain registradas e compare o resultado com o b
 
 O módulo WebUI verifica a si mesmo enquanto se instala. Cada arquivo embarcado é distribuído
 ao lado de um companheiro `.sha256`, e o `customize.sh` verifica cada um antes de tocar no sistema. Se um arquivo foi corrompido ou o `.zip` foi truncado no trânsito, o flash é abortado
-com uma mensagem clara em vez de instalar um payload danificado. A verificação é pulada com
-segurança no raro aparelho cujo shell não tem um `sha256sum` que entenda `-c`.
+com uma mensagem clara em vez de instalar um payload danificado. Se o `sha256sum` do aparelho não entender `-c`, essa verificação é pulada com um aviso, e o `sqlite3` embarcado ainda é conferido com o seu SHA-256 registrado.
 
 ## Para que serve
 
@@ -157,6 +156,8 @@ O `sqlite3` é executado como root, contra uma cópia de um banco de dados feita
 do Google. Seu único trabalho é permitir que o VD Google leia os mesmos valores em todo
 dispositivo. O único outro binário embarcado é o verificador `ed25519-mini` descrito
 acima. O módulo WebUI também carrega o `etc/vdgoogle_helper.dex`, um pequeno auxiliar compilado a partir de `VDGoogle/dex/` neste repositório quando a release é gerada, usado apenas para mostrar os nomes e os ícones dos aplicativos na lista de Atestações. O aplicativo também carrega duas bibliotecas pequenas, incluídas quando o APK é compilado: `libksusu.so`, compilada a partir de `ksusu.c` neste repositório, e `libandroidx.graphics.path.so`, parte do AndroidX do Google.
+
+Em um aparelho sem `curl`, o módulo WebUI baixa um da mesma origem das atualizações na primeira vez que procura por elas. O manifesto assinado e o SHA-256 dele são verificados antes do uso, e ele fica guardado em `/data/adb/vdgoogle/vdlu/tools/`.
 
 <!-- doc-footer -->
 

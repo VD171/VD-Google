@@ -80,7 +80,7 @@
 你的号码是否可用 RCS、你的 RCS 号码、RCS 状态、配置版本、有多少联系人支持 RCS、运营商授权、在线状态（UCE），以及相关时间戳（开通、同步、上一条消息、令牌到期等）。还会显示 Google Messages 中的 Gemini 是否就绪：Magic Compose（Gemini 的写作帮助）、设备端 AI 引擎（运行 Gemini Nano 的 AICore），以及通过 RCS 提供的 Gemini 聊天。
 
 ### Google Wallet 和 Google Pay
-安装的是哪个支付应用，Google Wallet 还是 Google Pay（Google 按国家/地区在两者之间分配支付）、你的设备是否已通过支付认证并被列入支付许可名单、是否具备 NFC 硬件、支付服务与感应式支付状态、你的屏幕锁是否被接受，以及是否曾添加过卡片。
+安装的是哪个支付应用，Google Wallet 还是 Google Pay（Google 按国家/地区在两者之间分配支付）、你的设备是否已通过支付认证并被列入支付许可名单、是否具备 NFC 硬件、支付服务与感应式支付状态、你的屏幕锁是否被接受，以及是否曾添加过卡片。如果 Google Pay 封锁了设备，还会显示它保存的原因。
 
 ### DroidGuard
 Google Play 是否将此设备识别为已认证。这就是 Play 商店中显示的 Play 保护机制认证。此设备为 Play Integrity 和 DroidGuard 缓存的认证。显示的时间是每项认证的过期时间。
@@ -92,7 +92,7 @@ Google Play 是否将此设备识别为已认证。这就是 Play 商店中显�
 
 ## 隐私：无遥测
 
-VD Google 应用**不声明任何权限**，连联网权限都没有，它读取的任何内容都绝不会离开你的设备：没有遥测，没有分析。你可以在清单文件和源代码中确认这一点。WebUI 模块可以通过网络获取自己的已签名更新，它唯一发出的就是请求自己的新版本。
+VD Google 应用**不声明任何权限**，连联网权限都没有，它读取的任何内容都绝不会离开你的设备：没有遥测，没有分析。你可以在清单文件和源代码中确认这一点。WebUI 模块可以通过网络获取自己的已签名更新，在没有 `curl` 的设备上还会获取该下载工具的已签名副本。它唯一发出的就是对这些文件的请求。
 
 ## 要求
 
@@ -139,7 +139,7 @@ VD Google 内置 **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)*
 - **[VDdropbear](https://github.com/VD171/VD-dropbear)**: 一个独立的 root SSH 守护进程（Dropbear）。
 - **[VDInstaller](https://github.com/VD171/VD-Installer)**: 一款顺畅的 root 侧载安装器，支持单个、批量和分割 APK，带 Play Protect 验证器开关和安装来源伪装。
 - **[VDInfos](https://github.com/VD171/VD-Infos)**: 一款设备方法调试器，用每一种能读取某项数据的方法读取它，并将结果并排比较。
-- **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)**: 一个嵌入 KernelSU、APatch 和 Magisk 模块的免刷机增量自更新引擎。
+- **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)**: 一个嵌入 KernelSU、APatch 和 Magisk 模块、无需刷入的增量自更新引擎。
 - **[VDModules](https://github.com/VD171/VD-Modules)**: VD171 的 Android 生态系统的家园与目录。
 - **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: 一个 Pixel `build.prop` 指纹数据集（[@T3SL4](https://github.com/0x11DFE) 的分支）。
 - **[@VictorGabriel7Dev/mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: 通过一个小巧的 Go CLI 把 Telegram 用作对象存储。

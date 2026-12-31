@@ -26,8 +26,9 @@ window.VDLU_I18N_NL = {
   bootstrapping: 'Updater voorbereiden…', bootstrapSub: 'eenmalige download van de fetcher', bootstrapFail: 'Kan de updater niet voorbereiden',
   searching: 'Zoeken…', upToDate: 'Up-to-date', nothingNew: 'niets nieuws',
   ahead: 'Nieuwer dan de feed', aheadSub: 'jouw versie is nieuwer dan de gepubliceerde update', silentUpdate: 'Stille update', silentUpdateSub: 'Past updates op de achtergrond toe zonder de herstartbalk te tonen.',
-  deferred: 'Download uitgesteld', deferredSub: 'wacht op het toegestane netwerk, hervat bij de volgende controle', deferredBusy: 'de module is bezig, hervat bij de volgende controle',
+  deferred: 'Download uitgesteld', deferredSub: 'wacht op het toegestane netwerk, hervat bij de volgende controle', deferredBusy: 'de module is bezig, hervat bij de volgende controle', deferredZip: 'een .zip van deze module wacht op de herstart, herstart eerst',
+  oldEngine: 'De updater van deze module is ouder dan dit scherm, en alleen de .zip brengt een nieuwe. Installeer de huidige .zip één keer en herstart.',
   updateAvail: 'Update beschikbaar', install: 'installeren', fileOne: 'bestand', fileFew: 'bestanden', fileMany: 'bestanden',
   requiresReboot: 'vereist herstart', checkFail: 'Controle mislukt', offline: 'Offline', busy: 'Er wordt al een controle uitgevoerd', ksuUnavailable: 'KSU-API niet beschikbaar',
-  pendingUpdate: 'Update in behandeling', notNow: 'Niet nu', srcPlaceholder: 'https://…/<module>'
+  pendingUpdate: 'Openstaande update', notNow: 'Niet nu', srcPlaceholder: 'https://…/<module>'
 };

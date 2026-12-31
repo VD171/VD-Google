@@ -39,7 +39,7 @@ giờ trôi dạt thành một hướng dẫn cho người muốn giả mạo ch
 1. **Đọc sự thật.** Hiển thị những gì chính các ứng dụng của Google đã ghi lại, giải thích
    nó, và không bao giờ bịa ra một giá trị. Khi thiết bị không giữ câu trả lời, hãy nói
    Không rõ.
-2. **Không thu thập dữ liệu.** Ứng dụng không khai báo bất kỳ quyền nào, và không gì bạn đọc từng được gửi đi đâu cả. Mô-đun WebUI chỉ truy cập mạng để tải về các bản cập nhật có chữ ký của chính nó. Content-Security-Policy của nó chỉ cho phép nguồn gốc đó và chặn mọi nguồn khác.
+2. **Không thu thập dữ liệu.** Ứng dụng không khai báo bất kỳ quyền nào, và không gì bạn đọc từng được gửi đi đâu cả. Mô-đun WebUI chỉ truy cập mạng để tải về các bản cập nhật có chữ ký của chính nó và, trên thiết bị không có `curl`, một bản sao có chữ ký của công cụ đó. Content-Security-Policy của nó chỉ cho phép nguồn gốc đó và chặn mọi nguồn khác.
 3. **Một hành vi, hai bộ mặt.** Ứng dụng và module WebUI được giữ đồng bộ với nhau:
    cùng tín hiệu, cùng cách diễn đạt, cùng báo cáo xuất ra.
 4. **Trung thực hơn là tâng bốc.** Một kết quả âm thật sự được hiển thị là âm, một bộ nhớ
@@ -51,7 +51,7 @@ giờ trôi dạt thành một hướng dẫn cho người muốn giả mạo ch
 - **Ứng dụng** được viết bằng Kotlin với Jetpack Compose (Material 3). Nó lấy quyền root qua `RootService` của libsu, được khởi chạy bởi một trình trợ giúp native nhỏ, trình này hỏi thẳng KernelSU và nếu không được thì dùng `su` của trình quản lý root của bạn, và ứng dụng đọc bên trong dịch vụ đặc quyền đó.
 - **Module WebUI** là một web root HTML/JS nhỏ được trình quản lý root của bạn (KernelSU,
   APatch hoặc Magisk) phục vụ. Nó thực hiện cùng những thao tác đọc thông qua cầu nối root
-  của trình quản lý. Một Content-Security-Policy nghiêm ngặt chỉ cho phép nguồn gốc của luồng cập nhật và chặn mọi nguồn khác, nên trang này không thể gọi về nhà với dữ liệu của bạn.
+  của trình quản lý. Một Content-Security-Policy nghiêm ngặt chỉ cho phép nguồn gốc của luồng cập nhật và chặn mọi nguồn khác, nên trang này không thể gửi dữ liệu của bạn ra ngoài.
 
 Cả hai đều chứa cùng những chuỗi bằng 22 ngôn ngữ, được phản chiếu giữa ứng dụng và WebUI, nên một nhãn đọc lên giống nhau ở cả hai bộ mặt.
 
@@ -85,13 +85,13 @@ dụng](USER-GUIDE.md) để biết mỗi dòng có nghĩa gì.
 
 Phần xuất là một ảnh chụp JSON đã được làm sạch. Một bộ làm sạch chạy trước khi bất cứ thứ
 gì được ghi: nó loại bỏ các khóa và giá trị trông giống thông tin xác thực, che đi những chuỗi chữ số dài, và không bao giờ phát ra số điện thoại, nội dung tin nhắn, tên liên
-hệ hay các khối dữ liệu khả năng (capability blob) thô của bạn. Phần chẩn đoán tùy chọn chỉ chứa tên lược đồ, số đếm, kích thước, phiên bản và các cờ tính năng RCS, và ngay cả ở đó, bất kỳ dấu vân tay
+hệ hay các khối dữ liệu khả năng (capability blob) thô của bạn. Phần chẩn đoán chỉ chứa tên lược đồ, số đếm, kích thước, phiên bản và các cờ tính năng RCS, và ngay cả ở đó, bất kỳ dấu vân tay
 theo-danh-tính nào được nhúng trong một tên đều bị thu gọn đi. Ứng dụng và WebUI tạo ra cùng
 một lược đồ.
 
 ## Những gì VD Google không bao giờ làm
 
-- Ứng dụng không bao giờ khai báo quyền mạng. WebUI chỉ truy cập mạng để tải về các bản cập nhật có chữ ký của chính nó, không bao giờ để gửi dữ liệu của bạn.
+- Ứng dụng không bao giờ khai báo quyền mạng. WebUI chỉ truy cập mạng để tải về các bản cập nhật có chữ ký của chính nó và, trên thiết bị không có `curl`, một bản sao có chữ ký của công cụ đó, không bao giờ để gửi dữ liệu của bạn.
 - Nó không bao giờ bịa đặt, giả mạo hay ẩn giấu một giá trị.
 - Nó không bao giờ báo cáo một phán quyết Play Integrity, vì phán quyết đó không nằm trên
   thiết bị.

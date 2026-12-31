@@ -50,10 +50,10 @@ Bản xuất là một đối tượng JSON duy nhất với các khóa cấp ca
 - `rcsConnected`, `walletAttested`, `paymentAllowlisted`: các phán quyết chính dưới dạng true hoặc false đơn giản, hoặc null khi thiết bị không đưa ra câu trả lời, để một tác nhân đọc câu trả lời mà không phải suy ra từ chi tiết bên dưới.
 - `device`: nhà sản xuất, kiểu máy, phiên bản Android và cấp SDK.
 - `rcs`: tính khả dụng, trạng thái, phiên bản cấu hình, các liên hệ tương thích, quyền của nhà mạng, hiện diện (UCE) và các dấu thời gian liên quan.
-- `wallet`: ứng dụng thanh toán nào được cài đặt (Google Wallet và Google Pay), chứng thực thanh toán, bản tóm tắt danh sách cho phép thanh toán (bao nhiêu ứng dụng đã hỏi Google về phán quyết thanh toán trên thiết bị này được cho phép), phần cứng NFC, trạng thái chạm để thanh toán, việc chấp nhận khóa màn hình và liệu đã từng thêm thẻ hay chưa.
+- `wallet`: ứng dụng thanh toán nào được cài đặt (Google Wallet và Google Pay), chứng thực thanh toán, bản tóm tắt danh sách cho phép thanh toán (bao nhiêu ứng dụng đã hỏi Google về phán quyết thanh toán trên thiết bị này được cho phép), phần cứng NFC, trạng thái chạm để thanh toán, việc chấp nhận khóa màn hình và liệu đã từng thêm thẻ hay chưa. Lý do Google Pay đã lưu nếu chặn thiết bị cũng được hiển thị.
 - `diagnostics`: một phần tự kiểm tra, dành cho các báo cáo lỗi.
 
-Bản xuất không chứa **dữ liệu cá nhân nào**: không số điện thoại, không thông tin đăng nhập, không nội dung tin nhắn, không tên liên hệ. Mỗi giá trị là kết quả đọc trung thực, một kết quả không thực sự vẫn là không, một bộ nhớ đệm cũ được gắn nhãn là đã lưu đệm, một giá trị thiếu là Không rõ.
+Bản xuất không chứa **dữ liệu cá nhân nào**: không số điện thoại, không thông tin đăng nhập, không nội dung tin nhắn, không tên liên hệ. Mỗi giá trị là kết quả đọc trung thực: một kết quả "không" thực sự vẫn là `false` và một giá trị thiếu là `null`. `available`, `state` và `featureEnabled` là các cờ do Google lưu đệm và có thể trễ, vì vậy hãy tin `rcsConnected`.
 
 ## Chỉ đọc, với một hành động được ghi lại
 
@@ -61,7 +61,7 @@ VD Google đọc. Ngoại lệ duy nhất là một hành động làm sạch (x
 
 ## Một tệp, không phải dịch vụ mạng
 
-VD Google không cung cấp API mạng nào và không có socket cho dữ liệu của bạn: ứng dụng không khai báo bất kỳ quyền nào, và WebUI chỉ truy cập mạng cho các bản cập nhật có chữ ký của chính nó. Một tác nhân dùng **tệp xuất**, nó không gọi một dịch vụ. Đó là sự bảo đảm về quyền riêng tư, được giữ nguyên ngay cả khi tự động hóa.
+VD Google không cung cấp API mạng nào và không có socket cho dữ liệu của bạn: ứng dụng không khai báo bất kỳ quyền nào, và WebUI chỉ truy cập mạng cho các bản cập nhật có chữ ký của chính nó và, trên thiết bị không có `curl`, một bản sao có chữ ký của công cụ đó. Một tác nhân dùng **tệp xuất**, nó không gọi một dịch vụ. Đó là sự bảo đảm về quyền riêng tư, được giữ nguyên ngay cả khi tự động hóa.
 
 <!-- doc-footer -->
 

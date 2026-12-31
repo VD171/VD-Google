@@ -39,7 +39,7 @@ Dokumentation und Code.
   ein fehlender Wert ist Unbekannt. Schwäche einen angezeigten Wert nicht ab, damit er schöner aussieht.
 - **Privatsphäre ist absolut.** Die App deklariert keine Berechtigungen und liest nur auf dem Gerät.
   Die WebUI greift für genau eine Sache auf das Netzwerk zu, um ihre eigenen signierten
-  Aktualisierungen abzurufen, die sie empfängt und niemals sendet. Bewahre das so: Füge der App
+  Aktualisierungen und auf einem Gerät ohne `curl` auch eine signierte Kopie dieses Download-Werkzeugs abzurufen. Bewahre das so: Füge der App
   niemals eine Berechtigung hinzu, füge niemals Telemetrie hinzu und sende niemals irgendetwas über
   den Benutzer vom Gerät fort.
 - **Die App und die WebUI sind identisch.** Jede Änderung an dem, was angezeigt wird, oder am

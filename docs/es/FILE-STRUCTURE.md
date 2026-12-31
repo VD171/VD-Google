@@ -100,7 +100,7 @@ En el dispositivo, el módulo WebUI guarda su estado bajo `/data/adb/vdgoogle/`:
 - `actions.jsonl`: el registro local de las acciones (el borrado de la caché de
   Google Wallet / Google Pay y cada exportación), una línea JSON cada una, limitado a las últimas 200 entradas. Nunca sale del
   dispositivo.
-- `vdlu/`: los ajustes y el estado de la autoactualización. Están fuera del módulo, así que reinstalarlo no los restablece.
+- `vdlu/`: los ajustes y el estado de la autoactualización, además de la herramienta de descarga si hubo que obtener una. Están fuera del módulo, así que reinstalarlo no los restablece.
 
 La app guarda esas mismas copias efímeras de scratch en su propia caché privada en su lugar, y
 escribe su registro de acciones dentro de su propio directorio de archivos privado.

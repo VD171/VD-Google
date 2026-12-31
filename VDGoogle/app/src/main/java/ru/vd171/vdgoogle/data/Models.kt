@@ -54,7 +54,7 @@ data class RcsData(
     val rcsEnabled: String? = null,
     val engineState: String? = null,
     val provStatusPev2: String? = null,
-    val tachyonRegistered: Boolean = false,
+    val tachyonRegistered: Boolean? = null,
     val magicCompose: String? = null,
     val aicorePresent: Boolean? = null,
     val provConfig: Map<String, String> = emptyMap(),
@@ -67,7 +67,7 @@ data class RcsData(
             return when {
                 enabled == false -> RcsHealth.OFF
                 version > 0 || pev2 == 3 -> RcsHealth.CONNECTED
-                engineState == "ConfiguredState" || enabled == true -> RcsHealth.SETUP
+                listOfNotNull(enabled, mVersion, provStatusPev2, engineState).isNotEmpty() -> RcsHealth.SETUP
                 else -> RcsHealth.UNKNOWN
             }
         }
@@ -83,6 +83,8 @@ data class WalletData(
     val hadToken: String? = null,
     val passwordSufficient: String? = null,
     val payPkgPresent: Boolean? = null,
+    val payBlock: String? = null,
+    val payBlockTimeSecs: Long? = null,
     val quickWalletPresent: Boolean? = null,
     val paymentApps: List<PayVerdict> = emptyList(),
 )
@@ -107,7 +109,7 @@ data class DgFlow(
 )
 
 data class AttData(
-    val apps: List<AttApp>,
+    val apps: List<AttApp>?,
     val certified: String? = null,
     val droidGuard: List<DgFlow> = emptyList(),
 )

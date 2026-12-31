@@ -34,7 +34,7 @@ Privasi bukanlah sebuah fitur VD Google: itulah seluruh inti dari keberadaannya.
 ## Janji
 
 - **Tidak ada izin internet yang diberikan.** Manifes aplikasi tidak mendeklarasikan izin apa pun: tidak internet, tidak penyimpanan, tidak kontak, tidak ada apa-apa. Tidak ada yang perlu diizinkan.
-- **Tidak ada yang Anda baca yang disimpan, dikirim, atau ditransmisikan** ke luar perangkat Anda. Modul WebUI bisa mengambil pembaruan bertanda tangannya sendiri, tapi tidak mengirim apa pun tentang Anda.
+- **Tidak ada yang Anda baca yang disimpan, dikirim, atau ditransmisikan** ke luar perangkat Anda. Modul WebUI bisa mengambil pembaruan bertanda tangannya sendiri dan, pada perangkat tanpa `curl`, salinan bertanda tangan dari alat pengunduh itu, tapi tidak mengirim apa pun tentang Anda.
 - Setiap pembacaan terjadi **secara lokal, melalui root**, dan tetap berada di perangkat.
 
 ## Mengapa ia membutuhkan root alih-alih izin

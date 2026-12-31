@@ -80,7 +80,7 @@ V obou případech je vyžadován root.
 Zda je RCS dostupné pro vaši linku, vaše číslo RCS, stav RCS, verze konfigurace, kolik vašich kontaktů podporuje RCS, oprávnění operátora, přítomnost (UCE) a související časové značky (provisioning, synchronizace, poslední zpráva, vypršení tokenu a další). Také ukazuje, zda je Gemini v Google Messages připraven: Magic Compose (pomoc Gemini s psaním), engine umělé inteligence v zařízení (AICore, na kterém běží Gemini Nano) a chat s Gemini, který je doručován přes RCS.
 
 ### Google Wallet a Google Pay
-Která platební aplikace je nainstalována, Google Wallet nebo Google Pay (Google rozděluje platby mezi obě podle země), zda je vaše zařízení atestováno a zařazeno na seznam povolených pro platby, zda má hardware NFC, stav platební služby a placení přiložením, zda je váš zámek obrazovky přijat a zda byla někdy přidána karta.
+Která platební aplikace je nainstalována, Google Wallet nebo Google Pay (Google rozděluje platby mezi obě podle země), zda je vaše zařízení atestováno a zařazeno na seznam povolených pro platby, zda má hardware NFC, stav platební služby a placení přiložením, zda je váš zámek obrazovky přijat a zda byla někdy přidána karta. Ukazuje také důvod, který aplikace Google Pay uložila, pokud zařízení zablokovala.
 
 ### DroidGuard
 Zda Google Play rozpoznává toto zařízení jako certifikované. Jde o certifikaci Play Protect zobrazenou v Obchodě Play. Atestace, které má toto zařízení uložené v mezipaměti pro Play Integrity a DroidGuard. Zobrazený čas je okamžik vypršení platnosti každé z nich.
@@ -92,7 +92,7 @@ Každá položka obsahuje krátké vysvětlení srozumitelným jazykem, co skute
 
 ## Soukromí: žádná telemetrie
 
-Aplikace VD Google nedeklaruje **vůbec žádná oprávnění**, dokonce ani přístup k internetu, a nic z toho, co čte, nikdy neopustí vaše zařízení: žádná telemetrie, žádná analytika. Můžete si to ověřit v manifestu a ve zdrojovém kódu. Modul WebUI si přes síť může stáhnout vlastní podepsané aktualizace. Jediné, co kdy odešle, je požadavek na vlastní novou verzi.
+Aplikace VD Google nedeklaruje **vůbec žádná oprávnění**, dokonce ani přístup k internetu, a nic z toho, co čte, nikdy neopustí vaše zařízení: žádná telemetrie, žádná analytika. Můžete si to ověřit v manifestu a ve zdrojovém kódu. Modul WebUI si přes síť může stáhnout vlastní podepsané aktualizace a na zařízení bez `curl` také podepsanou kopii tohoto nástroje pro stahování. Jediné, co kdy odešle, jsou požadavky na tyto soubory.
 
 ## Požadavky
 

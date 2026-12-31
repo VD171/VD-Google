@@ -50,10 +50,10 @@ Ekspor adalah satu objek JSON dengan kunci tingkat atas berikut:
 - `rcsConnected`, `walletAttested`, `paymentAllowlisted`: putusan utama sebagai true atau false biasa, atau null ketika perangkat tidak memberikan jawaban, sehingga agen membaca jawabannya tanpa menurunkannya dari detail di bawah.
 - `device`: produsen, model, versi Android, dan level SDK.
 - `rcs`: ketersediaan, status, versi konfigurasi, kontak yang kompatibel, otorisasi operator, kehadiran (UCE), dan stempel waktu terkait.
-- `wallet`: aplikasi pembayaran mana yang terpasang (Google Wallet dan Google Pay), atestasi pembayaran, ringkasan daftar izin pembayaran (berapa banyak aplikasi yang meminta putusan pembayaran dari Google di perangkat ini yang diizinkan), perangkat keras NFC, status tap-to-pay, penerimaan kunci layar, dan apakah kartu pernah ditambahkan.
+- `wallet`: aplikasi pembayaran mana yang terpasang (Google Wallet dan Google Pay), atestasi pembayaran, ringkasan daftar izin pembayaran (berapa banyak aplikasi yang meminta putusan pembayaran dari Google di perangkat ini yang diizinkan), perangkat keras NFC, status tap-to-pay, penerimaan kunci layar, dan apakah kartu pernah ditambahkan. Alasan yang disimpan Google Pay jika memblokir perangkat juga ditampilkan.
 - `diagnostics`: bagian pemeriksaan mandiri, dibuat untuk laporan bug.
 
-Ekspor tidak membawa **data pribadi apa pun**: tidak ada nomor telepon, tidak ada kredensial, tidak ada isi pesan, tidak ada nama kontak. Setiap nilai adalah pembacaan yang jujur, sebuah negatif yang nyata tetap negatif, cache usang diberi label sebagai tersimpan, nilai yang hilang adalah Tidak diketahui.
+Ekspor tidak membawa **data pribadi apa pun**: tidak ada nomor telepon, tidak ada kredensial, tidak ada isi pesan, tidak ada nama kontak. Setiap nilai adalah pembacaan yang jujur: negatif yang nyata tetap `false` dan nilai yang hilang adalah `null`. `available`, `state`, dan `featureEnabled` adalah flag yang di-cache Google dan bisa tertinggal, jadi percayai `rcsConnected`.
 
 ## Hanya-baca, dengan satu tindakan tercatat
 
@@ -61,7 +61,7 @@ VD Google membaca. Satu-satunya pengecualian adalah tindakan sanitasi (menghapus
 
 ## Berkas, bukan layanan jaringan
 
-VD Google tidak mengekspos API jaringan maupun soket untuk data Anda: aplikasi tidak mendeklarasikan izin apa pun, dan WebUI mengakses jaringan hanya untuk pembaruan bertanda tangannya sendiri. Agen mengonsumsi **berkas ekspor**, bukan memanggil layanan. Itulah jaminan privasi, yang dipertahankan bahkan untuk otomatisasi.
+VD Google tidak mengekspos API jaringan maupun soket untuk data Anda: aplikasi tidak mendeklarasikan izin apa pun, dan WebUI mengakses jaringan hanya untuk pembaruan bertanda tangannya sendiri dan, pada perangkat tanpa `curl`, salinan bertanda tangan dari alat itu. Agen mengonsumsi **berkas ekspor**, bukan memanggil layanan. Itulah jaminan privasi, yang dipertahankan bahkan untuk otomatisasi.
 
 <!-- doc-footer -->
 

@@ -37,7 +37,7 @@ ràng mà bạn có thể xác minh.
 
 - **Không có quyền internet nào được cấp.** Manifest của ứng dụng không khai báo quyền nào cả:
   không internet, không lưu trữ, không liên hệ, không gì cả. Chẳng có gì để cho phép.
-- **Không gì bạn đọc được lưu, gửi hay truyền** ra ngoài thiết bị của bạn. Mô-đun WebUI có thể tải về các bản cập nhật có chữ ký của chính nó, nhưng không gửi bất cứ điều gì về bạn.
+- **Không gì bạn đọc được lưu, gửi hay truyền** ra ngoài thiết bị của bạn. Mô-đun WebUI có thể tải về các bản cập nhật có chữ ký của chính nó và, trên thiết bị không có `curl`, một bản sao có chữ ký của công cụ tải xuống đó, nhưng không gửi bất cứ điều gì về bạn.
 - Mọi thao tác đọc diễn ra **cục bộ, thông qua root**, và ở lại trên thiết bị.
 
 ## Vì sao nó cần root thay vì các quyền

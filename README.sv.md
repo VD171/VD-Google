@@ -80,7 +80,7 @@ I båda fallen krävs root.
 Om RCS är tillgängligt för din linje, ditt RCS-nummer, RCS-tillståndet, konfigurationsversionen, hur många av dina kontakter som stöder RCS, operatörsbehörigheten, närvaron (UCE) och de relaterade tidsstämplarna (provisionering, synkronisering, senaste meddelande, tokenutgång med mera). Visar också om Gemini i Google Messages är redo: Magic Compose (Geminis skrivhjälp), AI-motorn på enheten (AICore, som kör Gemini Nano) och Gemini-chatten, som levereras via RCS.
 
 ### Google Wallet och Google Pay
-Vilken betalapp som är installerad, Google Wallet eller Google Pay (Google fördelar betalningar mellan de två beroende på land), om din enhet är attesterad och tillåten för betalningar, om den har NFC-hårdvara, tillståndet för betaltjänsten och betalning genom att hålla mot, om ditt skärmlås accepteras och om ett kort någonsin har lagts till.
+Vilken betalapp som är installerad, Google Wallet eller Google Pay (Google fördelar betalningar mellan de två beroende på land), om din enhet är attesterad och tillåten för betalningar, om den har NFC-hårdvara, tillståndet för betaltjänsten och betalning genom att hålla mot, om ditt skärmlås accepteras och om ett kort någonsin har lagts till. Orsaken som Google Pay sparade om appen blockerade enheten visas också.
 
 ### DroidGuard
 Om Google Play känner igen den här enheten som certifierad. Det är Play Protect-certifieringen som visas i Play Butik. Attesteringar som den här enheten har cachat för Play Integrity och DroidGuard. Tiden som visas är när var och en upphör att gälla.
@@ -92,7 +92,7 @@ Varje post åtföljs av en kort förklaring på vanligt språk om vad den egentl
 
 ## Integritet: ingen telemetri
 
-VD Google-appen deklarerar **inga behörigheter alls**, inte ens internetåtkomst, och inget av det den läser lämnar någonsin din enhet: ingen telemetri, ingen analys. Du kan kontrollera detta i manifestet och i källkoden. WebUI-modulen kan hämta sina egna signerade uppdateringar över nätverket, det enda den någonsin skickar är en begäran om sin egen nya version.
+VD Google-appen deklarerar **inga behörigheter alls**, inte ens internetåtkomst, och inget av det den läser lämnar någonsin din enhet: ingen telemetri, ingen analys. Du kan kontrollera detta i manifestet och i källkoden. WebUI-modulen kan hämta sina egna signerade uppdateringar över nätverket och, på en enhet utan `curl`, en signerad kopia av det nedladdningsverktyget. Förfrågningar om de filerna är det enda den någonsin skickar.
 
 ## Krav
 

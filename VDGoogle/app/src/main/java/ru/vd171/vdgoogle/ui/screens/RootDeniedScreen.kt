@@ -24,6 +24,9 @@
  */
 package ru.vd171.vdgoogle.ui.screens
 
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -54,16 +57,12 @@ import ru.vd171.vdgoogle.R
 
 @Composable
 fun RootDeniedScreen(onRetry: () -> Unit, onOpenLanguage: () -> Unit, modifier: Modifier = Modifier) {
-  Box(modifier.fillMaxSize()) {
-    Row(Modifier.fillMaxWidth().padding(8.dp), horizontalArrangement = androidx.compose.foundation.layout.Arrangement.End) {
-        IconButton(onClick = onOpenLanguage) {
-            Icon(Icons.Outlined.Settings, stringResource(R.string.action_language))
-        }
-    }
+  Box(modifier.fillMaxSize().safeDrawingPadding()) {
     Column(
         Modifier
             .fillMaxSize()
-            .padding(32.dp),
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 32.dp, vertical = 56.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
     ) {
@@ -104,6 +103,11 @@ fun RootDeniedScreen(onRetry: () -> Unit, onOpenLanguage: () -> Unit, modifier: 
         Spacer(Modifier.size(28.dp))
         Button(onClick = onRetry) {
             Text(stringResource(R.string.root_retry))
+        }
+    }
+    Row(Modifier.fillMaxWidth().padding(8.dp), horizontalArrangement = androidx.compose.foundation.layout.Arrangement.End) {
+        IconButton(onClick = onOpenLanguage) {
+            Icon(Icons.Outlined.Settings, stringResource(R.string.action_language))
         }
     }
   }

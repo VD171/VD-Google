@@ -39,7 +39,7 @@ lỗi, tài liệu và mã nguồn.
   đệm, một giá trị thiếu là Không rõ. Đừng làm dịu một kết quả đọc để nó trông đẹp hơn.
 - **Quyền riêng tư là tuyệt đối.** Ứng dụng không khai báo quyền nào và chỉ đọc trên thiết bị.
   WebUI chạm tới mạng chỉ vì một việc duy nhất, là lấy các bản cập nhật đã được ký của chính
-  nó, những thứ nó nhận về và không bao giờ gửi đi. Hãy giữ nguyên như vậy: không bao giờ thêm
+  nó và, trên thiết bị không có `curl`, một bản sao có chữ ký của công cụ đó. Hãy giữ nguyên như vậy: không bao giờ thêm
   một quyền cho ứng dụng, không bao giờ thêm đo lường từ xa, và không bao giờ gửi bất cứ điều
   gì về người dùng ra khỏi thiết bị.
 - **Ứng dụng và WebUI là giống hệt nhau.** Bất kỳ thay đổi nào về nội dung hiển thị, hoặc về

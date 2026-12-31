@@ -50,10 +50,10 @@ De export is één JSON-object met deze sleutels op het hoogste niveau:
 - `rcsConnected`, `walletAttested`, `paymentAllowlisted`: de belangrijkste oordelen als een simpele true of false, of null wanneer het apparaat geen antwoord geeft, zodat een agent het antwoord leest zonder het uit de details hieronder af te leiden.
 - `device`: fabrikant, model, Android-versie en SDK-niveau.
 - `rcs`: beschikbaarheid, status, configuratieversie, geschikte contacten, provider-toegang, aanwezigheid (UCE) en de bijbehorende tijdstempels.
-- `wallet`: welke betaalapp is geïnstalleerd (Google Wallet en Google Pay), betalingsattestatie, de samenvatting van de betaaltoelatingslijst (hoeveel apps die Google om een betaaloordeel op dit toestel vroegen werden toegestaan), NFC-hardware, de tap-to-pay-status, acceptatie van de schermvergrendeling en of er ooit een kaart is toegevoegd.
+- `wallet`: welke betaalapp is geïnstalleerd (Google Wallet en Google Pay), betalingsattestatie, de samenvatting van de betaaltoelatingslijst (hoeveel apps die Google om een betaaloordeel op dit toestel vroegen werden toegestaan), NFC-hardware, de tap-to-pay-status, acceptatie van de schermvergrendeling en of er ooit een kaart is toegevoegd. Ook de reden die Google Pay heeft opgeslagen als het het apparaat heeft geblokkeerd, wordt getoond.
 - `diagnostics`: een zelftestsectie, gemaakt voor bugrapporten.
 
-De export bevat **geen persoonsgegevens**: geen telefoonnummer, geen inloggegevens, geen berichtinhoud, geen contactnaam. Elke waarde is de eerlijke meting, een echt nee blijft nee, een verouderde cache wordt als in cache gelabeld, een ontbrekende waarde is Onbekend.
+De export bevat **geen persoonsgegevens**: geen telefoonnummer, geen inloggegevens, geen berichtinhoud, geen contactnaam. Elke waarde is de eerlijke meting: een echt nee blijft `false` en een ontbrekende waarde is `null`. `available`, `state` en `featureEnabled` zijn vlaggen die Google cachet en die kunnen achterlopen, dus vertrouw op `rcsConnected`.
 
 ## Alleen-lezen, met één gelogde actie
 
@@ -61,7 +61,7 @@ VD Google leest. De enige uitzondering is een opschoonactie (het in de cache opg
 
 ## Een bestand, geen netwerkdienst
 
-VD Google biedt geen netwerk-API en geen socket voor je gegevens: de app declareert helemaal geen permissies, en de WebUI benadert het netwerk alleen voor zijn eigen ondertekende updates. Een agent gebruikt het **exportbestand**, het roept geen service aan. Dat is de privacygarantie, ook bij automatisering behouden.
+VD Google biedt geen netwerk-API en geen socket voor je gegevens: de app declareert helemaal geen permissies, en de WebUI benadert het netwerk alleen voor zijn eigen ondertekende updates en, op een toestel zonder `curl`, een ondertekende kopie van dat downloadprogramma. Een agent gebruikt het **exportbestand**, het roept geen service aan. Dat is de privacygarantie, ook bij automatisering behouden.
 
 <!-- doc-footer -->
 

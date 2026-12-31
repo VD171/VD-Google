@@ -145,8 +145,9 @@ built in.
 The WebUI module checks itself while it installs. Every bundled file ships next to a
 `.sha256` companion, and `customize.sh` verifies each one before touching the system. If a
 file was corrupted or the `.zip` was truncated in transit, the flash is aborted with a clear
-message instead of installing a damaged payload. The check is skipped safely on the rare
-device whose shell lacks a `sha256sum` that understands `-c`.
+message instead of installing a damaged payload. If the device's `sha256sum` does not
+understand `-c`, this check is skipped with a notice, and the bundled `sqlite3` is still
+checked against its recorded SHA-256.
 
 ## What it is used for
 
@@ -154,6 +155,8 @@ device whose shell lacks a `sha256sum` that understands `-c`.
 is never used to write to any of Google's databases. Its only job is to let VD Google read
 the same values on every device. The only other bundled binary is the `ed25519-mini`
 verifier described above. The WebUI module also carries `etc/vdgoogle_helper.dex`, a small helper compiled from `VDGoogle/dex/` in this repository when the release is built, used only to show app names and icons in the Attestations list. The app also carries two small libraries packed when the APK is built: `libksusu.so`, compiled from `ksusu.c` in this repository, and `libandroidx.graphics.path.so`, part of Google's AndroidX.
+
+On a device without `curl`, the WebUI module downloads one from the same update origin the first time it checks for updates. Its signed manifest and its SHA-256 are verified before it is used, and it is kept in `/data/adb/vdgoogle/vdlu/tools/`.
 
 <!-- doc-footer -->
 

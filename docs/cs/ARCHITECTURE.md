@@ -38,7 +38,7 @@ pro někoho, kdo chce stejné hodnoty zfalšovat.
 
 1. **Číst pravdu.** Ukázat to, co si samy aplikace Google už zaznamenaly, vysvětlit to a
    nikdy žádnou hodnotu nevymýšlet. Když zařízení odpověď nemá, řekni Neznámé.
-2. **Nulová telemetrie.** Aplikace nedeklaruje vůbec žádná oprávnění a nic z toho, co čtete, se nikdy nikam neodesílá. Modul WebUI přistupuje k síti jen pro stažení vlastních podepsaných aktualizací. Jeho Content-Security-Policy povoluje jen tento původ a blokuje všechny ostatní.
+2. **Nulová telemetrie.** Aplikace nedeklaruje vůbec žádná oprávnění a nic z toho, co čtete, se nikdy nikam neodesílá. Modul WebUI přistupuje k síti jen pro stažení vlastních podepsaných aktualizací a na zařízení bez `curl` také podepsané kopie tohoto nástroje. Jeho Content-Security-Policy povoluje jen tento původ a blokuje všechny ostatní.
 3. **Jedno chování, dvě tváře.** Aplikace a modul WebUI jsou udržovány ve vzájemném
    souladu: stejné signály, stejné znění, stejný exportovaný report.
 4. **Raději upřímné než lichotivé.** Skutečné záporné zjištění je zobrazeno jako záporné,
@@ -52,7 +52,7 @@ pro někoho, kdo chce stejné hodnoty zfalšovat.
   služby.
 - **Modul WebUI** je malý webový root v HTML/JS, obsluhovaný vaším správcem root
   (KernelSU, APatch nebo Magisk). Provádí stejná čtení přes rootovací most správce. Přísná
-  Content-Security-Policy povoluje jen původ aktualizačního kanálu a blokuje všechny ostatní, takže stránka nemůže volat domů s vašimi daty.
+  Content-Security-Policy povoluje jen původ aktualizačního kanálu a blokuje všechny ostatní, takže stránka nemůže odeslat vaše data ven.
 
 Obě obsahují stejné řetězce ve 22 jazycích, zrcadlené mezi aplikací a WebUI, takže popisek zní v obou tvářích stejně.
 
@@ -86,13 +86,13 @@ v mezipaměti, aby informovaly, ale nematly. Co která linka znamená, najdete v
 Export je očištěný snímek JSON. Před čímkoli zapsaným se spustí čistič: zahodí klíče a
 hodnoty, které vypadají jako přihlašovací údaje, zredukuje dlouhé posloupnosti číslic a
 nikdy nevydá vaše telefonní číslo, obsah zpráv, jména kontaktů ani surové bloby
-schopností. Volitelná diagnostická sekce nese jen názvy schémat, počty, velikosti, verze a příznaky funkcí RCS,
+schopností. Diagnostická sekce nese jen názvy schémat, počty, velikosti, verze a příznaky funkcí RCS,
 a i tam se jakýkoli otisk vázaný na konkrétní identitu, vložený do nějakého názvu,
 sbalí pryč. Aplikace i WebUI produkují stejné schéma.
 
 ## Co VD Google nikdy nedělá
 
-- Aplikace nikdy nedeklaruje síťové oprávnění. WebUI kontaktuje síť jen pro stažení vlastních podepsaných aktualizací, nikdy pro odeslání vašich dat.
+- Aplikace nikdy nedeklaruje síťové oprávnění. WebUI kontaktuje síť jen pro stažení vlastních podepsaných aktualizací a na zařízení bez `curl` také podepsané kopie tohoto nástroje, nikdy pro odeslání vašich dat.
 - Nikdy nevymýšlí, nefalšuje ani neskrývá žádnou hodnotu.
 - Nikdy nehlásí verdikt Play Integrity, protože ten verdikt na zařízení není.
 - Stav mění pouze výslovnou, potvrzenou a lokálně zalogovanou akcí.

@@ -37,7 +37,7 @@ belirtir.
 
 - **Hiçbir internet izni verilmez.** Uygulamanın manifestosu hiçbir izin beyan etmez: ne
   internet, ne depolama, ne kişiler, hiçbir şey. İzin verilecek bir şey yoktur.
-- **Okuduğunuz hiçbir şey saklanmaz, gönderilmez veya iletilmez**: cihazınızın dışındaki hiçbir dosyaya veya sunucuya. WebUI modülü kendi imzalı güncellemelerini indirebilir, ama sizin hakkınızda hiçbir şey göndermez.
+- **Okuduğunuz hiçbir şey saklanmaz, gönderilmez veya iletilmez**: cihazınızın dışındaki hiçbir dosyaya veya sunucuya. WebUI modülü kendi imzalı güncellemelerini ve `curl` bulunmayan bir cihazda bu indirme aracının imzalı bir kopyasını indirebilir, ama sizin hakkınızda hiçbir şey göndermez.
 - Her okuma **yerel olarak, root aracılığıyla** gerçekleşir ve cihazda kalır.
 
 ## Neden izinler yerine root'a ihtiyaç duyar

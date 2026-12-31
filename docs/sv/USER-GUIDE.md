@@ -85,7 +85,7 @@ så.
 - **Root.** Datan som VD Google läser lever i skyddade, endast system-åtkomliga områden av
   Android, nåbara endast med root. Vilken modern root-lösning som helst fungerar: KernelSU,
   KernelSU Next, APatch eller Magisk.
-- **Noll telemetri.** Appen deklarerar inga behörigheter alls. WebUI når nätverket bara för att hämta sina egna signerade uppdateringar, aldrig för att skicka dina data.
+- **Noll telemetri.** Appen deklarerar inga behörigheter alls. WebUI når nätverket bara för att hämta sina egna signerade uppdateringar och, på en enhet utan `curl`, en signerad kopia av det nedladdningsverktyget, aldrig för att skicka dina data.
 
 ## 4. App eller WebUI
 
@@ -109,7 +109,7 @@ frågar. Om du nekar eller avvisar root visar VD Google en skärm som förklarar
 krävs och erbjuder att försöka igen.
 
 **WebUI:** flasha ZIP:en som en modul i din root-hanterare, öppna sedan modulens WebUI från
-hanteraren. Den läser så snart den öppnas.
+hanteraren. Varje flik läser sina data när du öppnar den.
 
 I appen kan du välja ditt språk första gången du öppnar den och ändra det senare från kugghjulsikonen högst upp. WebUI följer ditt systemspråk, och du kan ändra det i dess flik Om.
 
@@ -138,8 +138,7 @@ med zonen märkt.
 - **Tillgänglighetsflagga (cachad)**: en cachad flagga som meddelandeappen håller för ditt
   eget nummer. Den kan förbli inaktuell efter att RCS redan fungerar, så ett "Nej" här
   betyder inte att RCS är av. Lita på raden Anslutning ovan.
-- **Ditt RCS-nummer**: numret som registrerats för RCS, maskerat som standard. Tryck på
-  ögat för att visa det.
+- **Ditt RCS-nummer**: numret som registrerats för RCS, maskerat som standard. Tryck på ögat (**Visa** i WebUI) för att se det.
 - **Provisioneringstillstånd (cachat)** och **Konfigurationsversion**: interna värden som
   meddelandeappen håller. De kan visa 0 även medan RCS fungerar. Se noten om operatör kontra
   Googles backend nedan.
@@ -147,7 +146,7 @@ med zonen märkt.
   att stödja RCS-chatt.
 - **Funktionsflagga (cachad)**: om meddelandeappen har RCS-funktionen påslagen. Flaggan är cachad, så den kan släpa efter.
 - **Operatörsbehörighet**, **Närvaro (UCE)**, **IMS-tjänst finns**:
-  dessa beskriver *operatörens* RCS-väg (operatörens IMS-nätverk). Ett "Nej" eller "0" här
+  dessa beskriver *operatörens* RCS-väg (operatörens IMS-nätverk). Ett "Nej" här
   är normalt när din RCS körs genom Googles egen backend i stället för din operatör. Se
   nedan.
 - **Gemini**: om Gemini i Google Messages är redo: **Magic Compose** (Geminis
@@ -174,6 +173,10 @@ Raden Anslutning är det som talar om för dig att den fungerar.
 - **Google Wallet installerat**, **Google Pay installerat**: vilken betalapp du har. Google
   fördelar betalningar mellan Google Wallet och Google Pay beroende på land, så du kan ha
   den ena, den andra eller båda.
+- **Google Pay blockerat**: orsaken som Google Pay sparade när appen blockerade den här
+  enheten. `ROOTED_DEVICE` betyder att den anser att enheten är rotad. Ett "-" betyder att
+  ingen blockering är sparad, inte att enheten har godkänts.
+- **Google Pay blockerat den**: När Google Pay sparade blockeringen. Appen kan gå direkt tillbaka till blockeringsskärmen utan att kontrollera igen, så en senare åtgärd kanske inte märks. Om du rensar data för Google Pay kontrollerar appen igen, men du loggas ut från den. Den här kontrollen är skild från Wallets: enheten kan vara attesterad och ändå blockerad.
 - **Plånbok för snabbåtkomst**: om Androids egen plånboksgenväg, den på låsskärmen och i strömmenyn, finns. Den är skild från de två apparna ovan.
 - **Tillåten för betalningar**: om Google för närvarande tillåter den här enheten att lägga
   till eller använda betalkort, med en räkning av hur många appar som frågade som tilläts.
@@ -192,7 +195,7 @@ Raden Anslutning är det som talar om för dig att den fungerar.
 ### 6.5 Attesteringar
 
 Historiken över vilka appar som begärde Play Integrity på din enhet: ikon, namn, när de
-senast frågade och hur många gånger. Detta låter dig avgöra om en given app kontrollerar
+senast frågade och hur många begäranden de har gjort i det aktuella fönstret. Detta låter dig avgöra om en given app kontrollerar
 integritet eller inte. Använd sökrutan för att filtrera på appnamn eller paket.
 
 ### 6.6 Uppdateringar
@@ -200,20 +203,20 @@ integritet eller inte. Använd sökrutan för att filtrera på appnamn eller pak
 *Endast WebUI-modulen.* VD Google håller modulen aktuell från dess Uppdateringar-flik. Den
 söker efter en ny signerad version och tillämpar den på plats, inkrementellt, och hämtar
 bara de filer som har ändrats och visar förlopp som du kan avbryta. Automatiska uppdateringar är på som standard: modulen söker efter dem när enheten startar och när du öppnar WebUI, och tillämpar det den hittar. Du kan stänga av båda på den här fliken. Detta är den enda delen av VD Google som använder nätverket, och den tar bara
-emot sina egna signerade uppdateringar, den skickar aldrig något om dig. Appen (APK) har
+emot sina egna signerade uppdateringar (och, på en enhet utan `curl`, en signerad kopia av det nedladdningsverktyget), den skickar aldrig något om dig. Appen (APK) har
 ingen sådan flik, så du uppdaterar den som vilken installerad app som helst.
 
 ## 7. Exportera din rapport
 
-Exporten skriver en **JSON**-rapport med tillståndet för din enhet, RCS, Wallet och attestering. I appen skriver sparikonen den till en fil du väljer och delningsikonen skickar den till en annan app. I WebUI sparar exportikonen den i `Download/VDGoogle/`. Rapporten innehåller
+Exporten skriver en **JSON**-rapport med tillståndet för din enhet, RCS och Wallet, inklusive attesteringsresultatet för Wallet. Apparna på fliken Attesteringar och Play Protect-certifieringen ingår inte. I appen skriver sparikonen den till en fil du väljer och delningsikonen skickar den till en annan app. I WebUI sparar exportikonen den i `Download/VDGoogle/`. Rapporten innehåller
 **inget telefonnummer, inga autentiseringsuppgifter och inget personligt innehåll**: den
-saneras innan den skrivs. Den innehåller också ett valfritt **diagnostik**-avsnitt
+saneras innan den skrivs. Den innehåller också ett **diagnostik**-avsnitt
 (schemanamn, antal, versioner och RCS-funktionsflaggor, aldrig dina data) som hjälper till att felsöka
 enhetsspecifika problem. Appen och WebUI skriver samma rapport.
 
 ## 8. Åtgärder som ändrar tillstånd
 
-VD Google är mestadels skrivskyddat, men det kan utföra en **sanerande åtgärd**: att rensa
+VD Google läser för det mesta bara, men det kan utföra en **sanerande åtgärd**: att rensa
 Google Wallet / Google Pays cachade attesteringsresultat, vilket låter en framtida omkontroll starta på
 nytt. Google Play-tjänster startas om en kort stund medan den körs. Varje åtgärd som ändrar tillstånd ber dig bekräfta först och skrivs till en lokal
 JSON-logg på enheten. Ingenting lämnar din telefon.

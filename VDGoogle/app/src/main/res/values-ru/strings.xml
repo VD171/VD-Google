@@ -69,7 +69,7 @@
     <string name="rcs_flag_unavailable">Помечено как недоступное</string>
     <string name="rcs_flag_unavailable_m">Пометил ли бэкенд RCS как недоступный для этой линии.</string>
     <string name="rcs_entitlement">Разрешение оператора</string>
-    <string name="rcs_entitlement_m">Включена ли служба разрешений оператора, которая авторизует RCS. Значение 0 здесь нормально, когда ваш RCS работает через собственный бэкенд Google, а не через оператора.</string>
+    <string name="rcs_entitlement_m">Включена ли служба разрешений оператора, которая авторизует RCS. Значение «Нет» здесь нормально, когда ваш RCS работает через собственный бэкенд Google, а не через оператора.</string>
     <string name="rcs_uce">Присутствие (UCE)</string>
     <string name="rcs_uce_m">User Capability Exchange, позволяющий вашей линии объявлять и обнаруживать возможности RCS. Значение Нет здесь нормально, когда ваш RCS работает через собственный бэкенд Google, а не через оператора.</string>
     <string name="rcs_ims_pkg">Служба IMS присутствует</string>
@@ -113,6 +113,10 @@
     <string name="wallet_pkg_m">Установлено ли на этом устройстве приложение Google Кошелёк.</string>
     <string name="wallet_pay_pkg">Google Pay установлен</string>
     <string name="wallet_pay_pkg_m">Установлено ли на этом устройстве приложение Google Pay. Google распределяет платежи между Google Кошельком и Google Pay в зависимости от страны, поэтому у вас может быть одно из них или оба сразу.</string>
+    <string name="wallet_pay_block">Google Pay заблокирован</string>
+    <string name="wallet_pay_block_m">Причина, которую Google Pay сохранил, когда заблокировал это устройство. ROOTED_DEVICE означает, что он считает устройство рутованным. «-» означает, что сохранённой блокировки нет, а не что устройство одобрено.</string>
+    <string name="wallet_pay_block_time">Дата блокировки Google Pay</string>
+    <string name="wallet_pay_block_time_m">Когда Google Pay сохранил блокировку. Он может сразу вернуться на экран блокировки без новой проверки, поэтому более позднее исправление может быть незаметно. Очистка данных Google Pay заставит его проверить снова, но вы выйдете из аккаунта в нём. Эта проверка отделена от проверки Кошелька: устройство может пройти аттестацию и всё равно быть заблокированным.</string>
     <string name="wallet_quick_pkg">Кошелёк быстрого доступа</string>
     <string name="wallet_quick_pkg_m">Есть ли на этом устройстве встроенный Кошелёк быстрого доступа, кошелёк на экране блокировки и в меню питания, который является частью системного интерфейса Android. Он есть на большинстве устройств и отделён от приложений Google Кошелёк и Google Pay.</string>
     <string name="wallet_allowlist">В списке разрешённых для платежей</string>
@@ -161,16 +165,16 @@
     <string name="about_seealso_copgvd_desc">Глобальная подмена отпечатка устройства, для всего устройства с охватом по приложениям и с WebUI.</string>
     <string name="about_seealso_vddropbear_desc">Автономный SSH-демон с root (Dropbear).</string>
     <string name="about_seealso_vdinstaller_desc">Беспроблемный установщик с root для одиночных, пакетных и разделённых APK в обход магазина, с переключателем проверки Play Protect и подменой источника установки.</string>
-    <string name="about_seealso_vdliveupdate_desc">Инкрементный движок самообновления без прошивки, встроенный в модули KernelSU, APatch и Magisk.</string>
+    <string name="about_seealso_vdliveupdate_desc">Инкрементальный движок самообновления без прошивки, встроенный в модули KernelSU, APatch и Magisk.</string>
     <string name="about_seealso_vdmodules_desc">Дом и каталог Android-экосистемы VD171.</string>
-    <string name="about_seealso_buildprop_desc">Набор данных отпечатков build.prop устройств Pixel.</string>
+    <string name="about_seealso_buildprop_desc">Набор данных отпечатков build.prop устройств Pixel (форк @T3SL4).</string>
     <string name="about_seealso_mtprotostore_desc">Используйте Telegram как объектное хранилище из крошечного Go CLI.</string>
     <string name="about_developer">Разработчик</string>
     <string name="about_source">Исходный код</string>
     <string name="about_license">Лицензия</string>
     <string name="about_contacts">Контакты</string>
     <string name="about_support">Поддержка</string>
-    <string name="about_trademarks">VD Google является независимым, неофициальным проектом, не связанным с Google LLC, не одобренным и не спонсируемым ею. Google, Google Wallet, Google Play, Play Integrity и Android являются товарными знаками Google LLC.</string>
+    <string name="about_trademarks">VD Google является независимым, неофициальным проектом, не связанным с Google LLC, не одобренным и не спонсируемым ею. Google, Google Wallet, Google Pay, Google Play, Play Integrity и Android являются товарными знаками Google LLC.</string>
 
     <string name="action_close">Закрыть</string>
     <string name="action_language">Язык</string>
@@ -183,6 +187,7 @@
     <string name="action_info">Инфо</string>
     <string name="action_export">Экспорт</string>
     <string name="export_warning">Отчёт содержит данные вашего устройства (оператор, модель, RCS, Кошелёк и состояние аттестации). Он попадает только туда, куда вы его сохраните или отправите. Сохранённую копию может прочитать любое приложение с доступом к хранилищу, поэтому удалите её, когда закончите.</string>
+    <string name="export_failed">Не удалось сохранить или отправить отчёт.</string>
     <string name="action_save">Сохранить</string>
     <string name="rcs_carrier">Оператор</string>
     <string name="rcs_carrier_m">Мобильный оператор вашей линии (название и MCC/MNC).</string>

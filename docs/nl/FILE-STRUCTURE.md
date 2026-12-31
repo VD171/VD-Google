@@ -101,7 +101,7 @@ Op het toestel houdt de WebUI-module zijn status onder `/data/adb/vdgoogle/`:
 - `actions.jsonl`: het lokale log van acties (het wissen van de Google
   Wallet / Google Pay-cache en elke export), elk één JSON-regel, begrensd tot de laatste 200 vermeldingen. Het verlaat
   het toestel nooit.
-- `vdlu/`: de instellingen en de status van de zelf-update. Ze staan buiten de module, dus opnieuw installeren reset ze niet.
+- `vdlu/`: de instellingen en de status van de zelf-update, plus het downloadprogramma als dat moest worden opgehaald. Ze staan buiten de module, dus opnieuw installeren reset ze niet.
 
 De app houdt dezelfde kortstondige scratch-kopieën in plaats daarvan in zijn eigen private
 cache, en schrijft zijn actielog binnen zijn eigen private bestandenmap.

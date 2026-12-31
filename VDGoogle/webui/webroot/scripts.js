@@ -40,12 +40,12 @@
     setTimeout(go, 100);
   }
 
-  function ex(c) {
+  function ex(c, limit) {
     return new Promise(function (ok, no) {
       var n = "c" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
       var done = false;
       function finish(fn, arg) { if (done) return; done = true; clearTimeout(timer); try { delete window[n]; } catch (e) {} fn(arg); }
-      var timer = setTimeout(function () { finish(no, "timeout"); }, 120000);
+      var timer = setTimeout(function () { finish(no, "timeout"); }, limit || JOB_LIMIT_MS);
       window[n] = function (e, o, r) { finish(e === 0 ? ok : no, e === 0 ? (o || "") : (r || "err " + e)); };
       if (typeof ksu !== "undefined" && ksu.exec) {
         afterPaint(function () {
@@ -60,6 +60,7 @@
 
   var JOB_LIMIT_MS = 120000;
   var JOB_START_MS = 15000;
+  var JOB_POLL_MS = 10000;
   var jobSeq = 0;
   function shq(v) { return "'" + String(v).replace(/'/g, "'\\''") + "'"; }
   function pause(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
@@ -72,22 +73,23 @@
     await ex(head + "umask 077; mkdir -p " + STATE + "; find " + STATE + " -maxdepth 1 \\( -name '.job-*' -o -name '.export-*' -o -name 'scratch.*' \\) -mmin +10 -exec rm -rf {} + 2>/dev/null; " +
       "setsid sh -c " + shq(run) + " \"$J\" < /dev/null > /dev/null 2>&1 &");
     var start = Date.now();
-    for (var wait = 100, misses = 0; ; wait = Math.min(wait + 50, 500)) {
+    for (var wait = 100, misses = 0, late = 0; ; wait = Math.min(wait + 50, 500)) {
       await pause(wait);
       var state = "";
       try {
         state = (await ex(head + "if [ -e \"$J.rc\" ]; then echo done; elif [ ! -s \"$J.pid\" ]; then echo starting; elif alive; then echo running; " +
-          "elif [ -e \"$J.rc\" ]; then echo done; else " + drop + "; echo lost; fi")).trim();
+          "elif [ -e \"$J.rc\" ]; then echo done; else " + drop + "; echo lost; fi", JOB_POLL_MS * (late + 1))).trim();
         misses = 0;
         if (state === "starting" && Date.now() - start < JOB_START_MS) continue;
       } catch (e) {
-        if (++misses >= 3) throw e;
+        if (e === "timeout") late++;
+        else if (++misses >= 3) throw e;
         state = "running";
       }
       if (state === "done") break;
       if (state !== "running") throw t("v_unknown");
       if (Date.now() - start > JOB_LIMIT_MS) {
-        await ex(head + drop + "; true");
+        await ex(head + drop + "; true", JOB_POLL_MS).catch(function () {});
         throw "timeout";
       }
     }
@@ -229,6 +231,13 @@
   }
   function line(key, expr) { return "v=$(" + expr + "); echo \"" + key + "=$v\"\n"; }
 
+  function has(pkg) { return "[ -n \"$PL\" ] && echo \"$PL\" | grep -c \"^package:" + pkg + "\\$\""; }
+
+  function enabled(pkg) {
+    function listed(state) { return "pm list packages " + state + " --user 0 " + pkg + " 2>/dev/null </dev/null | grep -qx \"package:" + pkg + "\""; }
+    return "if " + listed("-e") + "; then echo true; elif " + listed("-d") + "; then echo false; fi";
+  }
+
   async function readRcs() {
     var cmd = PRE +
       "MSG=/data/data/com.google.android.apps.messaging\n" +
@@ -236,7 +245,7 @@
       "BUG=$PREFS/bugle.xml\n" +
       "PH=$PREFS/PhenotypePrefs.xml\n" +
       "TEL=/data/user_de/0/com.android.providers.telephony/databases/telephony.db\n" +
-      "PKGS=/data/system/packages.list\n" +
+      "PL=$(pm list packages --user 0 2>/dev/null </dev/null)\n" +
       copyDb("$MSG/databases/bugle_db", "b") +
       copyDb("$TEL", "t") +
       "DS=$(settings get global multi_sim_data_call 2>/dev/null)\n" +
@@ -268,14 +277,14 @@
       line("rcsenabled", "grep -oE \"name=\\\"enable_rcs\\\" value=\\\"(true|false)\" \"$BUG\" 2>/dev/null | sed \"s/.*\\\"//\" | head -1") +
       line("pev2", "grep -oE \"name=\\\"rcs_provisioning_status_pev2\\\" value=\\\"-?[0-9]+\" \"$BUG\" 2>/dev/null | sed \"s/.*\\\"//\" | head -1") +
       line("configstate", "grep -oE \"mConfigState&quot;:-?[0-9]+\" \"$PV\" 2>/dev/null | sed \"s/.*://\" | head -1") +
-      line("tachyon", "[ -n \"$(grep -o 'name=\"tachyon_registration_id\"' \"$BUG\" 2>/dev/null)\" ] && echo true || echo false") +
+      line("tachyon", "[ -s \"$BUG\" ] && { grep -q 'name=\"tachyon_registration_id\"' \"$BUG\" && echo true || echo false; }") +
       line("provraw", "base64 \"$PV\" 2>/dev/null | tr -d '\\n'") +
       line("flagen", "grep -oE \"RcsFlags__rcs_enabled\\\" value=\\\"(true|false)\" \"$PH\" 2>/dev/null | sed \"s/.*\\\"//\" | head -1") +
       line("flagun", "grep -oE \"notify_backend_rcs_is_unavailable\\\" value=\\\"(true|false)\" \"$PH\" 2>/dev/null | sed \"s/.*\\\"//\" | head -1") +
       line("magic", "grep -oE \"enable_magic_compose_conv_2\\\" value=\\\"(true|false)\" \"$PH\" 2>/dev/null | sed \"s/.*\\\"//\" | head -1") +
-      line("aicore", "grep -c \"^com.google.android.aicore \" \"$PKGS\" 2>/dev/null") +
-      line("ims", "grep -c \"^com.google.android.ims \" \"$PKGS\" 2>/dev/null") +
-      line("ent", "dumpsys package com.android.imsserviceentitlement 2>/dev/null | grep -oE \"enabled=[A-Za-z0-9]+\" | head -1 | cut -d= -f2") +
+      line("aicore", has("com.google.android.aicore")) +
+      line("ims", has("com.google.android.ims")) +
+      line("ent", enabled("com.android.imsserviceentitlement")) +
       line("gsmalpha", "getprop gsm.sim.operator.alpha") +
       line("gsmnum", "getprop gsm.sim.operator.numeric") +
       cleanQ();
@@ -287,11 +296,14 @@
       "GMS=/data/data/com.google.android.gms\n" +
       "TAP=$GMS/shared_prefs/com.google.android.gms.tapandpay.service.TapAndPayServiceStorage.xml\n" +
       "TAPSET=$GMS/shared_prefs/com.google.android.gms.tapandpay.settings.TapAndPaySettingsStorage.xml\n" +
-      "PKGS=/data/system/packages.list\n" +
-      line("nfc", "pm list features 2>/dev/null | grep -c \"feature:android.hardware.nfc\\$\"") +
-      line("wpkg", "grep -c \"^com.google.android.apps.walletnfcrel \" \"$PKGS\" 2>/dev/null") +
-      line("paypkg", "grep -c \"^com.google.android.apps.nbu.paisa.user \" \"$PKGS\" 2>/dev/null") +
-      line("qwpkg", "grep -c \"^com.android.systemui.plugin.globalactions.wallet \" \"$PKGS\" 2>/dev/null") +
+      "PL=$(pm list packages --user 0 2>/dev/null </dev/null)\n" +
+      "FL=$(pm list features 2>/dev/null </dev/null)\n" +
+      line("nfc", "[ -n \"$FL\" ] && echo \"$FL\" | grep -c \"^feature:android.hardware.nfc\\$\"") +
+      line("wpkg", has("com.google.android.apps.walletnfcrel")) +
+      line("paypkg", has("com.google.android.apps.nbu.paisa.user")) +
+      line("payblock", "f=$(ls -t /data/data/com.google.android.apps.nbu.paisa.user/files/.mfca/sessions/*/protoDataStore/account_state.pb 2>/dev/null | head -1); [ -z \"$f\" ] || grep -aoE \"PaisaErrorDetails[.]ErrorType[.][A-Z_]+\" \"$f\" | head -1 | sed \"s/.*[.]//\"") +
+      line("paybt", "f=$(ls -t /data/data/com.google.android.apps.nbu.paisa.user/files/.mfca/sessions/*/protoDataStore/account_state.pb 2>/dev/null | head -1); [ -z \"$f\" ] || stat -c %Y \"$f\"") +
+      line("qwpkg", has("com.android.systemui.plugin.globalactions.wallet")) +
       line("watt","grep -oE \"name=\\\"last_attestation_result\\\" value=\\\"(true|false)\" \"$TAP\" 2>/dev/null | sed \"s/.*\\\"//\" | head -1") +
       line("wattt", "grep -oE \"name=\\\"last_attestation_result_time\\\" value=\\\"-?[0-9]+\" \"$TAP\" 2>/dev/null | sed \"s/.*\\\"//\" | head -1") +
       line("wsvc", "grep -oE \"name=\\\"wallet_service_enabled\\\" value=\\\"(true|false)\" \"$TAP\" 2>/dev/null | sed \"s/.*\\\"//\" | head -1") +
@@ -316,7 +328,8 @@
       "DG=/data/data/com.google.android.gms/databases/dg.db\n" +
       "cp $DG $Q/dg.db 2>/dev/null; [ -f $DG-wal ] && cp $DG-wal $Q/dg.db-wal 2>/dev/null\n" +
       "echo '---TS---'\n" +
-      "cat $V/integrity_service_sharedprefs_timestamp_of_last_call.xml 2>/dev/null\n" +
+      "TS=$V/integrity_service_sharedprefs_timestamp_of_last_call.xml\n" +
+      "cat $TS 2>/dev/null || { [ -d $V ] && [ ! -e $TS ]; } || echo VDUNREAD\n" +
       "echo '---CNT---'\n" +
       "cat $V/integrity_service_sharedprefs_number_of_calls_in_throttling_window.xml 2>/dev/null\n" +
       "echo '---CERT---'\n" +
@@ -340,7 +353,7 @@
     var apps = [];
     (tsBlock.match(/<long name="([^"]+)" value="(\d+)"/g) || []).forEach(function (m) {
       var g = /<long name="([^"]+)" value="(\d+)"/.exec(m);
-      if (g) apps.push({ pkg: g[1], ts: Number(g[2]), calls: counts[g[1]] || "1" });
+      if (g) apps.push({ pkg: g[1], ts: Number(g[2]), calls: counts[g[1]] || "-" });
     });
     apps.sort(function (a, b) { return b.ts - a.ts; });
     var ct = certPart.trim().split(/\s+/).filter(Boolean);
@@ -354,6 +367,7 @@
       var flow = p.slice(0, p.length - 2).join("|").split("/")[0];
       if (flow && !dgSeen[flow]) { dgSeen[flow] = 1; dg.push({ flow: flow, issued: b, expiry: h }); }
     });
+    if (tsBlock.indexOf("VDUNREAD") >= 0) apps = null;
     return { apps: apps, certified: certified, droidGuard: dg };
   }
 
@@ -459,7 +473,7 @@
     var version = parseInt(d.mversion, 10) || 0;
     if (enabled === false) return "off";
     if (version > 0 || parseInt(d.pev2, 10) === 3) return "connected";
-    if (d.engine === "ConfiguredState" || enabled === true) return "setup";
+    if (enabled !== null || [d.mversion, d.pev2, d.engine].some(function (v) { return !blank(v); })) return "setup";
     return "unknown";
   }
 
@@ -467,9 +481,9 @@
     var out = {};
     if (!provB64) return out;
     var prov;
-    try { prov = atob(provB64); } catch (e) { return out; }
-    var SK = /password|secret|token|user|identity|phone|iccid|msisdn|imsi|imei|cred|digest|cookie|acs/i;
-    var SV = /cookie|secret|token|password|credential/i;
+    try { prov = new TextDecoder().decode(Uint8Array.from(atob(provB64), function (c) { return c.charCodeAt(0); })); } catch (e) { return out; }
+    var SK = /password|secret|token|user|identity|phone|iccid|msisdn|imsi|imei|cred|digest|cookie|acs|sip|uri|email|display/i;
+    var SV = /cookie|secret|token|password|credential|@/i;
     var re = /&quot;(\w+)&quot;:(?:&quot;([^&]*)&quot;|(-?\d+)|(true|false))/g, m;
     while ((m = re.exec(prov)) !== null) {
       var key = m[1];
@@ -511,9 +525,10 @@
   function row(label, value, tone, meaning) {
     var v = blank(value) ? "<span class=\"muted\">-</span>" : esc(value);
     var vc = blank(value) ? "" : toneCls(tone);
-    return "<div class=\"row\"><div class=\"k\"><div class=\"label\">" + esc(label) + "</div>" +
+    return "<div class=\"row\"><span class=\"said\">" + esc(label + ": " + (blank(value) ? "-" : value) + (meaning ? ". " + meaning : "")) + "</span>" +
+      "<div class=\"k\" aria-hidden=\"true\"><div class=\"label\">" + esc(label) + "</div>" +
       (meaning ? "<div class=\"meaning\">" + esc(meaning) + "</div>" : "") +
-      "</div><div class=\"v" + vc + "\">" + v + "</div></div>";
+      "</div><div class=\"v" + vc + "\" aria-hidden=\"true\">" + v + "</div></div>";
   }
 
   function boolRow(label, raw, meaning, trueGood, neutral) {
@@ -530,9 +545,12 @@
     return row(label, b === true ? t("v_yes") : b === false ? t("v_no") : val(raw), "", meaning);
   }
 
+  function chipTone(ok) { return ok === null ? "" : ok ? "good" : "warn"; }
+
   function strip(chips) {
     return "<div class=\"strip\">" + chips.map(function (c) {
-      return "<span class=\"chip\"><span class=\"dot " + c[1] + "\"></span>" + esc(c[0]) + "</span>";
+      var state = t(c[1] === "good" ? "v_yes" : c[1] ? "v_no" : "v_unknown");
+      return "<span class=\"chip\" role=\"img\" aria-label=\"" + esc(c[0] + ": " + state) + "\"><span class=\"dot " + c[1] + "\"></span>" + esc(c[0]) + "</span>";
     }).join("") + "</div>";
   }
 
@@ -542,21 +560,21 @@
 
   function renderRcs(d) {
     var health = rcsHealth(d);
-    var hWord = health === "connected" ? t("rcs_st_connected") : health === "off" ? t("rcs_st_off") : t("rcs_st_setup");
-    var hTone = health === "connected" ? "good" : health === "off" ? "bad" : "warn";
+    var hWord = health === "connected" ? t("rcs_st_connected") : health === "off" ? t("rcs_st_off") : health === "setup" ? t("rcs_st_setup") : t("v_unknown");
+    var hTone = health === "connected" ? "good" : health === "off" ? "bad" : health === "setup" ? "warn" : "";
 
     var carrier = carrierLabel(d.simname, d.simmcc, d.simmnc) ||
       propCarrier(d.gsmalpha, d.gsmnum) || domainCarrier(d.mdomain);
 
     var conn = health === "connected";
-    var magicOk = truthy(d.magic) === true;
-    var h = strip([[t("rcs_chip_active"), hTone], [t("rcs_chip_backend"), (truthy(d.ims) || Number(d.ims) > 0 || conn) ? "good" : "warn"], [t("rcs_chip_gemini"), conn ? "good" : "warn"], [t("rcs_chip_magic"), magicOk ? "good" : "warn"]]);
+    var gem = health === "unknown" ? null : conn;
+    var h = strip([[t("rcs_chip_active"), hTone], [t("rcs_chip_backend"), chipTone(conn || truthy(d.ims))], [t("rcs_chip_gemini"), chipTone(gem)], [t("rcs_chip_magic"), chipTone(truthy(d.magic))]]);
 
     if (health !== "connected" && d.mversion === "0") {
       h += "<div class=\"callout\">" + esc(t("rcs_callout_mversion_zero")) + "</div>";
     }
 
-    h += "<div class=\"seclabel\">" + esc(t("rcs_sec_status")) + "</div><div class=\"card\">";
+    h += "<div class=\"seclabel\" role=\"heading\" aria-level=\"2\">" + esc(t("rcs_sec_status")) + "</div><div class=\"card\">";
     h += row(t("rcs_connected"), hWord, hTone, t("rcs_connected_m"));
     h += row(t("rcs_carrier"), carrier, "", t("rcs_carrier_m"));
     var av = truthy(d.avail);
@@ -566,7 +584,7 @@
       var masked = "•••• " + num.slice(-4);
       h += "<div class=\"row\"><div class=\"k\"><div class=\"label\">" + esc(t("rcs_self_number")) +
         "</div><div class=\"meaning\">" + esc(t("rcs_self_number_m")) + "</div></div><div class=\"v\">" +
-        "<span id=\"selfnum\">" + esc(revealed ? num : masked) + "</span> " +
+        "<span id=\"selfnum\" dir=\"ltr\">" + esc(revealed ? num : masked) + "</span> " +
         "<button class=\"reveal\" data-act=\"reveal\">" + esc(revealed ? t("action_hide") : t("action_reveal")) + "</button></div></div>";
     }
     h += row(t("rcs_state"), val(d.rcsstate), "", t("rcs_state_m"));
@@ -578,18 +596,18 @@
     h += row(t("rcs_capable"), val(d.cap), "", t("rcs_capable_m"));
     h += imsRow(t("rcs_flag_enabled"), d.flagen, t("rcs_flag_enabled_m"), conn);
     if (health !== "connected") h += boolRow(t("rcs_flag_unavailable"), d.flagun, t("rcs_flag_unavailable_m"), false);
-    h += row(t("rcs_entitlement"), val(d.ent), "", t("rcs_entitlement_m"));
+    h += imsRow(t("rcs_entitlement"), d.ent, t("rcs_entitlement_m"), true);
     h += imsRow(t("rcs_uce"), d.uce, t("rcs_uce_m"), conn);
     h += imsRow(t("rcs_ims_pkg"), d.ims, t("rcs_ims_pkg_m"), conn);
     h += "</div>";
 
-    h += "<div class=\"seclabel\">" + esc(t("rcs_gemini_sec")) + "</div><div class=\"card\">";
+    h += "<div class=\"seclabel\" role=\"heading\" aria-level=\"2\">" + esc(t("rcs_gemini_sec")) + "</div><div class=\"card\">";
     h += boolRow(t("rcs_magic_compose"), d.magic, t("rcs_magic_compose_m"));
     h += boolRow(t("rcs_aicore"), d.aicore, t("rcs_aicore_m"));
-    h += row(t("rcs_gemini_chat"), conn ? t("v_yes") : t("v_no"), conn ? "good" : "warn", t("rcs_gemini_chat_m"));
+    h += row(t("rcs_gemini_chat"), gem === null ? t("v_unknown") : gem ? t("v_yes") : t("v_no"), chipTone(gem), t("rcs_gemini_chat_m"));
     h += "</div>";
 
-    h += "<div class=\"seclabel\">" + esc(t("rcs_sec_times")) + "</div><div class=\"card\">";
+    h += "<div class=\"seclabel\" role=\"heading\" aria-level=\"2\">" + esc(t("rcs_sec_times")) + "</div><div class=\"card\">";
     h += row(t("rcs_cfg_updated"), tsSecs(d.cfgupd), "", t("rcs_cfg_updated_m"));
     h += row(t("rcs_cfg_validity"), durationSecs(d.cfgval), "", t("rcs_cfg_validity_m"));
     h += row(t("rcs_token_exp"), tsMs(d.tokenexp), "", t("rcs_token_exp_m"));
@@ -608,22 +626,24 @@
     var attested = watt;
     var at = truthy(attested);
     var attTone = at === true ? "good" : at === false ? "bad" : "";
-    var nfc = Number(d.nfc) > 0;
+    var nfc = truthy(d.nfc);
 
     var h = "<div class=\"toprow\">" +
-      strip([[t("wallet_chip_attested"), attTone], [t("wallet_chip_nfc"), nfc ? "good" : "warn"]]) +
+      strip((blank(d.payblock) ? [] : [["Google Pay", "bad"]]).concat([[t("wallet_chip_attested"), attTone], [t("wallet_chip_nfc"), chipTone(nfc)]])) +
       "<div class=\"acts\"><button class=\"btn\" data-act=\"reset\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M23 4v6h-6\"></path><path d=\"M20.49 15a9 9 0 1 1-2.12-9.36L23 10\"></path></svg>" + esc(t("wallet_reset_confirm")) + "</button>" +
       "<button class=\"iconbtn\" data-act=\"wallet-info\" title=\"" + esc(t("action_info")) + "\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 16v-4M12 8h.01\"></path></svg></button>" +
       "</div></div>";
 
-    h += "<div class=\"seclabel\">" + esc(t("wallet_sec_device")) + "</div><div class=\"card\">";
-    h += boolRow(t("wallet_nfc"), nfc ? "true" : "false", t("wallet_nfc_m"));
+    h += "<div class=\"seclabel\" role=\"heading\" aria-level=\"2\">" + esc(t("wallet_sec_device")) + "</div><div class=\"card\">";
+    h += boolRow(t("wallet_nfc"), d.nfc, t("wallet_nfc_m"));
     h += boolRow(t("wallet_pkg"), d.wpkg, t("wallet_pkg_m"), true, true);
     h += boolRow(t("wallet_pay_pkg"), d.paypkg, t("wallet_pay_pkg_m"), true, true);
     h += boolRow(t("wallet_quick_pkg"), d.qwpkg, t("wallet_quick_pkg_m"), true, true);
     h += "</div>";
 
-    h += "<div class=\"seclabel\">" + esc(t("wallet_sec_att")) + "</div><div class=\"card\">";
+    h += "<div class=\"seclabel\" role=\"heading\" aria-level=\"2\">" + esc(t("wallet_sec_att")) + "</div><div class=\"card\">";
+    h += row(t("wallet_pay_block"), d.payblock, blank(d.payblock) ? "" : "bad", t("wallet_pay_block_m"));
+    if (!blank(d.payblock)) h += row(t("wallet_pay_block_time"), tsSecs(d.paybt), "", t("wallet_pay_block_time_m"));
     h += boolRow(t("wallet_attested"), attested, t("wallet_attested_m"));
     h += row(t("wallet_attested_time"), tsMs(d.wattt), "", t("wallet_attested_time_m"));
     h += boolRow(t("wallet_service"), d.wsvc, t("wallet_service_m"));
@@ -641,10 +661,10 @@
   var attQuery = "";
 
   function renderDg(data) {
-    var h = "<div class=\"seclabel\">" + esc(t("att_sec_cert")) + "</div><div class=\"card\">" +
+    var h = "<div class=\"seclabel\" role=\"heading\" aria-level=\"2\">" + esc(t("att_sec_cert")) + "</div><div class=\"card\">" +
       boolRow(t("att_cert"), data.certified, t("att_cert_m")) + "</div>";
     if (data.droidGuard && data.droidGuard.length) {
-      h += "<div class=\"seclabel\">" + esc(t("att_sec_dg")) + "</div>";
+      h += "<div class=\"seclabel\" role=\"heading\" aria-level=\"2\">" + esc(t("att_sec_dg")) + "</div>";
       h += "<div class=\"note\">" + esc(t("att_dg_intro")) + "</div>";
       h += "<div class=\"card\">";
       data.droidGuard.forEach(function (f) {
@@ -657,8 +677,8 @@
 
   function renderAtt(data) {
     var apps = data.apps;
-    var h = "<div class=\"toprow\"><div class=\"seclabel\" style=\"margin:6px 4px\">" + esc(t("att_sec_apps")) + "</div></div>";
-    if (!apps.length) { return h + "<div class=\"note\">" + esc(t("att_empty")) + "</div>"; }
+    var h = "<div class=\"toprow\"><div class=\"seclabel\" role=\"heading\" aria-level=\"2\" style=\"margin:9px 4px\">" + esc(t("att_sec_apps")) + "</div></div>";
+    if (!apps || !apps.length) { return h + "<div class=\"note\">" + esc(t(apps ? "att_empty" : "v_unknown")) + "</div>"; }
     h += "<div class=\"note\">" + esc(t("att_intro")) + "</div>";
     h += "<div class=\"search\"><span class=\"lead\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"11\" cy=\"11\" r=\"8\"></circle><path d=\"M21 21l-4.35-4.35\"></path></svg></span>" +
       "<input id=\"attq\" type=\"text\" aria-label=\"" + esc(t("att_search")) + "\" placeholder=\"" + esc(t("att_search")) + "\" value=\"" + esc(attQuery) + "\">" +
@@ -670,12 +690,22 @@
   var appInfoCache = {};
   var ATT_GLYPH = "<div class=\"glyph\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"2\" width=\"16\" height=\"20\" rx=\"3\"></rect><path d=\"M10 18h4\"></path></svg></div>";
 
-  async function resolveAppInfo(apps) {
+  var infoJob = null, infoApps = null;
+  function resolveAppInfo(apps) {
+    infoApps = apps;
+    if (!infoJob) infoJob = (async function () {
+      var asked = {}, now;
+      do { now = infoApps; await askAppInfo(now, asked); } while (now !== infoApps);
+    })().finally(function () { infoJob = null; });
+    return infoJob;
+  }
+
+  async function askAppInfo(apps, asked) {
     if (!apps || !apps.length) return;
     var pkgs = [];
     apps.forEach(function (a) {
       var p = String(a.pkg || "");
-      if (/^[A-Za-z0-9._]+$/.test(p) && !appInfoCache[p]) pkgs.push(p);
+      if (/^[A-Za-z0-9._]+$/.test(p) && !appInfoCache[p] && !asked[p]) { asked[p] = true; pkgs.push(p); }
     });
     if (!pkgs.length) return;
     var cmd = "CLASSPATH=" + MOD + "/etc/vdgoogle_helper.dex app_process /system/bin ru.vd171.vdgoogle.Helper appinfo 0";
@@ -744,17 +774,17 @@
 
     var h = "<div class=\"callout\" style=\"background:var(--secondary-container); color:var(--on-secondary-container); border-left-color:var(--primary)\"><span class=\"ic\" style=\"flex:0 0 auto\">" + IC.lock + "</span><span>" + esc(t("about_no_internet")) + "</span></div>";
 
-    h += "<div class=\"seclabel\">" + esc(t("action_language")) + "</div><div class=\"card\"><div class=\"row\"><div class=\"k\"><div class=\"label\" id=\"langlbl\">" + esc(t("lang_title")) + "</div></div><div class=\"v\"><select id=\"langsel\" aria-labelledby=\"langlbl\" data-cs style=\"font-family:inherit; font-size:14px; background:var(--surface-variant); color:var(--on-surface); border:none; border-radius:8px; padding:6px 8px\">" + opts + "</select></div></div></div>";
+    h += "<div class=\"seclabel\" role=\"heading\" aria-level=\"2\">" + esc(t("action_language")) + "</div><div class=\"card\"><div class=\"row\"><div class=\"k\"><div class=\"label\" id=\"langlbl\">" + esc(t("lang_title")) + "</div></div><div class=\"v\"><select id=\"langsel\" aria-labelledby=\"langlbl\" data-cs style=\"font-family:inherit; font-size:14px; background:var(--surface-variant); color:var(--on-surface); border:none; border-radius:8px; padding:6px 8px\">" + opts + "</select></div></div></div>";
 
-    h += "<div class=\"seclabel\">" + esc(t("ui_scale")) + "</div><div class=\"card\"><div class=\"row\"><div class=\"k\"><div class=\"label\">" + esc(t("ui_scale")) + "</div></div><div class=\"v\"><input type=\"range\" aria-label=\"" + esc(t("ui_scale")) + "\" data-scale min=\"0.85\" max=\"1.2\" step=\"0.05\" value=\"" + Shell.getScale() + "\" style=\"width:150px; accent-color:var(--primary)\"> <span data-scale-readout style=\"margin-left:8px; font-size:13px; color:var(--on-surface-variant)\">" + Math.round(Shell.getScale() * 100) + "%</span></div></div></div>";
+    h += "<div class=\"seclabel\" role=\"heading\" aria-level=\"2\">" + esc(t("ui_scale")) + "</div><div class=\"card\"><div class=\"row\"><div class=\"k\"><div class=\"label\">" + esc(t("ui_scale")) + "</div></div><div class=\"v\"><input type=\"range\" aria-label=\"" + esc(t("ui_scale")) + "\" data-scale min=\"0.85\" max=\"1.2\" step=\"0.05\" value=\"" + Shell.getScale() + "\" style=\"width:150px; accent-color:var(--primary)\"> <span data-scale-readout style=\"margin-left:8px; font-size:13px; color:var(--on-surface-variant)\">" + Math.round(Shell.getScale() * 100) + "%</span></div></div></div>";
 
-    h += "<div class=\"seclabel\">" + esc(t("about_project")) + "</div><div class=\"card\">";
+    h += "<div class=\"seclabel\" role=\"heading\" aria-level=\"2\">" + esc(t("about_project")) + "</div><div class=\"card\">";
     h += aboutRow(IC.person, t("about_developer"), "VD171", "https://github.com/VD171");
     h += aboutRow(IC.code, t("about_source"), "github.com/VD171/VD-Google", "https://github.com/VD171/VD-Google");
     h += aboutRow(IC.gavel, t("about_license"), "GNU AGPL-3.0-or-later", null);
     h += "</div>";
 
-    h += "<div class=\"seclabel\">" + esc(t("about_see_also")) + "</div><div class=\"card\">";
+    h += "<div class=\"seclabel\" role=\"heading\" aria-level=\"2\">" + esc(t("about_see_also")) + "</div><div class=\"card\">";
     h += aboutRow(IC.open, null, "VDInfos", "https://github.com/VD171/VD-Infos", t("about_seealso_vdinfos_desc"));
     h += aboutRow(IC.open, null, "VDBackup", "https://github.com/VD171/VD-Backup", t("about_seealso_vdbackup_desc"));
     h += aboutRow(IC.open, null, "COPG-VD", "https://github.com/VD171/COPG-VD", t("about_seealso_copgvd_desc"));
@@ -766,7 +796,7 @@
     h += aboutRow(IC.open, null, "mtproto-store (@VictorGabriel7Dev)", "https://github.com/VictorGabriel7Dev/mtproto-store", t("about_seealso_mtprotostore_desc"));
     h += "</div>";
 
-    h += "<div class=\"seclabel\">" + esc(t("about_contacts")) + "</div><div class=\"card\">";
+    h += "<div class=\"seclabel\" role=\"heading\" aria-level=\"2\">" + esc(t("about_contacts")) + "</div><div class=\"card\">";
     h += aboutRow(IC.globe, null, "https://vd171.ru", "https://vd171.ru");
     h += aboutRow(IC.globe, null, "https://vd.priv8.ru", "https://vd.priv8.ru");
     h += aboutRow(IC.send, "Telegram", "@VD_Priv8", "https://t.me/VD_Priv8");
@@ -777,7 +807,7 @@
     h += aboutRow(IC.link, "GitHub", "@VD171", "https://github.com/VD171");
     h += "</div>";
 
-    h += "<div class=\"seclabel\">" + esc(t("about_support")) + "</div><div class=\"card\">";
+    h += "<div class=\"seclabel\" role=\"heading\" aria-level=\"2\">" + esc(t("about_support")) + "</div><div class=\"card\">";
     h += aboutRow(IC.open, null, "github.com/VD171/VD-Google/releases", "https://github.com/VD171/VD-Google/releases");
     h += aboutRow(IC.open, null, "@Priv8_VD on Telegram", "https://t.me/Priv8_VD");
     h += aboutRow(IC.open, null, "@RootDetected on Telegram", "https://t.me/RootDetected");
@@ -834,13 +864,18 @@
       .then(function (dict) { VDLU.applyI18n(dict || VDLU.i18n); }).catch(function () {});
   });
 
+  function refreshAttList() {
+    var list = document.getElementById("attlist");
+    if (list) list.innerHTML = attList((cache.att && cache.att.apps) || []);
+  }
+
   var inflight = {}, readGen = {};
   function fetchTab(key) {
     if (inflight[key]) return inflight[key];
     var gen = readGen[key] = (readGen[key] || 0) + 1;
     var p = (async function () {
       var d = key === "rcs" ? await readRcs() : key === "wallet" ? await readWallet() : await readAtt();
-      if (key === "att") await resolveAppInfo(d.apps);
+      if (key === "att") resolveAppInfo(d.apps).then(refreshAttList);
       return d;
     })();
     inflight[key] = p;
@@ -860,6 +895,7 @@
       b.classList.toggle("active", on);
       b.setAttribute("aria-selected", on ? "true" : "false");
       b.tabIndex = on ? 0 : -1;
+      if (on) b.scrollIntoView({ block: "nearest", inline: "nearest" });
     });
     view.setAttribute("aria-labelledby", "tab-" + tab);
     if (tab === "about") { view.innerHTML = renderAbout(); if (typeof csEnhance === "function") csEnhance(document.getElementById("langsel"), "cs-langtrig"); return; }
@@ -889,7 +925,7 @@
   }
 
   function renderNoRoot() {
-    view.innerHTML = "<div class=\"seclabel\">" + esc(t("root_needed_title")) + "</div>" +
+    view.innerHTML = "<div class=\"seclabel\" role=\"heading\" aria-level=\"2\">" + esc(t("root_needed_title")) + "</div>" +
       "<div class=\"card\"><div class=\"row\"><div class=\"k\"><div class=\"meaning\">" + esc(t("root_needed_body")) +
       "</div></div></div></div>" +
       "<div class=\"note\">" + esc(t("root_needed_su")) + "</div>" +
@@ -1008,7 +1044,7 @@
           rcsEnabled: jb(r.rcsenabled),
           engineState: js(r.engine),
           provisioningStatusPev2: jn(r.pev2),
-          transportRegistered: r.tachyon === "true",
+          transportRegistered: truthy(r.tachyon),
           available: jb(r.avail),
           state: jn(r.rcsstate),
           configVersion: jn(r.mversion),
@@ -1033,9 +1069,11 @@
         wallet: {
           deviceAttested: jb(w.watt),
           lastChecked: js(tsMs(w.wattt)),
-          nfcHardware: Number(w.nfc) > 0,
+          nfcHardware: truthy(w.nfc),
           walletInstalled: truthy(w.wpkg),
           payInstalled: truthy(w.paypkg),
+          payBlocked: js(w.payblock),
+          payBlockedAt: js(blank(w.payblock) ? null : tsSecs(w.paybt)),
           quickAccessWallet: truthy(w.qwpkg),
           paymentAppsAllowlisted: (w.payv || []).filter(function (x) { return x.allow; }).length,
           paymentAppsChecked: (w.payv || []).length,
@@ -1074,15 +1112,17 @@
     try {
       var out = await exJob([
         "umask 077; f='" + tap + "'; tmp=\"$f.vdtmp.$$\"",
-        "[ -f \"$f\" ] || { echo VDFAIL; exit 0; }",
-        "old=$(grep -o 'last_attestation_result_time\" value=\"[^\"]*\"' \"$f\")",
+        "[ -f \"$f\" ] || [ -f \"$f.bak\" ] || { echo VDFAIL; exit 0; }",
+        "old=$(grep -o 'last_attestation_result_time\" value=\"[^\"]*\"' \"$f\" 2>/dev/null)",
         "for n in 1 2 3; do",
         "am force-stop com.google.android.gms >/dev/null 2>&1 || { echo VDFAIL; exit 0; }",
+        "[ -f \"$f.bak\" ] && mv -f \"$f.bak\" \"$f\"",
         "grep -v 'name=\"last_attestation_result' \"$f\" > \"$tmp\" 2>/dev/null",
-        "[ -s \"$tmp\" ] && cat \"$tmp\" > \"$f\" && rm -f \"$f.bak\"",
+        "[ -s \"$tmp\" ] && cat \"$tmp\" > \"$f\"",
         "rm -f \"$tmp\"",
         "am force-stop com.google.android.gms >/dev/null 2>&1 || { echo VDFAIL; exit 0; }",
         "sleep 2",
+        "[ -f \"$f\" ] && [ ! -f \"$f.bak\" ] || continue",
         "if [ -n \"$old\" ]; then grep -qF \"$old\" \"$f\"; else grep -q 'name=\"last_attestation_result' \"$f\"; fi || { echo VDOK; exit 0; }",
         "done",
         "echo VDFAIL"
@@ -1169,19 +1209,18 @@
     if (!act) return;
     var a = act.getAttribute("data-act");
     if (a === "retry") { loadTab(curTab, true); }
-    else if (a === "reveal") { revealed = !revealed; paint("rcs"); }
+    else if (a === "reveal") { revealed = !revealed; paint("rcs"); view.querySelector(".reveal").focus(); }
     else if (a === "reset") {
       confirmDialog(t("wallet_reset_btn"), t("wallet_reset_msg"), t("wallet_reset_confirm"), t("wallet_reset_cancel"), resetWallet);
     }
     else if (a === "wallet-info") { infoDialog(t("wallet_reset_btn"), t("wallet_reset_info")); }
-    else if (a === "att-clear") { attQuery = ""; var inp = document.getElementById("attq"); if (inp) inp.value = ""; document.getElementById("attlist").innerHTML = attList((cache.att && cache.att.apps) || []); }
+    else if (a === "att-clear") { attQuery = ""; var inp = document.getElementById("attq"); if (inp) inp.value = ""; refreshAttList(); }
   });
 
   view.addEventListener("input", function (e) {
     if (e.target.id === "attq") {
       attQuery = e.target.value;
-      var list = document.getElementById("attlist");
-      if (list) list.innerHTML = attList((cache.att && cache.att.apps) || []);
+      refreshAttList();
     }
   });
 
@@ -1189,7 +1228,12 @@
     if (e.target.id === "langsel") {
       var v = e.target.value;
       try { if (v) localStorage.setItem("vdgoogle_lang", v); else localStorage.removeItem("vdgoogle_lang"); } catch (ex) {}
-      I18N.set(v || browserLang()).then(function () { applyChrome(); loadTab(curTab, false); });
+      I18N.set(v || browserLang()).then(function () {
+        applyChrome();
+        loadTab(curTab, false);
+        var trigger = view.querySelector(".cs-langtrig") || document.getElementById("langsel");
+        if (trigger) trigger.focus();
+      });
     }
   });
 

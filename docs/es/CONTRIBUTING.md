@@ -38,8 +38,7 @@ errores, documentación y código.
   negativo real sigue siendo negativo, una caché obsoleta se etiqueta como almacenada en caché, un
   valor ausente es Desconocido. No suavices una lectura para que se vea mejor.
 - **La privacidad es absoluta.** La app no declara permisos y lee solo en el dispositivo. La WebUI
-  accede a la red para una sola cosa, para obtener sus propias actualizaciones firmadas, que recibe y
-  nunca envía. Mantenlo así: nunca agregues un permiso a la app, nunca agregues telemetría y nunca
+  accede a la red para una sola cosa, para obtener sus propias actualizaciones firmadas y, en un dispositivo sin `curl`, una copia firmada de esa herramienta de descarga. Mantenlo así: nunca agregues un permiso a la app, nunca agregues telemetría y nunca
   envíes nada sobre el usuario fuera del dispositivo.
 - **La app y la WebUI son idénticas.** Cualquier cambio en lo que se muestra, o en el informe
   exportado, debe aterrizar en ambas, con la misma redacción. Nunca deben derivar.

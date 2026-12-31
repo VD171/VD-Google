@@ -80,7 +80,7 @@ Keduanya memerlukan root.
 Apakah RCS tersedia untuk nomor Anda, nomor RCS Anda, status RCS, versi konfigurasi, berapa banyak kontak Anda yang mendukung RCS, hak operator, kehadiran (UCE), dan stempel waktu terkait (provisioning, sinkronisasi, pesan terakhir, kedaluwarsa token, dan lainnya). Juga menampilkan apakah Gemini di Google Messages siap: Magic Compose (bantuan menulis dari Gemini), mesin AI di perangkat (AICore, yang menjalankan Gemini Nano), dan chat Gemini, yang dikirim melalui RCS.
 
 ### Google Wallet dan Google Pay
-Aplikasi pembayaran mana yang terpasang, Google Wallet atau Google Pay (Google membagi pembayaran di antara keduanya menurut negara), apakah perangkat Anda teratestasi dan masuk daftar izin untuk pembayaran, apakah memiliki perangkat keras NFC, status layanan pembayaran dan bayar dengan menempelkan, apakah kunci layar Anda diterima, dan apakah kartu pernah ditambahkan.
+Aplikasi pembayaran mana yang terpasang, Google Wallet atau Google Pay (Google membagi pembayaran di antara keduanya menurut negara), apakah perangkat Anda teratestasi dan masuk daftar izin untuk pembayaran, apakah memiliki perangkat keras NFC, status layanan pembayaran dan bayar dengan menempelkan, apakah kunci layar Anda diterima, dan apakah kartu pernah ditambahkan. Alasan yang disimpan Google Pay jika memblokir perangkat juga ditampilkan.
 
 ### DroidGuard
 Apakah Google Play mengenali perangkat ini sebagai bersertifikat. Ini adalah sertifikasi Play Protect yang ditampilkan di Play Store. Atestasi yang disimpan perangkat ini dalam cache untuk Play Integrity dan DroidGuard. Waktu yang ditampilkan adalah saat masing-masing kedaluwarsa.
@@ -92,7 +92,7 @@ Setiap item disertai penjelasan singkat dengan bahasa sederhana tentang apa arti
 
 ## Privasi: tanpa telemetri
 
-Aplikasi VD Google tidak mendeklarasikan **izin apa pun**, bahkan akses internet, dan tidak ada yang dibacanya yang pernah meninggalkan perangkat Anda: tanpa telemetri, tanpa analitik. Anda dapat memastikannya di manifes dan di kode sumber. Modul WebUI dapat mengambil pembaruan bertanda tangannya sendiri melalui jaringan, satu-satunya yang pernah dikirimnya adalah permintaan atas versi barunya sendiri.
+Aplikasi VD Google tidak mendeklarasikan **izin apa pun**, bahkan akses internet, dan tidak ada yang dibacanya yang pernah meninggalkan perangkat Anda: tanpa telemetri, tanpa analitik. Anda dapat memastikannya di manifes dan di kode sumber. Modul WebUI dapat mengambil pembaruan bertanda tangannya sendiri melalui jaringan dan, pada perangkat tanpa `curl`, salinan bertanda tangan dari alat pengunduh itu. Permintaan atas berkas-berkas tersebut adalah satu-satunya yang pernah dikirimnya.
 
 ## Persyaratan
 
